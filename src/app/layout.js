@@ -168,9 +168,7 @@ export const revalidate = 60;
 export default function RootLayout({ children }) {
   return (
     <html lang={SEO.language} suppressHydrationWarning>
-      <head>
-
-               
+      <head> 
         {/* Blocking script to prevent preloader flash on return visits or non-home pages */}
         <script
           dangerouslySetInnerHTML={{
