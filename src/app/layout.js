@@ -169,6 +169,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang={SEO.language} suppressHydrationWarning>
       <head>
+
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KKZJS34N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+        
         {/* Blocking script to prevent preloader flash on return visits or non-home pages */}
         <script
           dangerouslySetInnerHTML={{
