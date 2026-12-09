@@ -90,6 +90,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/handles", destination: "/socials", permanent: true },
+      { source: "/links", destination: "/socials", permanent: true },
       {
         source: "/:path+/",
         destination: "/:path+",

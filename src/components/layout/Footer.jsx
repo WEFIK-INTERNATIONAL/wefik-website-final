@@ -3,6 +3,8 @@ import React, { useState, useRef, useEffect } from "react";
 import CallToActionCom from "@/components/ui/CallToActionCom";
 import { gsap } from "@/lib/gsap";
 import TransitionLink from "@/components/ui/TransitionLink";
+import SocialIcon from "@/components/ui/SocialIcon";
+import { SOCIALS } from "@/lib/socials";
 
 const allLinks = [
   {
@@ -25,6 +27,7 @@ const allLinks = [
       { name: "Works", url: "/works" },
       { name: "Blogs", url: "/blogs" },
       { name: "Careers", url: "/careers" },
+      { name: "Socials", url: "/socials" },
       { name: "Contact", url: "/contact" },
     ],
   },
@@ -43,18 +46,8 @@ const allLinks = [
   {
     title: "Socials",
     linksTo: [
-      {
-        name: "Facebook",
-        url: "https://www.facebook.com/wefikinternational/",
-      },
-      { name: "X (Twitter)", url: "https://x.com/wefikindia" },
-      {
-        name: "LinkedIn",
-        url: "https://www.linkedin.com/company/wefik/",
-      },
-      { name: "Instagram", url: "https://www.instagram.com/wefik.in/" },
-      { name: "Behance", url: "https://www.behance.net/wefik" },
-      { name: "Medium", url: "https://wefikindia.medium.com/" },
+      ...SOCIALS.map(({ name, url, iconPath }) => ({ name, url, iconPath })),
+      { name: "All handles →", url: "/socials" },
     ],
   },
 ];
@@ -125,9 +118,12 @@ const AccordionItem = ({ link, index, isOpen, onToggle }) => {
               ) : (
                 <a
                   href={sublink.url}
-                  className="text-text-muted"
+                  className="text-text-muted inline-flex items-center gap-2"
                   {...externalProps(sublink.url)}
                 >
+                  {sublink.iconPath && (
+                    <SocialIcon path={sublink.iconPath} size={14} />
+                  )}
                   {sublink.name}
                 </a>
               )}
@@ -204,10 +200,13 @@ function Footer() {
                             </TransitionLink>
                           ) : (
                             <a
-                              className="text-text-muted hover:text-accent cursor-pointer leading-5 transition-all hover:drop-shadow-[0_0_6px_var(--color-accent-bright)]"
+                              className="text-text-muted hover:text-accent inline-flex cursor-pointer items-center gap-2 leading-5 transition-all hover:drop-shadow-[0_0_6px_var(--color-accent-bright)]"
                               href={sublink.url}
                               {...externalProps(sublink.url)}
                             >
+                              {sublink.iconPath && (
+                                <SocialIcon path={sublink.iconPath} size={14} />
+                              )}
                               {sublink.name}
                             </a>
                           )}

@@ -2,17 +2,12 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  MapPin,
-  Mail,
-  Phone,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Mail, Phone } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import SplitWords from "@/components/ui/SplitWords";
 import ContactCTA from "@/components/ui/ContactCTA";
+import { SOCIALS } from "@/lib/socials";
 
 const channels = [
   {
@@ -38,23 +33,7 @@ const channels = [
   },
 ];
 
-const socials = [
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/wefikinternational/",
-  },
-  { label: "X (Twitter)", href: "https://x.com/wefikindia" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/wefik/",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/wefik.in/",
-  },
-  { label: "Behance", href: "https://www.behance.net/wefik" },
-  { label: "Medium", href: "https://wefikindia.medium.com/" },
-];
+const socials = SOCIALS.map(({ name, url }) => ({ label: name, href: url }));
 
 export default function ContactPage() {
   const pageRef = useRef(null);
@@ -249,7 +228,7 @@ export default function ContactPage() {
                 <div className="border-border bg-bg-primary group-hover:border-accent group-hover:bg-accent flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300">
                   <Icon
                     size={18}
-                    className="text-accent transition-colors group-hover:text-bg-primary"
+                    className="text-accent group-hover:text-bg-primary transition-colors"
                   />
                 </div>
 
@@ -271,7 +250,7 @@ export default function ContactPage() {
                 <div className="border-border group-hover:border-accent group-hover:bg-accent flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300">
                   <ArrowUpRight
                     size={14}
-                    className="text-text-muted transition-colors group-hover:text-bg-primary"
+                    className="text-text-muted group-hover:text-bg-primary transition-colors"
                   />
                 </div>
               </a>
