@@ -8,6 +8,10 @@ const TransitionLink = React.forwardRef(
     const { navigateWithTransition } = useViewTransition();
 
     const handleClick = (e) => {
+      // let the browser handle new-tab / new-window clicks
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
       e.preventDefault();
       if (onClick) onClick(e);
       navigateWithTransition(href);

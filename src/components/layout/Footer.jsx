@@ -8,7 +8,10 @@ const allLinks = [
   {
     title: "Contact",
     linksTo: [
-      { name: "Kestopur, Salt Lake Sector V, Kolkata 700114", url: "#" },
+      {
+        name: "Kestopur, Salt Lake Sector V, Kolkata 700114",
+        url: "https://www.google.com/maps/search/?api=1&query=Kestopur%2C+Salt+Lake+Sector+V%2C+Kolkata+700114",
+      },
       { name: "info@wefik.in", url: "mailto:info@wefik.in" },
       { name: "+91 9609653522", url: "tel:+919609653522" },
     ],
@@ -55,6 +58,11 @@ const allLinks = [
     ],
   },
 ];
+
+const externalProps = (url) =>
+  url.startsWith("http")
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
 
 const AccordionItem = ({ link, index, isOpen, onToggle }) => {
   const contentRef = useRef(null);
@@ -115,7 +123,11 @@ const AccordionItem = ({ link, index, isOpen, onToggle }) => {
                   {sublink.name}
                 </TransitionLink>
               ) : (
-                <a href={sublink.url} className="text-text-muted">
+                <a
+                  href={sublink.url}
+                  className="text-text-muted"
+                  {...externalProps(sublink.url)}
+                >
                   {sublink.name}
                 </a>
               )}
@@ -194,6 +206,7 @@ function Footer() {
                             <a
                               className="text-text-muted hover:text-accent cursor-pointer leading-5 transition-all hover:drop-shadow-[0_0_6px_var(--color-accent-bright)]"
                               href={sublink.url}
+                              {...externalProps(sublink.url)}
                             >
                               {sublink.name}
                             </a>
