@@ -20,6 +20,19 @@ const SUGGESTIONS = [
   "How can I contact the team?",
 ];
 
+// models reply in markdown; render **bold** as text nodes so nothing is injected as html
+function renderInlineBold(text) {
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
+    part.length > 4 && part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="font-semibold">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function ChatPanel({ onClose }) {
   const [activeTab, setActiveTab] = useState("ai");
 
@@ -468,7 +481,9 @@ export default function ChatPanel({ onClose }) {
                         {isUser ? "You said: " : `${MASCOT_NAME} said: `}
                       </span>
                       {msg.content ? (
-                        <p className="whitespace-pre-wrap">{msg.content}</p>
+                        <p className="whitespace-pre-wrap">
+                          {isUser ? msg.content : renderInlineBold(msg.content)}
+                        </p>
                       ) : (
                         <div className="flex items-center gap-1.5 py-1 text-[var(--color-text-muted,#5a6e3a)]">
                           <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
