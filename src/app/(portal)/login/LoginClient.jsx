@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, Mail, ArrowRight, AlertCircle, Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -12,6 +12,9 @@ export default function LoginClient({ configured }) {
   const [errorMsg, setErrorMsg] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const [isRecovery, setIsRecovery] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   const isConfigured =
     configured ??
@@ -19,6 +22,64 @@ export default function LoginClient({ configured }) {
       process.env.NEXT_PUBLIC_SUPABASE_URL &&
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
     );
+
+  useEffect(() => {
+    if (!isConfigured) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const linkError = params.get("error_description");
+    const timer = linkError
+      ? setTimeout(
+          () => setErrorMsg("This reset link is invalid or has expired."),
+          0
+        )
+      : null;
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") setIsRecovery(true);
+    });
+
+    if (params.get("reset") === "true" && !linkError) {
+      supabase.auth.getSession().then(({ data }) => {
+        if (data.session) setIsRecovery(true);
+      });
+    }
+
+    return () => {
+      if (timer) clearTimeout(timer);
+      subscription.unsubscribe();
+    };
+  }, [isConfigured]);
+
+  const handleSetPassword = async (e) => {
+    e.preventDefault();
+    setErrorMsg("");
+
+    if (newPassword.length < 8) {
+      setErrorMsg("Password must be at least 8 characters.");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setErrorMsg("Passwords do not match.");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+      if (error) throw new Error("Could not update password. Try again.");
+      router.replace("/portal");
+      router.refresh();
+    } catch (err) {
+      setErrorMsg(err.message || "Could not update password.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -37,7 +98,8 @@ export default function LoginClient({ configured }) {
         throw new Error("Invalid email or password.");
       }
 
-      router.push("/portal");
+      router.replace("/portal");
+      router.refresh();
     } catch (err) {
       setErrorMsg(err.message || "Authentication failed.");
     } finally {
@@ -46,7 +108,11 @@ export default function LoginClient({ configured }) {
   };
 
   const handlePasswordReset = async () => {
-    if (!isConfigured || !email.trim()) return;
+    if (!isConfigured) return;
+    if (!email.trim()) {
+      setErrorMsg("Enter your email address first.");
+      return;
+    }
 
     try {
       setErrorMsg("");
@@ -66,9 +132,13 @@ export default function LoginClient({ configured }) {
           <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-accent-subtle,#d4f07a)] text-[var(--color-accent,#51731a)] dark:bg-[var(--color-accent-subtle,#1e2e08)] dark:text-[var(--color-accent,#a3e635)]">
             <Lock className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">Staff Sign In</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            {isRecovery ? "Set New Password" : "Staff Sign In"}
+          </h1>
           <p className="mt-1 text-xs text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
-            Access the internal staff dashboard
+            {isRecovery
+              ? "Choose a new password for your account"
+              : "Access the internal staff dashboard"}
           </p>
         </div>
 
@@ -96,76 +166,136 @@ export default function LoginClient({ configured }) {
               </div>
             )}
 
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div>
-                <label
-                  htmlFor="login-email"
-                  className="mb-1.5 block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
-                >
-                  Email
-                </label>
-                <div className="relative">
-                  <Mail className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted,#5a6e3a)]" />
-                  <input
-                    id="login-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@wefik.in"
-                    className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] py-3 pr-3.5 pl-10 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="mb-1.5 flex items-center justify-between">
+            {isRecovery ? (
+              <form onSubmit={handleSetPassword} className="space-y-4">
+                <div>
                   <label
-                    htmlFor="login-password"
-                    className="block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+                    htmlFor="new-password"
+                    className="mb-1.5 block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
                   >
-                    Password
+                    New password
                   </label>
-                  <button
-                    type="button"
-                    onClick={handlePasswordReset}
-                    className="text-[11px] text-[var(--color-accent,#51731a)] hover:underline dark:text-[var(--color-accent,#a3e635)]"
-                  >
-                    Forgot password?
-                  </button>
-                </div>
-                <div className="relative">
-                  <Lock className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted,#5a6e3a)]" />
                   <input
-                    id="login-password"
+                    id="new-password"
                     type="password"
                     required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••••••"
-                    className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] py-3 pr-3.5 pl-10 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] px-3.5 py-3 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
                   />
                 </div>
-              </div>
+                <div>
+                  <label
+                    htmlFor="confirm-password"
+                    className="mb-1.5 block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+                  >
+                    Confirm password
+                  </label>
+                  <input
+                    id="confirm-password"
+                    type="password"
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] px-3.5 py-3 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={isLoading || !newPassword || !confirmPassword}
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent,#51731a)] py-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover,#3a5212)] disabled:opacity-50"
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Saving...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Save Password</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="login-email"
+                    className="mb-1.5 block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+                  >
+                    Email
+                  </label>
+                  <div className="relative">
+                    <Mail className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted,#5a6e3a)]" />
+                    <input
+                      id="login-email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="name@wefik.in"
+                      className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] py-3 pr-3.5 pl-10 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
+                    />
+                  </div>
+                </div>
 
-              <button
-                type="submit"
-                disabled={isLoading || !email.trim() || !password}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent,#51731a)] py-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover,#3a5212)] disabled:opacity-50"
-              >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Sign In</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </>
-                )}
-              </button>
-            </form>
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label
+                      htmlFor="login-password"
+                      className="block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+                    >
+                      Password
+                    </label>
+                    <button
+                      type="button"
+                      onClick={handlePasswordReset}
+                      className="text-[11px] text-[var(--color-accent,#51731a)] hover:underline dark:text-[var(--color-accent,#a3e635)]"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <Lock className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted,#5a6e3a)]" />
+                    <input
+                      id="login-password"
+                      type="password"
+                      required
+                      autoComplete="current-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••••••"
+                      className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] py-3 pr-3.5 pl-10 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isLoading || !email.trim() || !password}
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent,#51731a)] py-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover,#3a5212)] disabled:opacity-50"
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Signing in...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Sign In</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
           </>
         )}
       </div>

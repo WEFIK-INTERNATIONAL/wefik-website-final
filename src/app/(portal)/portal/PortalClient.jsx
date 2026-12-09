@@ -19,6 +19,7 @@ export default function PortalClient({ profile }) {
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     router.replace("/login");
+    router.refresh();
   };
 
   const isAdmin = profile.role === "admin" || profile.role === "super_admin";

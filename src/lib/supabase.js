@@ -1,4 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
+import { createBrowserClient } from "@supabase/ssr";
+
+// browser client keeps the session in cookies so the server guards
+// (proxy + requireServerPermission) can read it
 
 let supabaseInstance = null;
 
@@ -13,7 +16,7 @@ export function getSupabase() {
       );
     }
 
-    supabaseInstance = createClient(supabaseUrl, supabaseAnonKey);
+    supabaseInstance = createBrowserClient(supabaseUrl, supabaseAnonKey);
   }
   return supabaseInstance;
 }
