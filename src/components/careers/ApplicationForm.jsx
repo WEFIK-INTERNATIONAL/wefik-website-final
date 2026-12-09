@@ -3,18 +3,9 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { Loader2, CheckCircle, AlertCircle, X } from "lucide-react";
 import { submitApplication } from "@/app/actions/careers";
-
-const formSchema = z.object({
-  fullName: z.string().min(2, "Name is too short"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().optional(),
-  portfolioUrl: z.string().url("Invalid URL").or(z.literal("")),
-  resumeUrl: z.string().url("Invalid URL").min(1, "Resume link is required"),
-  message: z.string().min(10, "Message is too short"),
-});
+import { applicationSchema as formSchema } from "@/lib/validation/careers";
 
 export default function ApplicationForm({ jobTitle, isOpen, onClose }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -90,7 +81,7 @@ export default function ApplicationForm({ jobTitle, isOpen, onClose }) {
               </p>
               <button
                 onClick={onClose}
-                className="bg-accent mt-8 inline-flex h-12 items-center justify-center rounded-full px-10 text-xs font-black tracking-[0.2em] text-bg-primary uppercase transition-transform hover:scale-105"
+                className="bg-accent text-bg-primary mt-8 inline-flex h-12 items-center justify-center rounded-full px-10 text-xs font-black tracking-[0.2em] uppercase transition-transform hover:scale-105"
               >
                 Close Window
               </button>
@@ -204,7 +195,7 @@ export default function ApplicationForm({ jobTitle, isOpen, onClose }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-accent flex h-16 w-full items-center justify-center gap-3 rounded-full text-xs font-black tracking-[0.4em] text-bg-primary uppercase transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                className="bg-accent text-bg-primary flex h-16 w-full items-center justify-center gap-3 rounded-full text-xs font-black tracking-[0.4em] uppercase transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
