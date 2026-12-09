@@ -6,7 +6,15 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/studio/", "/api/", "/_next/", "/studio"],
+        disallow: [
+          "/studio/",
+          "/api/",
+          "/_next/",
+          "/studio",
+          "/portal/",
+          "/portal",
+          "/login",
+        ],
       },
       {
         userAgent: [

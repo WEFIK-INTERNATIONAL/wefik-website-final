@@ -55,11 +55,18 @@ export async function POST(req) {
     const body = await req.json();
     const { targetUserId, newRole } = body;
 
-    if (!targetUserId || !newRole) {
+    if (typeof targetUserId !== "string" || !targetUserId.trim()) {
       return NextResponse.json(
         { error: "targetUserId and newRole are required." },
         { status: 400 }
       );
+    }
+
+    if (
+      typeof newRole !== "string" ||
+      !Object.values(ROLES).includes(newRole)
+    ) {
+      return NextResponse.json({ error: "Invalid role." }, { status: 400 });
     }
 
     const canChange = canModifyRole(
@@ -84,22 +91,62 @@ export async function POST(req) {
       );
     }
 
+    // Write audit row before mutating profile if audit_logs exists; abort on failure.
+    const { error: auditProbeError } = await supabase
+      .from("audit_logs")
+      .select("id")
+      .limit(1);
+
+    const auditTableMissing =
+      auditProbeError &&
+      (auditProbeError.code === "42P01" ||
+        auditProbeError.code === "PGRST205" ||
+        /audit_logs.*does not exist|could not find the table/i.test(
+          auditProbeError.message || ""
+        ));
+
+    if (auditProbeError && !auditTableMissing) {
+      return NextResponse.json(
+        { error: "Audit logging service unavailable." },
+        { status: 503 }
+      );
+    }
+
+    if (!auditTableMissing) {
+      const { error: auditInsertError } = await supabase
+        .from("audit_logs")
+        .insert({
+          actor: authCheck.profile.email || authCheck.user.id,
+          action: `Updated role for ${targetUserId} to ${newRole}`,
+        });
+
+      if (auditInsertError) {
+        return NextResponse.json(
+          { error: "Audit log write failed; role change aborted." },
+          { status: 503 }
+        );
+      }
+    }
+
     const { error } = await supabase
       .from("profiles")
       .update({ role: newRole })
       .eq("id", targetUserId);
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json(
+        { error: "Failed to update role." },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({
       success: true,
-      message: `Role successfully updated to ${newRole}`,
+      message: `Role updated to ${newRole}`,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err.message || "Failed to update role." },
+      { error: "Failed to update role." },
       { status: 500 }
     );
   }
