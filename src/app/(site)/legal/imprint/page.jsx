@@ -4,7 +4,19 @@ import LegalBase from "@/components/legal/LegalBase";
 
 export const metadata = {
   title: "Imprint",
-  alternates: { canonical: `${SEO.domain}/legal/imprint` },
+  description:
+    "Legal and contact details for WEFIK, a digital agency based in Kestopur, Salt Lake Sector V, Kolkata, India.",
+  alternates: { canonical: canonical("/legal/imprint") },
+  openGraph: {
+    type: "website",
+    url: canonical("/legal/imprint"),
+    title: `Imprint | ${SEO.siteName}`,
+    description:
+      "Legal and contact details for WEFIK, a digital agency based in Kestopur, Salt Lake Sector V, Kolkata, India.",
+    images: [
+      { url: SEO.ogImage.url, width: 1200, height: 630, alt: SEO.ogImage.alt },
+    ],
+  },
   robots: { index: true, follow: true },
 };
 

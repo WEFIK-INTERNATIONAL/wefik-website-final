@@ -154,8 +154,9 @@ const Preloader = ({ onComplete }) => {
         className="flex w-full items-center justify-center overflow-hidden py-10"
         style={{ perspective: "1000px" }}
       >
-        <h1
+        <div
           ref={wordRef}
+          aria-hidden="true"
           className="font-display flex overflow-hidden text-[25vw] leading-none font-black tracking-tighter sm:text-[20vw] md:text-[22vw]"
         >
           {brandName.map((char, index) => (
@@ -163,7 +164,7 @@ const Preloader = ({ onComplete }) => {
               {char}
             </span>
           ))}
-        </h1>
+        </div>
       </div>
 
       <div className="relative flex w-full flex-col justify-between gap-6 pb-6 md:flex-row md:items-end">

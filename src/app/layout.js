@@ -7,7 +7,8 @@ import {
 import "./globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { LoaderProvider } from "@/components/ui/LoaderProvider";
-import { SEO, canonical } from "@/lib/seo";
+import { SEO } from "@/lib/seo";
+import { SOCIALS } from "@/lib/socials";
 
 export const metadata = {
   metadataBase: new URL(SEO.domain),
@@ -24,15 +25,9 @@ export const metadata = {
   creator: SEO.siteName,
   publisher: SEO.siteName,
 
-  alternates: {
-    canonical: SEO.domain,
-    languages: { "en-IN": SEO.domain },
-  },
-
   openGraph: {
     type: "website",
     locale: SEO.locale,
-    url: SEO.domain,
     siteName: SEO.siteName,
     title: `${SEO.siteName} — ${SEO.tagline}`,
     description: SEO.description,
@@ -42,7 +37,7 @@ export const metadata = {
         width: SEO.ogImage.width,
         height: SEO.ogImage.height,
         alt: SEO.ogImage.alt,
-        type: "image/png",
+        type: "image/jpeg",
       },
     ],
   },
@@ -51,8 +46,6 @@ export const metadata = {
     card: "summary_large_image",
     site: SEO.social.twitterHandle,
     creator: SEO.social.twitterHandle,
-    title: `${SEO.siteName} — ${SEO.tagline}`,
-    description: SEO.description,
     images: [SEO.ogImage.url],
   },
 
@@ -72,13 +65,12 @@ export const metadata = {
 
   verification: {
     google: "IQ0dlrpIwsYC2oS9vMj9HBvxvlGnL1YCRT0PiHCQ0RA",
-    bing: "IQ0dlrpIwsYC2oS9vMj9HBvxvlGnL1YCRT0PiHCQ0RA",
   },
 
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    apple: "/icon-192.png",
   },
 
   category: "technology",
@@ -103,15 +95,18 @@ const organizationSchema = {
   url: SEO.domain,
   logo: {
     "@type": "ImageObject",
-    url: `${SEO.domain}/opengraph-image.jpg`,
-    width: 1200,
-    height: 630,
+    url: `${SEO.domain}/icon-512.png`,
+    width: 512,
+    height: 512,
   },
+  image: `${SEO.domain}/opengraph-image.jpg`,
   description: SEO.description,
   email: SEO.contact.email,
   telephone: SEO.contact.phone,
   address: {
     "@type": "PostalAddress",
+    streetAddress: SEO.address.street,
+    postalCode: SEO.address.postalCode,
     addressLocality: SEO.address.city,
     addressRegion: SEO.address.state,
     addressCountry: SEO.address.countryCode,
@@ -120,14 +115,7 @@ const organizationSchema = {
     "@type": "Person",
     name: SEO.founder.name,
   },
-  sameAs: [
-    SEO.social.linkedin,
-    SEO.social.instagram,
-    SEO.social.twitter,
-    SEO.social.facebook,
-    SEO.social.behance,
-    SEO.social.medium,
-  ],
+  sameAs: SOCIALS.map((s) => s.url),
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -168,7 +156,7 @@ export const revalidate = 60;
 export default function RootLayout({ children }) {
   return (
     <html lang={SEO.language} suppressHydrationWarning>
-      <head> 
+      <head>
         {/* Blocking script to prevent preloader flash on return visits or non-home pages */}
         <script
           dangerouslySetInnerHTML={{

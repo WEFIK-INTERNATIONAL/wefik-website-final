@@ -3,7 +3,7 @@ import { SEO, canonical } from "@/lib/seo";
 export const metadata = {
   title: "Our Services — Web Design, Development & More",
   description:
-    "Explore Wefik's full range of digital services: Web Design, Web Development, UI/UX Design, Branding, Digital Marketing, Shopify Development, and WordPress Development — all under one roof in Kolkata, India.",
+    "Web design, web development, UI/UX, branding, Shopify, WordPress and digital marketing services from WEFIK, a digital agency in Kolkata, India.",
   keywords: [
     "web design services India",
     "web development services Kolkata",

@@ -74,11 +74,15 @@ export default function WorksHero({ count = 0, categoryCount = 0 }) {
             className="text-text-primary text-6xl leading-[0.88] tracking-tighter md:text-8xl lg:text-9xl"
           >
             <div className="mr-[0.2em] inline-block overflow-hidden">
-              <span className="split-word anim-el inline-block">Selected</span>
+              <span className="split-word anim-el inline-block">
+                Selected
+              </span>{" "}
             </div>
             <br />
             <div className="text-accent inline-block overflow-hidden">
-              <span className="split-word anim-el inline-block">Works.</span>
+              <span className="split-word anim-el inline-block">
+                Works.
+              </span>{" "}
             </div>
           </h1>
         </div>

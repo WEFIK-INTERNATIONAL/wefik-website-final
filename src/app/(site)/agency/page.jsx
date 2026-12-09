@@ -260,7 +260,7 @@ export default function AgencyPage() {
                           }`}
                         >
                           {w}
-                        </span>
+                        </span>{" "}
                       </span>
                     ))}
                   </div>

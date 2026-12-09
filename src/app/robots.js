@@ -9,7 +9,6 @@ export default function robots() {
         disallow: [
           "/studio/",
           "/api/",
-          "/_next/",
           "/studio",
           "/portal/",
           "/portal",
@@ -19,7 +18,6 @@ export default function robots() {
       {
         userAgent: [
           "GPTBot",
-          "ChatGPT-User",
           "CCBot",
           "anthropic-ai",
           "Claude-Web",

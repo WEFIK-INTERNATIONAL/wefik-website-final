@@ -13,7 +13,7 @@ export default function SplitWords({ text, className, style }) {
           className="inline-block overflow-hidden"
           style={{ marginRight: "0.22em" }}
         >
-          <span className="split-word inline-block">{word}</span>
+          <span className="split-word inline-block">{word}</span>{" "}
         </span>
       ))}
     </div>

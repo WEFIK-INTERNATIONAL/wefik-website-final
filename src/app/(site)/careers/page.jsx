@@ -18,7 +18,7 @@ import Tag from "@/components/ui/Tag";
 export const metadata = {
   title: "Careers — Join the Wefik Team",
   description:
-    "Explore open roles at Wefik — Kolkata's digital agency. Join our team and help build premium web experiences, brands, and digital products for clients across India.",
+    "Open roles at WEFIK, a digital agency in Kolkata. Join us to build websites, brands and digital products for clients across India.",
   keywords: [
     "wefik jobs",
     "digital agency jobs Kolkata",

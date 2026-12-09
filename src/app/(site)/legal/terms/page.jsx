@@ -3,8 +3,20 @@ import React from "react";
 import LegalBase from "@/components/legal/LegalBase";
 
 export const metadata = {
-  title: "Terms",
-  alternates: { canonical: `${SEO.domain}/legal/terms` },
+  title: "Terms of Service",
+  description:
+    "The terms and conditions for using wefik.in and engaging WEFIK for web design, development and digital services.",
+  alternates: { canonical: canonical("/legal/terms") },
+  openGraph: {
+    type: "website",
+    url: canonical("/legal/terms"),
+    title: `Terms of Service | ${SEO.siteName}`,
+    description:
+      "The terms and conditions for using wefik.in and engaging WEFIK for web design, development and digital services.",
+    images: [
+      { url: SEO.ogImage.url, width: 1200, height: 630, alt: SEO.ogImage.alt },
+    ],
+  },
   robots: { index: true, follow: true },
 };
 

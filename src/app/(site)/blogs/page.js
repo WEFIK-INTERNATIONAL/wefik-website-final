@@ -7,7 +7,7 @@ import ContactCTA from "@/components/ui/ContactCTA";
 import { SEO, canonical } from "@/lib/seo";
 
 export const metadata = {
-  title: "Blog — Insights on Web Design, Development & Digital Marketing",
+  title: "Blog — Web Design, Development & Marketing Insights",
   description:
     "Read Wefik's latest articles on web design trends, web development, UI/UX, branding, Shopify, and digital marketing for businesses in India.",
   keywords: [

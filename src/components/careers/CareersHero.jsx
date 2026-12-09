@@ -214,15 +214,17 @@ export default function CareersHero({ openRoles = 0 }) {
             <div className="overflow-hidden">
               <span className="char-reveal anim-el inline-block">
                 Build the
-              </span>
+              </span>{" "}
             </div>
             <div className="overflow-hidden">
               <span className="char-reveal anim-el text-accent inline-block">
                 future
-              </span>
+              </span>{" "}
             </div>
             <div className="overflow-hidden">
-              <span className="char-reveal anim-el inline-block">with us.</span>
+              <span className="char-reveal anim-el inline-block">
+                with us.
+              </span>{" "}
             </div>
           </h1>
 

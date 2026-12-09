@@ -16,19 +16,20 @@ const legalLinks = [
   { name: "Data Protection", href: "/legal/data-protection" },
 ];
 
+// Renders the page title as the h1, split into words for the reveal animation.
 function SplitWords({ text, className, style }) {
   return (
-    <div className={className} style={style} aria-label={text}>
+    <h1 className={className} style={style} aria-label={text}>
       {text.split(" ").map((word, i) => (
         <span
           key={i}
           className="inline-block overflow-hidden"
           style={{ marginRight: "0.25em" }}
         >
-          <span className="split-word inline-block">{word}</span>
+          <span className="split-word inline-block">{word}</span>{" "}
         </span>
       ))}
-    </div>
+    </h1>
   );
 }
 

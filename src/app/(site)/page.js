@@ -10,13 +10,14 @@ import CTA from "@/components/home/CTA";
 import React from "react";
 import { getHomeFeaturedWorks } from "@/sanity/lib/queries";
 import { SEO, canonical } from "@/lib/seo";
+import { SOCIALS } from "@/lib/socials";
 
 export const metadata = {
   title: {
-    absolute: `${SEO.siteName} — ${SEO.tagline}`,
+    absolute: `${SEO.siteName} — Web Design & Development Agency in Kolkata`,
   },
   description:
-    "Wefik is Kolkata's leading digital agency. We design & build premium websites, brands, UI/UX, Shopify stores, and digital experiences for startups and businesses across India.",
+    "WEFIK is a Kolkata web design & development agency building websites, apps, UI/UX, Shopify stores and brands for startups and businesses across India.",
   keywords: [
     "digital agency Kolkata",
     "web design agency Kolkata",
@@ -48,7 +49,7 @@ export const metadata = {
   twitter: {
     title: `${SEO.siteName} — ${SEO.tagline}`,
     description:
-      "Wefik is Kolkata's leading digital agency. Premium web design, development, branding & digital marketing across India.",
+      "WEFIK is a Kolkata web design & development agency building websites, apps, UI/UX, Shopify stores and brands across India.",
   },
 };
 
@@ -60,14 +61,6 @@ const websiteSchema = {
   name: SEO.siteName,
   description: SEO.description,
   publisher: { "@id": `${SEO.domain}/#organization` },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SEO.domain}/blogs?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
 };
 
 const localBusinessSchema = {
@@ -82,6 +75,8 @@ const localBusinessSchema = {
   description: SEO.description,
   address: {
     "@type": "PostalAddress",
+    streetAddress: SEO.address.street,
+    postalCode: SEO.address.postalCode,
     addressLocality: "Kolkata",
     addressRegion: "West Bengal",
     addressCountry: "IN",
@@ -101,16 +96,11 @@ const localBusinessSchema = {
     {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
-      closes: "18:00",
+      opens: "10:00",
+      closes: "19:00",
     },
   ],
-  sameAs: [
-    SEO.social.linkedin,
-    SEO.social.instagram,
-    SEO.social.twitter,
-    SEO.social.facebook,
-  ],
+  sameAs: SOCIALS.map((s) => s.url),
 };
 
 const breadcrumbSchema = {

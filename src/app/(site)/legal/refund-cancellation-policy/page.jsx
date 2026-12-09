@@ -3,8 +3,20 @@ import React from "react";
 import LegalBase from "@/components/legal/LegalBase";
 
 export const metadata = {
-  title: "Refund Cancellation Policy",
-  alternates: { canonical: `${SEO.domain}/legal/refund-cancellation-policy` },
+  title: "Refund & Cancellation Policy",
+  description:
+    "WEFIK's refund and cancellation terms for web design, development, branding and digital marketing projects.",
+  alternates: { canonical: canonical("/legal/refund-cancellation-policy") },
+  openGraph: {
+    type: "website",
+    url: canonical("/legal/refund-cancellation-policy"),
+    title: `Refund & Cancellation Policy | ${SEO.siteName}`,
+    description:
+      "WEFIK's refund and cancellation terms for web design, development, branding and digital marketing projects.",
+    images: [
+      { url: SEO.ogImage.url, width: 1200, height: 630, alt: SEO.ogImage.alt },
+    ],
+  },
   robots: { index: true, follow: true },
 };
 

@@ -4,7 +4,19 @@ import LegalBase from "@/components/legal/LegalBase";
 
 export const metadata = {
   title: "Privacy Policy",
-  alternates: { canonical: `${SEO.domain}/legal/privacy-policy` },
+  description:
+    "How WEFIK collects, uses and protects your personal information when you visit wefik.in or work with us.",
+  alternates: { canonical: canonical("/legal/privacy-policy") },
+  openGraph: {
+    type: "website",
+    url: canonical("/legal/privacy-policy"),
+    title: `Privacy Policy | ${SEO.siteName}`,
+    description:
+      "How WEFIK collects, uses and protects your personal information when you visit wefik.in or work with us.",
+    images: [
+      { url: SEO.ogImage.url, width: 1200, height: 630, alt: SEO.ogImage.alt },
+    ],
+  },
   robots: { index: true, follow: true },
 };
 

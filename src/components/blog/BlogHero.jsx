@@ -75,16 +75,20 @@ export default function BlogHero({ postCount = 0, topicCount = 0 }) {
               className="text-text-primary text-6xl leading-[0.88] tracking-tighter md:text-8xl lg:text-9xl"
             >
               <div className="mr-[0.2em] inline-block overflow-hidden">
-                <span className="split-word anim-el inline-block">The</span>
+                <span className="split-word anim-el inline-block">
+                  The
+                </span>{" "}
               </div>
               <div className="inline-block overflow-hidden">
-                <span className="split-word anim-el inline-block">Wefik</span>
+                <span className="split-word anim-el inline-block">
+                  Wefik
+                </span>{" "}
               </div>
               <br />
               <div className="text-accent inline-block overflow-hidden">
                 <span className="split-word anim-el inline-block">
                   Journal.
-                </span>
+                </span>{" "}
               </div>
             </h1>
           </div>

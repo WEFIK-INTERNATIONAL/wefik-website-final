@@ -177,7 +177,7 @@ export default function HeroSection() {
             <Tag>Available for work</Tag>
           </div>
 
-          <div
+          <h1
             ref={headlineRef}
             style={{
               fontSize: "clamp(2.2rem, 11vw, 6.5rem)",
@@ -188,37 +188,43 @@ export default function HeroSection() {
               margin: 0,
             }}
           >
-            <div className="mr-[0.2em] inline-block overflow-hidden">
+            <span className="mr-[0.2em] inline-block overflow-hidden">
               <span className="headline-word anim-el inline-block">
                 Turning
-              </span>
-            </div>
-            <div className="mr-[0.2em] inline-block overflow-hidden">
-              <span className="headline-word anim-el inline-block">Your</span>
-            </div>
+              </span>{" "}
+            </span>
+            <span className="mr-[0.2em] inline-block overflow-hidden">
+              <span className="headline-word anim-el inline-block">
+                Your
+              </span>{" "}
+            </span>
             <br className="sm:hidden" />
-            <div className="inline-block overflow-hidden">
-              <span className="headline-word anim-el inline-block">Ideas</span>
-            </div>
+            <span className="inline-block overflow-hidden">
+              <span className="headline-word anim-el inline-block">
+                Ideas
+              </span>{" "}
+            </span>
             <br className="hidden sm:inline" />
-            <div className="mr-[0.2em] ml-[0.2em] inline-block overflow-hidden sm:ml-0">
-              <span className="headline-word anim-el inline-block">into</span>
-            </div>
+            <span className="mr-[0.2em] ml-[0.2em] inline-block overflow-hidden sm:ml-0">
+              <span className="headline-word anim-el inline-block">
+                into
+              </span>{" "}
+            </span>
             <br className="sm:hidden" />
-            <div
+            <span
               className="mr-[0.2em] inline-block overflow-hidden"
               style={{ color: "var(--color-accent)" }}
             >
               <span className="headline-word anim-el inline-block">
                 Digital
-              </span>
-            </div>
-            <div className="inline-block overflow-hidden">
+              </span>{" "}
+            </span>
+            <span className="inline-block overflow-hidden">
               <span className="headline-word anim-el inline-block">
                 Reality
-              </span>
-            </div>
-          </div>
+              </span>{" "}
+            </span>
+          </h1>
 
           <p
             ref={subtitleRef}
@@ -232,8 +238,9 @@ export default function HeroSection() {
               margin: 0,
             }}
           >
-            From websites and apps to design, branding, and digital campaigns —
-            we turn your vision into experiences that perform.
+            A web design &amp; development agency in Kolkata. From websites and
+            apps to branding and digital campaigns, we turn your vision into
+            experiences that perform.
           </p>
 
           <div

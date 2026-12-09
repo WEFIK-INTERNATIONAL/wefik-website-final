@@ -441,7 +441,7 @@ export default function ExpertisePage() {
             }}
           >
             <div className="overflow-hidden">
-              <span className="split-word inline-block">Capabilities</span>
+              <span className="split-word inline-block">Capabilities</span>{" "}
             </div>
             <div className="overflow-hidden">
               <span
@@ -449,10 +449,10 @@ export default function ExpertisePage() {
                 style={{ color: "var(--color-accent)" }}
               >
                 that drive
-              </span>
+              </span>{" "}
             </div>
             <div className="overflow-hidden">
-              <span className="split-word inline-block">growth.</span>
+              <span className="split-word inline-block">growth.</span>{" "}
             </div>
           </h1>
 

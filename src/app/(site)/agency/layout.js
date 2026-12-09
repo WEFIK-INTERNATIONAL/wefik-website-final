@@ -3,7 +3,7 @@ import { SEO, canonical } from "@/lib/seo";
 export const metadata = {
   title: "About Us — Our Story & Values",
   description:
-    "Learn about Wefik — a Kolkata-based digital agency with 3+ years of experience delivering premium web design, development, and branding for 60+ clients across India.",
+    "Meet WEFIK, a Kolkata digital agency with 3+ years and 60+ projects in web design, development and branding for clients across India.",
   keywords: [
     "about wefik",
     "digital agency Kolkata",

@@ -3,7 +3,7 @@ import { SEO, canonical } from "@/lib/seo";
 export const metadata = {
   title: "Contact Us — Let's Build Something Together",
   description:
-    "Get in touch with Wefik — Kolkata's digital agency. Start your next web design, development, or branding project today. Email: info@wefik.in | Phone: +91 9609653522.",
+    "Contact WEFIK, Kolkata's web design & development agency. Start your website, app or branding project: info@wefik.in · +91 96096 53522.",
   keywords: [
     "contact wefik",
     "hire digital agency Kolkata",

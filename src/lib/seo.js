@@ -11,6 +11,8 @@ export const SEO = {
     "Kolkata's digital agency for web design, web development, UI/UX, branding & digital marketing.",
 
   address: {
+    street: "Kestopur, Salt Lake Sector V",
+    postalCode: "700114",
     city: "Kolkata",
     state: "West Bengal",
     country: "India",

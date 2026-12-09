@@ -163,6 +163,9 @@ export default function ContactPage() {
         </div>
 
         <div className="relative z-10">
+          <h1 className="sr-only">
+            Contact WEFIK, a web design and development agency in Kolkata
+          </h1>
           <SplitWords
             text="Let's Make"
             className="c-hero font-big text-text-primary leading-none font-black tracking-tight uppercase"

@@ -7,7 +7,7 @@ import { SEO, canonical } from "@/lib/seo";
 export const metadata = {
   title: "Our Works — Selected Projects & Case Studies",
   description:
-    "Browse Wefik's portfolio of 60+ projects — premium web design, web development, branding, Shopify stores, and digital experiences delivered for clients across India.",
+    "Browse WEFIK's portfolio of 60+ projects: web design, development, branding and Shopify stores built for clients across India.",
   keywords: [
     "wefik portfolio",
     "web design portfolio India",

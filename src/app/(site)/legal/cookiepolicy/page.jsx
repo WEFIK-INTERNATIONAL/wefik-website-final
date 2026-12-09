@@ -3,8 +3,20 @@ import React from "react";
 import LegalBase from "@/components/legal/LegalBase";
 
 export const metadata = {
-  title: "Cookiepolicy",
-  alternates: { canonical: `${SEO.domain}/legal/cookiepolicy` },
+  title: "Cookie Policy",
+  description:
+    "How WEFIK uses cookies and similar technologies on wefik.in, and how you can manage your cookie preferences.",
+  alternates: { canonical: canonical("/legal/cookiepolicy") },
+  openGraph: {
+    type: "website",
+    url: canonical("/legal/cookiepolicy"),
+    title: `Cookie Policy | ${SEO.siteName}`,
+    description:
+      "How WEFIK uses cookies and similar technologies on wefik.in, and how you can manage your cookie preferences.",
+    images: [
+      { url: SEO.ogImage.url, width: 1200, height: 630, alt: SEO.ogImage.alt },
+    ],
+  },
   robots: { index: true, follow: true },
 };
 
