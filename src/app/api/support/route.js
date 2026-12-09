@@ -108,13 +108,19 @@ export async function POST(req) {
   }
 
   try {
-    await resend.emails.send({
-      from: "Wefik Support Bot <onboarding@resend.dev>",
+    const { error: sendError } = await resend.emails.send({
+      from:
+        process.env.SUPPORT_FROM_EMAIL ||
+        "Wefik Support Bot <onboarding@resend.dev>",
       to: notificationEmail,
-      reply_to: email,
+      replyTo: email,
       subject: `New Support Lead from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
     });
+
+    if (sendError) {
+      throw new Error(sendError.message || "Resend rejected the email");
+    }
 
     return new Response(
       JSON.stringify({
