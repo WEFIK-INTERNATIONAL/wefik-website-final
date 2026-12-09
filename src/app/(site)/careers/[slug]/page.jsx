@@ -39,7 +39,7 @@ export async function generateMetadata({ params }) {
       description: job.description ?? `Join Wefik as a ${job.title}.`,
       images: [
         {
-          url: "/opengraph-image",
+          url: "/opengraph-image.jpg",
           width: 1200,
           height: 630,
           alt: `${job.title} at WEFIK`,

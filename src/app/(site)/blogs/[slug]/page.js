@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
 
   const ogImage = post.coverImage?.asset
     ? urlFor(post.coverImage).width(1200).height(630).url()
-    : `${SEO.domain}/opengraph-image`;
+    : `${SEO.domain}/opengraph-image.jpg`;
 
   const url = canonical(`/blogs/${slug}`);
 
@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }) {
   const url = canonical(`/blogs/${slug}`);
   const ogImage = post.coverImage?.asset
     ? urlFor(post.coverImage).width(1200).height(630).url()
-    : `${SEO.domain}/opengraph-image`;
+    : `${SEO.domain}/opengraph-image.jpg`;
 
   const articleSchema = {
     "@context": "https://schema.org",

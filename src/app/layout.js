@@ -103,7 +103,7 @@ const organizationSchema = {
   url: SEO.domain,
   logo: {
     "@type": "ImageObject",
-    url: `${SEO.domain}/opengraph-image`,
+    url: `${SEO.domain}/opengraph-image.jpg`,
     width: 1200,
     height: 630,
   },

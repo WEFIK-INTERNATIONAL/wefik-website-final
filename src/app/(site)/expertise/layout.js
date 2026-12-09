@@ -23,7 +23,7 @@ export const metadata = {
       "Web Design, Development, UI/UX, Branding, Shopify, WordPress & Digital Marketing — Wefik delivers end-to-end digital solutions for businesses across India.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
         alt: `WEFIK Services`,

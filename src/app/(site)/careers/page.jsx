@@ -37,7 +37,7 @@ export const metadata = {
       "Join Wefik — Kolkata's digital agency. Explore open roles and help shape the future of digital experiences in India.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
         alt: "Careers at WEFIK",

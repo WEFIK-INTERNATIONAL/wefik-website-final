@@ -27,7 +27,12 @@ export const metadata = {
     description:
       "Thought leadership, design trends, and digital insights from Wefik — Kolkata's digital agency.",
     images: [
-      { url: "/opengraph-image", width: 1200, height: 630, alt: "WEFIK Blog" },
+      {
+        url: "/opengraph-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "WEFIK Blog",
+      },
     ],
   },
 };

@@ -38,7 +38,7 @@ export const metadata = {
       "Wefik is Kolkata's leading digital agency. Premium web design, development, branding & digital marketing for startups and businesses across India.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
         alt: `${SEO.siteName} — ${SEO.tagline}`,
@@ -75,7 +75,7 @@ const localBusinessSchema = {
   "@type": ["LocalBusiness", "ProfessionalService"],
   "@id": `${SEO.domain}/#localbusiness`,
   name: SEO.siteName,
-  image: `${SEO.domain}/opengraph-image`,
+  image: `${SEO.domain}/opengraph-image.jpg`,
   url: SEO.domain,
   telephone: SEO.contact.phone,
   email: SEO.contact.email,

@@ -20,7 +20,7 @@ export const metadata = {
       "Ready to bring your idea to life? Contact Wefik — Kolkata's digital agency for web design, development, and branding.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
         alt: `Contact WEFIK`,

@@ -20,7 +20,12 @@ export const metadata = {
     description:
       "3+ years. 60+ projects. 40+ happy clients. Meet the Wefik team and learn how we build digital experiences that matter.",
     images: [
-      { url: "/opengraph-image", width: 1200, height: 630, alt: `About WEFIK` },
+      {
+        url: "/opengraph-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: `About WEFIK`,
+      },
     ],
   },
 };

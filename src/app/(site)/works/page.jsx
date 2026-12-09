@@ -25,7 +25,7 @@ export const metadata = {
       "60+ projects delivered. Explore Wefik's portfolio of premium web design, development, and branding work.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
         alt: "WEFIK Portfolio",
