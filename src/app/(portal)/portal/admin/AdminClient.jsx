@@ -15,9 +15,20 @@ export default function AdminClient({
   const [activeTab, setActiveTab] = useState("users");
   const [statusMsg, setStatusMsg] = useState("");
 
-  const handleRoleChange = async (targetUserId, newRole) => {
-    if (!canModifyRole(currentUser.id, currentUser.role, targetUserId)) {
-      alert("Policy: You cannot edit your own role.");
+  const isSuperAdmin = currentUser.role === ROLES.SUPER_ADMIN;
+
+  const handleRoleChange = async (target, newRole) => {
+    const targetUserId = target.id;
+    if (
+      !canModifyRole(
+        currentUser.id,
+        currentUser.role,
+        targetUserId,
+        target.role,
+        newRole
+      )
+    ) {
+      alert("You do not have permission to make this role change.");
       return;
     }
 
@@ -125,6 +136,15 @@ export default function AdminClient({
                 <tbody className="divide-y divide-[var(--color-border,#dde8c0)] dark:divide-[var(--color-border,#1e1e1e)]">
                   {users.map((u) => {
                     const isSelf = u.id === currentUser.id;
+                    const isLocked =
+                      !isSelf &&
+                      !canModifyRole(
+                        currentUser.id,
+                        currentUser.role,
+                        u.id,
+                        u.role,
+                        u.role
+                      );
                     return (
                       <tr key={u.id}>
                         <td className="p-4">
@@ -155,11 +175,16 @@ export default function AdminClient({
                             <span className="text-[11px] text-[var(--color-text-subtle,#8fa060)] italic dark:text-[var(--color-text-subtle,#666666)]">
                               Cannot edit own role
                             </span>
+                          ) : isLocked ? (
+                            <span className="text-[11px] text-[var(--color-text-subtle,#8fa060)] italic dark:text-[var(--color-text-subtle,#666666)]">
+                              Super admin only
+                            </span>
                           ) : (
                             <select
+                              aria-label={`Role for ${u.full_name || u.email}`}
                               value={u.role}
                               onChange={(e) =>
-                                handleRoleChange(u.id, e.target.value)
+                                handleRoleChange(u, e.target.value)
                               }
                               className="rounded border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] px-2 py-1 text-xs dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)]"
                             >
@@ -167,6 +192,11 @@ export default function AdminClient({
                               <option value={ROLES.EMPLOYEE}>Employee</option>
                               <option value={ROLES.MANAGER}>Manager</option>
                               <option value={ROLES.ADMIN}>Admin</option>
+                              {isSuperAdmin && (
+                                <option value={ROLES.SUPER_ADMIN}>
+                                  Super Admin
+                                </option>
+                              )}
                             </select>
                           )}
                         </td>

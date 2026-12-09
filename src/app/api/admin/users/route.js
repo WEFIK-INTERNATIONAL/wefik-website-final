@@ -4,7 +4,7 @@ import {
   requireServerPermission,
   createServerSupabaseClient,
 } from "@/lib/auth/server";
-import { PERMISSIONS, canModifyRole } from "@/lib/auth/rbac";
+import { PERMISSIONS, ROLES, canModifyRole } from "@/lib/auth/rbac";
 
 export const dynamic = "force-dynamic";
 
@@ -72,12 +72,7 @@ export async function POST(req) {
       return NextResponse.json({ error: "Invalid role." }, { status: 400 });
     }
 
-    const canChange = canModifyRole(
-      authCheck.user.id,
-      authCheck.profile.role,
-      targetUserId
-    );
-    if (!canChange) {
+    if (targetUserId === authCheck.user.id) {
       return NextResponse.json(
         {
           error: "Security Policy Violation: You cannot modify your own role.",
@@ -91,6 +86,36 @@ export async function POST(req) {
       return NextResponse.json(
         { error: "Database service unavailable." },
         { status: 503 }
+      );
+    }
+
+    const { data: target, error: targetError } = await supabase
+      .from("profiles")
+      .select("id, role")
+      .eq("id", targetUserId)
+      .maybeSingle();
+
+    if (targetError) {
+      return NextResponse.json(
+        { error: "Failed to load user." },
+        { status: 500 }
+      );
+    }
+    if (!target) {
+      return NextResponse.json({ error: "User not found." }, { status: 404 });
+    }
+
+    const canChange = canModifyRole(
+      authCheck.user.id,
+      authCheck.profile.role,
+      targetUserId,
+      target.role,
+      newRole
+    );
+    if (!canChange) {
+      return NextResponse.json(
+        { error: "Only a super admin can grant or change super admin roles." },
+        { status: 403 }
       );
     }
 

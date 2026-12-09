@@ -63,11 +63,22 @@ export function hasPermission(role, permission, customPermissions = []) {
  * Validates whether an actor can modify a target user's role
  * Rule: Nobody can edit their own role, and only admins/super_admins can assign roles
  */
-export function canModifyRole(actorId, actorRole, targetUserId) {
+export function canModifyRole(
+  actorId,
+  actorRole,
+  targetUserId,
+  targetCurrentRole,
+  newRole
+) {
   if (!actorId || !targetUserId) return false;
   if (actorId === targetUserId) {
     // Self-role modification is strictly forbidden
     return false;
   }
-  return actorRole === ROLES.SUPER_ADMIN || actorRole === ROLES.ADMIN;
+  if (actorRole === ROLES.SUPER_ADMIN) return true;
+  if (actorRole !== ROLES.ADMIN) return false;
+  // only a super admin may grant super admin or change an existing one
+  return (
+    targetCurrentRole !== ROLES.SUPER_ADMIN && newRole !== ROLES.SUPER_ADMIN
+  );
 }
