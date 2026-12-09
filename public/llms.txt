@@ -1,0 +1,36 @@
+# WEFIK
+
+> WEFIK (wefik.in) — Real Life Genie of Your Idea. A Kolkata-based digital agency that builds websites, brands, and digital experiences for startups and businesses across India.
+
+## Services
+- Web Design (https://www.wefik.in/expertise)
+- Web Development (https://www.wefik.in/expertise)
+- UI/UX Design (https://www.wefik.in/expertise)
+- Branding (https://www.wefik.in/expertise)
+- Digital Marketing (https://www.wefik.in/expertise)
+- Shopify Development (https://www.wefik.in/expertise)
+- WordPress Development (https://www.wefik.in/expertise)
+
+## Key Pages
+- [Home](https://www.wefik.in/): Agency overview, featured works, services, process, and client testimonials.
+- [Agency](https://www.wefik.in/agency): Agency story, approach, and values.
+- [Expertise](https://www.wefik.in/expertise): Full overview of design, development, branding, and marketing capabilities.
+- [Works](https://www.wefik.in/works): Selected projects and case studies.
+- [Blogs](https://www.wefik.in/blogs): Articles on web design, development, UI/UX, branding, Shopify, and digital marketing.
+- [Careers](https://www.wefik.in/careers): Open roles and application form.
+- [Contact](https://www.wefik.in/contact): Direct inquiries and call booking.
+
+## Legal & Policies
+- [Privacy Policy](https://www.wefik.in/legal/privacy-policy)
+- [Terms of Service](https://www.wefik.in/legal/terms)
+- [Cookie Policy](https://www.wefik.in/legal/cookiepolicy)
+- [Data Protection](https://www.wefik.in/legal/data-protection)
+- [Imprint](https://www.wefik.in/legal/imprint)
+- [Refund and Cancellation Policy](https://www.wefik.in/legal/refund-cancellation-policy)
+
+## Company Details
+- Founder: Sk. Shahinur Islam
+- Address: Kestopur, Salt Lake Sector V, Kolkata 700114, West Bengal, India
+- Email: info@wefik.in
+- Careers Email: career@wefik.in
+- Phone: +91 9609653522 (Mon - Fri, 10am - 7pm IST)
