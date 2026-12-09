@@ -33,7 +33,7 @@ const TOOLS = [
   {
     name: "WeClip",
     description: "Our in-house clipping tool.",
-    href: "https://weclip.wefik.in", // TODO: confirm the real WeClip URL
+    href: "https://weclip.wefik.in",
     external: true,
   },
   {
