@@ -198,10 +198,15 @@ export default function AdminClient({
                   {auditLogs.map((log, idx) => (
                     <tr key={log.id || idx}>
                       <td className="p-4">
-                        {new Date(log.timestamp).toLocaleString()}
+                        {new Date(
+                          log.created_at || log.timestamp
+                        ).toLocaleString()}
                       </td>
-                      <td className="p-4">{log.actor}</td>
-                      <td className="p-4">{log.action}</td>
+                      <td className="p-4">{log.actor_id || log.actor}</td>
+                      <td className="p-4">
+                        {log.action}
+                        {log.target_id ? ` (${log.target_id})` : ""}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

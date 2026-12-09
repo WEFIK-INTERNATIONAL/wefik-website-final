@@ -27,8 +27,8 @@ export default async function AdminAccessPage() {
         .order("created_at", { ascending: false }),
       supabase
         .from("audit_logs")
-        .select("id, actor, action, timestamp")
-        .order("timestamp", { ascending: false }),
+        .select("id, actor_id, action, target_id, details, created_at")
+        .order("created_at", { ascending: false }),
     ]);
 
     users = userRows || [];

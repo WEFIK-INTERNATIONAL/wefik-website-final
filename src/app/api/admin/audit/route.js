@@ -28,11 +28,14 @@ export async function GET() {
 
   const { data: auditLogs, error } = await supabase
     .from("audit_logs")
-    .select("id, actor, action, timestamp")
-    .order("timestamp", { ascending: false });
+    .select("id, actor_id, action, target_id, details, created_at")
+    .order("created_at", { ascending: false });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to load audit logs." },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ auditLogs: auditLogs || [] });

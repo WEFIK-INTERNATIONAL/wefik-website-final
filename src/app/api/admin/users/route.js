@@ -32,7 +32,10 @@ export async function GET() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to load users." },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ users: users || [] });
@@ -116,8 +119,10 @@ export async function POST(req) {
       const { error: auditInsertError } = await supabase
         .from("audit_logs")
         .insert({
-          actor: authCheck.profile.email || authCheck.user.id,
-          action: `Updated role for ${targetUserId} to ${newRole}`,
+          actor_id: authCheck.user.id,
+          action: "role_updated",
+          target_id: targetUserId,
+          details: { new_role: newRole },
         });
 
       if (auditInsertError) {
