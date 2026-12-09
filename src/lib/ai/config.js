@@ -1,4 +1,6 @@
-export const MASCOT_NAME = "Wefi";
+import { MASCOT_NAME } from "./public.js";
+
+export { MASCOT_NAME, CHATBOT_HIDDEN_PREFIXES } from "./public.js";
 
 export const AI_MODELS = {
   groq: "qwen/qwen3.8-27b",
@@ -7,14 +9,6 @@ export const AI_MODELS = {
   openrouter: "openai/gpt-4o-mini",
   openrouter_fallback: "openai/gpt-4o-mini",
 };
-
-export const CHATBOT_HIDDEN_PREFIXES = [
-  "/studio",
-  "/portal",
-  "/login",
-  "/api",
-  "/dev-preview-",
-];
 
 export const TOKEN_LIMITS = {
   maxInputChars: 1000,

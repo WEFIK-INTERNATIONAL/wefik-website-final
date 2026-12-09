@@ -12,7 +12,7 @@ import {
   Loader2,
 } from "lucide-react";
 import MascotIcon from "./MascotIcon";
-import { MASCOT_NAME } from "@/lib/ai/config";
+import { MASCOT_NAME } from "@/lib/ai/public";
 
 const SUGGESTIONS = [
   "What services does Wefik provide?",

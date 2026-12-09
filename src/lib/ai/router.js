@@ -3,6 +3,7 @@
  * Location: src/lib/ai/router.js
  */
 
+import crypto from "crypto";
 import { redis } from "../redis.js";
 import { AI_MODELS } from "./config.js";
 import { streamGroq } from "./adapters/groq.js";
@@ -83,12 +84,18 @@ export function classifyIntent(lastMessageText) {
 export async function* routeAndStreamChat(messages, signal) {
   const lastUserMsg = messages[messages.length - 1]?.content || "";
   const normalizedQuery = lastUserMsg.toLowerCase().trim();
+  // a full hash keeps different questions from sharing a cached answer
+  const cacheKey = `wefik:chat:cache:${crypto
+    .createHash("sha256")
+    .update(normalizedQuery)
+    .digest("hex")}`;
+  // follow-ups depend on earlier turns, so only opening questions are cached
+  const canUseCache = messages.length === 1;
 
   // 1. Exact-match Redis Cache Check
   let cachedAnswer = null;
   try {
-    const cacheKey = `wefik:chat:cache:${Buffer.from(normalizedQuery).toString("base64").slice(0, 40)}`;
-    cachedAnswer = await redis.get(cacheKey);
+    if (canUseCache) cachedAnswer = await redis.get(cacheKey);
   } catch {
     // Fail-open on cache check
   }
@@ -162,7 +169,7 @@ export async function* routeAndStreamChat(messages, signal) {
   if (!successfullyStreamed) {
     const errorMsg =
       "I am currently receiving heavy inquiry traffic and cannot generate a direct reply right now. " +
-      "Please click **Talk to a Human** above or email us directly at **info@wefik.in** and our team will get right back to you!";
+      "Please open the **Contact Team** tab above or email us directly at **info@wefik.in** and our team will get right back to you!";
     yield errorMsg;
     return;
   }
@@ -174,9 +181,8 @@ export async function* routeAndStreamChat(messages, signal) {
   recordTokenUsage(approxTokens);
 
   // Cache successful short/FAQ responses in Redis (TTL: 1 hour)
-  if (intent === "faq" && fullResponse.length > 20) {
+  if (canUseCache && intent === "faq" && fullResponse.length > 20) {
     try {
-      const cacheKey = `wefik:chat:cache:${Buffer.from(normalizedQuery).toString("base64").slice(0, 40)}`;
       await redis.set(cacheKey, fullResponse, { ex: 3600 });
     } catch {
       // Ignore cache write error

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import MascotIcon from "./MascotIcon";
 import { useLoader } from "@/components/ui/LoaderProvider";
-import { CHATBOT_HIDDEN_PREFIXES } from "@/lib/ai/config";
+import { CHATBOT_HIDDEN_PREFIXES } from "@/lib/ai/public";
 
 const ChatPanel = dynamic(() => import("./ChatPanel"), {
   ssr: false,
