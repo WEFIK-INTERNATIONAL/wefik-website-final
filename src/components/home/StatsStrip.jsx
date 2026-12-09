@@ -4,12 +4,11 @@ import React, { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 
-// TODO: replace placeholder figures (marked *) with real numbers.
 const STATS = [
   { value: 30, suffix: "+", decimals: 0, label: "Happy clients" },
   { value: 4.9, suffix: "/5", decimals: 1, label: "Average rating" },
-  { value: 50, suffix: "+", decimals: 0, label: "Projects delivered" }, // *
-  { value: 4, suffix: "+", decimals: 0, label: "Years building" }, // * since 2022
+  { value: 50, suffix: "+", decimals: 0, label: "Projects delivered" },
+  { value: 4, suffix: "+", decimals: 0, label: "Years building" },
 ];
 
 export default function StatsStrip() {
