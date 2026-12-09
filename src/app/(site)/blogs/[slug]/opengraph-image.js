@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { ImageResponse } from "next/og";
 import { getBlogBySlug } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
