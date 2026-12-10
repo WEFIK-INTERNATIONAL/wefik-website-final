@@ -2,6 +2,7 @@
 // vars) but imports nothing secret, so it is safe in server components.
 
 export const PROVIDER_KEYS = {
+  bazaarlink: "BAZAARLINK_API_KEY",
   inception: "INCEPTION_API_KEY",
   groq: "GROQ_API_KEY",
   gemini: "GEMINI_API_KEY",

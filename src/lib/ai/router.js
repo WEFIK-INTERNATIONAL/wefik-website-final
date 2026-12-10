@@ -5,14 +5,18 @@
  * Token-saving steps, cheapest first:
  *  1. Greetings / thanks get a fixed reply (no model call).
  *  2. Opening questions are cached in Redis for 6 hours.
- *  3. Mercury (Inception) answers first when its key is set: fast and cheap.
- *  4. If a provider fails it is skipped for 60 s and the next one answers.
+ *  3. Clearly off-topic requests are declined without a model call.
+ *  4. Providers are tried in order (BazaarLink, Mercury, Groq, …); each can
+ *     try several models. A failing provider rests 60 s; the next answers.
+ *  5. If all fail, an answer is built from site data (never a dead end).
  */
 
 import crypto from "crypto";
 import { redis } from "../redis.js";
 import { MASCOT_NAME } from "./config.js";
 import { streamInception } from "./adapters/inception.js";
+import { streamBazaarLink } from "./adapters/bazaarlink.js";
+import { offTopicReply, offlineAnswer } from "./knowledge.js";
 import { streamGroq } from "./adapters/groq.js";
 import { streamGemini } from "./adapters/gemini.js";
 import { streamDeepSeek } from "./adapters/deepseek.js";
@@ -21,6 +25,7 @@ import { isProviderConfigured } from "./providers.js";
 import { recordTokenUsage } from "./budget.js";
 
 const STREAMS = {
+  bazaarlink: streamBazaarLink,
   inception: streamInception,
   groq: streamGroq,
   gemini: streamGemini,
@@ -94,21 +99,39 @@ export function classifyIntent(lastMessageText) {
   return "general";
 }
 
-// Provider order: Mercury first, then the best fit for the question.
+// Provider order, best fit first. Providers without a key are skipped.
+// Override with CHATBOT_PROVIDER_ORDER, e.g. "bazaarlink,inception,groq".
 const ORDER = {
-  technical: ["inception", "deepseek", "groq", "gemini", "openrouter"],
-  faq: ["inception", "groq", "gemini", "deepseek", "openrouter"],
-  general: ["inception", "gemini", "groq", "deepseek", "openrouter"],
+  technical: [
+    "bazaarlink",
+    "inception",
+    "deepseek",
+    "groq",
+    "gemini",
+    "openrouter",
+  ],
+  faq: ["bazaarlink", "inception", "groq", "gemini", "deepseek", "openrouter"],
+  general: [
+    "bazaarlink",
+    "inception",
+    "gemini",
+    "groq",
+    "deepseek",
+    "openrouter",
+  ],
 };
 
 export function providerOrder(intent) {
-  return (ORDER[intent] || ORDER.general).filter(
-    (p) => isProviderConfigured(p) && !isCircuitOpen(p)
-  );
+  const custom = (process.env.CHATBOT_PROVIDER_ORDER || "")
+    .split(",")
+    .map((p) => p.trim().toLowerCase())
+    .filter((p) => STREAMS[p]);
+  const base = ORDER[intent] || ORDER.general;
+  const order = custom.length
+    ? [...custom, ...base.filter((p) => !custom.includes(p))]
+    : base;
+  return order.filter((p) => isProviderConfigured(p) && !isCircuitOpen(p));
 }
-
-const FAILURE_MESSAGE =
-  "I can't answer right now. Please open the **Contact Team** tab above or email **info@wefik.in** and our team will get back to you!";
 
 export async function* routeAndStreamChat(messages, signal, { ip } = {}) {
   const lastUserMsg = messages[messages.length - 1]?.content || "";
@@ -118,6 +141,13 @@ export async function* routeAndStreamChat(messages, signal, { ip } = {}) {
   const canned = cannedReply(lastUserMsg);
   if (canned) {
     yield canned;
+    return;
+  }
+
+  // Clearly unrelated requests are declined without calling a model.
+  const offTopic = offTopicReply(lastUserMsg);
+  if (offTopic) {
+    yield offTopic;
     return;
   }
 
@@ -163,8 +193,9 @@ export async function* routeAndStreamChat(messages, signal, { ip } = {}) {
     }
   }
 
+  // Every model unavailable: answer from WEFIK's own site data instead.
   if (!answered) {
-    yield FAILURE_MESSAGE;
+    yield offlineAnswer(lastUserMsg);
     return;
   }
 

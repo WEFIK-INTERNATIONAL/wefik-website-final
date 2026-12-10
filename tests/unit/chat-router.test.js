@@ -14,6 +14,9 @@ const { isChatbotAvailable } = await import("@/lib/ai/providers");
 const { trimHistory } = await import("@/app/api/chat/route");
 
 const KEYS = [
+  "BAZAARLINK_API_KEY",
+  "BAZAARLINK_MODELS",
+  "CHATBOT_PROVIDER_ORDER",
   "INCEPTION_API_KEY",
   "GROQ_API_KEY",
   "GEMINI_API_KEY",
@@ -117,6 +120,75 @@ describe("router", () => {
   });
 });
 
+describe("BazaarLink, scope and offline answers", () => {
+  let fetchMock;
+  beforeEach(() => {
+    KEYS.forEach((k) => delete process.env[k]);
+    fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("switches to the next BazaarLink model when one fails", async () => {
+    process.env.BAZAARLINK_API_KEY = "test-key";
+    process.env.BAZAARLINK_MODELS = "model-a:free, model-b:free";
+    fetchMock
+      .mockResolvedValueOnce(new Response("rate limited", { status: 429 }))
+      .mockResolvedValueOnce(sse("<think>hmm</think>", "We design websites."));
+    const out = await collect(
+      routeAndStreamChat([{ role: "user", content: "What do you design?" }])
+    );
+    expect(out).toBe("We design websites.");
+    const models = fetchMock.mock.calls.map((c) => JSON.parse(c[1].body).model);
+    expect(models).toEqual(["model-a:free", "model-b:free"]);
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "https://api.bazaarlink.ai/v1/chat/completions"
+    );
+  });
+
+  it("puts BazaarLink first, and honours CHATBOT_PROVIDER_ORDER", () => {
+    process.env.BAZAARLINK_API_KEY = "b";
+    process.env.DEEPSEEK_API_KEY = "d";
+    expect(providerOrder("faq")).toEqual(["bazaarlink", "deepseek"]);
+    process.env.CHATBOT_PROVIDER_ORDER = "deepseek";
+    expect(providerOrder("faq")).toEqual(["deepseek", "bazaarlink"]);
+  });
+
+  it("declines unrelated requests without calling a model", async () => {
+    process.env.BAZAARLINK_API_KEY = "b";
+    const out = await collect(
+      routeAndStreamChat([
+        { role: "user", content: "Write an essay about the French revolution" },
+      ])
+    );
+    expect(out).toContain("only help with WEFIK");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("does not block related questions that look similar", async () => {
+    process.env.BAZAARLINK_API_KEY = "b";
+    fetchMock.mockResolvedValue(sse("Yes."));
+    const out = await collect(
+      routeAndStreamChat([
+        { role: "user", content: "Can you write content for my website?" },
+      ])
+    );
+    expect(out).toBe("Yes.");
+  });
+
+  it("answers from site data when every model is down", async () => {
+    process.env.BAZAARLINK_API_KEY = "b";
+    fetchMock.mockResolvedValue(new Response("down", { status: 503 }));
+    const out = await collect(
+      routeAndStreamChat([
+        { role: "user", content: "Do you offer website maintenance plans?" },
+      ])
+    );
+    expect(out).toContain("Website Maintenance");
+    expect(out).toContain("/expertise/website-maintenance");
+  });
+});
+
 describe("trimHistory", () => {
   it("keeps recent turns, shortens old answers and starts with a user turn", () => {
     const msgs = [
@@ -132,5 +204,19 @@ describe("trimHistory", () => {
     expect(out[0].role).toBe("user");
     expect(out.at(-1).content).toBe("last");
     expect(out.every((m) => m.content.length <= 1000)).toBe(true);
+  });
+});
+
+describe("offlineAnswer", async () => {
+  const { offlineAnswer } = await import("@/lib/ai/knowledge");
+  it.each([
+    ["How much does a website cost?", "quote"],
+    ["Where is your office?", "G.S. Bose"],
+    ["Are you hiring?", "/careers"],
+    ["Tell me about Tillivo", "/products/tillivo"],
+    ["I need a CRM", "/expertise/crm-solutions"],
+    ["something random", "/expertise"],
+  ])("%s", (q, expected) => {
+    expect(offlineAnswer(q)).toContain(expected);
   });
 });
