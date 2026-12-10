@@ -66,9 +66,11 @@ const TestimonialCard = ({ item, hidden }) => (
         />
       </div>
       <div>
-        <h4 className="text-text-primary mb-1 text-base leading-none font-bold tracking-tight uppercase">
+        {/* Not a heading (it sits under the h2 with no h3), but keeps the
+            heading look: display font at weight 900, as the h4 rendered. */}
+        <div className="font-big text-text-primary mb-1 text-base leading-none font-black tracking-tight uppercase">
           {item.name}
-        </h4>
+        </div>
         <p className="text-text-muted text-[10px] tracking-[0.2em] uppercase">
           {item.role}
         </p>
