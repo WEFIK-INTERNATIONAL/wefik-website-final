@@ -28,6 +28,9 @@ body {
   --color-text-primary: #0f1a05;
   --color-text-muted: #44562a;
   --color-text-subtle: #5f7040;
+  /* Small uppercase labels (e.g. "Service 01"): same tone as text-muted at
+     ~60%, tuned to reach 4.5:1 on both bg-primary and bg-card. */
+  --color-text-label: #5e6e47;
 
   --color-accent: #4a6b14;
   --color-accent-bright: #a3e635;
@@ -51,6 +54,7 @@ body {
   --color-text-primary: #ffffff;
   --color-text-muted: #c8ccd4;
   --color-text-subtle: #8a8a8a;
+  --color-text-label: #7e8085;
 
   --color-accent: #a3e635;
   --color-accent-bright: #bef264;

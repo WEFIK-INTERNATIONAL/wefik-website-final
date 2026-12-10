@@ -87,6 +87,11 @@ const ExpertiseCard = ({ item, setCardRef, index }) => {
   const isVibrant = item.variant === "vibrant";
   const neutralText = isVibrant ? "text-black" : "text-text-primary";
   const neutralMuted = isVibrant ? "text-black/70" : "text-text-muted";
+  // "Service 0X" labels: vibrant cards keep the previous black/70 at 60%;
+  // neutral cards use the contrast-safe label token.
+  const neutralLabel = isVibrant
+    ? "text-black/70 opacity-60"
+    : "text-text-label";
   const neutralBg = isVibrant ? "bg-black/10" : "bg-accent/10";
   const neutralIcon = isVibrant ? "text-black" : "text-accent";
   const neutralBorder = isVibrant ? "border-black/10" : "border-border";
@@ -113,7 +118,7 @@ const ExpertiseCard = ({ item, setCardRef, index }) => {
             <item.icon size={22} className={neutralIcon} strokeWidth={1.5} />
           </div>
           <span
-            className={`font-accent text-[0.65rem] font-bold tracking-[0.3em] uppercase opacity-60 sm:text-[0.7rem] ${neutralMuted}`}
+            className={`font-accent text-[0.65rem] font-bold tracking-[0.3em] uppercase sm:text-[0.7rem] ${neutralLabel}`}
           >
             Service 0{index + 1}
           </span>
@@ -187,7 +192,7 @@ const ExpertiseCard = ({ item, setCardRef, index }) => {
 
           <div className="flex flex-col gap-3">
             <span
-              className={`font-accent font-bold tracking-[0.4em] uppercase opacity-60 ${neutralMuted}`}
+              className={`font-accent font-bold tracking-[0.4em] uppercase ${neutralLabel}`}
               style={{ fontSize: "clamp(0.65rem, 0.7vw, 0.75rem)" }}
             >
               Service 0{index + 1}
