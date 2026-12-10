@@ -1,6 +1,6 @@
 # WEFIK
 
-> WEFIK (wefik.in) is a web design, web development and digital marketing agency based in Kolkata, India. It designs and builds websites, web apps, Shopify and WordPress stores, UI/UX and brand identities, runs digital marketing campaigns, and provides affordable website maintenance, cloud and server setup and migration, CRM solutions, custom software and digital transformation for startups and businesses across India.
+> WEFIK (wefik.in) is a web design, web development and digital marketing agency based in Kolkata, India. It designs and builds websites, web apps, Shopify and WordPress stores, UI/UX and brand identities, runs digital marketing campaigns, and provides affordable website maintenance, cloud and server setup and migration, CRM solutions, custom software and digital transformation for startups and businesses across India. WEFIK is also a product company that builds and owns software including WeClip, Tillivo, WEFIK HRMS, ZuEat, WeFu, Kuracode, Site Checkup and Mimic Manager.
 
 ## Services
 - [Web Design](https://www.wefik.in/expertise/web-design): WEFIK designs fast, responsive, SEO-ready websites for startups and businesses in Kolkata and across India. Custom design, no templates.
@@ -17,6 +17,17 @@
 - [Cloud & Server Solutions](https://www.wefik.in/expertise/cloud-server-solutions): Cloud hosting on AWS, Google Cloud and Azure, VPS and dedicated server setup, cloud migration, backups, server security, business email and uptime monitoring.
 - [Digital Transformation](https://www.wefik.in/expertise/digital-transformation): Digital transformation roadmaps, legacy system upgrades, process automation consulting, tech stack advice, staff training and KPI tracking.
 
+## Products by WEFIK
+WEFIK also builds and owns its own software products:
+- [Kuracode](https://www.wefik.in/products/kuracode): Kuracode by WEFIK is a collection of productivity-focused browser extensions and web applications that simplify everyday digital workflows. Official site: https://app.genioussonu.me/
+- [WeClip](https://www.wefik.in/products/weclip): WeClip by WEFIK is an AI-powered video editing and clipping platform that helps creators turn long videos into engaging short clips, faster. Official site: https://weclip.wefik.in/
+- [Tillivo](https://www.wefik.in/products/tillivo): Tillivo by WEFIK is easy-to-use inventory and billing management software that simplifies retail operations, sales and stock management. Official site: https://tillivo.pages.dev/
+- [WEFIK HRMS](https://www.wefik.in/products/wefik-hrms): WEFIK HRMS is a complete end-to-end human resource management system and employee portal for managing your organisation's HR operations. Official site: https://hr.wefik.in
+- [Site Checkup](https://www.wefik.in/products/site-checkup): Site Checkup is a WordPress security plugin by WEFIK that helps strengthen, protect and enhance the security of WordPress websites. Official site: https://www.genioussonu.me/plugin/genioussonu-site-checkup
+- [Mimic Manager](https://www.wefik.in/products/mimic-manager): Mimic Manager by WEFIK is an AI-powered file management plugin for WordPress that makes managing your website's files smarter and more efficient. Official site: https://mimicmanger.wefik.in
+- [ZuEat](https://www.wefik.in/products/zueat): ZuEat by WEFIK is a restaurant management and billing solution with billing, table reservations and office food ordering in one system. Official site: https://zueat.wefik.in
+- [WeFu](https://www.wefik.in/products/wefu): WeFu by WEFIK is an AI-powered chatbot and complete customer support system that integrates with virtually any website or technology stack. Official site: https://wefu.wefik.in
+
 ## Key Pages
 - [Home](https://www.wefik.in/): Agency overview, featured works, services, process and client testimonials.
 - [Agency](https://www.wefik.in/agency): Agency story, approach and values.
@@ -24,6 +35,7 @@
 - [Works](https://www.wefik.in/works): Selected projects and case studies.
 - [Blogs](https://www.wefik.in/blogs): Articles on web design, development, UI/UX, branding, Shopify and digital marketing.
 - [Careers](https://www.wefik.in/careers): Open roles and application form.
+- [Products](https://www.wefik.in/products): All WEFIK software products in one place.
 - [Contact](https://www.wefik.in/contact): Project enquiry form, email, phone and call booking.
 - [Free Website Audit](https://www.wefik.in/free-website-audit): Request a complimentary review of your website covering design, UI/UX, performance, SEO, usability and growth opportunities.
 - [Socials](https://www.wefik.in/socials): All official WEFIK social media profiles.

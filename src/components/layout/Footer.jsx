@@ -28,6 +28,7 @@ const linkColumns = [
       { name: "Home", url: "/" },
       { name: "Agency", url: "/agency" },
       { name: "Expertise", url: "/expertise" },
+      { name: "Products", url: "/products" },
       { name: "Works", url: "/works" },
       { name: "Blogs", url: "/blogs" },
       { name: "Careers", url: "/careers" },

@@ -10,6 +10,8 @@ import { useGSAP } from "@gsap/react";
 import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 import AnimatedButton from "../ui/AnimatedButton";
 import BookACall from "../ui/BookACall";
+import { PRODUCTS } from "@/lib/products";
+import ProductLogo from "../products/ProductLogo";
 
 gsap.registerPlugin(useGSAP);
 
@@ -20,32 +22,30 @@ const NAV_LINKS = [
   { label: "Home", href: "/", mobileOnly: true },
   { label: "Agency", href: "/agency" },
   { label: "Expertise", href: "/expertise" },
+  { label: "Products", href: "/products", mobileOnly: true },
   { label: "Works", href: "/works" },
   { label: "Blogs", href: "/blogs" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact", mobileOnly: true },
 ];
 
-// Tools made by Wefik. Add a new entry here to list it in the navbar
-// (desktop dropdown + mobile menu). Use `external: true` for links that
-// live outside this site so they open in a new tab.
-const TOOLS = [
-  {
-    name: "WeClip",
-    description: "Our in-house clipping tool.",
-    href: "https://weclip.wefik.in",
-    external: true,
-  },
-  {
-    name: "Wefik World",
-    description: "Our marketplace for WordPress themes, plugins & templates.",
-    href: "https://www.wefik.world/",
-    external: true,
-  },
+// WEFIK's own products, listed in the desktop "Products" dropdown. Each
+// links to its page on this site; the product data lives in lib/products.
+const TOOLS = PRODUCTS.map((p) => ({
+  name: p.name,
+  description: p.tagline,
+  href: `/products/${p.slug}`,
+  product: p,
+}));
+
+// Shown at the bottom of the full-screen mobile menu.
+const MOBILE_TOOLS = [
+  { name: "All Products", href: "/products" },
+  { name: "Wefik World", href: "https://www.wefik.world/", external: true },
 ];
 
-// The Tools item is shown right after this link in the desktop nav.
-const TOOLS_AFTER_HREF = "/works";
+// The Products dropdown is shown right after this link in the desktop nav.
+const TOOLS_AFTER_HREF = "/expertise";
 
 function ChevronDown({ open }) {
   return (
@@ -89,6 +89,7 @@ function ToolLink({ tool, children, ...props }) {
 
 function ToolsDropdown({ isDark, linkStyle }) {
   const [open, setOpen] = useState(false);
+  const onProducts = usePathname()?.startsWith("/products");
   const wrapperRef = useRef(null);
   const closeTimer = useRef(null);
 
@@ -136,13 +137,13 @@ function ToolsDropdown({ isDark, linkStyle }) {
         onClick={show}
         onFocus={show}
         style={{
-          ...linkStyle(open),
+          ...linkStyle(open || onProducts),
           border: "none",
           cursor: "pointer",
           fontFamily: "inherit",
         }}
       >
-        Tools
+        Products
         <ChevronDown open={open} />
       </button>
 
@@ -153,8 +154,8 @@ function ToolsDropdown({ isDark, linkStyle }) {
           position: "absolute",
           top: "calc(100% + 14px)",
           left: "50%",
-          marginLeft: "-150px",
-          width: "300px",
+          marginLeft: "-290px",
+          width: "580px",
           padding: "8px",
           borderRadius: "14px",
           border: isDark
@@ -194,61 +195,94 @@ function ToolsDropdown({ isDark, linkStyle }) {
             color: "var(--color-text-subtle)",
           }}
         >
-          Made by Wefik
+          Products built by WEFIK
         </p>
-        {TOOLS.map((tool) => (
-          <ToolLink
-            key={tool.name}
-            tool={tool}
-            role="menuitem"
-            onClick={() => setOpen(false)}
-            className="group"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "12px",
-              padding: "10px",
-              borderRadius: "10px",
-              textDecoration: "none",
-              transition: "background 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = isDark
-                ? "rgba(163,230,53,0.08)"
-                : "rgba(81,115,26,0.08)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = "transparent";
-            }}
-          >
-            <span
-              style={{ display: "flex", flexDirection: "column", gap: "3px" }}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+          }}
+        >
+          {TOOLS.map((tool) => (
+            <ToolLink
+              key={tool.name}
+              tool={tool}
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="group"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                padding: "10px",
+                borderRadius: "10px",
+                textDecoration: "none",
+                transition: "background 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = isDark
+                  ? "rgba(163,230,53,0.08)"
+                  : "rgba(81,115,26,0.08)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+              }}
             >
+              <ProductLogo product={tool.product} size={34} />
               <span
                 style={{
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  color: "var(--color-text-primary)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "3px",
+                  flex: 1,
+                  minWidth: 0,
                 }}
               >
-                {tool.name}
+                <span
+                  style={{
+                    fontSize: "14px",
+                    fontWeight: 600,
+                    color: "var(--color-text-primary)",
+                  }}
+                >
+                  {tool.name}
+                </span>
+                <span
+                  style={{
+                    fontSize: "12px",
+                    lineHeight: 1.4,
+                    color: "var(--color-text-muted)",
+                  }}
+                >
+                  {tool.description}
+                </span>
               </span>
-              <span
-                style={{
-                  fontSize: "12px",
-                  lineHeight: 1.4,
-                  color: "var(--color-text-muted)",
-                }}
-              >
-                {tool.description}
-              </span>
-            </span>
-            <span style={{ color: "var(--color-accent)", flexShrink: 0 }}>
-              <ArrowUpRight size={12} />
-            </span>
-          </ToolLink>
-        ))}
+            </ToolLink>
+          ))}
+        </div>
+        <TransitionLink
+          href="/products"
+          role="menuitem"
+          onClick={() => setOpen(false)}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            margin: "6px 2px 2px",
+            padding: "12px 10px",
+            borderRadius: "10px",
+            borderTop: isDark
+              ? "1px solid rgba(255,255,255,0.07)"
+              : "1px solid rgba(0,0,0,0.07)",
+            fontSize: "13px",
+            fontWeight: 700,
+            color: "var(--color-accent)",
+            textDecoration: "none",
+          }}
+        >
+          View all products
+          <ArrowUpRight size={12} />
+        </TransitionLink>
       </div>
     </div>
   );
@@ -925,7 +959,7 @@ export default function Navbar() {
             </div>
           </nav>
 
-          {TOOLS.length > 0 && (
+          {MOBILE_TOOLS.length > 0 && (
             <div
               ref={(el) => (overlayLinksRef.current[NAV_LINKS.length] = el)}
               style={{ flexShrink: 0, paddingTop: "16px" }}
@@ -941,7 +975,7 @@ export default function Navbar() {
                   color: "var(--color-text-subtle)",
                 }}
               >
-                Our tools
+                Explore more
               </span>
               <div
                 style={{
@@ -950,7 +984,7 @@ export default function Navbar() {
                   gap: "10px",
                 }}
               >
-                {TOOLS.map((tool) => (
+                {MOBILE_TOOLS.map((tool) => (
                   <ToolLink
                     key={tool.name}
                     tool={tool}
