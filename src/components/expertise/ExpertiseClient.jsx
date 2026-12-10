@@ -12,6 +12,7 @@ import Tag from "@/components/ui/Tag";
 import ContactCTA from "@/components/ui/ContactCTA";
 import AuditBanner from "@/components/ui/AuditBanner";
 import MaintenanceHighlight from "@/components/ui/MaintenanceHighlight";
+import SeoDirectory from "@/components/seo/SeoDirectory";
 import { Users, Code2, Cloud, Rocket } from "lucide-react";
 import { SERVICE_ART } from "@/components/expertise/ServiceArt";
 import { SERVICES as SERVICE_PAGES } from "@/lib/services";
@@ -802,6 +803,8 @@ export default function ExpertisePage() {
           </ul>
         </div>
       </section>
+
+      <SeoDirectory />
 
       <MaintenanceHighlight />
 

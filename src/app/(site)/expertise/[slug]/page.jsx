@@ -5,6 +5,33 @@ import LeadForm from "@/components/ui/LeadForm";
 import ContactCTA from "@/components/ui/ContactCTA";
 import { SERVICES, getService } from "@/lib/services";
 import { SEO, canonical } from "@/lib/seo";
+import { getSeoPage, seoPath } from "@/lib/seo-pages";
+
+// SEO pages most relevant to each service, linked from the service page.
+const SEO_LINKS = {
+  "web-design": ["seo-services", "local-seo", "technical-seo"],
+  "web-development": ["technical-seo", "nextjs-seo", "react-seo"],
+  "web-app-development": ["nextjs-seo", "react-seo", "vuejs-seo"],
+  "ui-ux-design": ["content-seo", "technical-seo", "seo-services"],
+  branding: ["local-seo", "ai-rankings", "content-seo"],
+  "digital-marketing": [
+    "seo-services",
+    "local-seo",
+    "ai-rankings",
+    "content-seo",
+  ],
+  "shopify-development": ["shopify-seo", "ecommerce-seo"],
+  "wordpress-development": ["wordpress-seo", "woocommerce-seo"],
+  "website-maintenance": [
+    "technical-seo",
+    "one-time-seo-package",
+    "wordpress-seo",
+  ],
+  "crm-solutions": ["local-seo", "paid-seo-management"],
+  "custom-software": ["technical-seo", "nextjs-seo"],
+  "cloud-server-solutions": ["technical-seo", "enterprise-seo"],
+  "digital-transformation": ["enterprise-seo", "ai-rankings"],
+};
 
 export const dynamicParams = false;
 
@@ -43,6 +70,7 @@ export default async function ServicePage({ params }) {
 
   const url = canonical(`/expertise/${slug}`);
   const related = service.related.map(getService).filter(Boolean);
+  const seoLinks = (SEO_LINKS[slug] ?? []).map(getSeoPage).filter(Boolean);
 
   const schema = [
     {
@@ -186,6 +214,28 @@ export default async function ServicePage({ params }) {
           </ul>
         </div>
       </section>
+
+      {seoLinks.length > 0 && (
+        <section className="px-5 pb-4 md:px-10 lg:px-16">
+          <div className="border-border mx-auto flex max-w-7xl flex-col gap-4 rounded-3xl border p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <p className="text-text-primary font-semibold">
+              Want more visitors from search? Pair {service.name} with:
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {seoLinks.map((p) => (
+                <li key={p.slug}>
+                  <TransitionLink
+                    href={seoPath(p.slug)}
+                    className="border-accent/40 bg-accent/10 hover:border-accent text-text-primary inline-flex rounded-full border px-4 py-2 text-sm font-semibold transition-colors"
+                  >
+                    {p.name}
+                  </TransitionLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="px-5 py-16 md:px-10 md:py-24 lg:px-16">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.4fr]">

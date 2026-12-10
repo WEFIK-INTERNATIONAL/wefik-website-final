@@ -26,7 +26,7 @@ export default function ProductPreview({ product }) {
 
   const nav = product.features.slice(0, 5).map(([t]) => t);
   return (
-    <figure className="m-0">
+    <figure className="m-0 min-w-0">
       <div className="border-border bg-bg-card overflow-hidden rounded-3xl border shadow-2xl shadow-black/10">
         {/* Browser bar */}
         <div className="border-border flex items-center gap-3 border-b px-4 py-3">
@@ -40,7 +40,7 @@ export default function ProductPreview({ product }) {
           </span>
         </div>
         {/* App */}
-        <div className="grid min-h-[300px] grid-cols-[150px_1fr] md:min-h-[360px] md:grid-cols-[190px_1fr]">
+        <div className="grid min-h-[300px] grid-cols-[112px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] md:min-h-[360px] md:grid-cols-[190px_minmax(0,1fr)]">
           <aside className="border-border bg-bg-primary/60 flex flex-col gap-1 border-r p-3 md:p-4">
             <div className="mb-3 flex items-center gap-2">
               <ProductLogo product={product} size={26} />

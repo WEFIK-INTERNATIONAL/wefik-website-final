@@ -10,6 +10,7 @@ import CTA from "@/components/home/CTA";
 import AuditBanner from "@/components/ui/AuditBanner";
 import MaintenanceHighlight from "@/components/ui/MaintenanceHighlight";
 import ProductsShowcase from "@/components/products/ProductsShowcase";
+import SeoDirectory from "@/components/seo/SeoDirectory";
 import React from "react";
 import { getHomeFeaturedWorks } from "@/sanity/lib/queries";
 import { SEO, canonical, postalAddress } from "@/lib/seo";
@@ -141,6 +142,7 @@ export default async function Home() {
       <ProductsShowcase />
       <Process />
       <MaintenanceHighlight />
+      <SeoDirectory />
       <TechTicker />
       <Testimonials />
       <AuditBanner />

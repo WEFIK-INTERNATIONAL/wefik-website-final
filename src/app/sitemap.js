@@ -2,6 +2,7 @@ import { getAllBlogs, getAllWorks, getOpenJobs } from "@/sanity/lib/queries";
 import { SEO } from "@/lib/seo";
 import { SERVICES } from "@/lib/services";
 import { PRODUCTS } from "@/lib/products";
+import { SEO_PAGES } from "@/lib/seo-pages";
 
 export const revalidate = 3600;
 
@@ -52,6 +53,18 @@ export default async function sitemap() {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: `${baseUrl}/seo`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...SEO_PAGES.map((p) => ({
+      url: `${baseUrl}/seo/${p.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/products`,
       lastModified: now,

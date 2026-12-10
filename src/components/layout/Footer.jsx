@@ -43,6 +43,7 @@ const linkColumns = [
         name,
         url: `/expertise/${slug}`,
       })),
+      { name: "SEO Services", url: "/seo" },
       { name: "All Services", url: "/expertise" },
       { name: "Free Website Audit", url: "/free-website-audit" },
     ],

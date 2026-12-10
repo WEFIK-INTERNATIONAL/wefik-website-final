@@ -158,6 +158,7 @@ export default function LeadForm({
         >
           <option value="">Not sure yet</option>
           <option value="Free Website Audit">Free Website Audit</option>
+          <option value="SEO Services">SEO Services</option>
           {SERVICES.map((s) => (
             <option key={s.slug} value={s.name}>
               {s.name}

@@ -137,7 +137,7 @@ export default async function ProductPage({ params }) {
           style={{ background: p.color[1] }}
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-          <div>
+          <div className="min-w-0">
             <nav
               aria-label="Breadcrumb"
               className="text-text-subtle mb-8 text-xs"
