@@ -175,7 +175,7 @@ export default async function ServicePage({ params }) {
                 <span className="bg-accent text-bg-primary flex h-10 w-10 items-center justify-center rounded-full">
                   <Check size={16} />
                 </span>
-                <h3 className="font-big text-text-primary text-xl font-black">
+                <h3 className="font-big text-text-primary text-2xl leading-tight font-black tracking-wide">
                   {title}
                 </h3>
                 <p className="text-text-muted text-sm leading-relaxed">
@@ -222,7 +222,7 @@ export default async function ServicePage({ params }) {
               {service.faqs.map(([q, a]) => (
                 <details key={q} className="group p-6">
                   <summary className="text-text-primary flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
-                    <h3>{q}</h3>
+                    <h3 className="text-xl leading-snug tracking-wide">{q}</h3>
                     <span
                       aria-hidden
                       className="text-accent text-2xl transition-transform group-open:rotate-45"
