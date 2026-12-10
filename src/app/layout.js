@@ -9,6 +9,7 @@ import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { LoaderProvider } from "@/components/ui/LoaderProvider";
 import { SEO } from "@/lib/seo";
 import { SOCIALS } from "@/lib/socials";
+import { SERVICES } from "@/lib/services";
 
 export const metadata = {
   metadataBase: new URL(SEO.domain),
@@ -134,15 +135,17 @@ const organizationSchema = {
     },
   ],
 
+  knowsAbout: SERVICES.map((svc) => svc.name),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Digital Services",
-    itemListElement: SEO.services.map((s, i) => ({
+    itemListElement: SERVICES.map((svc, i) => ({
       "@type": "Offer",
       position: i + 1,
       itemOffered: {
         "@type": "Service",
-        name: s,
+        name: svc.name,
+        url: `${SEO.domain}/expertise/${svc.slug}`,
         provider: { "@id": `${SEO.domain}/#organization` },
       },
     })),

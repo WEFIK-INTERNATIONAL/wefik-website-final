@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import SplitWords from "@/components/ui/SplitWords";
 import ContactCTA from "@/components/ui/ContactCTA";
 import { SOCIALS } from "@/lib/socials";
+import LeadForm from "@/components/ui/LeadForm";
 
 const channels = [
   {
@@ -211,6 +212,30 @@ export default function ContactPage() {
               />
             </a>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="enquire"
+        className="scroll-mt-28 px-5 pt-20 md:px-10 md:pt-28 lg:px-16"
+      >
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <span className="font-accent text-text-muted text-[9px] font-bold tracking-[0.38em] uppercase">
+              Start a project
+            </span>
+            <h2
+              className="font-big text-text-primary mt-4 mb-6 leading-none font-black tracking-tight uppercase"
+              style={{ fontSize: "clamp(2rem, 4.5vw, 3.75rem)" }}
+            >
+              Tell us what you need
+            </h2>
+            <p className="font-body text-text-muted leading-relaxed">
+              Share a few details about your project and we&apos;ll get back to
+              you within 24 hours with next steps.
+            </p>
+          </div>
+          <LeadForm source="/contact" />
         </div>
       </section>
 

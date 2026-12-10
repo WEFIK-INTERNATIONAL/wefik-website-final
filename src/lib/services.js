@@ -1,0 +1,432 @@
+// One entry per service landing page at /expertise/[slug].
+// Copy only states what WEFIK already says elsewhere on the site
+// (services, platforms, location, reply times). No prices or timelines.
+
+export const SERVICES = [
+  {
+    slug: "web-design",
+    name: "Web Design",
+    h1: "Web Design Agency in Kolkata",
+    metaTitle: "Web Design Agency in Kolkata",
+    metaDescription:
+      "WEFIK designs fast, responsive, SEO-ready websites for startups and businesses in Kolkata and across India. Custom design, no templates.",
+    intro: [
+      "WEFIK is a web design agency in Kolkata that designs websites to do one job well: turn visitors into customers. Every layout is custom, built around your brand, your audience and the action you want people to take.",
+      "We design for every screen from the start, keep pages fast and search-friendly, and prototype the experience before anything is built, so you see and approve how the site works, not just how it looks.",
+    ],
+    includes: [
+      [
+        "Custom website design",
+        "Layouts made for your brand and audience, never a resold template.",
+      ],
+      [
+        "Responsive design",
+        "Pages that work on phones, tablets and desktops from day one.",
+      ],
+      [
+        "Speed & SEO foundations",
+        "Clean structure, fast loading and on-page SEO built into the design.",
+      ],
+      [
+        "Interactive prototypes",
+        "Click through the site before development starts.",
+      ],
+      [
+        "Accessibility-first",
+        "Readable, keyboard-friendly pages that more people can use.",
+      ],
+      [
+        "Conversion-focused pages",
+        "Clear calls to action that turn visits into enquiries.",
+      ],
+    ],
+    audience: [
+      "Startups launching their first site",
+      "Businesses replacing an outdated website",
+      "Brands that need a site to match a new identity",
+    ],
+    faqs: [
+      [
+        "Do you use templates?",
+        "No. Every WEFIK website is designed from scratch around your brand and goals.",
+      ],
+      [
+        "Will my website work on mobile?",
+        "Yes. All our designs are fully responsive and tested on phones, tablets and desktops.",
+      ],
+      [
+        "Is the design SEO-friendly?",
+        "Yes. We design with speed, clean page structure and on-page SEO in mind so search engines can read and rank your pages.",
+      ],
+      [
+        "Do you work with clients outside Kolkata?",
+        "Yes. We are based in Kolkata and work with startups and businesses across India.",
+      ],
+    ],
+    related: ["web-development", "ui-ux-design", "branding"],
+  },
+  {
+    slug: "web-development",
+    name: "Web Development",
+    h1: "Web Development Company in Kolkata",
+    metaTitle: "Web Development Company in Kolkata",
+    metaDescription:
+      "WEFIK builds fast, secure, scalable websites and web platforms with Next.js, React and more. A web development company in Kolkata serving all of India.",
+    intro: [
+      "WEFIK is a web development company in Kolkata that turns designs into fast, secure and maintainable websites and platforms. We write clean code using modern, proven technology so your site keeps performing as your business grows.",
+      "From marketing sites to e-commerce and custom platforms, we handle the build, the integrations and the launch.",
+    ],
+    includes: [
+      [
+        "Custom websites",
+        "Built with Next.js, React, Vue, Nuxt or Angular, chosen to fit the project.",
+      ],
+      ["E-commerce", "Online stores on Shopify, WordPress or a custom stack."],
+      [
+        "CMS integration",
+        "Edit your own content with Sanity, Strapi or WordPress.",
+      ],
+      [
+        "API development",
+        "Back ends and integrations with the tools you already use.",
+      ],
+      [
+        "Performance & security",
+        "Fast pages, secure code and best practices by default.",
+      ],
+      ["Launch & support", "Deployment, monitoring and ongoing improvements."],
+    ],
+    audience: [
+      "Businesses that need more than a template site",
+      "Teams moving to a modern, faster stack",
+      "Brands selling online",
+    ],
+    faqs: [
+      [
+        "Which technologies do you use?",
+        "We work with Next.js, React, Vue, Nuxt, Angular, Python, Strapi, Sanity, Shopify and WordPress, and pick what fits your project.",
+      ],
+      [
+        "Can you rebuild my existing website?",
+        "Yes. We can redesign and rebuild an existing site on a faster, more maintainable stack.",
+      ],
+      [
+        "Can I update the content myself?",
+        "Yes. We connect a content management system so your team can edit pages without code.",
+      ],
+      [
+        "How do I start a project?",
+        "Send us a message or book a 30-minute call. We reply to every enquiry within 24 hours.",
+      ],
+    ],
+    related: ["web-design", "web-app-development", "shopify-development"],
+  },
+  {
+    slug: "web-app-development",
+    name: "Web App & SaaS Development",
+    h1: "Web App & SaaS Product Development",
+    metaTitle: "Web App & SaaS Development Company in India",
+    metaDescription:
+      "WEFIK designs and builds web apps, SaaS platforms and dashboards, from user research to launch. Based in Kolkata, working across India.",
+    intro: [
+      "WEFIK designs and builds digital products: web apps, SaaS platforms and data dashboards that people enjoy using. We combine user research and product design with solid engineering so your product works as well as it looks.",
+      "We keep the experience consistent across devices and build a design system that lets your product grow without losing quality.",
+    ],
+    includes: [
+      [
+        "Product & UX design",
+        "User research, flows and interfaces for web and mobile apps.",
+      ],
+      ["Web app development", "Modern, scalable front ends and back ends."],
+      ["Dashboards & data visualisation", "Clear views of complex data."],
+      [
+        "Design systems",
+        "Reusable components that keep your product consistent.",
+      ],
+      [
+        "API & integrations",
+        "Connect payments, auth, analytics and third-party tools.",
+      ],
+      [
+        "User testing",
+        "Validate the product with real users before and after launch.",
+      ],
+    ],
+    audience: [
+      "Founders building a SaaS product",
+      "Companies digitising an internal process",
+      "Teams that need a dashboard or portal",
+    ],
+    faqs: [
+      [
+        "Do you design and build, or only one?",
+        "Both. We can take a product from research and design through to development and launch.",
+      ],
+      [
+        "Can you work on an existing product?",
+        "Yes. We can audit, redesign or extend a product that is already live.",
+      ],
+      [
+        "Do you design for mobile apps?",
+        "Yes. We design mobile and web app interfaces with a consistent experience across platforms.",
+      ],
+      [
+        "How do I start?",
+        "Tell us about your product through the contact form or book a 30-minute call.",
+      ],
+    ],
+    related: ["ui-ux-design", "web-development", "web-design"],
+  },
+  {
+    slug: "ui-ux-design",
+    name: "UI/UX Design",
+    h1: "UI/UX Design Agency in Kolkata",
+    metaTitle: "UI/UX Design Agency in Kolkata",
+    metaDescription:
+      "WEFIK's UI/UX designers map user journeys, build wireframes and prototypes, and design interfaces that convert. Kolkata-based, working across India.",
+    intro: [
+      "WEFIK is a UI/UX design agency in Kolkata. We design experiences that are easy to use and built to convert, blending creativity with human-centred research.",
+      "Every touchpoint is mapped, from the first visit to the final action, so users get a smooth journey and you get measurable results.",
+    ],
+    includes: [
+      [
+        "User journey mapping",
+        "Understand how people move through your product.",
+      ],
+      ["Information architecture", "Structure content so it is easy to find."],
+      ["Wireframes & prototypes", "Test ideas quickly before building them."],
+      ["Interface design", "Polished, on-brand screens for web and mobile."],
+      [
+        "Conversion-focused UX",
+        "Remove friction from sign-ups, checkouts and enquiries.",
+      ],
+      [
+        "Usability audits",
+        "Find and fix what stops users on your current site or app.",
+      ],
+    ],
+    audience: [
+      "Products with low sign-up or checkout rates",
+      "New apps that need a clear user experience",
+      "Teams preparing a redesign",
+    ],
+    faqs: [
+      [
+        "What is the difference between UI and UX?",
+        "UX is how the experience works and flows; UI is how each screen looks. We design both together.",
+      ],
+      [
+        "Can you audit my current website or app?",
+        "Yes. Our usability audits identify where users struggle and what to fix first.",
+      ],
+      [
+        "Do you hand over files to developers?",
+        "Yes, or our own developers can build the design for you.",
+      ],
+      [
+        "Do you work remotely?",
+        "Yes. We work with clients across India from our Kolkata studio.",
+      ],
+    ],
+    related: ["web-app-development", "web-design", "branding"],
+  },
+  {
+    slug: "branding",
+    name: "Branding",
+    h1: "Branding & Brand Identity Agency in Kolkata",
+    metaTitle: "Branding Agency in Kolkata",
+    metaDescription:
+      "WEFIK creates logos, brand guidelines and visual identities that make businesses memorable. A branding agency in Kolkata serving clients across India.",
+    intro: [
+      "Your brand is more than a logo. It is the story people remember. WEFIK is a branding agency in Kolkata that defines your voice, visual language and feel across every touchpoint.",
+      "We build brand identities that stay consistent from your website to your social media, so customers recognise you everywhere.",
+    ],
+    includes: [
+      ["Brand strategy", "Positioning, audience and voice that set you apart."],
+      ["Logo design", "A distinctive mark that works at every size."],
+      ["Brand guidelines", "Rules that keep your brand consistent."],
+      [
+        "Typography & colour systems",
+        "A visual language you can apply anywhere.",
+      ],
+      ["Social media kits", "Ready-to-use templates for your channels."],
+      [
+        "Brand rollout",
+        "Apply the new identity to your website and marketing.",
+      ],
+    ],
+    audience: [
+      "New businesses launching a brand",
+      "Companies refreshing an outdated identity",
+      "Startups preparing to raise or scale",
+    ],
+    faqs: [
+      [
+        "What do I receive at the end?",
+        "A logo, brand guidelines, typography and colour system, and assets for your website and social media.",
+      ],
+      [
+        "Can you refresh my existing brand?",
+        "Yes. We can evolve your current identity instead of starting over.",
+      ],
+      [
+        "Can you also build the website?",
+        "Yes. We design and develop websites that match your new brand.",
+      ],
+      [
+        "How do I start?",
+        "Send us an enquiry or book a 30-minute call to discuss your brand.",
+      ],
+    ],
+    related: ["web-design", "digital-marketing", "ui-ux-design"],
+  },
+  {
+    slug: "digital-marketing",
+    name: "Digital Marketing",
+    h1: "Digital Marketing Agency in Kolkata",
+    metaTitle: "Digital Marketing Agency in Kolkata",
+    metaDescription:
+      "WEFIK plans and runs social media campaigns, content and digital advertising that get brands noticed. A digital marketing agency in Kolkata.",
+    intro: [
+      "WEFIK is a digital marketing agency in Kolkata that creates high-impact content and campaigns to get your brand noticed, remembered and chosen.",
+      "From content strategy to social media campaigns, video and digital advertising, we connect your marketing to a website built to convert, so attention becomes enquiries.",
+    ],
+    includes: [
+      [
+        "Social media marketing",
+        "Campaigns and content for the channels your customers use.",
+      ],
+      [
+        "Digital advertising",
+        "Targeted ad campaigns that reach the right people.",
+      ],
+      ["Content strategy", "A plan for what to publish, where and why."],
+      [
+        "Video & motion graphics",
+        "Scroll-stopping visuals for ads and social.",
+      ],
+      ["Marketing creatives", "On-brand visuals ready for every campaign."],
+      [
+        "SEO-ready websites",
+        "Landing pages built for search and for conversions.",
+      ],
+    ],
+    audience: [
+      "Businesses that need more leads online",
+      "Brands launching a product or campaign",
+      "Companies with a weak social presence",
+    ],
+    faqs: [
+      [
+        "Which channels do you work on?",
+        "We plan campaigns around where your customers are, including social media and digital advertising.",
+      ],
+      [
+        "Do you create the content too?",
+        "Yes. We produce the visuals, videos and copy for your campaigns.",
+      ],
+      [
+        "Can you also improve my website?",
+        "Yes. We build landing pages and websites designed to turn campaign traffic into enquiries.",
+      ],
+      [
+        "Do you work with businesses outside Kolkata?",
+        "Yes. We work with clients across India.",
+      ],
+    ],
+    related: ["branding", "web-design", "shopify-development"],
+  },
+  {
+    slug: "shopify-development",
+    name: "Shopify Development",
+    h1: "Shopify Development Agency in India",
+    metaTitle: "Shopify Development Agency in Kolkata, India",
+    metaDescription:
+      "WEFIK designs and builds Shopify stores that load fast and sell more: custom themes, store setup and integrations. Kolkata-based, serving all of India.",
+    intro: [
+      "WEFIK builds Shopify stores that look premium and are built to sell. We design custom storefronts, set up your products and payments, and connect the apps your business needs.",
+      "Every store is responsive, fast and structured for search, so customers can find you and buy easily on any device.",
+    ],
+    includes: [
+      [
+        "Shopify store setup",
+        "Products, collections, payments and shipping configured.",
+      ],
+      ["Custom theme design", "A storefront designed around your brand."],
+      ["Store migration", "Move from another platform to Shopify."],
+      [
+        "App & tool integrations",
+        "Connect marketing, inventory and support tools.",
+      ],
+      [
+        "Conversion optimisation",
+        "Product pages and checkout built to convert.",
+      ],
+      ["Speed & SEO", "Fast, search-friendly product and collection pages."],
+    ],
+    audience: [
+      "Brands launching an online store",
+      "Sellers moving to Shopify",
+      "Stores that need a redesign to sell more",
+    ],
+    faqs: [
+      [
+        "Can you customise my Shopify theme?",
+        "Yes. We design and build custom themes rather than using a stock look.",
+      ],
+      [
+        "Can you move my store to Shopify?",
+        "Yes. We can migrate your products and content from another platform.",
+      ],
+      [
+        "Will my store work on mobile?",
+        "Yes. Every store we build is responsive and tested on mobile devices.",
+      ],
+      [
+        "How do I start?",
+        "Send us your store details through the contact form or book a 30-minute call.",
+      ],
+    ],
+    related: ["wordpress-development", "web-development", "digital-marketing"],
+  },
+  {
+    slug: "wordpress-development",
+    name: "WordPress Development",
+    h1: "WordPress Development Company in Kolkata",
+    metaTitle: "WordPress Development Company in Kolkata",
+    metaDescription:
+      "WEFIK builds custom, fast and secure WordPress websites your team can easily update. A WordPress development company in Kolkata serving India.",
+    intro: [
+      "WEFIK builds custom WordPress websites that are fast, secure and easy for your team to update. You get a site designed for your brand, not a heavy off-the-shelf theme.",
+      "We set up the editing experience so your team can publish pages and blog posts without needing a developer.",
+    ],
+    includes: [
+      ["Custom WordPress themes", "Designed for your brand and built lean."],
+      ["WooCommerce stores", "Sell online from your WordPress site."],
+      ["Easy content editing", "Publish pages and posts without code."],
+      ["Speed optimisation", "Faster loading for visitors and search engines."],
+      ["Security & updates", "Hardened setup and safe updates."],
+      ["Migration & redesign", "Move or rebuild an existing WordPress site."],
+    ],
+    audience: [
+      "Businesses that publish content often",
+      "Teams that want to edit their own site",
+      "Owners of slow or outdated WordPress sites",
+    ],
+    faqs: [
+      [
+        "Can my team update the site?",
+        "Yes. We set up WordPress so your team can edit pages and publish posts easily.",
+      ],
+      [
+        "Can you speed up my current WordPress site?",
+        "Yes. We optimise or rebuild slow WordPress sites.",
+      ],
+      ["Do you build online stores on WordPress?", "Yes, using WooCommerce."],
+      ["How do I start?", "Send us an enquiry or book a 30-minute call."],
+    ],
+    related: ["web-design", "shopify-development", "web-development"],
+  },
+];
+
+export const getService = (slug) => SERVICES.find((s) => s.slug === slug);

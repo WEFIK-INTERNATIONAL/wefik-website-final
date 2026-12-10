@@ -5,6 +5,7 @@ import { gsap } from "@/lib/gsap";
 import TransitionLink from "@/components/ui/TransitionLink";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { SOCIALS } from "@/lib/socials";
+import { SERVICES } from "@/lib/services";
 
 const allLinks = [
   {
@@ -30,6 +31,13 @@ const allLinks = [
       { name: "Socials", url: "/socials" },
       { name: "Contact", url: "/contact" },
     ],
+  },
+  {
+    title: "Services",
+    linksTo: SERVICES.map(({ name, slug }) => ({
+      name,
+      url: `/expertise/${slug}`,
+    })),
   },
   {
     title: "Legal",
@@ -134,7 +142,9 @@ const AccordionItem = ({ link, index, isOpen, onToggle }) => {
 
       <hr
         className={`${
-          index === 3 ? "hidden" : "border-border/10 mt-5 border-t"
+          index === allLinks.length - 1
+            ? "hidden"
+            : "border-border/10 mt-5 border-t"
         }`}
       />
     </div>

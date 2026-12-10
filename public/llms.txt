@@ -1,24 +1,48 @@
 # WEFIK
 
-> WEFIK (wefik.in) — Real Life Genie of Your Idea. A Kolkata-based digital agency that builds websites, brands, and digital experiences for startups and businesses across India.
+> WEFIK (wefik.in) is a web design, web development and digital marketing agency based in Kolkata, India. It designs and builds websites, web apps, Shopify and WordPress stores, UI/UX and brand identities, and runs digital marketing campaigns for startups and businesses across India.
 
 ## Services
-- Web Design (https://www.wefik.in/expertise)
-- Web Development (https://www.wefik.in/expertise)
-- UI/UX Design (https://www.wefik.in/expertise)
-- Branding (https://www.wefik.in/expertise)
-- Digital Marketing (https://www.wefik.in/expertise)
-- Shopify Development (https://www.wefik.in/expertise)
-- WordPress Development (https://www.wefik.in/expertise)
+- [Web Design](https://www.wefik.in/expertise/web-design): WEFIK designs fast, responsive, SEO-ready websites for startups and businesses in Kolkata and across India. Custom design, no templates.
+- [Web Development](https://www.wefik.in/expertise/web-development): WEFIK builds fast, secure, scalable websites and web platforms with Next.js, React and more. A web development company in Kolkata serving all of India.
+- [Web App & SaaS Development](https://www.wefik.in/expertise/web-app-development): WEFIK designs and builds web apps, SaaS platforms and dashboards, from user research to launch. Based in Kolkata, working across India.
+- [UI/UX Design](https://www.wefik.in/expertise/ui-ux-design): WEFIK's UI/UX designers map user journeys, build wireframes and prototypes, and design interfaces that convert. Kolkata-based, working across India.
+- [Branding](https://www.wefik.in/expertise/branding): WEFIK creates logos, brand guidelines and visual identities that make businesses memorable. A branding agency in Kolkata serving clients across India.
+- [Digital Marketing](https://www.wefik.in/expertise/digital-marketing): WEFIK plans and runs social media campaigns, content and digital advertising that get brands noticed. A digital marketing agency in Kolkata.
+- [Shopify Development](https://www.wefik.in/expertise/shopify-development): WEFIK designs and builds Shopify stores that load fast and sell more: custom themes, store setup and integrations. Kolkata-based, serving all of India.
+- [WordPress Development](https://www.wefik.in/expertise/wordpress-development): WEFIK builds custom, fast and secure WordPress websites your team can easily update. A WordPress development company in Kolkata serving India.
 
 ## Key Pages
-- [Home](https://www.wefik.in/): Agency overview, featured works, services, process, and client testimonials.
-- [Agency](https://www.wefik.in/agency): Agency story, approach, and values.
-- [Expertise](https://www.wefik.in/expertise): Full overview of design, development, branding, and marketing capabilities.
+- [Home](https://www.wefik.in/): Agency overview, featured works, services, process and client testimonials.
+- [Agency](https://www.wefik.in/agency): Agency story, approach and values.
+- [Expertise](https://www.wefik.in/expertise): Overview of all design, development, branding and marketing services.
 - [Works](https://www.wefik.in/works): Selected projects and case studies.
-- [Blogs](https://www.wefik.in/blogs): Articles on web design, development, UI/UX, branding, Shopify, and digital marketing.
+- [Blogs](https://www.wefik.in/blogs): Articles on web design, development, UI/UX, branding, Shopify and digital marketing.
 - [Careers](https://www.wefik.in/careers): Open roles and application form.
-- [Contact](https://www.wefik.in/contact): Direct inquiries and call booking.
+- [Contact](https://www.wefik.in/contact): Project enquiry form, email, phone and call booking.
+- [Socials](https://www.wefik.in/socials): All official WEFIK social media profiles.
+
+## Frequently Asked Questions
+- Where is WEFIK based? Kestopur, Salt Lake Sector V, Kolkata 700114, West Bengal, India.
+- Does WEFIK work with clients outside Kolkata? Yes, with startups and businesses across India.
+- Which technologies does WEFIK use? Next.js, React, Vue, Nuxt, Angular, Python, Strapi, Sanity, Shopify and WordPress.
+- How do I hire WEFIK? Send an enquiry at https://www.wefik.in/contact, email info@wefik.in or call +91 9609653522. WEFIK replies to every enquiry within 24 hours.
+
+## Company Details
+- Founder: Sk. Shahinur Islam
+- Address: Kestopur, Salt Lake Sector V, Kolkata 700114, West Bengal, India
+- Email: info@wefik.in
+- Careers Email: career@wefik.in
+- Phone: +91 9609653522 (Mon - Fri, 10am - 7pm IST)
+
+## Official Profiles
+- Instagram: https://www.instagram.com/wefik.in/
+- LinkedIn: https://www.linkedin.com/company/wefik/
+- X (Twitter): https://x.com/wefikindia
+- Facebook: https://www.facebook.com/wefikinternational/
+- Behance: https://www.behance.net/wefik
+- Medium: https://wefikindia.medium.com/
+- Quora: https://www.quora.com/profile/WEFIK
 
 ## Legal & Policies
 - [Privacy Policy](https://www.wefik.in/legal/privacy-policy)
@@ -27,10 +51,3 @@
 - [Data Protection](https://www.wefik.in/legal/data-protection)
 - [Imprint](https://www.wefik.in/legal/imprint)
 - [Refund and Cancellation Policy](https://www.wefik.in/legal/refund-cancellation-policy)
-
-## Company Details
-- Founder: Sk. Shahinur Islam
-- Address: Kestopur, Salt Lake Sector V, Kolkata 700114, West Bengal, India
-- Email: info@wefik.in
-- Careers Email: career@wefik.in
-- Phone: +91 9609653522 (Mon - Fri, 10am - 7pm IST)

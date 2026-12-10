@@ -15,17 +15,6 @@ export default function robots() {
           "/login",
         ],
       },
-      {
-        userAgent: [
-          "GPTBot",
-          "CCBot",
-          "anthropic-ai",
-          "Claude-Web",
-          "Omgilibot",
-          "FacebookBot",
-        ],
-        disallow: "/",
-      },
     ],
     sitemap: `${SEO.domain}/sitemap.xml`,
     host: SEO.domain,

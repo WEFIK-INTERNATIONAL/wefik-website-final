@@ -1,5 +1,6 @@
 import { getAllBlogs, getAllWorks, getOpenJobs } from "@/sanity/lib/queries";
 import { SEO } from "@/lib/seo";
+import { SERVICES } from "@/lib/services";
 
 export const revalidate = 3600;
 
@@ -130,5 +131,18 @@ export default async function sitemap() {
     console.error("[sitemap] Failed to fetch dynamic routes:", err);
   }
 
-  return [...staticRoutes, ...blogRoutes, ...workRoutes, ...careerRoutes];
+  const serviceRoutes = SERVICES.map((s) => ({
+    url: `${baseUrl}/expertise/${s.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...serviceRoutes,
+    ...blogRoutes,
+    ...workRoutes,
+    ...careerRoutes,
+  ];
 }
