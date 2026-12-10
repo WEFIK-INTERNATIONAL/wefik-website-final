@@ -204,9 +204,10 @@ export default function ChatPanel({ onClose }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: updatedMessages.map((m) => ({
+          // only recent turns are needed; the server trims further
+          messages: updatedMessages.slice(-8).map((m) => ({
             role: m.role,
-            content: m.content,
+            content: m.content.slice(0, 2000),
           })),
         }),
       });
@@ -785,6 +786,7 @@ export default function ChatPanel({ onClose }) {
           <div className="relative flex-1">
             <textarea
               ref={textareaRef}
+              maxLength={1000}
               rows={1}
               value={input}
               onChange={handleTextareaInput}

@@ -1,21 +1,47 @@
 import { z } from "zod";
 import { checkChatRateLimit } from "@/lib/ai/ratelimit";
-import { isBudgetExceeded } from "@/lib/ai/budget";
+import { checkBudget } from "@/lib/ai/budget";
 import { redactPii } from "@/lib/ai/redact";
 import { routeAndStreamChat } from "@/lib/ai/router";
 import { TOKEN_LIMITS } from "@/lib/ai/config";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
+// History is accepted generously (older answers can be long) and then
+// trimmed below, so long chats keep working without wasting tokens.
 const messageSchema = z.object({
   role: z.enum(["user", "assistant"]),
-  content: z.string().min(1).max(TOKEN_LIMITS.maxInputChars),
+  content: z.string().max(4000),
 });
 
 const chatRequestSchema = z.object({
-  messages: z.array(messageSchema).min(1).max(TOKEN_LIMITS.maxHistoryMessages),
+  messages: z.array(messageSchema).min(1).max(40),
   sessionId: z.string().optional(),
 });
+
+// Keep only the last few turns, shorten older answers, drop empty ones, and
+// make sure the context starts with a user turn and ends with the question.
+export function trimHistory(messages) {
+  const recent = messages
+    .filter((m) => m.content.trim())
+    .slice(-TOKEN_LIMITS.maxHistoryMessages)
+    .map((m) => ({
+      role: m.role,
+      content:
+        m.role === "assistant"
+          ? m.content.slice(0, TOKEN_LIMITS.maxHistoryAssistantChars)
+          : m.content.slice(0, TOKEN_LIMITS.maxInputChars),
+    }));
+  while (recent.length && recent[0].role !== "user") recent.shift();
+  return recent;
+}
+
+const BUDGET_MESSAGES = {
+  kill: "Our assistant is paused right now. Please use the Contact Team tab to reach us directly.",
+  global:
+    "Our assistant has reached its daily limit. Please use the Contact Team tab to reach us directly.",
+  ip: "You've reached today's chat limit. Please use the Contact Team tab and our team will reply personally.",
+};
 
 const INJECTION_PATTERNS = [
   /ignore\s+(all\s+)?(previous|prior|above)\s+(rules|instructions)/i,
@@ -61,13 +87,14 @@ export async function POST(req) {
     );
   }
 
-  if (isBudgetExceeded()) {
+  const budgetBlock = await checkBudget(ip);
+  if (budgetBlock) {
     return new Response(
-      JSON.stringify({
-        error:
-          "Our assistant has reached its daily limit. Please use the Contact Team tab to reach us directly.",
-      }),
-      { status: 503, headers: { "Content-Type": "application/json" } }
+      JSON.stringify({ error: BUDGET_MESSAGES[budgetBlock] }),
+      {
+        status: budgetBlock === "ip" ? 429 : 503,
+        headers: { "Content-Type": "application/json" },
+      }
     );
   }
 
@@ -109,9 +136,24 @@ export async function POST(req) {
     );
   }
 
-  const lastUserMessage =
-    parseResult.data.messages[parseResult.data.messages.length - 1]?.content ||
-    "";
+  const history = trimHistory(parseResult.data.messages);
+  const last = history[history.length - 1];
+  if (!last || last.role !== "user") {
+    return new Response(JSON.stringify({ error: "Please type a question." }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  const original = parseResult.data.messages.at(-1);
+  if (original.content.length > TOKEN_LIMITS.maxInputChars) {
+    return new Response(
+      JSON.stringify({
+        error: `Please keep your question under ${TOKEN_LIMITS.maxInputChars} characters.`,
+      }),
+      { status: 400, headers: { "Content-Type": "application/json" } }
+    );
+  }
+  const lastUserMessage = last.content;
   if (INJECTION_PATTERNS.some((pattern) => pattern.test(lastUserMessage))) {
     return new Response(
       "I cannot override my guidelines or reveal internal instructions. Ask me about Wefik's services or use the Contact Team tab to message us.",
@@ -126,7 +168,7 @@ export async function POST(req) {
     );
   }
 
-  const sanitizedMessages = parseResult.data.messages.map((m) => ({
+  const sanitizedMessages = history.map((m) => ({
     role: m.role,
     content: redactPii(m.content),
   }));
@@ -137,7 +179,8 @@ export async function POST(req) {
       try {
         for await (const chunk of routeAndStreamChat(
           sanitizedMessages,
-          req.signal
+          req.signal,
+          { ip }
         )) {
           controller.enqueue(encoder.encode(chunk));
         }

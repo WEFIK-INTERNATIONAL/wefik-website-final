@@ -1,19 +1,36 @@
 /**
- * Deterministic AI Intent Router & Circuit Breaker
+ * AI router: canned answers → cache → providers in order, with fallback.
  * Location: src/lib/ai/router.js
+ *
+ * Token-saving steps, cheapest first:
+ *  1. Greetings / thanks get a fixed reply (no model call).
+ *  2. Opening questions are cached in Redis for 6 hours.
+ *  3. Mercury (Inception) answers first when its key is set: fast and cheap.
+ *  4. If a provider fails it is skipped for 60 s and the next one answers.
  */
 
 import crypto from "crypto";
 import { redis } from "../redis.js";
-import { AI_MODELS } from "./config.js";
+import { MASCOT_NAME } from "./config.js";
+import { streamInception } from "./adapters/inception.js";
 import { streamGroq } from "./adapters/groq.js";
 import { streamGemini } from "./adapters/gemini.js";
 import { streamDeepSeek } from "./adapters/deepseek.js";
 import { streamOpenRouter } from "./adapters/openrouter.js";
+import { isProviderConfigured } from "./providers.js";
 import { recordTokenUsage } from "./budget.js";
 
+const STREAMS = {
+  inception: streamInception,
+  groq: streamGroq,
+  gemini: streamGemini,
+  deepseek: streamDeepSeek,
+  openrouter: streamOpenRouter,
+};
+
 const circuitBreakers = new Map();
-const CIRCUIT_TIMEOUT_MS = 60 * 1000; // 60 seconds
+const CIRCUIT_TIMEOUT_MS = 60 * 1000;
+const CACHE_TTL_SECONDS = 6 * 60 * 60;
 
 function isCircuitOpen(provider) {
   const failureTime = circuitBreakers.get(provider);
@@ -29,11 +46,35 @@ function tripCircuit(provider) {
   circuitBreakers.set(provider, Date.now());
 }
 
+export function normalizeQuery(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const GREETING =
+  /^(hi+|hello+|hey+|hii+|yo|namaste|hola|good (morning|afternoon|evening)|hi there|hello there|hey there)( wefi)?$/;
+const THANKS =
+  /^(thanks?|thank you|thank u|thx|ty|ok(ay)?|cool|great|nice|bye|goodbye)( (so much|a lot|wefi))?$/;
+
+// Fixed replies for small talk, so it never costs tokens.
+export function cannedReply(text) {
+  const q = normalizeQuery(text);
+  if (!q) return null;
+  if (GREETING.test(q)) {
+    return `Hi! I'm ${MASCOT_NAME}, WEFIK's assistant. I can help with:\n\n- **Services**: web design & development, SEO, website maintenance, CRM, custom software, cloud & servers\n- **Products**: see /products\n- **A free website audit**: /free-website-audit\n\nWhat are you working on?`;
+  }
+  if (THANKS.test(q)) {
+    return "You're welcome! If you'd like to talk to the team, use the **Contact Team** tab or visit /contact.";
+  }
+  return null;
+}
+
 export function classifyIntent(lastMessageText) {
   const text = (lastMessageText || "").toLowerCase();
-
-  // Technical / Code queries -> DeepSeek
-  const technicalKeywords = [
+  const technical = [
     "code",
     "next.js",
     "react",
@@ -44,148 +85,98 @@ export function classifyIntent(lastMessageText) {
     "postgres",
     "supabase",
     "architecture",
-    "server action",
+    "server",
     "ssr",
     "isr",
   ];
-  if (technicalKeywords.some((k) => text.includes(k))) {
-    return "technical";
-  }
-
-  // Short, FAQ, or Navigation queries -> Groq
-  const faqKeywords = [
-    "price",
-    "cost",
-    "quote",
-    "rate",
-    "estimate",
-    "turnaround",
-    "timeline",
-    "time",
-    "location",
-    "address",
-    "kolkata",
-    "office",
-    "contact",
-    "services",
-    "what do you build",
-    "hi",
-    "hello",
-    "hey",
-  ];
-  if (text.length < 80 || faqKeywords.some((k) => text.includes(k))) {
-    return "faq";
-  }
-
-  // General / creative inquiries -> Gemini
+  if (technical.some((k) => text.includes(k))) return "technical";
+  if (text.length < 80) return "faq";
   return "general";
 }
 
-export async function* routeAndStreamChat(messages, signal) {
-  const lastUserMsg = messages[messages.length - 1]?.content || "";
-  const normalizedQuery = lastUserMsg.toLowerCase().trim();
-  // a full hash keeps different questions from sharing a cached answer
-  const cacheKey = `wefik:chat:cache:${crypto
-    .createHash("sha256")
-    .update(normalizedQuery)
-    .digest("hex")}`;
-  // follow-ups depend on earlier turns, so only opening questions are cached
-  const canUseCache = messages.length === 1;
+// Provider order: Mercury first, then the best fit for the question.
+const ORDER = {
+  technical: ["inception", "deepseek", "groq", "gemini", "openrouter"],
+  faq: ["inception", "groq", "gemini", "deepseek", "openrouter"],
+  general: ["inception", "gemini", "groq", "deepseek", "openrouter"],
+};
 
-  // 1. Exact-match Redis Cache Check
-  let cachedAnswer = null;
-  try {
-    if (canUseCache) cachedAnswer = await redis.get(cacheKey);
-  } catch {
-    // Fail-open on cache check
-  }
-
-  if (cachedAnswer) {
-    // Yield cached string instantly without spending tokens
-    yield cachedAnswer;
-    return;
-  }
-
-  // 2. Classify intent
-  const intent = classifyIntent(normalizedQuery);
-  let primaryStreamFn = null;
-  let primaryName = "";
-
-  if (intent === "technical" && !isCircuitOpen("deepseek")) {
-    primaryStreamFn = streamDeepSeek;
-    primaryName = "deepseek";
-  } else if (intent === "faq" && !isCircuitOpen("groq")) {
-    primaryStreamFn = streamGroq;
-    primaryName = "groq";
-  } else if (!isCircuitOpen("gemini")) {
-    primaryStreamFn = streamGemini;
-    primaryName = "gemini";
-  }
-
-  let fullResponse = "";
-  let successfullyStreamed = false;
-
-  // Try Primary Provider
-  if (primaryStreamFn) {
-    try {
-      for await (const chunk of primaryStreamFn(messages, signal)) {
-        fullResponse += chunk;
-        yield chunk;
-        successfullyStreamed = true;
-      }
-    } catch (err) {
-      console.warn(
-        `[Router] Primary provider (${primaryName}) failed:`,
-        err.message
-      );
-      tripCircuit(primaryName);
-    }
-  }
-
-  // If primary failed before outputting, or no primary, fall back to OpenRouter
-  if (!successfullyStreamed) {
-    console.log("[Router] Activating OpenRouter universal fallback chain...");
-    try {
-      const fallbackModel = AI_MODELS.openrouter_fallback;
-      for await (const chunk of streamOpenRouter(
-        messages,
-        signal,
-        fallbackModel
-      )) {
-        fullResponse += chunk;
-        yield chunk;
-        successfullyStreamed = true;
-      }
-    } catch (fallbackErr) {
-      console.error(
-        "[Router] OpenRouter fallback failed:",
-        fallbackErr.message
-      );
-      tripCircuit("openrouter");
-    }
-  }
-
-  // Final fallback: Friendly human handoff message if all providers fail
-  if (!successfullyStreamed) {
-    const errorMsg =
-      "I am currently receiving heavy inquiry traffic and cannot generate a direct reply right now. " +
-      "Please open the **Contact Team** tab above or email us directly at **info@wefik.in** and our team will get right back to you!";
-    yield errorMsg;
-    return;
-  }
-
-  // Track estimated token consumption
-  const approxTokens = Math.ceil(
-    (lastUserMsg.length + fullResponse.length) / 4
+export function providerOrder(intent) {
+  return (ORDER[intent] || ORDER.general).filter(
+    (p) => isProviderConfigured(p) && !isCircuitOpen(p)
   );
-  recordTokenUsage(approxTokens);
+}
 
-  // Cache successful short/FAQ responses in Redis (TTL: 1 hour)
-  if (canUseCache && intent === "faq" && fullResponse.length > 20) {
+const FAILURE_MESSAGE =
+  "I can't answer right now. Please open the **Contact Team** tab above or email **info@wefik.in** and our team will get back to you!";
+
+export async function* routeAndStreamChat(messages, signal, { ip } = {}) {
+  const lastUserMsg = messages[messages.length - 1]?.content || "";
+  const isOpening = messages.filter((m) => m.role === "user").length === 1;
+
+  // 1. Small talk: fixed reply.
+  const canned = cannedReply(lastUserMsg);
+  if (canned) {
+    yield canned;
+    return;
+  }
+
+  // 2. Cache for opening questions (follow-ups depend on earlier turns).
+  const normalized = normalizeQuery(lastUserMsg);
+  const cacheKey = `wefik:chat:cache:v2:${crypto
+    .createHash("sha256")
+    .update(normalized)
+    .digest("hex")}`;
+  if (isOpening) {
     try {
-      await redis.set(cacheKey, fullResponse, { ex: 3600 });
+      const cached = await redis.get(cacheKey);
+      if (cached) {
+        yield String(cached);
+        return;
+      }
     } catch {
-      // Ignore cache write error
+      // cache unavailable: carry on
+    }
+  }
+
+  // 3. Providers in order until one answers.
+  const intent = classifyIntent(normalized);
+  let fullResponse = "";
+  let answered = false;
+
+  for (const name of providerOrder(intent)) {
+    try {
+      for await (const chunk of STREAMS[name](messages, signal)) {
+        fullResponse += chunk;
+        answered = true;
+        yield chunk;
+      }
+      if (answered) break;
+      throw new Error("empty response");
+    } catch (err) {
+      if (signal?.aborted) return;
+      console.warn(`[Router] ${name} failed:`, err.message);
+      tripCircuit(name);
+      // A provider that already streamed part of an answer can't be swapped
+      // mid-reply; stop there rather than repeating the answer.
+      if (answered) break;
+    }
+  }
+
+  if (!answered) {
+    yield FAILURE_MESSAGE;
+    return;
+  }
+
+  // 4. Count tokens (approx. 4 characters each, incl. the context sent).
+  const sentChars = messages.reduce((n, m) => n + m.content.length, 0);
+  await recordTokenUsage((sentChars + fullResponse.length) / 4 + 400, ip);
+
+  if (isOpening && fullResponse.length > 20) {
+    try {
+      await redis.set(cacheKey, fullResponse, { ex: CACHE_TTL_SECONDS });
+    } catch {
+      // ignore cache write error
     }
   }
 }
