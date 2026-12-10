@@ -213,7 +213,7 @@ function Bubble({ isDark, animate, detail }) {
   );
 }
 
-export default function GlassBlob() {
+export default function GlassBlob({ paused = false }) {
   const { resolvedTheme } = useTheme();
   const wrapRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -225,20 +225,34 @@ export default function GlassBlob() {
   const [isMobile] = useState(
     () => window.matchMedia("(max-width: 767px)").matches
   );
-  // Low-end devices (few cores / little memory) get a lighter mesh and 1x DPR.
+  // If WebGL isn't available, render nothing rather than crash the hero.
+  // Also detect software rendering (no GPU: SwiftShader / llvmpipe), where
+  // every shader frame runs on the CPU.
+  const [gl] = useState(() => {
+    try {
+      const c = document.createElement("canvas");
+      const ctx = c.getContext("webgl2") || c.getContext("webgl");
+      if (!ctx) return { webgl: false, software: false };
+      const info = ctx.getExtension("WEBGL_debug_renderer_info");
+      const renderer = info
+        ? String(ctx.getParameter(info.UNMASKED_RENDERER_WEBGL))
+        : "";
+      ctx.getExtension("WEBGL_lose_context")?.loseContext();
+      return {
+        webgl: true,
+        software: /swiftshader|llvmpipe|software|basic render/i.test(renderer),
+      };
+    } catch {
+      return { webgl: false, software: false };
+    }
+  });
+  const webgl = gl.webgl;
+  // Low-end devices (few cores / little memory / no GPU) get a lighter mesh
+  // and 1x DPR.
   const [lowEnd] = useState(() => {
     const cores = navigator.hardwareConcurrency || 8;
     const memory = navigator.deviceMemory || 8;
-    return cores <= 4 || memory <= 4;
-  });
-  // If WebGL isn't available, render nothing rather than crash the hero.
-  const [webgl] = useState(() => {
-    try {
-      const c = document.createElement("canvas");
-      return !!(c.getContext("webgl2") || c.getContext("webgl"));
-    } catch {
-      return false;
-    }
+    return cores <= 4 || memory <= 4 || gl.software;
   });
 
   // stop rendering when the hero is off screen
@@ -272,7 +286,10 @@ export default function GlassBlob() {
         camera={{ position: [0, 0, 3.6], fov: 45 }}
         dpr={lowEnd ? 1 : isMobile ? [1, 1.25] : [1, 1.75]}
         gl={{ antialias: !lowEnd, alpha: true, powerPreference: "low-power" }}
-        frameloop={!animate ? "demand" : visible ? "always" : "never"}
+        // no frames while off screen, or while the preloader covers the hero
+        frameloop={
+          !animate ? "demand" : visible && !paused ? "always" : "never"
+        }
         onCreated={() => setReady(true)}
         style={{ pointerEvents: "none" }}
       >
