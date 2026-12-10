@@ -70,11 +70,40 @@ export default function HeroSection() {
   const scrollIndicatorRef = useRef(null);
   const scrollDotRef = useRef(null);
   const [countStarted, setCountStarted] = useState(false);
+  // The 3D bubble (three.js, ~850 KB) loads once the page has finished
+  // loading and the browser is idle, so it never competes with first paint
+  // or hydration. It then fades in exactly as before.
+  const [showVisual, setShowVisual] = useState(false);
+  useEffect(() => {
+    let idleId;
+    let timer;
+    const start = () => {
+      if ("requestIdleCallback" in window) {
+        idleId = window.requestIdleCallback(() => setShowVisual(true), {
+          timeout: 1500,
+        });
+      } else {
+        timer = setTimeout(() => setShowVisual(true), 200);
+      }
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (idleId) window.cancelIdleCallback?.(idleId);
+      clearTimeout(timer);
+    };
+  }, []);
   const clientCount = useCountUp(30, 1.5, countStarted);
 
+  const introStartedRef = useRef(false);
+
+  // Failsafe: if the intro never starts, show the hero anyway. It waits while
+  // the preloader is still on screen (the intro starts right after it).
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (!containerRef.current) return;
+      if (!containerRef.current || introStartedRef.current) return;
+      if (document.getElementById("preloader-container")) return;
       gsap.set(containerRef.current.querySelectorAll(".anim-el"), {
         opacity: 1,
         y: 0,
@@ -86,8 +115,25 @@ export default function HeroSection() {
 
   useGSAP(
     () => {
-      if (!canPlayEntrance) return;
+      // The intro elements are painted from the first frame (under the
+      // opaque preloader on a first visit), so the browser records the
+      // hero text as painted straight away. While the preloader or a page
+      // transition covers the hero, hold them at the intro's start state so
+      // the reveal below plays exactly as designed.
+      if (!canPlayEntrance) {
+        gsap.set([tagRef.current, subtitleRef.current, ctaRef.current], {
+          y: 20,
+          opacity: 0,
+        });
+        gsap.set(headlineRef.current.querySelectorAll(".headline-word"), {
+          yPercent: 110,
+          opacity: 0,
+        });
+        gsap.set(scrollIndicatorRef.current, { opacity: 0 });
+        return;
+      }
 
+      introStartedRef.current = true;
       const tl = gsap.timeline({
         defaults: { ease: "power4.out" },
         delay: 0.2,
@@ -163,7 +209,12 @@ export default function HeroSection() {
           opacity: 0.9,
         }}
       >
-        {HERO_VISUAL === "sphere" ? <SphereAnimation /> : <GlassBlob />}
+        {showVisual &&
+          (HERO_VISUAL === "sphere" ? (
+            <SphereAnimation />
+          ) : (
+            <GlassBlob paused={!canPlayEntrance} />
+          ))}
       </div>
       <div
         className="relative z-10 flex w-full items-center justify-center"
@@ -176,7 +227,7 @@ export default function HeroSection() {
           className="flex w-full flex-col items-center text-center"
           style={{ maxWidth: "860px", gap: "24px" }}
         >
-          <div ref={tagRef} className="anim-el opacity-0">
+          <div ref={tagRef} className="anim-el hero-intro">
             <Tag>Available for work</Tag>
           </div>
 
@@ -192,24 +243,24 @@ export default function HeroSection() {
             }}
           >
             <span className="mr-[0.2em] inline-block overflow-hidden">
-              <span className="headline-word anim-el inline-block">
+              <span className="headline-word anim-el hero-intro inline-block">
                 Turning
               </span>{" "}
             </span>
             <span className="mr-[0.2em] inline-block overflow-hidden">
-              <span className="headline-word anim-el inline-block">
+              <span className="headline-word anim-el hero-intro inline-block">
                 Your
               </span>{" "}
             </span>
             <br className="sm:hidden" />
             <span className="inline-block overflow-hidden">
-              <span className="headline-word anim-el inline-block">
+              <span className="headline-word anim-el hero-intro inline-block">
                 Ideas
               </span>{" "}
             </span>
             <br className="hidden sm:inline" />
             <span className="mr-[0.2em] ml-[0.2em] inline-block overflow-hidden sm:ml-0">
-              <span className="headline-word anim-el inline-block">
+              <span className="headline-word anim-el hero-intro inline-block">
                 into
               </span>{" "}
             </span>
@@ -218,12 +269,12 @@ export default function HeroSection() {
               className="mr-[0.2em] inline-block overflow-hidden"
               style={{ color: "var(--color-accent)" }}
             >
-              <span className="headline-word anim-el inline-block">
+              <span className="headline-word anim-el hero-intro inline-block">
                 Digital
               </span>{" "}
             </span>
             <span className="inline-block overflow-hidden">
-              <span className="headline-word anim-el inline-block">
+              <span className="headline-word anim-el hero-intro inline-block">
                 Reality
               </span>{" "}
             </span>
@@ -231,7 +282,7 @@ export default function HeroSection() {
 
           <p
             ref={subtitleRef}
-            className="anim-el opacity-0"
+            className="anim-el hero-intro"
             style={{
               fontSize: "clamp(0.9rem, 8vw, 1.15rem)",
               color:
@@ -278,7 +329,7 @@ export default function HeroSection() {
 
           <div
             ref={ctaRef}
-            className="anim-el flex flex-col-reverse items-center justify-center opacity-0 sm:flex-row"
+            className="anim-el hero-intro flex flex-col-reverse items-center justify-center sm:flex-row"
             style={{ gap: "16px", width: "100%" }}
           >
             <TransitionLink href="/contact">
@@ -317,7 +368,7 @@ export default function HeroSection() {
 
       <div
         ref={scrollIndicatorRef}
-        className="anim-el hero-scroll-hint absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center opacity-0"
+        className="anim-el hero-intro hero-scroll-hint absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center"
         style={{ gap: "6px" }}
       >
         <span

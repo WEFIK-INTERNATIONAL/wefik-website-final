@@ -178,6 +178,10 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
+        {/* Without JavaScript, show animated content in its final state. */}
+        <noscript>
+          <style>{`.anim-el,.hero-intro{opacity:1!important;transform:none!important}#preloader-container{display:none!important}`}</style>
+        </noscript>
         <link rel="preconnect" href="https://cdn.sanity.io" />
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
 

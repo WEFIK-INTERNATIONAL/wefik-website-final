@@ -112,6 +112,14 @@ html.skip-preloader #preloader-container {
   display: none !important;
 }
 
+/* Hero intro: on a first visit the preloader covers the hero, so the intro
+   text is painted (hidden underneath) from the first frame. When there is no
+   preloader (return visits, other entry pages) it stays hidden until the
+   GSAP intro reveals it, exactly as before. */
+html.skip-preloader .hero-intro {
+  opacity: 0;
+}
+
 /* Heading typeface stays unlayered (it is the site-wide heading look).
    Sizes/spacing live in @layer base so Tailwind text-* utilities can override them. */
 h1,
