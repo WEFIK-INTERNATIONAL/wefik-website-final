@@ -14,7 +14,7 @@ export default function AuditBanner({ className = "" }) {
           aria-hidden="true"
           className="pointer-events-none absolute -top-32 -right-24 h-96 w-96 rounded-full bg-white/25 blur-3xl"
         />
-        <div className="relative grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+        <div className="relative grid items-center gap-10 xl:grid-cols-[1.35fr_1fr] xl:gap-16">
           <div>
             <span className="font-accent inline-flex items-center gap-2 rounded-full bg-black px-4 py-1.5 text-[10px] font-bold tracking-[0.3em] text-white uppercase">
               <span className="bg-accent-bright h-1.5 w-1.5 rounded-full" />

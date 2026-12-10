@@ -11,6 +11,8 @@ import AnimatedButton from "@/components/ui/AnimatedButton";
 import Tag from "@/components/ui/Tag";
 import ContactCTA from "@/components/ui/ContactCTA";
 import AuditBanner from "@/components/ui/AuditBanner";
+import MaintenanceHighlight from "@/components/ui/MaintenanceHighlight";
+import { Users, Code2, Cloud, Rocket } from "lucide-react";
 import { SERVICE_ART } from "@/components/expertise/ServiceArt";
 import { SERVICES as SERVICE_PAGES } from "@/lib/services";
 
@@ -114,6 +116,19 @@ const SERVICES = [
     ],
   },
 ];
+
+// Business & technology solutions beyond design and development.
+const SOLUTIONS = [
+  ["crm-solutions", Users],
+  ["custom-software", Code2],
+  ["cloud-server-solutions", Cloud],
+  ["digital-transformation", Rocket],
+];
+
+// Featured service (website maintenance) first, so it can span a full row.
+const SERVICE_GRID = [...SERVICE_PAGES].sort(
+  (a, b) => Number(!!b.featured) - Number(!!a.featured)
+);
 
 const STATS = [
   { value: "06", label: "Core disciplines" },
@@ -717,6 +732,79 @@ export default function ExpertisePage() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="solutions-title"
+        className="px-5 py-16 md:px-10 md:py-24 lg:px-16"
+      >
+        <div className="mx-auto max-w-7xl">
+          <span className="font-accent text-text-muted text-[9px] font-bold tracking-[0.38em] uppercase">
+            Beyond the website
+          </span>
+          <h2
+            id="solutions-title"
+            className="font-big text-text-primary mt-4 mb-4 leading-none font-black tracking-tight uppercase"
+            style={{ fontSize: "clamp(2rem, 4.5vw, 3.75rem)" }}
+          >
+            Business &amp; technology solutions
+          </h2>
+          <p className="text-text-muted mb-10 max-w-2xl text-base leading-relaxed md:text-lg">
+            CRMs, custom software, cloud servers and digital transformation: the
+            systems behind your website, set up and looked after by the same
+            team.
+          </p>
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {SOLUTIONS.map(([slug, Icon]) => {
+              const s = pageBySlug[slug];
+              return (
+                <li
+                  key={slug}
+                  className="border-border bg-bg-card flex flex-col gap-5 rounded-3xl border p-7 md:p-8"
+                >
+                  <span className="bg-accent text-bg-primary flex h-11 w-11 items-center justify-center rounded-full">
+                    <Icon size={18} />
+                  </span>
+                  <div>
+                    <h3 className="font-big text-text-primary text-2xl leading-tight font-black tracking-wide md:text-3xl">
+                      {s.name}
+                    </h3>
+                    <p className="text-text-muted mt-2 text-sm leading-relaxed md:text-base">
+                      {s.summary}
+                    </p>
+                  </div>
+                  <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+                    {s.includes.slice(0, 6).map(([item]) => (
+                      <li
+                        key={item}
+                        className="text-text-primary flex items-start gap-2 text-sm"
+                      >
+                        <span aria-hidden className="text-accent mt-px">
+                          ✓
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <TransitionLink
+                    href={`/expertise/${slug}`}
+                    className="group text-accent mt-auto inline-flex items-center gap-2 text-sm font-bold tracking-[0.15em] uppercase"
+                  >
+                    Explore {s.name}
+                    <span
+                      aria-hidden
+                      className="transition-transform group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </TransitionLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <MaintenanceHighlight />
+
       {}
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-28">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
@@ -777,14 +865,24 @@ export default function ExpertisePage() {
             Find the right service
           </h2>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICE_PAGES.map((s) => (
-              <li key={s.slug}>
+            {SERVICE_GRID.map((s) => (
+              <li
+                key={s.slug}
+                className={s.featured ? "sm:col-span-2 lg:col-span-4" : ""}
+              >
                 <TransitionLink
                   href={`/expertise/${s.slug}`}
-                  className="group border-border bg-bg-card hover:border-accent/40 flex h-full flex-col justify-between gap-6 rounded-3xl border p-6 transition-colors"
+                  className={`group flex h-full flex-col justify-between gap-6 rounded-3xl border p-6 transition-colors ${s.featured ? "border-accent/50 bg-accent/10 hover:border-accent sm:flex-row sm:items-center" : "border-border bg-bg-card hover:border-accent/40"}`}
                 >
-                  <span className="font-big text-text-primary text-xl font-black">
-                    {s.name}
+                  <span className="flex flex-col gap-1">
+                    <span className="font-big text-text-primary text-xl font-black">
+                      {s.name}
+                    </span>
+                    {s.featured && (
+                      <span className="text-text-muted text-sm">
+                        Best value: expert care at the most affordable cost
+                      </span>
+                    )}
                   </span>
                   <span className="text-accent inline-flex items-center gap-2 text-sm font-semibold">
                     Learn more

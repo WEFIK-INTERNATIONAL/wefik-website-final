@@ -5,16 +5,21 @@ import { gsap } from "@/lib/gsap";
 import TransitionLink from "@/components/ui/TransitionLink";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { SOCIALS } from "@/lib/socials";
-import { SERVICES } from "@/lib/services";
 import { SEO, officeMapUrl } from "@/lib/seo";
 
 // Footer labels are short enough to sit on one line, so every link in every
 // column has the same height and rhythm. Page titles stay full-length.
-const SERVICE_SHORT_NAMES = {
-  "web-app-development": "Web Apps & SaaS",
-  "shopify-development": "Shopify Stores",
-  "wordpress-development": "WordPress Sites",
-};
+// The footer lists a curated set of services on one line each; the full list
+// lives on /expertise. Labels are shortened to fit the column.
+const FOOTER_SERVICES = [
+  ["web-design", "Web Design"],
+  ["web-development", "Web Development"],
+  ["website-maintenance", "Site Maintenance"],
+  ["cloud-server-solutions", "Cloud & Servers"],
+  ["crm-solutions", "CRM Solutions"],
+  ["custom-software", "Custom Software"],
+  ["digital-marketing", "Digital Marketing"],
+];
 
 const linkColumns = [
   {
@@ -33,10 +38,11 @@ const linkColumns = [
   {
     title: "Services",
     links: [
-      ...SERVICES.map(({ name, slug }) => ({
-        name: SERVICE_SHORT_NAMES[slug] ?? name,
+      ...FOOTER_SERVICES.map(([slug, name]) => ({
+        name,
         url: `/expertise/${slug}`,
       })),
+      { name: "All Services", url: "/expertise" },
       { name: "Free Website Audit", url: "/free-website-audit" },
     ],
   },
@@ -194,22 +200,16 @@ function Footer() {
               </p>
             </div>
             <address className="text-text-muted flex flex-col gap-3 text-[15px] leading-6 not-italic">
-              {SEO.offices.map((o) => (
-                <a
-                  key={o.label}
-                  href={officeMapUrl(o)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-accent w-fit transition-colors"
-                >
-                  <span className="text-text-subtle block text-xs font-semibold tracking-[0.2em] uppercase">
-                    {o.label}
-                  </span>
-                  {o.street},
-                  <br />
-                  {o.city} {o.postalCode}
-                </a>
-              ))}
+              <a
+                href={officeMapUrl(SEO.offices[0])}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent w-fit transition-colors"
+              >
+                {SEO.offices[0].street},
+                <br />
+                {SEO.offices[0].city} {SEO.offices[0].postalCode}
+              </a>
               <a
                 href="mailto:info@wefik.in"
                 className="hover:text-accent w-fit transition-colors"

@@ -18,6 +18,7 @@ import { useGSAP } from "@gsap/react";
 import ContactCTA from "@/components/ui/ContactCTA";
 import usePauseWhenHidden from "@/hooks/usePauseWhenHidden";
 import Tag from "@/components/ui/Tag";
+import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
 
 const stats = [
   { value: 3, suffix: "+", label: "Years in the game" },
@@ -509,6 +510,46 @@ export default function AgencyPage() {
                   {m.role}
                 </p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Offices ───────── */}
+      <section className="border-text-primary/10 border-t px-6 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 md:mb-16">
+            <div className="reveal mb-6">
+              <Tag>Our Offices</Tag>
+            </div>
+            <h2 className="reveal text-text-primary text-5xl leading-[0.92] tracking-tight md:text-7xl">
+              Find us in <span className="text-accent">Kolkata.</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {SEO.offices.map((o) => (
+              <a
+                key={o.label}
+                href={officeMapUrl(o)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="reveal group border-text-primary/10 bg-bg-card hover:border-accent/50 flex items-start gap-5 rounded-3xl border p-7 transition-[border-color,transform] duration-500 hover:-translate-y-1 md:p-8"
+              >
+                <span className="border-accent/40 bg-accent/10 text-accent group-hover:bg-accent group-hover:text-bg-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-colors duration-500">
+                  <MapPin size={20} />
+                </span>
+                <span className="flex flex-col gap-2">
+                  <span className="text-accent text-xs font-bold tracking-[0.15em] uppercase">
+                    {o.label}
+                  </span>
+                  <span className="text-text-primary text-lg leading-snug">
+                    {officeLine(o)}, India
+                  </span>
+                  <span className="text-text-muted inline-flex items-center gap-1.5 text-sm font-semibold">
+                    Open in Maps <ArrowUpRight size={14} />
+                  </span>
+                </span>
+              </a>
             ))}
           </div>
         </div>

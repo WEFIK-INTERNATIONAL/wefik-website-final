@@ -3,7 +3,7 @@ import { SEO, canonical } from "@/lib/seo";
 export const metadata = {
   title: "Our Services — Web Design, Development & More",
   description:
-    "Web design, web development, UI/UX, branding, Shopify, WordPress and digital marketing services from WEFIK, a digital agency in Kolkata, India.",
+    "Web design and development, affordable website maintenance, cloud and server solutions, CRM, custom software, branding and digital marketing from WEFIK, Kolkata.",
   keywords: [
     "web design services India",
     "web development services Kolkata",
@@ -12,6 +12,10 @@ export const metadata = {
     "Shopify development agency India",
     "WordPress development India",
     "digital marketing Kolkata",
+    "website maintenance services India",
+    "cloud server setup India",
+    "CRM solutions India",
+    "custom software development India",
     "wefik services",
   ],
   alternates: { canonical: canonical("/expertise") },
@@ -20,7 +24,7 @@ export const metadata = {
     url: canonical("/expertise"),
     title: `Our Services | ${SEO.siteName}`,
     description:
-      "Web Design, Development, UI/UX, Branding, Shopify, WordPress & Digital Marketing — Wefik delivers end-to-end digital solutions for businesses across India.",
+      "Web design & development, website maintenance, cloud & servers, CRM, custom software, branding and digital marketing: end-to-end digital solutions from WEFIK.",
     images: [
       {
         url: "/opengraph-image.jpg",

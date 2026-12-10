@@ -8,6 +8,7 @@ import Expertise from "@/components/home/Expertise";
 import Testimonials from "@/components/home/Testimonials";
 import CTA from "@/components/home/CTA";
 import AuditBanner from "@/components/ui/AuditBanner";
+import MaintenanceHighlight from "@/components/ui/MaintenanceHighlight";
 import React from "react";
 import { getHomeFeaturedWorks } from "@/sanity/lib/queries";
 import { SEO, canonical, postalAddress } from "@/lib/seo";
@@ -137,6 +138,7 @@ export default async function Home() {
       <SelectedWorks projects={projects} />
       <Expertise />
       <Process />
+      <MaintenanceHighlight />
       <TechTicker />
       <Testimonials />
       <AuditBanner />

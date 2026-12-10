@@ -427,6 +427,335 @@ export const SERVICES = [
     ],
     related: ["web-design", "shopify-development", "web-development"],
   },
+  {
+    slug: "website-maintenance",
+    summary:
+      "Affordable updates, backups, security, speed fixes and content changes for any website.",
+    name: "Website Maintenance",
+    featured: true,
+    h1: "Affordable Website Maintenance Services",
+    metaTitle: "Affordable Website Maintenance Services in Kolkata",
+    metaDescription:
+      "Affordable website maintenance from WEFIK: updates, backups, security, speed fixes and content changes for WordPress, Shopify and custom sites, at a fair monthly cost.",
+    intro: [
+      "Website maintenance is where WEFIK shines. We keep business websites fast, secure and up to date, at a cost that makes sense for startups and small businesses as well as growing brands. You get an experienced team looking after your site without paying agency premiums.",
+      "Updates, backups, security checks, bug fixes, speed tuning and content changes are handled for you, so your website keeps working while you run your business. We maintain WordPress, Shopify, Next.js and custom-built sites, including ones we didn't build.",
+    ],
+    includes: [
+      [
+        "Updates & patches",
+        "Core, theme, plugin and framework updates applied and tested safely.",
+      ],
+      [
+        "Backups & recovery",
+        "Automated, regular backups so your site can be restored quickly.",
+      ],
+      [
+        "Security monitoring",
+        "Malware scans, hardening and quick fixes when something looks wrong.",
+      ],
+      [
+        "Speed optimisation",
+        "Ongoing checks and fixes that keep pages loading fast.",
+      ],
+      [
+        "Content & design changes",
+        "Text, images, pages and small design updates whenever you need them.",
+      ],
+      [
+        "Uptime monitoring",
+        "We watch your site around the clock and act fast if it goes down.",
+      ],
+    ],
+    audience: [
+      "Businesses that want a reliable website without an in-house developer",
+      "Owners of WordPress, Shopify or custom sites built by someone else",
+      "Teams that need affordable, ongoing support rather than one-off fixes",
+    ],
+    faqs: [
+      [
+        "Why choose WEFIK for website maintenance?",
+        "We combine an experienced, hands-on team with some of the most affordable maintenance plans around, so your website gets expert care at a fair price.",
+      ],
+      [
+        "Can you maintain a website you didn't build?",
+        "Yes. We maintain WordPress, Shopify, Next.js and custom sites, whoever built them. We start by reviewing the site so we know exactly what we're looking after.",
+      ],
+      [
+        "What does website maintenance include?",
+        "Updates, backups, security monitoring, speed optimisation, uptime monitoring, bug fixes and content changes. Plans are tailored to what your site needs.",
+      ],
+      [
+        "How much does website maintenance cost?",
+        "We keep plans affordable and tailored to your site's size and needs. Send us your website and we'll recommend the right plan.",
+      ],
+    ],
+    related: [
+      "cloud-server-solutions",
+      "wordpress-development",
+      "web-development",
+    ],
+  },
+  {
+    slug: "crm-solutions",
+    summary:
+      "Custom CRMs plus sales and marketing automation that help your team close more deals.",
+    name: "CRM Solutions",
+    h1: "CRM Solutions & Sales Automation",
+    metaTitle: "CRM Development, Setup & Automation Services",
+    metaDescription:
+      "WEFIK sets up, builds and integrates CRMs with sales and marketing automation so your team manages customers and closes deals faster. Kolkata-based, serving India.",
+    intro: [
+      "WEFIK builds and sets up CRM systems that fit the way your business sells. From custom CRMs to configuring and extending existing platforms, we give your team one clear place to manage leads, customers and deals.",
+      "We automate the repetitive work, follow-ups, reminders, lead routing and campaigns, and connect your CRM to your website, forms and tools so nothing slips through the cracks.",
+    ],
+    includes: [
+      [
+        "Custom CRM setup & development",
+        "A CRM built or configured around your sales process.",
+      ],
+      [
+        "Workflow & sales automation",
+        "Automatic follow-ups, reminders, lead routing and pipeline updates.",
+      ],
+      [
+        "Marketing automation",
+        "Email and campaign flows triggered by what your customers do.",
+      ],
+      [
+        "Customer management systems",
+        "Customer records, history and communication in one place.",
+      ],
+      [
+        "CRM integration & customisation",
+        "Connect your CRM to your website, forms, payments and tools.",
+      ],
+      [
+        "Sales & conversion optimisation",
+        "Reports and process changes that help you close more deals.",
+      ],
+    ],
+    audience: [
+      "Businesses managing leads in spreadsheets or inboxes",
+      "Sales teams that want less admin and more selling",
+      "Companies whose CRM doesn't fit how they actually work",
+    ],
+    faqs: [
+      [
+        "Do you build custom CRMs or set up existing ones?",
+        "Both. We can build a custom CRM or set up, customise and extend an existing platform, depending on what suits your business best.",
+      ],
+      [
+        "Can you connect our CRM to our website?",
+        "Yes. We connect enquiry forms, websites and other tools so leads land in your CRM automatically.",
+      ],
+      [
+        "What can be automated?",
+        "Follow-ups, reminders, lead assignment, pipeline updates, email campaigns and reports are common examples. We look at your process and automate what saves the most time.",
+      ],
+    ],
+    related: ["custom-software", "digital-marketing", "digital-transformation"],
+  },
+  {
+    slug: "custom-software",
+    summary:
+      "APIs, dashboards, internal tools and workflow automation built around your business.",
+    name: "Custom Software & Solutions",
+    h1: "Custom Software Development & Business Solutions",
+    metaTitle: "Custom Software Development, APIs & Dashboards",
+    metaDescription:
+      "WEFIK builds custom software: API integrations, dashboards, workflow automation, internal tools and white-label SaaS. A custom software company in Kolkata.",
+    intro: [
+      "When off-the-shelf tools don't fit, WEFIK builds software that does. We design and develop internal tools, dashboards, integrations and automation around the way your business actually works.",
+      "We connect the systems you already use, keep your data in sync and turn manual processes into reliable, automated workflows, and we can build white-label software and SaaS products ready for your own brand.",
+    ],
+    includes: [
+      [
+        "Custom API & third-party integrations",
+        "Connect your apps, payment gateways, CRMs and services.",
+      ],
+      [
+        "Dashboards & analytics",
+        "Tailored dashboards that show the numbers that matter to you.",
+      ],
+      [
+        "Business workflow automation",
+        "Replace repetitive manual tasks with reliable automation.",
+      ],
+      [
+        "Internal tools & management systems",
+        "Admin panels, inventory, booking and operations tools.",
+      ],
+      [
+        "Cross-platform data sync",
+        "Keep data consistent across your apps and platforms.",
+      ],
+      [
+        "White-label software & SaaS",
+        "Software products built to carry your brand.",
+      ],
+    ],
+    audience: [
+      "Businesses held back by manual processes and spreadsheets",
+      "Teams juggling tools that don't talk to each other",
+      "Founders launching a SaaS or white-label product",
+    ],
+    faqs: [
+      [
+        "What kind of software do you build?",
+        "Internal tools, dashboards, integrations, workflow automation, management systems and SaaS products, built around your requirements.",
+      ],
+      [
+        "Can you integrate with the tools we already use?",
+        "Yes. We build API integrations with third-party services and keep data in sync across your platforms.",
+      ],
+      [
+        "Do you offer white-label solutions?",
+        "Yes. We build white-label software and SaaS products that you can offer under your own brand.",
+      ],
+    ],
+    related: ["web-app-development", "crm-solutions", "cloud-server-solutions"],
+  },
+  {
+    slug: "cloud-server-solutions",
+    summary:
+      "Cloud hosting, server setup, migration, security and monitoring on AWS, Google Cloud and Azure.",
+    name: "Cloud & Server Solutions",
+    h1: "Cloud Hosting, Server Setup & Migration Services",
+    metaTitle: "Cloud Hosting, Server Setup & Cloud Migration Services",
+    metaDescription:
+      "WEFIK sets up, migrates and manages cloud hosting and servers on AWS, Google Cloud and Azure: VPS setup, backups, security hardening and uptime monitoring.",
+    intro: [
+      "WEFIK sets up, migrates and manages the servers and cloud infrastructure your websites and apps run on. We work with AWS, Google Cloud, Azure, VPS and dedicated servers, and choose the setup that gives you the right balance of speed, reliability and cost.",
+      "From first deployment to ongoing management, we handle configuration, migration, backups, security and monitoring, so your systems stay fast, safe and online.",
+    ],
+    includes: [
+      [
+        "Cloud hosting",
+        "Hosting on AWS, Google Cloud and Azure, set up for speed and cost.",
+      ],
+      [
+        "VPS & dedicated servers",
+        "Server setup, configuration and deployment done right.",
+      ],
+      [
+        "Server management & optimisation",
+        "Ongoing maintenance, updates and performance tuning.",
+      ],
+      [
+        "Cloud migration & automated backups",
+        "Move to the cloud safely, with backups running automatically.",
+      ],
+      [
+        "Serverless architecture",
+        "Scalable serverless setups that you pay for only when used.",
+      ],
+      [
+        "Business email & collaboration",
+        "Business email, file storage and collaboration tools set up for your team.",
+      ],
+      [
+        "Security, hardening & compliance",
+        "Firewalls, access control and hardening for safer servers.",
+      ],
+      [
+        "Cloud infrastructure management",
+        "Your infrastructure configured, documented and looked after.",
+      ],
+      [
+        "Uptime & performance monitoring",
+        "Round-the-clock monitoring and alerts so problems are caught early.",
+      ],
+    ],
+    audience: [
+      "Businesses moving from shared hosting to the cloud",
+      "Teams that need servers set up and managed without hiring DevOps",
+      "Companies migrating websites, apps or email to a new provider",
+    ],
+    faqs: [
+      [
+        "Which cloud platforms do you work with?",
+        "AWS, Google Cloud and Azure, plus VPS and dedicated servers from other providers.",
+      ],
+      [
+        "Can you migrate our website or server without downtime?",
+        "We plan every migration carefully, with backups and testing, to keep disruption to a minimum.",
+      ],
+      [
+        "Do you manage servers after setup?",
+        "Yes. We offer ongoing server management, maintenance, security updates, backups and uptime monitoring.",
+      ],
+      [
+        "Can you set up business email?",
+        "Yes. We set up business email, file storage and collaboration tools for your team.",
+      ],
+    ],
+    related: [
+      "website-maintenance",
+      "custom-software",
+      "digital-transformation",
+    ],
+  },
+  {
+    slug: "digital-transformation",
+    summary:
+      "Roadmaps, legacy upgrades, process automation and training to modernise how you work.",
+    name: "Digital Transformation",
+    h1: "Digital Transformation Consulting",
+    metaTitle: "Digital Transformation Consulting & Process Automation",
+    metaDescription:
+      "WEFIK helps businesses modernise: digital transformation roadmaps, legacy system upgrades, process automation, tech stack advice, staff training and KPI tracking.",
+    intro: [
+      "WEFIK helps businesses move from manual, outdated ways of working to modern digital systems. We look at how your business runs today and build a practical roadmap for what to change, in what order.",
+      "We audit and upgrade legacy systems, recommend the right technology, automate processes and train your team, then track the results so you can see the difference.",
+    ],
+    includes: [
+      [
+        "Strategy & roadmaps",
+        "A clear, step-by-step plan for modernising your business.",
+      ],
+      [
+        "Legacy system audits & upgrades",
+        "Review old systems and upgrade or replace them safely.",
+      ],
+      [
+        "Process automation consulting",
+        "Find and automate the processes that slow your team down.",
+      ],
+      [
+        "Technology stack advice",
+        "Recommendations on the tools and platforms that suit you.",
+      ],
+      [
+        "Staff training & change management",
+        "Help your team adopt new systems with confidence.",
+      ],
+      [
+        "KPI tracking & optimisation",
+        "Measure what matters and keep improving it.",
+      ],
+    ],
+    audience: [
+      "Businesses running on outdated systems or paperwork",
+      "Leaders planning a move to modern tools",
+      "Teams that need help choosing and adopting technology",
+    ],
+    faqs: [
+      [
+        "Where do we start with digital transformation?",
+        "We start with an audit of your current systems and processes, then agree a roadmap with clear priorities.",
+      ],
+      [
+        "Do you help our team adopt the new systems?",
+        "Yes. Training and change management are part of the service, so your team is comfortable with the new way of working.",
+      ],
+      [
+        "Can you work with our existing systems?",
+        "Yes. We upgrade, integrate or replace legacy systems depending on what makes most sense.",
+      ],
+    ],
+    related: ["custom-software", "crm-solutions", "cloud-server-solutions"],
+  },
 ];
 
 export const getService = (slug) => SERVICES.find((s) => s.slug === slug);

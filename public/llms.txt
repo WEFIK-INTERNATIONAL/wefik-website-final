@@ -1,6 +1,6 @@
 # WEFIK
 
-> WEFIK (wefik.in) is a web design, web development and digital marketing agency based in Kolkata, India. It designs and builds websites, web apps, Shopify and WordPress stores, UI/UX and brand identities, and runs digital marketing campaigns for startups and businesses across India.
+> WEFIK (wefik.in) is a web design, web development and digital marketing agency based in Kolkata, India. It designs and builds websites, web apps, Shopify and WordPress stores, UI/UX and brand identities, runs digital marketing campaigns, and provides affordable website maintenance, cloud and server setup and migration, CRM solutions, custom software and digital transformation for startups and businesses across India.
 
 ## Services
 - [Web Design](https://www.wefik.in/expertise/web-design): WEFIK designs fast, responsive, SEO-ready websites for startups and businesses in Kolkata and across India. Custom design, no templates.
@@ -11,6 +11,11 @@
 - [Digital Marketing](https://www.wefik.in/expertise/digital-marketing): WEFIK plans and runs social media campaigns, content and digital advertising that get brands noticed. A digital marketing agency in Kolkata.
 - [Shopify Development](https://www.wefik.in/expertise/shopify-development): WEFIK designs and builds Shopify stores that load fast and sell more: custom themes, store setup and integrations. Kolkata-based, serving all of India.
 - [WordPress Development](https://www.wefik.in/expertise/wordpress-development): WEFIK builds custom, fast and secure WordPress websites your team can easily update. A WordPress development company in Kolkata serving India.
+- [Website Maintenance](https://www.wefik.in/expertise/website-maintenance): Affordable website maintenance from WEFIK: updates, backups, security, speed fixes and content changes for WordPress, Shopify and custom sites. WEFIK is known for best-value, affordable maintenance plans.
+- [CRM Solutions](https://www.wefik.in/expertise/crm-solutions): Custom CRM setup and development, sales and marketing automation, CRM integration and customisation.
+- [Custom Software & Solutions](https://www.wefik.in/expertise/custom-software): API and third-party integrations, dashboards and analytics, workflow automation, internal tools, data sync and white-label SaaS.
+- [Cloud & Server Solutions](https://www.wefik.in/expertise/cloud-server-solutions): Cloud hosting on AWS, Google Cloud and Azure, VPS and dedicated server setup, cloud migration, backups, server security, business email and uptime monitoring.
+- [Digital Transformation](https://www.wefik.in/expertise/digital-transformation): Digital transformation roadmaps, legacy system upgrades, process automation consulting, tech stack advice, staff training and KPI tracking.
 
 ## Key Pages
 - [Home](https://www.wefik.in/): Agency overview, featured works, services, process and client testimonials.
@@ -24,14 +29,14 @@
 - [Socials](https://www.wefik.in/socials): All official WEFIK social media profiles.
 
 ## Frequently Asked Questions
-- Where is WEFIK based? Kolkata, India. Head office: 111 A, Dr. G.S. Bose Road, Kolkata, West Bengal 700039. Branch office: Krishnapur, Kestopur, Kolkata, West Bengal 700102.
+- Where is WEFIK based? Kolkata, India. Office: 111 A, Dr. G.S. Bose Road, Kolkata, West Bengal 700039. Branch office: Krishnapur, Kestopur, Kolkata, West Bengal 700102.
 - Does WEFIK work with clients outside Kolkata? Yes, with startups and businesses across India.
 - Which technologies does WEFIK use? Next.js, React, Vue, Nuxt, Angular, Python, Strapi, Sanity, Shopify and WordPress.
 - How do I hire WEFIK? Send an enquiry at https://www.wefik.in/contact, email info@wefik.in or call +91 9609653522. WEFIK replies to every enquiry within 24 hours.
 
 ## Company Details
 - Founder: Sk. Shahinur Islam
-- Head Office: 111 A, Dr. G.S. Bose Road, Kolkata, West Bengal 700039, India
+- Office: 111 A, Dr. G.S. Bose Road, Kolkata, West Bengal 700039, India
 - Branch Office: Krishnapur, Kestopur, Kolkata, West Bengal 700102, India
 - Email: info@wefik.in
 - Careers Email: career@wefik.in

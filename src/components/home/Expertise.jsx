@@ -14,6 +14,11 @@ import { useGSAP } from "@gsap/react";
 import Tag from "../ui/Tag";
 import { SERVICES } from "@/lib/services";
 
+// Featured service (website maintenance) first, spanning a full row.
+const SERVICE_GRID = [...SERVICES].sort(
+  (a, b) => Number(!!b.featured) - Number(!!a.featured)
+);
+
 // Card points that have a dedicated service page.
 const POINT_LINKS = {
   "Bespoke Visual Identity": "/expertise/branding",
@@ -374,14 +379,22 @@ export default function Expertise() {
             All services
           </h3>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICES.map((s) => (
-              <li key={s.slug}>
+            {SERVICE_GRID.map((s) => (
+              <li
+                key={s.slug}
+                className={s.featured ? "sm:col-span-2 lg:col-span-4" : ""}
+              >
                 <TransitionLink
                   href={`/expertise/${s.slug}`}
-                  className="group border-border bg-bg-card hover:border-accent/40 flex h-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 transition-colors"
+                  className={`group flex h-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 transition-colors ${s.featured ? "border-accent/50 bg-accent/10 hover:border-accent" : "border-border bg-bg-card hover:border-accent/40"}`}
                 >
                   <span className="text-text-primary font-semibold">
                     {s.name}
+                    {s.featured && (
+                      <span className="text-text-muted block text-sm font-normal">
+                        Best value, most affordable
+                      </span>
+                    )}
                   </span>
                   <ArrowRight
                     size={16}

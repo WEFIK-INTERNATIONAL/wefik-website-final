@@ -10,7 +10,7 @@ export const SEO = {
   shortDescription:
     "Kolkata's digital agency for web design, web development, UI/UX, branding & digital marketing.",
 
-  // Head office; the full list of offices is SEO.offices below.
+  // Main office; the full list of offices is SEO.offices below.
   address: {
     street: "111 A, Dr. G.S. Bose Road",
     postalCode: "700039",
@@ -22,7 +22,7 @@ export const SEO = {
 
   offices: [
     {
-      label: "Head Office",
+      label: "Office",
       street: "111 A, Dr. G.S. Bose Road",
       city: "Kolkata",
       state: "West Bengal",
@@ -69,6 +69,11 @@ export const SEO = {
     "digital marketing agency Kolkata",
     "web design agency India",
     "creative agency India",
+    "affordable website maintenance India",
+    "website maintenance company Kolkata",
+    "cloud server setup and migration",
+    "CRM development company India",
+    "custom software development Kolkata",
     "wefik",
     "wefik.in",
   ],
