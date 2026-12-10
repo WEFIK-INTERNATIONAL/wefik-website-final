@@ -10,6 +10,7 @@ import { LoaderProvider } from "@/components/ui/LoaderProvider";
 import { SEO, postalAddress } from "@/lib/seo";
 import { SOCIALS } from "@/lib/socials";
 import { SERVICES } from "@/lib/services";
+import { AnalyticsHead, AnalyticsBody } from "@/components/analytics/Analytics";
 
 export const metadata = {
   metadataBase: new URL(SEO.domain),
@@ -64,8 +65,17 @@ export const metadata = {
     },
   },
 
+  // Search engine ownership tags. Google's is fixed; others are added by
+  // setting NEXT_PUBLIC_BING_VERIFICATION / NEXT_PUBLIC_YANDEX_VERIFICATION
+  // in Vercel to the code each webmaster tool gives you.
   verification: {
     google: "IQ0dlrpIwsYC2oS9vMj9HBvxvlGnL1YCRT0PiHCQ0RA",
+    ...(process.env.NEXT_PUBLIC_YANDEX_VERIFICATION && {
+      yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
+    }),
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION && {
+      other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION },
+    }),
   },
 
   icons: {
@@ -176,10 +186,12 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(organizationSchema),
           }}
         />
+        <AnalyticsHead />
       </head>
       <body
         className={`${goodMonolith.variable} ${ppNeueMontreal.variable} ${bigShouldersDisplay.variable} ${pangramSans.variable} font-body bg-bg-primary text-text-primary antialiased transition-colors duration-300`}
       >
+        <AnalyticsBody />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
