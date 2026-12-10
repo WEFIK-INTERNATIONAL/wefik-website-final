@@ -7,21 +7,18 @@ import SocialIcon from "@/components/ui/SocialIcon";
 import { SOCIALS } from "@/lib/socials";
 import { SERVICES } from "@/lib/services";
 
-const allLinks = [
-  {
-    title: "Contact",
-    linksTo: [
-      {
-        name: "Kestopur, Salt Lake Sector V, Kolkata 700114",
-        url: "https://www.google.com/maps/search/?api=1&query=Kestopur%2C+Salt+Lake+Sector+V%2C+Kolkata+700114",
-      },
-      { name: "info@wefik.in", url: "mailto:info@wefik.in" },
-      { name: "+91 9609653522", url: "tel:+919609653522" },
-    ],
-  },
+// Footer labels are short enough to sit on one line, so every link in every
+// column has the same height and rhythm. Page titles stay full-length.
+const SERVICE_SHORT_NAMES = {
+  "web-app-development": "Web Apps & SaaS",
+  "shopify-development": "Shopify Stores",
+  "wordpress-development": "WordPress Sites",
+};
+
+const linkColumns = [
   {
     title: "Pages",
-    linksTo: [
+    links: [
       { name: "Home", url: "/" },
       { name: "Agency", url: "/agency" },
       { name: "Expertise", url: "/expertise" },
@@ -34,44 +31,76 @@ const allLinks = [
   },
   {
     title: "Services",
-    linksTo: SERVICES.map(({ name, slug }) => ({
-      name,
+    links: SERVICES.map(({ name, slug }) => ({
+      name: SERVICE_SHORT_NAMES[slug] ?? name,
       url: `/expertise/${slug}`,
     })),
   },
   {
     title: "Legal",
-    linksTo: [
+    links: [
       { name: "Privacy Policy", url: "/legal/privacy-policy" },
       { name: "Terms of Service", url: "/legal/terms" },
-      {
-        name: "Refund and Cancellation Policy",
-        url: "/legal/refund-cancellation-policy",
-      },
+      { name: "Refund Policy", url: "/legal/refund-cancellation-policy" },
       { name: "Cookie Policy", url: "/legal/cookiepolicy" },
+      { name: "Data Protection", url: "/legal/data-protection" },
+      { name: "Imprint", url: "/legal/imprint" },
     ],
   },
   {
     title: "Socials",
-    linksTo: [
-      ...SOCIALS.map(({ name, url, iconPath }) => ({ name, url, iconPath })),
-      { name: "All handles →", url: "/socials" },
-    ],
+    links: SOCIALS.map(({ name, url, iconPath }) => ({ name, url, iconPath })),
   },
 ];
 
-const externalProps = (url) =>
-  url.startsWith("http")
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
+const LINK =
+  "text-text-muted hover:text-accent inline-flex items-center gap-2.5 whitespace-nowrap text-[15px] leading-6 transition-colors";
+const HEADING =
+  "text-accent font-big text-2xl leading-none font-black tracking-tight uppercase";
 
-const AccordionItem = ({ link, index, isOpen, onToggle }) => {
+const FooterLink = ({ link }) => {
+  const content = (
+    <>
+      {link.iconPath && (
+        <span className="border-border/60 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border">
+          <SocialIcon path={link.iconPath} size={12} />
+        </span>
+      )}
+      {link.name}
+    </>
+  );
+  return link.url.startsWith("/") ? (
+    <TransitionLink href={link.url} className={LINK}>
+      {content}
+    </TransitionLink>
+  ) : (
+    <a
+      href={link.url}
+      className={LINK}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {content}
+    </a>
+  );
+};
+
+const LinkList = ({ links }) => (
+  <ul className="flex flex-col gap-3">
+    {links.map((link) => (
+      <li key={link.url} className="flex h-6 items-center">
+        <FooterLink link={link} />
+      </li>
+    ))}
+  </ul>
+);
+
+const AccordionItem = ({ column, isLast, isOpen, onToggle }) => {
   const contentRef = useRef(null);
 
   useEffect(() => {
     const el = contentRef.current;
     if (!el) return;
-
     if (isOpen) {
       gsap.fromTo(
         el,
@@ -89,12 +118,14 @@ const AccordionItem = ({ link, index, isOpen, onToggle }) => {
   }, [isOpen]);
 
   return (
-    <div className="flex-1">
-      <div
+    <div>
+      <button
+        type="button"
         onClick={onToggle}
-        className="flex cursor-pointer items-center justify-between"
+        aria-expanded={isOpen}
+        className="flex w-full cursor-pointer items-center justify-between"
       >
-        <h3 className="text-accent text-2xl font-semibold">{link.title}</h3>
+        <h3 className={HEADING}>{column.title}</h3>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -105,6 +136,7 @@ const AccordionItem = ({ link, index, isOpen, onToggle }) => {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
+          aria-hidden="true"
           style={{
             transition: "transform 0.3s ease",
             transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
@@ -113,60 +145,26 @@ const AccordionItem = ({ link, index, isOpen, onToggle }) => {
         >
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
-      </div>
-
+      </button>
       <div ref={contentRef} className="h-0 overflow-hidden">
-        <ul className="flex flex-col gap-2">
-          {link.linksTo.map((sublink, subIndex) => (
-            <li key={subIndex}>
-              {sublink.url.startsWith("/") ? (
-                <TransitionLink href={sublink.url} className="text-text-muted">
-                  {sublink.name}
-                </TransitionLink>
-              ) : (
-                <a
-                  href={sublink.url}
-                  className="text-text-muted inline-flex items-center gap-2"
-                  {...externalProps(sublink.url)}
-                >
-                  {sublink.iconPath && (
-                    <SocialIcon path={sublink.iconPath} size={14} />
-                  )}
-                  {sublink.name}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+        <LinkList links={column.links} />
       </div>
-
-      <hr
-        className={`${
-          index === allLinks.length - 1
-            ? "hidden"
-            : "border-border/10 mt-5 border-t"
-        }`}
-      />
+      {!isLast && <hr className="border-border/10 mt-5 border-t" />}
     </div>
   );
 };
 
-const DropDownLinks = ({ allLinks }) => {
-  const [selectedIndex, setSelectedIndex] = useState(null);
-
-  const handleClick = (index) => {
-    setSelectedIndex((prev) => (prev === index ? null : index));
-  };
-
+const MobileColumns = () => {
+  const [openIndex, setOpenIndex] = useState(null);
   return (
-    <div className="flex max-w-6xl flex-col gap-6 md:hidden">
-      {allLinks.map((link, index) => (
+    <div className="flex flex-col gap-5 md:hidden">
+      {linkColumns.map((column, index) => (
         <AccordionItem
-          key={index}
-          link={link}
-          index={index}
-          isOpen={selectedIndex === index}
-          onToggle={() => handleClick(index)}
+          key={column.title}
+          column={column}
+          isLast={index === linkColumns.length - 1}
+          isOpen={openIndex === index}
+          onToggle={() => setOpenIndex((p) => (p === index ? null : index))}
         />
       ))}
     </div>
@@ -176,87 +174,73 @@ const DropDownLinks = ({ allLinks }) => {
 function Footer() {
   return (
     <section className="to-bg-footer font-neue relative overflow-x-clip bg-linear-to-b from-transparent pt-24">
-      <div>
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
-            <div className="flex flex-col gap-2">
-              <TransitionLink href="/" className="shrink-0 md:hidden lg:flex">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Brand + contact: one block, so the left side is part of the grid */}
+          <div className="flex flex-col gap-8 lg:col-span-4">
+            <div className="flex flex-col gap-3">
+              <TransitionLink href="/" className="w-fit">
                 <p className="text-text-primary text-2xl font-medium md:text-4xl">
                   WEFIK
                 </p>
               </TransitionLink>
-              <p className="text-text-muted max-w-lg leading-relaxed">
+              <p className="text-text-muted max-w-sm leading-relaxed">
                 From websites and apps to design, branding, and digital
                 campaigns, we turn your ideas into reality.
               </p>
             </div>
-            <div className="flex-1">
-              <DropDownLinks allLinks={allLinks} />
-              <div className="hidden w-full gap-12 md:flex md:justify-between lg:justify-end lg:gap-16">
-                {allLinks.map((link, index) => (
-                  <div key={index} className="flex max-w-[220px] flex-col">
-                    <h3 className="text-accent text-3xl font-semibold lg:text-4xl">
-                      {link.title}
-                    </h3>
-                    <ul className="mt-4 flex flex-col gap-2">
-                      {link.linksTo.map((sublink, subIndex) => (
-                        <li key={subIndex}>
-                          {sublink.url.startsWith("/") ? (
-                            <TransitionLink
-                              className="text-text-muted hover:text-accent cursor-pointer leading-5 transition-all hover:drop-shadow-[0_0_6px_var(--color-accent-bright)]"
-                              href={sublink.url}
-                            >
-                              {sublink.name}
-                            </TransitionLink>
-                          ) : (
-                            <a
-                              className="text-text-muted hover:text-accent inline-flex cursor-pointer items-center gap-2 leading-5 transition-all hover:drop-shadow-[0_0_6px_var(--color-accent-bright)]"
-                              href={sublink.url}
-                              {...externalProps(sublink.url)}
-                            >
-                              {sublink.iconPath && (
-                                <SocialIcon path={sublink.iconPath} size={14} />
-                              )}
-                              {sublink.name}
-                            </a>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <address className="text-text-muted flex flex-col gap-3 text-[15px] leading-6 not-italic">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Kestopur%2C+Salt+Lake+Sector+V%2C+Kolkata+700114"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent w-fit transition-colors"
+              >
+                Kestopur, Salt Lake Sector V,
+                <br />
+                Kolkata 700114
+              </a>
+              <a
+                href="mailto:info@wefik.in"
+                className="hover:text-accent w-fit transition-colors"
+              >
+                info@wefik.in
+              </a>
+              <a
+                href="tel:+919609653522"
+                className="hover:text-accent w-fit whitespace-nowrap transition-colors"
+              >
+                +91 96096 53522
+              </a>
+            </address>
           </div>
 
-          <div className="mt-20 mb-5 flex flex-col items-center gap-4 md:flex-row md:justify-between">
-            <p className="text-text-subtle text-sm">
-              © {new Date().getFullYear()}{" "}
-              <span className="text-accent">WEFIK</span>. All rights reserved.
-            </p>
-            <div className="flex gap-5">
-              {process.env.NEXT_PUBLIC_PORTAL_ENABLED === "true" && (
-                <TransitionLink
-                  href="/login"
-                  className="text-text-muted hover:text-text-primary text-sm transition"
-                >
-                  Staff Portal
-                </TransitionLink>
-              )}
-              <TransitionLink
-                href="/legal/data-protection"
-                className="text-text-muted hover:text-text-primary text-sm transition"
-              >
-                Data Protection
-              </TransitionLink>
-              <TransitionLink
-                href="/legal/imprint"
-                className="text-text-muted hover:text-text-primary text-sm transition"
-              >
-                Imprint
-              </TransitionLink>
+          <div className="lg:col-span-8">
+            <MobileColumns />
+            <div className="hidden gap-8 md:grid md:grid-cols-4 lg:gap-10">
+              {linkColumns.map((column) => (
+                <div key={column.title} className="flex flex-col gap-5">
+                  <h3 className={HEADING}>{column.title}</h3>
+                  <LinkList links={column.links} />
+                </div>
+              ))}
             </div>
           </div>
+        </div>
+
+        <div className="border-border/10 mt-16 mb-5 flex flex-col items-center gap-4 border-t pt-6 md:flex-row md:justify-between">
+          <p className="text-text-subtle text-sm">
+            © {new Date().getFullYear()}{" "}
+            <span className="text-accent">WEFIK</span>. All rights reserved.
+          </p>
+          {process.env.NEXT_PUBLIC_PORTAL_ENABLED === "true" && (
+            <TransitionLink
+              href="/login"
+              className="text-text-muted hover:text-text-primary text-sm transition"
+            >
+              Staff Portal
+            </TransitionLink>
+          )}
         </div>
       </div>
       <div className="border-border/10 border-t pt-5">
