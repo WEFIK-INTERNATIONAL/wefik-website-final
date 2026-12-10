@@ -47,7 +47,7 @@ export default function PortalLayout({ children }) {
         </header>
 
         {/* Main Portal Viewport */}
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 md:p-8">
+        <main id="main" className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 md:p-8">
           {children}
         </main>
 

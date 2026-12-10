@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main className="bg-bg-primary text-text-primary flex min-h-screen flex-col items-center justify-center px-6 text-center">
+    <main id="main" className="bg-bg-primary text-text-primary flex min-h-screen flex-col items-center justify-center px-6 text-center">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="bg-accent/10 absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px]" />
       </div>

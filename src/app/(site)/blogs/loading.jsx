@@ -1,6 +1,6 @@
 export default function BlogsLoading() {
   return (
-    <main className="bg-bg-primary min-h-screen">
+    <main id="main" className="bg-bg-primary min-h-screen">
       {}
       <section className="relative w-full pt-32 pb-16 md:pt-48 md:pb-24">
         <div className="mx-auto max-w-7xl px-6">

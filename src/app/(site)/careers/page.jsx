@@ -105,7 +105,7 @@ export default async function CareersPage() {
   ];
 
   return (
-    <main className="bg-bg-primary min-h-screen">
+    <main id="main" className="bg-bg-primary min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(careersPageSchema) }}

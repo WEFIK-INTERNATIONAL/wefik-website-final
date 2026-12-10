@@ -71,7 +71,7 @@ export default async function WorksPage() {
   };
 
   return (
-    <main className="bg-bg-primary min-h-screen pt-32 pb-24 md:pt-44">
+    <main id="main" className="bg-bg-primary min-h-screen pt-32 pb-24 md:pt-44">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}

@@ -235,7 +235,7 @@ export default function AgencyPage() {
   usePauseWhenHidden(marqueeRef, () => ribbonTweens.current);
 
   return (
-    <main
+    <main id="main"
       ref={pageRef}
       className="bg-bg-primary text-text-primary overflow-x-hidden"
     >

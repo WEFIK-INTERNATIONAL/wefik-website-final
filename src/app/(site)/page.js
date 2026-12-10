@@ -119,7 +119,7 @@ export default async function Home() {
   const projects = await getHomeFeaturedWorks();
 
   return (
-    <>
+    <main id="main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
@@ -174,6 +174,6 @@ export default async function Home() {
       <Suspense>
         <CTA />
       </Suspense>
-    </>
+    </main>
   );
 }

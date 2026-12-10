@@ -10,6 +10,13 @@ export default function SiteLayout({ children }) {
   const showChatbot = isChatbotAvailable();
   return (
     <SmoothScroll>
+      {/* Keyboard users: hidden until focused, jumps past the navigation. */}
+      <a
+        href="#main"
+        className="bg-accent text-bg-primary sr-only z-[10001] rounded-full px-5 py-3 font-bold focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      >
+        Skip to content
+      </a>
       <Navbar />
       {children}
       <Footer />

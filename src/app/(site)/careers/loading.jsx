@@ -1,6 +1,6 @@
 export default function CareersLoading() {
   return (
-    <main className="bg-bg-primary min-h-screen">
+    <main id="main" className="bg-bg-primary min-h-screen">
       {}
       <section className="relative min-h-[90vh] pt-32 pb-24 md:pt-48 md:pb-40">
         <div className="relative z-10 mx-auto max-w-7xl px-6">

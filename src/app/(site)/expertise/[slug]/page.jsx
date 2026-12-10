@@ -121,7 +121,7 @@ export default async function ServicePage({ params }) {
   ];
 
   return (
-    <main className="bg-bg-primary text-text-primary overflow-x-hidden">
+    <main id="main" className="bg-bg-primary text-text-primary overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

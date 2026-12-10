@@ -411,7 +411,7 @@ export default function ExpertisePage() {
   );
 
   return (
-    <main
+    <main id="main"
       ref={containerRef}
       className="bg-bg-primary text-text-primary min-h-screen"
     >

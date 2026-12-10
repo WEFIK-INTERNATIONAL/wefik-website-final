@@ -80,7 +80,7 @@ export default function LegalBase({ title, children, lastUpdated }) {
   );
 
   return (
-    <main
+    <main id="main"
       ref={containerRef}
       className="bg-bg-primary text-text-primary min-h-screen overflow-x-hidden"
     >
