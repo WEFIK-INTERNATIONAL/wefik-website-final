@@ -13,27 +13,33 @@ const valid = (id, re) => (id && re.test(id) ? id : null);
 const gtm = valid(GTM_ID, /^GTM-[A-Z0-9]+$/);
 const ga = valid(GA_ID, /^G-[A-Z0-9]+$/);
 
+// gtag() and the GA4 config are queued straight away (nothing is lost), but
+// the two Google scripts (~360 KB) load on the visitor's first interaction,
+// or once the page has loaded and the browser is idle (max 3 s), so they
+// don't compete with the first paint and hydration.
+function loaderScript() {
+  const parts = [
+    "window.dataLayer=window.dataLayer||[];",
+    "function gtag(){dataLayer.push(arguments);}window.gtag=gtag;",
+  ];
+  if (ga) parts.push(`gtag('js',new Date());gtag('config','${ga}');`);
+  parts.push(`(function(){var done=false;function add(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s);}
+function load(){if(done)return;done=true;
+${ga ? `add('https://www.googletagmanager.com/gtag/js?id=${ga}');` : ""}
+${gtm ? `dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});add('https://www.googletagmanager.com/gtm.js?id=${gtm}');` : ""}
+['pointerdown','keydown','scroll','touchstart'].forEach(function(e){removeEventListener(e,load,true);});}
+['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,load,{capture:true,passive:true,once:true});});
+function idle(){if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1500);}
+if(document.readyState==='complete')idle();else addEventListener('load',idle,{once:true});})();`);
+  return parts.join("");
+}
+
 export function AnalyticsHead() {
+  if (!ga && !gtm) return null;
   return (
-    <>
-      {/* gtag first, so GA4 and GTM share one dataLayer */}
-      {ga && (
-        <>
-          <Script id="ga4" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${ga}');`}
-          </Script>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}
-            strategy="afterInteractive"
-          />
-        </>
-      )}
-      {gtm && (
-        <Script id="gtm" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`}
-        </Script>
-      )}
-    </>
+    <Script id="google-tags" strategy="afterInteractive">
+      {loaderScript()}
+    </Script>
   );
 }
 
