@@ -4,7 +4,8 @@ import Script from "next/script";
 // set in the environment (Vercel → Settings → Environment Variables):
 //   NEXT_PUBLIC_GTM_ID  e.g. GTM-XXXXXXX
 //   NEXT_PUBLIC_GA_ID   e.g. G-XXXXXXXXXX  (skip if GA4 is set up inside GTM)
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+// WEFIK's container; NEXT_PUBLIC_GTM_ID overrides it if set.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-KKZJS34N";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
 
 // IDs are inserted into inline scripts, so only accept the expected format.
