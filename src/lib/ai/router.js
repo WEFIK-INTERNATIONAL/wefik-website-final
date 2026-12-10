@@ -69,10 +69,10 @@ export function cannedReply(text) {
   const q = normalizeQuery(text);
   if (!q) return null;
   if (GREETING.test(q)) {
-    return `Hi! I'm ${MASCOT_NAME}, WEFIK's assistant. I can help with:\n\n- **Services**: web design & development, SEO, website maintenance, CRM, custom software, cloud & servers\n- **Products**: see /products\n- **A free website audit**: /free-website-audit\n\nWhat are you working on?`;
+    return `Hey there! I'm ${MASCOT_NAME}, WEFIK's AI sidekick. Fully caffeinated, zero coffee required. I can help with:\n\n- [Our services](/expertise): websites, apps, SEO, CRM, cloud and more\n- [Website Maintenance](/expertise/website-maintenance), our best-value plan\n- [Our products](/products)\n- A [free website audit](/free-website-audit)\n\nWhat are you working on?`;
   }
   if (THANKS.test(q)) {
-    return "You're welcome! If you'd like to talk to the team, use the **Contact Team** tab or visit /contact.";
+    return "Anytime! That's what I'm here for (well, that and answering \"how much does a website cost?\" fifty times a day). If you'd like a human, tap **Talk to the team** or book a call.";
   }
   return null;
 }

@@ -161,7 +161,7 @@ describe("BazaarLink, scope and offline answers", () => {
         { role: "user", content: "Write an essay about the French revolution" },
       ])
     );
-    expect(out).toContain("only help with WEFIK");
+    expect(out).toContain("strictly a WEFIK nerd");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

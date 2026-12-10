@@ -10,27 +10,56 @@ import {
   CheckCircle,
   AlertCircle,
   Loader2,
+  CalendarDays,
+  MessageSquare,
+  ArrowUpRight,
 } from "lucide-react";
+import Link from "next/link";
 import MascotIcon from "./MascotIcon";
+import ChatMarkdown, { extractLinks } from "./ChatMarkdown";
 import { MASCOT_NAME } from "@/lib/ai/public";
 import { trackEvent } from "@/lib/analytics/track";
 
 const SUGGESTIONS = [
-  "What services does Wefik provide?",
-  "How does your process work?",
-  "How can I contact the team?",
+  "What can WEFIK build for me?",
+  "How much does a website cost?",
+  "Do you offer website maintenance?",
+  "Get a free website audit",
 ];
 
-// models reply in markdown; render **bold** as text nodes so nothing is injected as html
-function renderInlineBold(text) {
-  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
-    part.length > 4 && part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={i} className="font-semibold">
-        {part.slice(2, -2)}
-      </strong>
-    ) : (
-      part
-    )
+const BOOK_CALL_URL = "https://cal.com/wefik/30min";
+
+const WELCOME = `Hey! I'm ${MASCOT_NAME}, WEFIK's resident AI sidekick. I know our services, products and process inside out (and I never take coffee breaks).\n\nWhat are you working on?`;
+
+const CHIP =
+  "inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-card,#ffffff)] px-3 py-1 text-[12.5px] font-medium text-[var(--color-text-primary,#0f1a05)] transition-colors hover:border-[var(--color-accent,#51731a)] hover:text-[var(--color-accent,#51731a)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none motion-reduce:transition-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-card,#141414)] dark:text-white dark:hover:border-[var(--color-accent,#a3e635)] dark:hover:text-[var(--color-accent,#a3e635)]";
+
+// Next steps under the latest answer: pages it mentioned, plus a human
+// and a call, so nobody hits a dead end.
+function ReplyActions({ text, onTalk, onNavigate }) {
+  const links = extractLinks(text).slice(0, 3);
+  return (
+    <div className="mt-2 flex max-w-[95%] flex-wrap gap-1.5 px-0.5">
+      {links.map((l) => (
+        <Link key={l.href} href={l.href} onClick={onNavigate} className={CHIP}>
+          {l.label}
+          <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden="true" />
+        </Link>
+      ))}
+      <button type="button" onClick={onTalk} className={CHIP}>
+        <MessageSquare className="h-3 w-3" aria-hidden="true" />
+        Talk to the team
+      </button>
+      <a
+        href={BOOK_CALL_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={CHIP}
+      >
+        <CalendarDays className="h-3 w-3" aria-hidden="true" />
+        Book a call
+      </a>
+    </div>
   );
 }
 
@@ -40,7 +69,7 @@ export default function ChatPanel({ onClose }) {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      content: `Hi, I'm ${MASCOT_NAME}. Ask me about Wefik's services or process, or switch tabs to message our team directly.`,
+      content: WELCOME,
       timestamp: "Just now",
     },
   ]);
@@ -264,7 +293,7 @@ export default function ChatPanel({ onClose }) {
     setMessages([
       {
         role: "assistant",
-        content: `Hi, I'm ${MASCOT_NAME}. Ask me about Wefik's services or process, or switch tabs to message our team directly.`,
+        content: WELCOME,
         timestamp: "Just now",
       },
     ]);
@@ -341,13 +370,18 @@ export default function ChatPanel({ onClose }) {
 
   const hasUserMessages = messages.some((m) => m.role === "user");
 
+  // On phones the panel covers the page, so close it after following a link.
+  const handleNavigate = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 640) onClose?.();
+  };
+
   return (
     <div
       ref={panelRef}
       role="dialog"
-      aria-label="Wefik assistant and contact panel"
+      aria-label="WeFu, WEFIK's assistant and contact panel"
       aria-modal="true"
-      className="flex h-[min(640px,calc(100dvh-84px))] max-h-[calc(100dvh-24px)] w-[calc(100vw-16px)] flex-col overflow-hidden rounded-2xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-card,#ffffff)] text-[var(--color-text-primary,#0f1a05)] shadow-2xl transition-all select-text motion-reduce:transition-none sm:h-[min(680px,calc(100dvh-120px))] sm:max-h-[min(680px,calc(100dvh-48px))] sm:w-[400px] sm:rounded-[20px] dark:border-[var(--color-border,#1e1e1e)] dark:bg-[var(--color-bg-card,#141414)] dark:text-white"
+      className="wefu-chat font-body flex h-[min(640px,calc(100dvh-84px))] max-h-[calc(100dvh-24px)] w-[calc(100vw-16px)] flex-col overflow-hidden rounded-2xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-card,#ffffff)] text-[var(--color-text-primary,#0f1a05)] shadow-2xl transition-all select-text motion-reduce:transition-none sm:h-[min(680px,calc(100dvh-120px))] sm:max-h-[min(680px,calc(100dvh-48px))] sm:w-[400px] sm:rounded-[20px] dark:border-[var(--color-border,#1e1e1e)] dark:bg-[var(--color-bg-card,#141414)] dark:text-white"
     >
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-secondary,#eef4de)] px-4 dark:border-[var(--color-border,#1e1e1e)] dark:bg-[var(--color-bg-secondary,#111111)]">
         <div className="flex items-center gap-3">
@@ -366,7 +400,7 @@ export default function ChatPanel({ onClose }) {
               <span className="sr-only">Online</span>
             </div>
             <p className="mt-1 text-[11px] leading-none font-normal text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
-              Virtual assistant
+              WEFIK&apos;s AI sidekick · replies instantly
             </p>
           </div>
         </div>
@@ -467,16 +501,16 @@ export default function ChatPanel({ onClose }) {
                     <div className="mb-1 flex items-center gap-1.5 px-1 text-[11px] font-medium text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
                       <span>{isUser ? "You" : MASCOT_NAME}</span>
                       {msg.timestamp && (
-                        <span className="font-mono text-[10px]">
+                        <span className="text-[10px] font-normal tabular-nums opacity-80">
                           {msg.timestamp}
                         </span>
                       )}
                     </div>
 
                     <div
-                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-xs leading-[1.45] break-words sm:text-[13px] ${
+                      className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[14px] leading-[1.55] tracking-normal break-words ${
                         isUser
-                          ? "rounded-br-sm bg-[var(--color-accent,#51731a)] text-white"
+                          ? "rounded-br-sm bg-[var(--color-accent,#51731a)] text-white dark:text-[#0f1a05]"
                           : "rounded-bl-sm border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-secondary,#eef4de)] text-[var(--color-text-primary,#0f1a05)] dark:border-[var(--color-border,#222222)] dark:bg-[var(--color-bg-secondary,#161616)] dark:text-white"
                       }`}
                     >
@@ -484,9 +518,16 @@ export default function ChatPanel({ onClose }) {
                         {isUser ? "You said: " : `${MASCOT_NAME} said: `}
                       </span>
                       {msg.content ? (
-                        <p className="whitespace-pre-wrap">
-                          {isUser ? msg.content : renderInlineBold(msg.content)}
-                        </p>
+                        isUser ? (
+                          <div className="whitespace-pre-wrap">
+                            {msg.content}
+                          </div>
+                        ) : (
+                          <ChatMarkdown
+                            text={msg.content}
+                            onNavigate={handleNavigate}
+                          />
+                        )
                       ) : (
                         <div className="flex items-center gap-1.5 py-1 text-[var(--color-text-muted,#5a6e3a)]">
                           <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
@@ -495,6 +536,18 @@ export default function ChatPanel({ onClose }) {
                         </div>
                       )}
                     </div>
+
+                    {!isUser &&
+                      idx > 0 &&
+                      idx === messages.length - 1 &&
+                      !isLoading &&
+                      msg.content && (
+                        <ReplyActions
+                          text={msg.content}
+                          onTalk={() => switchTab("human")}
+                          onNavigate={handleNavigate}
+                        />
+                      )}
                   </div>
                 );
               })}
@@ -523,16 +576,16 @@ export default function ChatPanel({ onClose }) {
 
             {!hasUserMessages && !isLoading && (
               <div className="mt-4 border-t border-[var(--color-border,#dde8c0)] pt-3 dark:border-[var(--color-border,#1e1e1e)]">
-                <p className="mb-2 text-[11px] font-medium text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
-                  Suggested topics:
-                </p>
-                <div className="flex flex-col gap-2">
+                <div className="mb-2 text-[11px] font-medium tracking-normal text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
+                  Popular questions
+                </div>
+                <div className="flex flex-wrap gap-2">
                   {SUGGESTIONS.map((s, idx) => (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => handleSendMessage(s)}
-                      className="min-h-[42px] rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-secondary,#eef4de)] px-3.5 py-2 text-left text-xs text-[var(--color-text-primary,#0f1a05)] transition-colors hover:bg-[var(--color-accent-subtle,#d4f07a)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none active:scale-[0.99] motion-reduce:transition-none dark:border-[var(--color-border,#222222)] dark:bg-[var(--color-bg-secondary,#161616)] dark:text-white dark:hover:bg-[var(--color-accent-subtle,#1e2e08)]"
+                      className="min-h-[36px] rounded-full border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-secondary,#eef4de)] px-3.5 py-1.5 text-left text-[13px] text-[var(--color-text-primary,#0f1a05)] transition-colors hover:bg-[var(--color-accent-subtle,#d4f07a)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none active:scale-[0.99] motion-reduce:transition-none dark:border-[var(--color-border,#222222)] dark:bg-[var(--color-bg-secondary,#161616)] dark:text-white dark:hover:bg-[var(--color-accent-subtle,#1e2e08)]"
                     >
                       {s}
                     </button>
@@ -546,7 +599,7 @@ export default function ChatPanel({ onClose }) {
             id="panel-human"
             role="tabpanel"
             aria-labelledby="tab-human"
-            className="flex flex-1 flex-col justify-center py-1"
+            className="flex flex-1 flex-col justify-start py-1"
           >
             {formStatus === "success" ? (
               <div className="space-y-3 px-4 py-8 text-center">
@@ -573,10 +626,10 @@ export default function ChatPanel({ onClose }) {
                 noValidate
               >
                 <div>
-                  <h4 className="mb-0.5 text-sm font-semibold">
-                    Contact our team
+                  <h4 className="mb-0.5 text-[15px] font-semibold">
+                    Talk to a human
                   </h4>
-                  <p className="text-xs text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
+                  <p className="text-[13px] leading-[1.45] text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
                     Send a direct message and we will reply within 24 hours.
                   </p>
                 </div>
@@ -791,10 +844,10 @@ export default function ChatPanel({ onClose }) {
               value={input}
               onChange={handleTextareaInput}
               onKeyDown={handleTextareaKeyDown}
-              placeholder="Ask a question..."
+              placeholder={`Ask ${MASCOT_NAME} anything about WEFIK…`}
               aria-label="Ask a question"
               disabled={isLoading}
-              className="max-h-[120px] min-h-[44px] w-full resize-none rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-card,#ffffff)] px-3.5 py-2.5 text-xs leading-[1.45] text-[var(--color-text-primary,#0f1a05)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none disabled:opacity-50 dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-card,#141414)] dark:text-white"
+              className="max-h-[120px] min-h-[44px] w-full resize-none rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-card,#ffffff)] px-3.5 py-2.5 text-[16px] leading-[1.45] text-[var(--color-text-primary,#0f1a05)] placeholder:text-[var(--color-text-muted,#5a6e3a)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none disabled:opacity-50 sm:text-[14px] dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-card,#141414)] dark:text-white"
             />
           </div>
 

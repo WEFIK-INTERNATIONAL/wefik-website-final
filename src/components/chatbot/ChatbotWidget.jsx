@@ -161,7 +161,7 @@ export default function ChatbotWidget() {
   return (
     <aside
       data-wefik-chatbot="true"
-      aria-label="Wefik Virtual Assistant"
+      aria-label="WeFu, WEFIK assistant"
       className={`fixed ${isOpen ? "z-[60]" : "z-40"} flex flex-col items-end transition-all duration-300 motion-reduce:transition-none ${
         !isVisibleOnScroll && !isOpen
           ? "pointer-events-none translate-y-20 opacity-0"
@@ -184,7 +184,7 @@ export default function ChatbotWidget() {
         onClick={handleToggle}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        aria-label={isOpen ? "Close assistant" : "Open assistant"}
+        aria-label={isOpen ? "Close WeFu" : "Chat with WeFu"}
         className="flex h-12 min-h-[48px] w-12 min-w-[48px] items-center justify-center rounded-full bg-[var(--color-accent,#51731a)] text-white shadow-lg transition-all duration-200 hover:bg-[var(--color-accent-hover,#3a5212)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 motion-reduce:transition-none sm:h-14 sm:w-14"
       >
         {isOpen ? (
