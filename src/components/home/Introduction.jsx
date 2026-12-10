@@ -73,7 +73,12 @@ export default function Introduction() {
       }
 
       const isMobile = window.innerWidth < 768;
-      gsap.set(wordEls, { opacity: 0.25 });
+      // Dim state must keep 3:1 contrast (WCAG 1.4.11-style floor for the
+      // not-yet-revealed words): 0.47 on the light page, 0.34 on dark.
+      const dimOpacity = document.documentElement.classList.contains("dark")
+        ? 0.34
+        : 0.47;
+      gsap.set(wordEls, { opacity: dimOpacity });
 
       gsap.to(wordEls, {
         opacity: 1,
