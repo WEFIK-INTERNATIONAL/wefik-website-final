@@ -12,6 +12,7 @@ import { SOCIALS } from "@/lib/socials";
 import { SERVICES } from "@/lib/services";
 import { AnalyticsHead, AnalyticsBody } from "@/components/analytics/Analytics";
 import ClickTracker from "@/components/analytics/ClickTracker";
+import WebVitals from "@/components/analytics/WebVitals";
 
 export const metadata = {
   metadataBase: new URL(SEO.domain),
@@ -183,6 +184,8 @@ export default function RootLayout({ children }) {
           <style>{`.anim-el,.hero-intro{opacity:1!important;transform:none!important}#preloader-container{display:none!important}`}</style>
         </noscript>
         <link rel="preconnect" href="https://cdn.sanity.io" />
+        {/* Booking embed origin, so the first "Book a call" opens faster. */}
+        <link rel="preconnect" href="https://app.cal.com" />
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
 
         <script
@@ -198,6 +201,7 @@ export default function RootLayout({ children }) {
       >
         <AnalyticsBody />
         <ClickTracker />
+        <WebVitals />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
