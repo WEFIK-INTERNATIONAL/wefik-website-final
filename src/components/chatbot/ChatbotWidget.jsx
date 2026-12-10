@@ -7,6 +7,7 @@ import { X } from "lucide-react";
 import MascotIcon from "./MascotIcon";
 import { useLoader } from "@/components/ui/LoaderProvider";
 import { CHATBOT_HIDDEN_PREFIXES } from "@/lib/ai/public";
+import { trackEvent } from "@/lib/analytics/track";
 
 const ChatPanel = dynamic(() => import("./ChatPanel"), {
   ssr: false,
@@ -138,6 +139,7 @@ export default function ChatbotWidget() {
       setTimeout(() => launcherRef.current?.focus(), 40);
     } else {
       setIsOpen(true);
+      trackEvent("chat_open", { page_path: pathname });
     }
   };
 

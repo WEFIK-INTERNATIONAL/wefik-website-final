@@ -1,8 +1,9 @@
-// Push an event to the Google Tag Manager dataLayer. GTM forwards it to GA4
-// (see the setup notes: a GA4 Event tag on a Custom Event trigger).
+// Record an event: sent straight to GA4 (gtag) and also pushed to the GTM
+// dataLayer so GTM triggers (e.g. Ads conversions) can use it.
 // Safe to call anywhere: does nothing on the server.
 export function trackEvent(event, params = {}) {
   if (typeof window === "undefined") return;
+  if (typeof window.gtag === "function") window.gtag("event", event, params);
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...params });
 }

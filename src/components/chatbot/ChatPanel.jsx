@@ -215,6 +215,10 @@ export default function ChatPanel({ onClose }) {
     const updatedMessages = [...messages, userMessage];
 
     setMessages(updatedMessages);
+    // no message text is sent to analytics
+    trackEvent("chat_message", {
+      message_number: updatedMessages.filter((m) => m.role === "user").length,
+    });
     setInput("");
     setIsLoading(true);
 

@@ -184,3 +184,19 @@ describe("classifyClick", () => {
     expect(classifyClick({ href: "https://www.wefik.in/" }, hosts)).toBeNull();
   });
 });
+
+describe("trackEvent", async () => {
+  const { trackEvent } = await import("@/lib/analytics/track");
+  it("sends to GA4 via gtag and to the GTM dataLayer", () => {
+    const gtag = vi.fn();
+    vi.stubGlobal("window", { gtag, dataLayer: [] });
+    trackEvent("generate_lead", { form_source: "/contact" });
+    expect(gtag).toHaveBeenCalledWith("event", "generate_lead", {
+      form_source: "/contact",
+    });
+    expect(window.dataLayer).toEqual([
+      { event: "generate_lead", form_source: "/contact" },
+    ]);
+    vi.unstubAllGlobals();
+  });
+});
