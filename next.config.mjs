@@ -19,6 +19,9 @@ const nextConfig = {
 
   experimental: {
     scrollRestoration: false,
+    // inlineCss was tried and left off: inlining the stylesheet made the HTML
+    // parse task heavier and raised mobile TBT (~450 -> ~900 ms in lab runs).
+    inlineCss: false,
   },
   async headers() {
     return [
@@ -38,13 +41,32 @@ const nextConfig = {
             value: "max-age=63072000; includeSubDomains; preload",
           },
           {
+            // Keeps window.opener isolation while still allowing the Google
+            // sign-in / cal.com popups to talk back.
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin-allow-popups",
+          },
+          {
+            // Report-only: never blocks anything. Kept broad on purpose so
+            // GTM-managed tags do not log violations; tighten after review.
+            key: "Content-Security-Policy-Report-Only",
+            value: [
+              "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'",
+              "object-src 'none'",
+              "base-uri 'self'",
+              "frame-ancestors 'self'",
+            ].join("; "),
+          },
+          {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           },
           {
             key: "Permissions-Policy",
             value:
-              "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+              // "interest-cohort" was dropped: browsers no longer know it and
+              // log a console error for it on every page.
+              "camera=(), microphone=(), geolocation=()",
           },
         ],
       },
