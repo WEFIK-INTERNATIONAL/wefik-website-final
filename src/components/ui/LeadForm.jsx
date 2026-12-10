@@ -10,7 +10,13 @@ const LABEL =
   "font-accent text-text-muted mb-2 block text-[9px] font-bold tracking-[0.38em] uppercase";
 
 // Project enquiry form. Posts to /api/support, which emails the team.
-export default function LeadForm({ defaultService = "", source = "website" }) {
+export default function LeadForm({
+  defaultService = "",
+  source = "website",
+  requireWebsite = false,
+  submitLabel = "Send enquiry",
+  messagePlaceholder = "What are you building, and by when?",
+}) {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [error, setError] = useState("");
 
@@ -20,9 +26,11 @@ export default function LeadForm({ defaultService = "", source = "website" }) {
     const phone = String(form.get("phone") || "").trim();
     const service = String(form.get("service") || "").trim();
     const details = String(form.get("message") || "").trim();
+    const website = String(form.get("website") || "").trim();
 
     const message = [
       `Service: ${service || "Not sure yet"}`,
+      website && `Website: ${website}`,
       phone && `Phone: ${phone}`,
       `Source: ${source}`,
       "",
@@ -122,6 +130,23 @@ export default function LeadForm({ defaultService = "", source = "website" }) {
         />
       </div>
       <div>
+        <label htmlFor="lead-website" className={LABEL}>
+          {requireWebsite ? "Your website *" : "Current website"}
+        </label>
+        <input
+          id="lead-website"
+          name="website"
+          inputMode="url"
+          autoComplete="url"
+          required={requireWebsite}
+          maxLength={200}
+          pattern="^\S+\.\S+$"
+          title="Enter your website address, e.g. yourcompany.com"
+          className={FIELD}
+          placeholder="yourcompany.com"
+        />
+      </div>
+      <div className={requireWebsite ? "hidden" : "md:col-span-2"}>
         <label htmlFor="lead-service" className={LABEL}>
           What do you need?
         </label>
@@ -132,6 +157,7 @@ export default function LeadForm({ defaultService = "", source = "website" }) {
           className={FIELD}
         >
           <option value="">Not sure yet</option>
+          <option value="Free Website Audit">Free Website Audit</option>
           {SERVICES.map((s) => (
             <option key={s.slug} value={s.name}>
               {s.name}
@@ -141,7 +167,9 @@ export default function LeadForm({ defaultService = "", source = "website" }) {
       </div>
       <div className="md:col-span-2">
         <label htmlFor="lead-message" className={LABEL}>
-          About your project *
+          {requireWebsite
+            ? "What should we focus on? *"
+            : "About your project *"}
         </label>
         <textarea
           id="lead-message"
@@ -151,7 +179,7 @@ export default function LeadForm({ defaultService = "", source = "website" }) {
           maxLength={1800}
           rows={4}
           className={FIELD}
-          placeholder="What are you building, and by when?"
+          placeholder={messagePlaceholder}
         />
       </div>
       {/* Honeypot: hidden from people, filled by bots. */}
@@ -182,7 +210,7 @@ export default function LeadForm({ defaultService = "", source = "website" }) {
           disabled={status === "sending"}
           className="group bg-accent text-bg-primary inline-flex h-13 items-center justify-center gap-3 rounded-full px-7 text-[15px] font-bold transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : "Send enquiry"}
+          {status === "sending" ? "Sending…" : submitLabel}
           <ArrowRight
             size={18}
             className="transition-transform group-hover:translate-x-1"

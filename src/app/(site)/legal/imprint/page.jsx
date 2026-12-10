@@ -1,18 +1,18 @@
-import { SEO, canonical } from "@/lib/seo";
+import { SEO, canonical, officeLine } from "@/lib/seo";
 import React from "react";
 import LegalBase from "@/components/legal/LegalBase";
 
 export const metadata = {
   title: "Imprint",
   description:
-    "Legal and contact details for WEFIK, a digital agency based in Kestopur, Salt Lake Sector V, Kolkata, India.",
+    "Legal and contact details for WEFIK, a digital agency with offices on Dr. G.S. Bose Road and in Kestopur, Kolkata, India.",
   alternates: { canonical: canonical("/legal/imprint") },
   openGraph: {
     type: "website",
     url: canonical("/legal/imprint"),
     title: `Imprint | ${SEO.siteName}`,
     description:
-      "Legal and contact details for WEFIK, a digital agency based in Kestopur, Salt Lake Sector V, Kolkata, India.",
+      "Legal and contact details for WEFIK, a digital agency with offices on Dr. G.S. Bose Road and in Kestopur, Kolkata, India.",
     images: [
       { url: SEO.ogImage.url, width: 1200, height: 630, alt: SEO.ogImage.alt },
     ],
@@ -33,8 +33,14 @@ export default function ImprintPage() {
               <p className="text-text-primary font-bold">
                 WEFIK INTERNATIONAL LTD
               </p>
-              <p>Kestopur Salt Lake</p>
-              <p>Kolkata, West Bengal, India</p>
+              {SEO.offices.map((o) => (
+                <p key={o.label}>
+                  <span className="text-text-primary font-bold">
+                    {o.label}:
+                  </span>{" "}
+                  {officeLine(o)}, India
+                </p>
+              ))}
               <div className="space-y-2 overflow-hidden pt-4">
                 <p>
                   <span className="text-text-primary font-bold">Phone:</span>{" "}

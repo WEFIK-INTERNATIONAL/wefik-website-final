@@ -10,6 +10,7 @@ import TransitionLink from "@/components/ui/TransitionLink";
 import AnimatedButton from "@/components/ui/AnimatedButton";
 import Tag from "@/components/ui/Tag";
 import ContactCTA from "@/components/ui/ContactCTA";
+import AuditBanner from "@/components/ui/AuditBanner";
 import { SERVICE_ART } from "@/components/expertise/ServiceArt";
 import { SERVICES as SERVICE_PAGES } from "@/lib/services";
 
@@ -801,6 +802,7 @@ export default function ExpertisePage() {
         </div>
       </section>
 
+      <AuditBanner />
       <ContactCTA />
     </main>
   );

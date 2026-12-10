@@ -7,9 +7,10 @@ import Process from "@/components/home/Process";
 import Expertise from "@/components/home/Expertise";
 import Testimonials from "@/components/home/Testimonials";
 import CTA from "@/components/home/CTA";
+import AuditBanner from "@/components/ui/AuditBanner";
 import React from "react";
 import { getHomeFeaturedWorks } from "@/sanity/lib/queries";
-import { SEO, canonical } from "@/lib/seo";
+import { SEO, canonical, postalAddress } from "@/lib/seo";
 import { SOCIALS } from "@/lib/socials";
 
 export const metadata = {
@@ -73,19 +74,14 @@ const localBusinessSchema = {
   telephone: SEO.contact.phone,
   email: SEO.contact.email,
   description: SEO.description,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: SEO.address.street,
-    postalCode: SEO.address.postalCode,
-    addressLocality: "Kolkata",
-    addressRegion: "West Bengal",
-    addressCountry: "IN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 22.5744,
-    longitude: 88.3629,
-  },
+  address: postalAddress(SEO.offices[0]),
+  department: SEO.offices.slice(1).map((o) => ({
+    "@type": "LocalBusiness",
+    name: `${SEO.siteName} — ${o.label}`,
+    address: postalAddress(o),
+    telephone: SEO.contact.phone,
+    url: SEO.domain,
+  })),
   areaServed: [
     { "@type": "City", name: "Kolkata" },
     { "@type": "State", name: "West Bengal" },
@@ -143,6 +139,7 @@ export default async function Home() {
       <Process />
       <TechTicker />
       <Testimonials />
+      <AuditBanner />
       <CTA />
     </>
   );

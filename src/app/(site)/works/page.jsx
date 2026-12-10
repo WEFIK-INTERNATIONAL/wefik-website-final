@@ -2,6 +2,7 @@ import React from "react";
 import { getAllWorks } from "@/sanity/lib/queries";
 import WorksGallery from "@/components/works/WorksGallery";
 import WorksHero from "@/components/works/WorksHero";
+import AuditBanner from "@/components/ui/AuditBanner";
 import { SEO, canonical } from "@/lib/seo";
 
 export const metadata = {
@@ -81,6 +82,8 @@ export default async function WorksPage() {
       </div>
 
       <WorksGallery initialWorks={works} categories={categories} />
+
+      <AuditBanner className="mt-8" />
 
       <div className="pointer-events-none fixed inset-0 z-[-1] overflow-hidden">
         <div className="bg-accent/5 absolute -top-[10%] -left-[5%] h-[40%] w-[40%] rounded-full blur-[120px]" />

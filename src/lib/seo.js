@@ -10,14 +10,32 @@ export const SEO = {
   shortDescription:
     "Kolkata's digital agency for web design, web development, UI/UX, branding & digital marketing.",
 
+  // Head office; the full list of offices is SEO.offices below.
   address: {
-    street: "Kestopur, Salt Lake Sector V",
-    postalCode: "700114",
+    street: "111 A, Dr. G.S. Bose Road",
+    postalCode: "700039",
     city: "Kolkata",
     state: "West Bengal",
     country: "India",
     countryCode: "IN",
   },
+
+  offices: [
+    {
+      label: "Head Office",
+      street: "111 A, Dr. G.S. Bose Road",
+      city: "Kolkata",
+      state: "West Bengal",
+      postalCode: "700039",
+    },
+    {
+      label: "Branch Office",
+      street: "Krishnapur, Kestopur",
+      city: "Kolkata",
+      state: "West Bengal",
+      postalCode: "700102",
+    },
+  ],
 
   contact: {
     email: "info@wefik.in",
@@ -85,4 +103,25 @@ export function canonical(path = "") {
 
 export function seoTitle(pageTitle) {
   return `${pageTitle} | ${SEO.siteName}`;
+}
+
+export function officeLine(o) {
+  return `${o.street}, ${o.city}, ${o.state} ${o.postalCode}`;
+}
+
+export function officeMapUrl(o) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${o.street}, ${o.city} ${o.postalCode}`
+  )}`;
+}
+
+export function postalAddress(o) {
+  return {
+    "@type": "PostalAddress",
+    streetAddress: o.street,
+    addressLocality: o.city,
+    addressRegion: o.state,
+    postalCode: o.postalCode,
+    addressCountry: "IN",
+  };
 }

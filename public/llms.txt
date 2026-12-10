@@ -20,17 +20,19 @@
 - [Blogs](https://www.wefik.in/blogs): Articles on web design, development, UI/UX, branding, Shopify and digital marketing.
 - [Careers](https://www.wefik.in/careers): Open roles and application form.
 - [Contact](https://www.wefik.in/contact): Project enquiry form, email, phone and call booking.
+- [Free Website Audit](https://www.wefik.in/free-website-audit): Request a complimentary review of your website covering design, UI/UX, performance, SEO, usability and growth opportunities.
 - [Socials](https://www.wefik.in/socials): All official WEFIK social media profiles.
 
 ## Frequently Asked Questions
-- Where is WEFIK based? Kestopur, Salt Lake Sector V, Kolkata 700114, West Bengal, India.
+- Where is WEFIK based? Kolkata, India. Head office: 111 A, Dr. G.S. Bose Road, Kolkata, West Bengal 700039. Branch office: Krishnapur, Kestopur, Kolkata, West Bengal 700102.
 - Does WEFIK work with clients outside Kolkata? Yes, with startups and businesses across India.
 - Which technologies does WEFIK use? Next.js, React, Vue, Nuxt, Angular, Python, Strapi, Sanity, Shopify and WordPress.
 - How do I hire WEFIK? Send an enquiry at https://www.wefik.in/contact, email info@wefik.in or call +91 9609653522. WEFIK replies to every enquiry within 24 hours.
 
 ## Company Details
 - Founder: Sk. Shahinur Islam
-- Address: Kestopur, Salt Lake Sector V, Kolkata 700114, West Bengal, India
+- Head Office: 111 A, Dr. G.S. Bose Road, Kolkata, West Bengal 700039, India
+- Branch Office: Krishnapur, Kestopur, Kolkata, West Bengal 700102, India
 - Email: info@wefik.in
 - Careers Email: career@wefik.in
 - Phone: +91 9609653522 (Mon - Fri, 10am - 7pm IST)

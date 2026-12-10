@@ -7,7 +7,7 @@ import {
 import "./globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { LoaderProvider } from "@/components/ui/LoaderProvider";
-import { SEO } from "@/lib/seo";
+import { SEO, postalAddress } from "@/lib/seo";
 import { SOCIALS } from "@/lib/socials";
 import { SERVICES } from "@/lib/services";
 
@@ -104,14 +104,7 @@ const organizationSchema = {
   description: SEO.description,
   email: SEO.contact.email,
   telephone: SEO.contact.phone,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: SEO.address.street,
-    postalCode: SEO.address.postalCode,
-    addressLocality: SEO.address.city,
-    addressRegion: SEO.address.state,
-    addressCountry: SEO.address.countryCode,
-  },
+  address: SEO.offices.map(postalAddress),
   founder: {
     "@type": "Person",
     name: SEO.founder.name,

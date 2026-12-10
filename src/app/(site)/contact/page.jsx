@@ -9,6 +9,7 @@ import SplitWords from "@/components/ui/SplitWords";
 import ContactCTA from "@/components/ui/ContactCTA";
 import { SOCIALS } from "@/lib/socials";
 import LeadForm from "@/components/ui/LeadForm";
+import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
 
 const channels = [
   {
@@ -28,8 +29,8 @@ const channels = [
   {
     label: "Find Us",
     value: "Kolkata, India",
-    sub: "Kestopur, Salt Lake Sector V, Kolkata 700114",
-    href: "https://maps.google.com",
+    sub: SEO.offices.map((o) => `${o.label}: ${officeLine(o)}`),
+    href: officeMapUrl(SEO.offices[0]),
     icon: MapPin,
   },
 ];
@@ -272,7 +273,11 @@ export default function ContactPage() {
                   >
                     {value}
                   </div>
-                  <p className="font-body text-text-muted text-sm">{sub}</p>
+                  {[].concat(sub).map((line) => (
+                    <p key={line} className="font-body text-text-muted text-sm">
+                      {line}
+                    </p>
+                  ))}
                 </div>
 
                 <div className="border-border group-hover:border-accent group-hover:bg-accent flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300">

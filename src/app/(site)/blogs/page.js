@@ -4,6 +4,7 @@ import BlogHero from "@/components/blog/BlogHero";
 import BlogCard from "@/components/blog/BlogCard";
 import BlogGrid from "@/components/blog/BlogGrid";
 import ContactCTA from "@/components/ui/ContactCTA";
+import AuditBanner from "@/components/ui/AuditBanner";
 import { SEO, canonical } from "@/lib/seo";
 
 export const metadata = {
@@ -105,6 +106,7 @@ export default async function BlogListingPage() {
         </div>
       </section>
 
+      <AuditBanner />
       <ContactCTA />
     </main>
   );
