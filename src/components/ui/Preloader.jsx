@@ -154,10 +154,17 @@ const Preloader = ({ onComplete }) => {
         className="flex w-full items-center justify-center overflow-hidden py-10"
         style={{ perspective: "1000px" }}
       >
+        {/* Decorative, so not an h1; it repeats the global h1 type styles
+            (globals.css) so the word looks exactly as it did as a heading. */}
         <div
           ref={wordRef}
           aria-hidden="true"
           className="font-display flex overflow-hidden text-[25vw] leading-none font-black tracking-tighter sm:text-[20vw] md:text-[22vw]"
+          style={{
+            fontFamily: "var(--font-big-shoulders)",
+            fontWeight: 900,
+            textTransform: "uppercase",
+          }}
         >
           {brandName.map((char, index) => (
             <span key={index} className="inline-block pb-4 opacity-0">
