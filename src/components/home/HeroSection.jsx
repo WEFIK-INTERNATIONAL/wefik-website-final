@@ -10,6 +10,7 @@ import TransitionLink from "@/components/ui/TransitionLink";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import { useLoader } from "@/components/ui/LoaderProvider";
+import usePauseWhenHidden from "@/hooks/usePauseWhenHidden";
 
 const SERVICE_LINK =
   "decoration-accent/50 hover:text-accent hover:decoration-accent underline underline-offset-4 transition-colors";
@@ -97,6 +98,8 @@ export default function HeroSection() {
   const clientCount = useCountUp(30, 1.5, countStarted);
 
   const introStartedRef = useRef(false);
+  const dotTweenRef = useRef(null);
+  usePauseWhenHidden(containerRef, () => [dotTweenRef.current]);
 
   // Failsafe: if the intro never starts, show the hero anyway. It waits while
   // the preloader is still on screen (the intro starts right after it).
@@ -176,7 +179,7 @@ export default function HeroSection() {
         )
         .add(() => setCountStarted(true), "-=0.3");
 
-      gsap.to(scrollDotRef.current, {
+      dotTweenRef.current = gsap.to(scrollDotRef.current, {
         y: 8,
         duration: 0.8,
         repeat: -1,

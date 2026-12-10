@@ -9,8 +9,9 @@ const NUM_METEORS = 5;
 const LINE_SPACING_DESKTOP = 100;
 const LINE_SPACING_MOBILE = 60;
 
-function Meteor({ x, duration, delay, isDark, onComplete }) {
+function Meteor({ x, duration, delay, isDark, onComplete, paused }) {
   const meteorRef = useRef(null);
+  const tweenRef = useRef(null);
 
   useGSAP(
     () => {
@@ -19,7 +20,7 @@ function Meteor({ x, duration, delay, isDark, onComplete }) {
 
       const vh = typeof window !== "undefined" ? window.innerHeight + 140 : 900;
 
-      gsap.fromTo(
+      tweenRef.current = gsap.fromTo(
         el,
         { y: -140, opacity: 0 },
         {
@@ -38,6 +39,14 @@ function Meteor({ x, duration, delay, isDark, onComplete }) {
     },
     { scope: meteorRef, dependencies: [x, duration, delay] }
   );
+
+  // freeze while the hero is off screen; carry on from the same spot after
+  useEffect(() => {
+    const t = tweenRef.current;
+    if (!t) return;
+    if (paused) t.pause();
+    else t.resume();
+  }, [paused]);
 
   const accentColor = isDark ? "rgba(163,230,53," : "rgba(81,115,26,";
 
@@ -95,6 +104,19 @@ export default function GridBackground() {
   const [lineSpacing, setLineSpacing] = useState(LINE_SPACING_DESKTOP);
   const [meteors, setMeteors] = useState([]);
   const counterRef = useRef(0);
+  const wrapRef = useRef(null);
+  const [offscreen, setOffscreen] = useState(false);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setOffscreen(!entry.isIntersecting),
+      { rootMargin: "100px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setMounted(true), 0);
@@ -158,6 +180,7 @@ export default function GridBackground() {
 
   return (
     <div
+      ref={wrapRef}
       style={{
         position: "absolute",
         inset: 0,
@@ -203,6 +226,7 @@ export default function GridBackground() {
             delay={meteor.delay}
             isDark={isDark}
             onComplete={() => recycleMeteor(meteor.id)}
+            paused={offscreen}
           />
         ))}
       </div>
