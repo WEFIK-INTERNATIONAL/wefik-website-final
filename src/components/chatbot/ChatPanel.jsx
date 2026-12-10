@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import MascotIcon from "./MascotIcon";
 import { MASCOT_NAME } from "@/lib/ai/public";
+import { trackEvent } from "@/lib/analytics/track";
 
 const SUGGESTIONS = [
   "What services does Wefik provide?",
@@ -301,7 +302,7 @@ export default function ChatPanel({ onClose }) {
       const res = await fetch("/api/support", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formState),
+        body: JSON.stringify({ ...formState, source: "chatbot" }),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -310,6 +311,7 @@ export default function ChatPanel({ onClose }) {
         throw new Error(data.error || "Failed to dispatch message.");
       }
 
+      trackEvent("generate_lead", { form_source: "chatbot" });
       setFormStatus("success");
       setFormResponseMsg(
         "Message sent. We will reply to your email within 24 hours."

@@ -11,6 +11,7 @@ import { SEO, postalAddress } from "@/lib/seo";
 import { SOCIALS } from "@/lib/socials";
 import { SERVICES } from "@/lib/services";
 import { AnalyticsHead, AnalyticsBody } from "@/components/analytics/Analytics";
+import ClickTracker from "@/components/analytics/ClickTracker";
 
 export const metadata = {
   metadataBase: new URL(SEO.domain),
@@ -192,6 +193,7 @@ export default function RootLayout({ children }) {
         className={`${goodMonolith.variable} ${ppNeueMontreal.variable} ${bigShouldersDisplay.variable} ${pangramSans.variable} font-body bg-bg-primary text-text-primary antialiased transition-colors duration-300`}
       >
         <AnalyticsBody />
+        <ClickTracker />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

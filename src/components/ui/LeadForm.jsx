@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { SERVICES } from "@/lib/services";
+import { trackEvent } from "@/lib/analytics/track";
 
 const FIELD =
   "border-border bg-bg-primary text-text-primary placeholder:text-text-subtle focus:border-accent w-full rounded-2xl border px-4 py-3.5 text-[15px] transition-colors outline-none";
@@ -30,8 +31,8 @@ export default function LeadForm({
 
     const message = [
       `Service: ${service || "Not sure yet"}`,
-      website && `Website: ${website}`,
-      phone && `Phone: ${phone}`,
+      website ? `Website: ${website}` : null,
+      phone ? `Phone: ${phone}` : null,
       `Source: ${source}`,
       "",
       details,
@@ -49,11 +50,20 @@ export default function LeadForm({
           name: form.get("name"),
           email: form.get("email"),
           message,
+          phone,
+          service: service || "Not sure yet",
+          website,
+          source,
+          details,
           hp_website: form.get("hp_website") || "",
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      trackEvent("generate_lead", {
+        form_source: source,
+        service: service || "Not sure yet",
+      });
       setStatus("sent");
     } catch (err) {
       setError(err.message);

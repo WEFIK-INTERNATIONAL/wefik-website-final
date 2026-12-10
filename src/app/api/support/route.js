@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { resend } from "@/lib/resend";
+import { processLead } from "@/lib/leads/channels";
 import { checkSupportRateLimit } from "@/lib/ai/ratelimit";
 
 const MAX_BODY_BYTES = 16 * 1024;
@@ -9,6 +9,13 @@ const supportSchema = z.object({
   email: z.string().trim().email().max(254),
   message: z.string().trim().min(5).max(2000),
   hp_website: z.string().max(200).optional(),
+  // Optional structured fields (sent by the lead form; the chatbot sends
+  // only name/email/message).
+  phone: z.string().trim().max(40).optional(),
+  service: z.string().trim().max(120).optional(),
+  website: z.string().trim().max(300).optional(),
+  source: z.string().trim().max(200).optional(),
+  details: z.string().trim().max(2000).optional(),
 });
 
 function hasAllowedOrigin(req) {
@@ -85,7 +92,7 @@ export async function POST(req) {
     );
   }
 
-  const { name, email, message, hp_website } = parseResult.data;
+  const { hp_website, ...lead } = parseResult.data;
 
   if (hp_website && hp_website.trim().length > 0) {
     return new Response(
@@ -97,40 +104,22 @@ export async function POST(req) {
     );
   }
 
-  const notificationEmail = process.env.SUPPORT_NOTIFICATION_EMAIL;
-  if (!notificationEmail || !process.env.RESEND_API_KEY) {
+  // Email, database, Telegram, WhatsApp and the auto-reply run in parallel;
+  // each one is used only when its environment variables are set.
+  const { configured, captured, results } = await processLead({
+    ...lead,
+    userAgent: req.headers.get("user-agent") || "",
+  });
+
+  if (!configured) {
     return new Response(
-      JSON.stringify({
-        error: "Support email service unavailable.",
-      }),
+      JSON.stringify({ error: "Support email service unavailable." }),
       { status: 503, headers: { "Content-Type": "application/json" } }
     );
   }
 
-  try {
-    const { error: sendError } = await resend.emails.send({
-      from:
-        process.env.SUPPORT_FROM_EMAIL ||
-        "Wefik Support Bot <onboarding@resend.dev>",
-      to: notificationEmail,
-      replyTo: email,
-      subject: `New Support Lead from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-    });
-
-    if (sendError) {
-      throw new Error(sendError.message || "Resend rejected the email");
-    }
-
-    return new Response(
-      JSON.stringify({
-        success: true,
-        message: "Message sent. We will reply to your email within 24 hours.",
-      }),
-      { status: 200, headers: { "Content-Type": "application/json" } }
-    );
-  } catch (err) {
-    console.error("[Support] Error sending email:", err.message);
+  if (!captured) {
+    console.error("[Support] every lead channel failed:", results);
     return new Response(
       JSON.stringify({
         error: "Failed to dispatch email right now. Please try again later.",
@@ -138,4 +127,12 @@ export async function POST(req) {
       { status: 500, headers: { "Content-Type": "application/json" } }
     );
   }
+
+  return new Response(
+    JSON.stringify({
+      success: true,
+      message: "Message sent. We will reply to your email within 24 hours.",
+    }),
+    { status: 200, headers: { "Content-Type": "application/json" } }
+  );
 }
