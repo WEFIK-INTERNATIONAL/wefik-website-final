@@ -11,6 +11,9 @@ import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import { useLoader } from "@/components/ui/LoaderProvider";
 
+const SERVICE_LINK =
+  "decoration-accent/50 hover:text-accent hover:decoration-accent underline underline-offset-4 transition-colors";
+
 // Hero centrepiece: "glass" = 3D glass bubble, "sphere" = original SVG sphere.
 // To go back, set this to "sphere".
 const HERO_VISUAL = "glass";
@@ -238,9 +241,39 @@ export default function HeroSection() {
               margin: 0,
             }}
           >
-            A web design &amp; development agency in Kolkata. From websites and
-            apps to branding and digital campaigns, we turn your vision into
-            experiences that perform.
+            A{" "}
+            <TransitionLink
+              href="/expertise/web-design"
+              className={SERVICE_LINK}
+            >
+              web design
+            </TransitionLink>{" "}
+            &amp;{" "}
+            <TransitionLink
+              href="/expertise/web-development"
+              className={SERVICE_LINK}
+            >
+              development
+            </TransitionLink>{" "}
+            agency in Kolkata. From websites and{" "}
+            <TransitionLink
+              href="/expertise/web-app-development"
+              className={SERVICE_LINK}
+            >
+              apps
+            </TransitionLink>{" "}
+            to{" "}
+            <TransitionLink href="/expertise/branding" className={SERVICE_LINK}>
+              branding
+            </TransitionLink>{" "}
+            and{" "}
+            <TransitionLink
+              href="/expertise/digital-marketing"
+              className={SERVICE_LINK}
+            >
+              digital campaigns
+            </TransitionLink>
+            , we turn your vision into experiences that perform.
           </p>
 
           <div

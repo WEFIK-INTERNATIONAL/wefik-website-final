@@ -12,6 +12,26 @@ import {
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import Tag from "../ui/Tag";
+import { SERVICES } from "@/lib/services";
+
+// Card points that have a dedicated service page.
+const POINT_LINKS = {
+  "Bespoke Visual Identity": "/expertise/branding",
+  "Conversion-Focused UX/UI": "/expertise/ui-ux-design",
+  "Shopify & Headless Solutions": "/expertise/shopify-development",
+};
+
+const PointLabel = ({ point }) =>
+  POINT_LINKS[point] ? (
+    <TransitionLink
+      href={POINT_LINKS[point]}
+      className="underline decoration-current/40 underline-offset-4 hover:decoration-current"
+    >
+      {point}
+    </TransitionLink>
+  ) : (
+    point
+  );
 
 const expertiseData = [
   {
@@ -25,7 +45,7 @@ const expertiseData = [
     ],
     icon: Monitor,
     variant: "neutral",
-    link: "/expertise#web-design",
+    link: "/expertise/web-design",
     gradient: "from-blue-500/10 to-purple-500/10",
   },
   {
@@ -39,7 +59,7 @@ const expertiseData = [
     ],
     icon: Smartphone,
     variant: "vibrant",
-    link: "/expertise#digital-product-design",
+    link: "/expertise/web-app-development",
     gradient: "from-accent/20 to-accent-bright/10",
   },
   {
@@ -53,7 +73,7 @@ const expertiseData = [
     ],
     icon: Code2,
     variant: "neutral",
-    link: "/expertise#development",
+    link: "/expertise/web-development",
     gradient: "from-emerald-500/10 to-teal-500/10",
   },
 ];
@@ -92,14 +112,24 @@ const ExpertiseCard = ({ item, setCardRef, index }) => {
           >
             Service 0{index + 1}
           </span>
+          <TransitionLink
+            href={item.link}
+            aria-label={`Explore ${item.title}`}
+            className={`ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
+              isVibrant ? "bg-black text-white" : "bg-accent text-bg-primary"
+            }`}
+          >
+            <ArrowRight size={18} />
+          </TransitionLink>
         </div>
 
-        <div
-          className={`font-big leading-[0.88] font-black tracking-tight uppercase ${neutralText}`}
+        <TransitionLink
+          href={item.link}
+          className={`font-big block leading-[0.88] font-black tracking-tight uppercase ${neutralText}`}
           style={{ fontSize: "clamp(2.8rem, 11vw, 4.5rem)" }}
         >
           {item.title}
-        </div>
+        </TransitionLink>
 
         <div className="flex flex-col gap-3 sm:gap-4">
           <p
@@ -125,7 +155,7 @@ const ExpertiseCard = ({ item, setCardRef, index }) => {
                   className={`font-accent leading-tight font-semibold tracking-wider uppercase ${neutralText}`}
                   style={{ fontSize: "clamp(0.6rem, 1.6vw, 0.72rem)" }}
                 >
-                  {point}
+                  <PointLabel point={point} />
                 </span>
               </div>
             ))}
@@ -173,7 +203,7 @@ const ExpertiseCard = ({ item, setCardRef, index }) => {
                 : "bg-accent hover:bg-accent-hover text-bg-primary"
             }`}
           >
-            <span>Explore</span>
+            <span>Explore {item.title}</span>
             <ArrowRight
               size={14}
               className="transition-transform duration-300 group-hover:translate-x-1"
@@ -212,7 +242,7 @@ const ExpertiseCard = ({ item, setCardRef, index }) => {
                   className={`font-accent font-semibold tracking-wider uppercase ${neutralText}`}
                   style={{ fontSize: "clamp(0.7rem, 0.85vw, 0.85rem)" }}
                 >
-                  {point}
+                  <PointLabel point={point} />
                 </span>
               </div>
             ))}
@@ -335,6 +365,32 @@ export default function Expertise() {
               setCardRef={(el) => (cardRefs.current[index] = el)}
             />
           ))}
+        </div>
+      </section>
+
+      <section className="bg-bg-primary w-full px-6 pb-24 md:pb-32">
+        <div className="mx-auto max-w-7xl">
+          <h3 className="font-accent text-text-muted mb-6 text-[10px] font-bold tracking-[0.38em] uppercase">
+            All services
+          </h3>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICES.map((s) => (
+              <li key={s.slug}>
+                <TransitionLink
+                  href={`/expertise/${s.slug}`}
+                  className="group border-border bg-bg-card hover:border-accent/40 flex h-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 transition-colors"
+                >
+                  <span className="text-text-primary font-semibold">
+                    {s.name}
+                  </span>
+                  <ArrowRight
+                    size={16}
+                    className="text-accent shrink-0 transition-transform group-hover:translate-x-1"
+                  />
+                </TransitionLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

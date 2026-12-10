@@ -19,6 +19,7 @@ const SERVICES = [
   {
     num: "01",
     id: "web-design",
+    pages: ["web-design"],
     title: "Web Design",
     tagline: "Pixels with purpose.",
     description:
@@ -34,6 +35,7 @@ const SERVICES = [
   {
     num: "02",
     id: "digital-product",
+    pages: ["web-app-development", "ui-ux-design"],
     title: "Digital Product",
     tagline: "Interfaces that perform.",
     description:
@@ -49,6 +51,7 @@ const SERVICES = [
   {
     num: "03",
     id: "development",
+    pages: ["web-development", "shopify-development", "wordpress-development"],
     title: "Development",
     tagline: "Code that scales.",
     description:
@@ -64,6 +67,7 @@ const SERVICES = [
   {
     num: "04",
     id: "ui-ux",
+    pages: ["ui-ux-design"],
     title: "UI / UX Design",
     tagline: "Experiences by design.",
     description:
@@ -79,6 +83,7 @@ const SERVICES = [
   {
     num: "05",
     id: "brand-identity",
+    pages: ["branding"],
     title: "Brand Identity",
     tagline: "Stories that stick.",
     description:
@@ -94,6 +99,7 @@ const SERVICES = [
   {
     num: "06",
     id: "creative-content",
+    pages: ["digital-marketing"],
     title: "Creative Content",
     tagline: "Campaigns that convert.",
     description:
@@ -177,6 +183,39 @@ function StickyNav({ activeService, onNavClick }) {
         </div>
       </div>
     </aside>
+  );
+}
+
+const pageBySlug = Object.fromEntries(SERVICE_PAGES.map((p) => [p.slug, p]));
+
+// "Explore" button to the section's dedicated page, plus links to any
+// sub-services that have their own page (e.g. Shopify under Development).
+function ServiceLinks({ pages }) {
+  const [main, ...more] = pages.map((slug) => pageBySlug[slug]);
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <TransitionLink
+        href={`/expertise/${main.slug}`}
+        className="group bg-accent text-bg-primary hover:bg-accent-hover inline-flex items-center gap-3 rounded-full px-6 py-3 text-[0.7rem] font-bold tracking-[0.2em] uppercase transition-all duration-300 hover:gap-4"
+      >
+        Explore {main.name}
+        <span
+          aria-hidden
+          className="transition-transform group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </TransitionLink>
+      {more.map((p) => (
+        <TransitionLink
+          key={p.slug}
+          href={`/expertise/${p.slug}`}
+          className="text-accent decoration-accent/40 hover:decoration-accent text-sm font-semibold underline underline-offset-4 transition-colors"
+        >
+          {p.name}
+        </TransitionLink>
+      ))}
+    </div>
   );
 }
 
@@ -517,6 +556,7 @@ export default function ExpertisePage() {
               return (
                 <div
                   key={service.id}
+                  id={service.id}
                   ref={(el) => (panelRefs.current[i] = el)}
                   style={{
                     paddingTop: i === 0 ? "0" : "clamp(4.5rem, 10vw, 8rem)",
@@ -630,6 +670,8 @@ export default function ExpertisePage() {
                           </span>
                         ))}
                       </div>
+
+                      <ServiceLinks pages={service.pages} />
                     </div>
 
                     {}

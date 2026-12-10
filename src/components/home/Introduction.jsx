@@ -5,10 +5,46 @@ import { useTheme } from "next-themes";
 import { ScrollTrigger, gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import Tag from "../ui/Tag";
+import TransitionLink from "@/components/ui/TransitionLink";
 
 const text = `Our digital agency creates impact for brands across websites, social media, content marketing, campaigns and branding. Between timeless and zeitgeist. How we communicate: Effectively. Quick-witted. Ambitious.`;
 
-const words = text.split(" ");
+// Phrases in the intro that have a dedicated service page.
+const LINKED = [
+  ["websites", "/expertise/web-design"],
+  ["social media", "/expertise/digital-marketing"],
+  ["content marketing", "/expertise/digital-marketing"],
+  ["campaigns", "/expertise/digital-marketing"],
+  ["branding", "/expertise/branding"],
+];
+
+// Split into animated tokens; a linked phrase stays one token so its words
+// share one link. Trailing punctuation stays outside the link.
+const words = (() => {
+  const raw = text.split(" ");
+  const out = [];
+  for (let i = 0; i < raw.length; i++) {
+    const match = LINKED.find(([phrase]) => {
+      const n = phrase.split(" ").length;
+      const chunk = raw.slice(i, i + n).join(" ");
+      return chunk.replace(/[.,]$/, "").toLowerCase() === phrase;
+    });
+    if (match) {
+      const n = match[0].split(" ").length;
+      const chunk = raw.slice(i, i + n).join(" ");
+      const punct = chunk.match(/[.,]$/)?.[0] ?? "";
+      out.push({
+        label: chunk.slice(0, chunk.length - punct.length),
+        punct,
+        href: match[1],
+      });
+      i += n - 1;
+    } else {
+      out.push({ label: raw[i], punct: "" });
+    }
+  }
+  return out;
+})();
 
 export default function Introduction() {
   const { resolvedTheme } = useTheme();
@@ -99,7 +135,17 @@ export default function Introduction() {
               ref={(el) => (wordRefs.current[i] = el)}
               className="text-text-primary inline"
             >
-              {word}{" "}
+              {word.href ? (
+                <TransitionLink
+                  href={word.href}
+                  className="decoration-accent/60 hover:text-accent hover:decoration-accent underline decoration-[0.06em] underline-offset-[0.12em] transition-colors"
+                >
+                  {word.label}
+                </TransitionLink>
+              ) : (
+                word.label
+              )}
+              {word.punct}{" "}
             </span>
           ))}
           <span
