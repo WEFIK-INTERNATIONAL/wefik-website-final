@@ -11,7 +11,7 @@ import AuditBanner from "@/components/ui/AuditBanner";
 import MaintenanceHighlight from "@/components/ui/MaintenanceHighlight";
 import ProductsShowcase from "@/components/products/ProductsShowcase";
 import SeoDirectory from "@/components/seo/SeoDirectory";
-import React from "react";
+import React, { Suspense } from "react";
 import { getHomeFeaturedWorks } from "@/sanity/lib/queries";
 import { SEO, canonical, postalAddress } from "@/lib/seo";
 import { SOCIALS } from "@/lib/socials";
@@ -135,18 +135,45 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <HeroSection />
-      <StatsStrip />
-      <Introduction />
-      <SelectedWorks projects={projects} />
-      <Expertise />
-      <ProductsShowcase />
-      <Process />
-      <MaintenanceHighlight />
-      <SeoDirectory />
-      <TechTicker />
-      <Testimonials />
-      <AuditBanner />
-      <CTA />
+      {/* Each section is its own Suspense boundary: everything is still
+          server-rendered in full, but React hydrates the sections one by one
+          (top to bottom), yielding in between instead of one long task. */}
+      <Suspense>
+        <StatsStrip />
+      </Suspense>
+      <Suspense>
+        <Introduction />
+      </Suspense>
+      <Suspense>
+        <SelectedWorks projects={projects} />
+      </Suspense>
+      <Suspense>
+        <Expertise />
+      </Suspense>
+      <Suspense>
+        <ProductsShowcase />
+      </Suspense>
+      <Suspense>
+        <Process />
+      </Suspense>
+      <Suspense>
+        <MaintenanceHighlight />
+      </Suspense>
+      <Suspense>
+        <SeoDirectory />
+      </Suspense>
+      <Suspense>
+        <TechTicker />
+      </Suspense>
+      <Suspense>
+        <Testimonials />
+      </Suspense>
+      <Suspense>
+        <AuditBanner />
+      </Suspense>
+      <Suspense>
+        <CTA />
+      </Suspense>
     </>
   );
 }
