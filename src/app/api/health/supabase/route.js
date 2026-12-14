@@ -17,6 +17,46 @@ function safeSecretEqual(provided, expected) {
   return crypto.timingSafeEqual(a, b);
 }
 
+// Who may trigger the ping:
+// - the GitHub Actions keep-alive, sending x-health-secret = HEALTH_CHECK_SECRET
+// - Vercel Cron (vercel.json). Vercel sends "Authorization: Bearer <CRON_SECRET>"
+//   when CRON_SECRET is set in the project; without it, the request is
+//   recognised by Vercel's cron user agent. The response is only {ok}, and the
+//   route is rate limited, so the worst a spoofed call can do is one tiny read.
+function isAuthorized(req) {
+  const healthSecret = process.env.HEALTH_CHECK_SECRET || "";
+  const provided = req.headers.get("x-health-secret") || "";
+  if (healthSecret && provided && safeSecretEqual(provided, healthSecret)) {
+    return true;
+  }
+
+  const cronSecret = process.env.CRON_SECRET || "";
+  const auth = req.headers.get("authorization") || "";
+  if (cronSecret) {
+    return (
+      auth.startsWith("Bearer ") && safeSecretEqual(auth.slice(7), cronSecret)
+    );
+  }
+  return (req.headers.get("user-agent") || "").startsWith("vercel-cron/");
+}
+
+// A real query keeps the free-tier project from being paused for inactivity.
+// Tries a small table the portal uses, then the leads table, so the ping does
+// not depend on any one table existing. With the anon key, row-level security
+// may return zero rows: that is still a successful round trip to Postgres.
+const PING_TABLES = ["roles", "leads"];
+
+async function pingSupabase(client) {
+  for (const table of PING_TABLES) {
+    const { error } = await client
+      .from(table)
+      .select("*", { count: "exact", head: true })
+      .limit(1);
+    if (!error) return { ok: true, table };
+  }
+  return { ok: false };
+}
+
 export async function GET(req) {
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
@@ -25,17 +65,7 @@ export async function GET(req) {
     return NextResponse.json({ ok: false }, { status: 429, headers: HEADERS });
   }
 
-  const provided = req.headers.get("x-health-secret") || "";
-  if (!provided) {
-    return NextResponse.json({ ok: false }, { status: 401, headers: HEADERS });
-  }
-
-  const expected = process.env.HEALTH_CHECK_SECRET || "";
-  if (!expected) {
-    return NextResponse.json({ ok: false }, { status: 503, headers: HEADERS });
-  }
-
-  if (!safeSecretEqual(provided, expected)) {
+  if (!isAuthorized(req)) {
     return NextResponse.json({ ok: false }, { status: 401, headers: HEADERS });
   }
 
@@ -46,6 +76,7 @@ export async function GET(req) {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
+    console.error("[health] Supabase URL or key is not set");
     return NextResponse.json({ ok: false }, { status: 503, headers: HEADERS });
   }
 
@@ -53,15 +84,17 @@ export async function GET(req) {
     const client = createClient(supabaseUrl, supabaseKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     });
-    const { error } = await client.from("roles").select("id").limit(1);
-    if (error) {
+    const result = await pingSupabase(client);
+    if (!result.ok) {
+      console.error("[health] Supabase query failed for every ping table");
       return NextResponse.json(
         { ok: false },
         { status: 503, headers: HEADERS }
       );
     }
     return NextResponse.json({ ok: true }, { status: 200, headers: HEADERS });
-  } catch {
+  } catch (err) {
+    console.error("[health] Supabase unreachable:", err?.message);
     return NextResponse.json({ ok: false }, { status: 503, headers: HEADERS });
   }
 }
