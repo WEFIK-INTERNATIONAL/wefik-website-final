@@ -2684,12 +2684,14 @@
   align-items: center;
   justify-content: space-between;
   white-space: nowrap;
-  font-size: clamp(44px, 12vw, 220px);
+  /* the three parts must fit the 1232px wrap: 6.5em at most */
+  font-size: clamp(44px, 12vw, 185px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.05em;
 }
 .bc-logo {
+  flex: none;
   display: grid;
   place-items: center;
   width: 0.86em;
@@ -5101,13 +5103,87 @@
   margin-top: 0;
   aspect-ratio: 16 / 9;
 }
-.wk-shots + .bp-next,
-.wk-cover + .bp-next {
-  margin-top: 0;
-}
 .bp-next {
   margin-top: clamp(48px, 6vw, 80px);
 }
 .bp-meta .ct-btn {
   margin-top: 0;
+}
+
+/* ---------- first-visit splash ---------- */
+.spl {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #0b0b0b;
+  clip-path: inset(0% 0% 0% 0%);
+  color: #fff;
+}
+.spl-body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 3vw, 40px);
+  padding-bottom: calc(clamp(20px, 3vw, 40px) + 6px);
+}
+.spl-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 400 12px var(--font-monolith);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+.spl-logo {
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+.spl-logo img {
+  width: clamp(110px, 14vw, 190px);
+  height: auto;
+  animation: spin3d 4s linear infinite;
+  filter: drop-shadow(0 20px 50px rgb(163 230 53 / 0.25));
+}
+.spl-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.spl-num {
+  font-size: clamp(88px, 20vw, 280px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+}
+.spl-label {
+  padding-bottom: 4px;
+  font: 400 12px var(--font-monolith);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.spl-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: rgb(255 255 255 / 0.1);
+}
+.spl-bar i {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@media (max-width: 640px) {
+  .spl-top span:last-child {
+    display: none;
+  }
 }
