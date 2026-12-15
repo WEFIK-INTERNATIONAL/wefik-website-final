@@ -1,7 +1,7 @@
 import React from "react";
 import { getAllWorks } from "@/sanity/lib/queries";
 import WorksGallery from "@/components/works/WorksGallery";
-import WorksHero from "@/components/works/WorksHero";
+import { PageHero } from "@/components/studio/ui";
 import AuditBanner from "@/components/ui/AuditBanner";
 import { SEO, canonical } from "@/lib/seo";
 
@@ -71,23 +71,21 @@ export default async function WorksPage() {
   };
 
   return (
-    <main id="main" className="bg-bg-primary min-h-screen pt-32 pb-24 md:pt-44">
+    <main id="main" className="pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}
       />
 
-      <div className="mx-auto max-w-7xl px-6">
-        <WorksHero count={works.length} categoryCount={categories.length - 1} />
-      </div>
+      <PageHero
+        eyebrow="Work"
+        title="Real products for real clients."
+        text="Web design, development, branding and Shopify stores built for clients across India."
+      />
 
       <WorksGallery initialWorks={works} categories={categories} />
 
       <AuditBanner className="mt-8" />
-
-      <div className="pointer-events-none fixed inset-0 z-[-1] overflow-hidden">
-        <div className="bg-accent/5 absolute -top-[10%] -left-[5%] h-[40%] w-[40%] rounded-full blur-[120px]" />
-      </div>
     </main>
   );
 }

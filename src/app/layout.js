@@ -5,6 +5,7 @@ import {
   pangramSans,
 } from "./fonts";
 import "./globals.css";
+import "./studio.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { LoaderProvider } from "@/components/ui/LoaderProvider";
 import { SEO, postalAddress } from "@/lib/seo";
@@ -94,7 +95,7 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e9eedd" },
+    { media: "(prefers-color-scheme: light)", color: "#f9f9f9" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
 };
@@ -181,7 +182,7 @@ export default function RootLayout({ children }) {
         />
         {/* Without JavaScript, show animated content in its final state. */}
         <noscript>
-          <style>{`.anim-el,.hero-intro{opacity:1!important;transform:none!important}#preloader-container{display:none!important}`}</style>
+          <style>{`.anim-el,.hero-intro,.rv{opacity:1!important;transform:none!important}#preloader-container{display:none!important}.tg-card{--p:1!important}.manifesto span{opacity:1!important}`}</style>
         </noscript>
         <link rel="preconnect" href="https://cdn.sanity.io" />
         {/* Booking embed origin, so the first "Book a call" opens faster. */}
@@ -204,8 +205,8 @@ export default function RootLayout({ children }) {
         <WebVitals />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <LoaderProvider>

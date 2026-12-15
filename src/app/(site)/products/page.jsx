@@ -1,11 +1,16 @@
-import { ArrowUpRight, Layers, Rocket, Wrench } from "lucide-react";
+import { Layers, Rocket, Wrench } from "lucide-react";
 import TransitionLink from "@/components/ui/TransitionLink";
 import ContactCTA from "@/components/ui/ContactCTA";
 import ProductLogo from "@/components/products/ProductLogo";
-import { PRODUCTS, productHost } from "@/lib/products";
+import ProductCard from "@/components/products/ProductCard";
+import { More } from "@/components/studio/ui";
+import { PRODUCTS } from "@/lib/products";
 import { SEO, canonical } from "@/lib/seo";
 
 const URL = canonical("/products");
+// six products are shown here; the full list lives on wefik.world
+const SHOWN = ["weclip", "tillivo", "wefik-hrms", "zueat", "wefu", "kuracode"];
+const ALL_PRODUCTS_URL = "https://www.wefik.world/";
 const DESCRIPTION =
   "Explore WEFIK's own software products: WeClip AI video editing, Tillivo billing, WEFIK HRMS, ZuEat, WeFu AI chatbot, Kuracode and WordPress plugins.";
 
@@ -84,8 +89,14 @@ const schema = [
 ];
 
 export default function ProductsPage() {
+  const shown = SHOWN.map((slug) =>
+    PRODUCTS.find((p) => p.slug === slug)
+  ).filter(Boolean);
   return (
-    <main id="main" className="bg-bg-primary text-text-primary overflow-x-hidden">
+    <main
+      id="main"
+      className="bg-bg-primary text-text-primary overflow-x-hidden"
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -94,7 +105,7 @@ export default function ProductsPage() {
       <section className="px-5 pt-32 pb-16 md:px-10 md:pt-40 lg:px-16 lg:pt-48">
         <div className="mx-auto max-w-7xl">
           <span className="bg-accent-bright font-accent inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[10px] font-bold tracking-[0.3em] text-black uppercase">
-            {PRODUCTS.length} products · Built by WEFIK
+            Built by WEFIK
           </span>
           <h1
             className="font-big text-text-primary mt-8 max-w-5xl leading-[0.95] font-black tracking-tight uppercase"
@@ -109,7 +120,7 @@ export default function ProductsPage() {
           </p>
           {/* Logo strip */}
           <ul className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
-            {PRODUCTS.map((p) => (
+            {shown.map((p) => (
               <li key={p.slug} className="flex items-center gap-3">
                 <ProductLogo product={p} size={36} />
                 <span className="font-big text-text-primary text-xl font-black tracking-wide">
@@ -122,61 +133,20 @@ export default function ProductsPage() {
       </section>
 
       <section className="px-5 py-16 md:px-10 md:py-20 lg:px-16">
-        <ul className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2">
-          {PRODUCTS.map((p) => (
-            <li
-              key={p.slug}
-              className="group border-border bg-bg-card hover:border-accent/50 relative flex flex-col gap-6 overflow-hidden rounded-3xl border p-7 transition-colors duration-500 md:p-9"
-            >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-25 blur-3xl"
-                style={{ background: p.color[1] }}
-              />
-              <div className="relative flex items-center gap-4">
-                <ProductLogo product={p} size={60} />
-                <div>
-                  <h2 className="font-big text-text-primary text-3xl leading-none font-black tracking-wide md:text-4xl">
-                    {p.name}
-                  </h2>
-                  <p className="text-accent mt-2 text-[11px] font-bold tracking-[0.15em] uppercase">
-                    {p.category}
-                  </p>
-                </div>
-              </div>
-              <p className="text-text-muted relative leading-relaxed">
-                {p.metaDescription}
-              </p>
-              <ul className="relative flex flex-wrap gap-2">
-                {p.platforms.map((pl) => (
-                  <li
-                    key={pl}
-                    className="border-border text-text-primary rounded-full border px-3 py-1 text-xs font-semibold"
-                  >
-                    {pl}
-                  </li>
-                ))}
-              </ul>
-              <div className="relative mt-auto flex flex-wrap items-center gap-x-6 gap-y-3">
-                <TransitionLink
-                  href={`/products/${p.slug}`}
-                  className="bg-accent text-bg-primary inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-bold transition-transform hover:-translate-y-0.5"
-                >
-                  Explore {p.name}
-                </TransitionLink>
-                <a
-                  href={p.cta.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-text-primary hover:text-accent inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
-                >
-                  {productHost(p)}
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="mx-auto max-w-7xl">
+          <ul className="prod-grid" style={{ marginTop: 0 }}>
+            {shown.map((p) => (
+              <li key={p.slug}>
+                <ProductCard product={p} />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 flex justify-center">
+            <More href={ALL_PRODUCTS_URL} accent>
+              Explore all products
+            </More>
+          </div>
+        </div>
       </section>
 
       <section className="px-5 py-16 md:px-10 md:py-24 lg:px-16">

@@ -1,17 +1,20 @@
-import HeroSection from "@/components/home/HeroSection";
-import TechTicker from "@/components/home/TechTicker";
-import StatsStrip from "@/components/home/StatsStrip";
-import Introduction from "@/components/home/Introduction";
-import SelectedWorks from "@/components/home/SelectedWorks";
-import Process from "@/components/home/Process";
-import Expertise from "@/components/home/Expertise";
-import Testimonials from "@/components/home/Testimonials";
-import CTA from "@/components/home/CTA";
-import AuditBanner from "@/components/ui/AuditBanner";
-import MaintenanceHighlight from "@/components/ui/MaintenanceHighlight";
+import Hero38 from "@/components/originkit/hero-38";
+import WorkFolder from "@/components/studio/WorkFolder";
+import ServiceRows from "@/components/studio/ServiceRows";
+import ProcessPath from "@/components/studio/ProcessPath";
+import WhyUs from "@/components/studio/WhyUs";
+import TechStack from "@/components/studio/TechStack";
+import TestimonialStage from "@/components/studio/TestimonialStage";
+import Care from "@/components/studio/Care";
+import Faq from "@/components/studio/Faq";
+import { SectionHead } from "@/components/studio/ui";
+import BrandStrip from "@/components/studio/BrandStrip";
 import ProductsShowcase from "@/components/products/ProductsShowcase";
 import SeoDirectory from "@/components/seo/SeoDirectory";
 import React, { Suspense } from "react";
+import { urlFor } from "@/sanity/lib/image";
+import { SERVICES, getService } from "@/lib/services";
+import { PRODUCTS } from "@/lib/products";
 import { getHomeFeaturedWorks } from "@/sanity/lib/queries";
 import { SEO, canonical, postalAddress } from "@/lib/seo";
 import { SOCIALS } from "@/lib/socials";
@@ -115,8 +118,42 @@ const breadcrumbSchema = {
   ],
 };
 
+const BUILDS = ["Websites", "Web apps", "SaaS", "Dashboards", "E-commerce"];
+const cover = (p) =>
+  p.coverImage?.asset
+    ? urlFor(p.coverImage).width(900).height(675).auto("format").url()
+    : null;
+
+// CMS projects first; without any, show WEFIK's own products instead.
+function toFolders(projects) {
+  if (projects.length)
+    return projects.slice(0, 4).map((p, i) => ({
+      href: p.slug?.current ? `/works/${p.slug.current}` : "/works",
+      title: p.title,
+      subtitle: p.tags?.join(" · ") || p.category,
+      badge: p.category || `0${i + 1}`,
+      image: cover(p),
+    }));
+  return PRODUCTS.slice(0, 4).map((p) => ({
+    href: `/products/${p.slug}`,
+    title: p.name,
+    subtitle: p.tagline,
+    badge: "Wefik product",
+    product: p,
+  }));
+}
+
 export default async function Home() {
   const projects = await getHomeFeaturedWorks();
+  const folders = toFolders(projects);
+  const services = SERVICES.slice(0, 8).map((s) => ({
+    href: `/expertise/${s.slug}`,
+    title: s.name,
+    sub: s.h1,
+    text: s.metaDescription,
+    tags: s.includes.slice(0, 3).map(([name]) => name),
+    image: `/services/${s.slug}.svg`,
+  }));
 
   return (
     <main id="main">
@@ -134,46 +171,56 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <HeroSection />
-      {/* Each section is its own Suspense boundary: everything is still
-          server-rendered in full, but React hydrates the sections one by one
-          (top to bottom), yielding in between instead of one long task. */}
-      <Suspense>
-        <StatsStrip />
-      </Suspense>
-      <Suspense>
-        <Introduction />
-      </Suspense>
-      <Suspense>
-        <SelectedWorks projects={projects} />
-      </Suspense>
-      <Suspense>
-        <Expertise />
-      </Suspense>
+      <Hero38 />
+
+      <BrandStrip />
+
+      <section className="wrap sec" aria-label="Selected work">
+        <SectionHead
+          eyebrow="Selected work"
+          title="Real products for real clients."
+          text="Websites, apps and brands we have designed, built and shipped."
+          href="/works"
+          link="View all projects"
+        />
+        <div className="fc-grid">
+          {folders.map((f) => (
+            <div key={f.href + f.title} className="rv">
+              <WorkFolder {...f} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap sec" aria-label="Services">
+        <SectionHead
+          eyebrow="Services"
+          title="One studio. One process. From idea to launch."
+          text="Everything we build is designed to bring results, not just look good."
+          href="/expertise"
+          link="Explore services"
+        />
+        <ServiceRows items={services} />
+        <p className="build">
+          <span>What we build</span>
+          {BUILDS.map((b) => (
+            <span key={b}>{b}</span>
+          ))}
+        </p>
+      </section>
+
+      <ProcessPath />
+      <WhyUs />
+      <TechStack />
+      <TestimonialStage />
+      <Care />
       <Suspense>
         <ProductsShowcase />
       </Suspense>
       <Suspense>
-        <Process />
-      </Suspense>
-      <Suspense>
-        <MaintenanceHighlight />
-      </Suspense>
-      <Suspense>
         <SeoDirectory />
       </Suspense>
-      <Suspense>
-        <TechTicker />
-      </Suspense>
-      <Suspense>
-        <Testimonials />
-      </Suspense>
-      <Suspense>
-        <AuditBanner />
-      </Suspense>
-      <Suspense>
-        <CTA />
-      </Suspense>
+      <Faq items={getService("web-design").faqs} />
     </main>
   );
 }

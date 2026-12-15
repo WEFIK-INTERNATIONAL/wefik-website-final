@@ -4,8 +4,17 @@ import React from "react";
 import { useViewTransition } from "@/hooks/useViewTransition";
 
 const TransitionLink = React.forwardRef(
-  ({ href, children, className, onClick, ...props }, ref) => {
-    const { navigateWithTransition } = useViewTransition();
+  (
+    { href, children, className, onClick, onPointerEnter, onFocus, ...props },
+    ref
+  ) => {
+    const { navigateWithTransition, router } = useViewTransition();
+
+    // Fetch the next page while the pointer is still on the link, so it is
+    // ready by the time the wipe covers the screen.
+    const prefetch = () => {
+      if (href.startsWith("/")) router.prefetch(href);
+    };
 
     const handleClick = (e) => {
       // let the browser handle new-tab / new-window clicks
@@ -22,6 +31,14 @@ const TransitionLink = React.forwardRef(
         ref={ref}
         href={href}
         onClick={handleClick}
+        onPointerEnter={(e) => {
+          prefetch();
+          onPointerEnter?.(e);
+        }}
+        onFocus={(e) => {
+          prefetch();
+          onFocus?.(e);
+        }}
         className={className}
         {...props}
       >

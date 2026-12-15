@@ -18,26 +18,23 @@ body {
 }
 
 @theme {
-  /* Light theme: soft sage page with off-white cards, so surfaces separate
-     clearly instead of everything reading as near-white. */
-  --color-bg-primary: #e9eedd;
-  --color-bg-secondary: #dfe6cd;
-  --color-bg-card: #f9fbf3;
-  --color-bg-footer: #d8e1c0;
+  /* Light theme: neutral paper with ink text; Wefik olive and lime carry the brand. */
+  --color-bg-primary: #f9f9f9;
+  --color-bg-secondary: #edefec;
+  --color-bg-card: #ffffff;
+  --color-bg-footer: #1c1c1c;
 
-  --color-text-primary: #0f1a05;
-  --color-text-muted: #44562a;
-  --color-text-subtle: #5f7040;
-  /* Small uppercase labels (e.g. "Service 01"): same tone as text-muted at
-     ~60%, tuned to reach 4.5:1 on both bg-primary and bg-card. */
-  --color-text-label: #5e6e47;
+  --color-text-primary: #1c1c1c;
+  --color-text-muted: #3b3f3c;
+  --color-text-subtle: #5e5e5e;
+  --color-text-label: #5e5e5e;
 
-  --color-accent: #4a6b14;
+  --color-accent: #3f5c10;
   --color-accent-bright: #a3e635;
-  --color-accent-hover: #354d0e;
-  --color-accent-subtle: #d4f07a;
+  --color-accent-hover: #2c410a;
+  --color-accent-subtle: #e4f5b8;
 
-  --color-border: #c8d4a8;
+  --color-border: #e1e3e1;
 
   --z-preloader: 10000;
   --z-transition: 9999;
@@ -124,20 +121,28 @@ html.skip-preloader .hero-intro {
   opacity: 0;
 }
 
-/* Heading typeface stays unlayered (it is the site-wide heading look).
-   Sizes/spacing live in @layer base so Tailwind text-* utilities can override them. */
+/* Headings: one neo-grotesque, sentence case, medium weight, tight tracking. */
 h1,
 h2,
 h3,
 h4 {
-  text-transform: uppercase;
-  font-family: var(--font-big-shoulders);
-  font-weight: 900;
+  font-family: var(--font-neue);
+  font-weight: 500;
+  text-wrap: balance;
 }
 
 p {
   font-family: var(--font-neue);
   font-weight: 400;
+}
+
+/* Older sections ask for the condensed display face; give them the same
+   heading voice instead of editing every page. */
+.font-big {
+  font-family: var(--font-neue) !important;
+  font-weight: 500 !important;
+  text-transform: none;
+  letter-spacing: -0.025em;
 }
 
 /* Chat panel: plain readable UI type, not the display heading style. */
@@ -156,29 +161,29 @@ p {
   h2,
   h3,
   h4 {
-    line-height: 0.9;
-    letter-spacing: -0.125rem;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
   }
 
   h1 {
-    font-size: 8rem;
+    font-size: clamp(2.75rem, 6.7vw, 6rem);
+    line-height: 1;
   }
   h2 {
-    font-size: 6rem;
-    letter-spacing: -0.2rem;
+    font-size: clamp(2.125rem, 3.9vw, 3.5rem);
   }
   h3 {
-    font-size: 5rem;
-    letter-spacing: -0.15rem;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    line-height: 1.1;
   }
   h4 {
-    font-size: 4rem;
-    letter-spacing: -0.1rem;
+    font-size: 1.25rem;
+    line-height: 1.2;
   }
 
   p {
-    font-size: 1.25rem;
-    line-height: 1.2;
+    font-size: 1.125rem;
+    line-height: 1.55;
   }
 
   p.lg {
@@ -208,26 +213,6 @@ p {
   }
 
   @media (max-width: 1000px) {
-    h1 {
-      font-size: 3rem;
-    }
-    h2 {
-      font-size: 2rem;
-    }
-    h3 {
-      font-size: 1.5rem;
-    }
-    h4 {
-      font-size: 1rem;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4 {
-      letter-spacing: 0 !important;
-    }
-
     p.lg {
       font-size: 1.125rem;
     }
@@ -239,12 +224,6 @@ p {
 
     .container {
       padding: 1.25rem;
-    }
-  }
-
-  @media (min-width: 2400px) {
-    h1 {
-      font-size: 10rem;
     }
   }
 }

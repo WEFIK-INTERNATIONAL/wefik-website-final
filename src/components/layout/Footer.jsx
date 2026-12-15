@@ -1,265 +1,158 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
-import CallToActionCom from "@/components/ui/CallToActionCom";
-import { gsap } from "@/lib/gsap";
+
+import { useEffect, useRef } from "react";
 import TransitionLink from "@/components/ui/TransitionLink";
-import SocialIcon from "@/components/ui/SocialIcon";
+import { useLenis } from "lenis/react";
+import Closer, { PINNED } from "@/components/studio/Closer";
+import DotWord from "@/components/studio/DotWord";
+import { Cta } from "@/components/studio/ui";
 import { SOCIALS } from "@/lib/socials";
-import { SEO, officeMapUrl } from "@/lib/seo";
+import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
+import { ScrollTrigger } from "@/lib/gsap";
 
-// Footer labels are short enough to sit on one line, so every link in every
-// column has the same height and rhythm. Page titles stay full-length.
-// The footer lists a curated set of services on one line each; the full list
-// lives on /expertise. Labels are shortened to fit the column.
-const FOOTER_SERVICES = [
-  ["web-design", "Web Design"],
-  ["web-development", "Web Development"],
-  ["website-maintenance", "Site Maintenance"],
-  ["cloud-server-solutions", "Cloud & Servers"],
-  ["crm-solutions", "CRM Solutions"],
-  ["custom-software", "Custom Software"],
-  ["digital-marketing", "Digital Marketing"],
-];
-
-const linkColumns = [
+const COLUMNS = [
   {
-    title: "Pages",
+    title: "Studio",
     links: [
-      { name: "Home", url: "/" },
-      { name: "Agency", url: "/agency" },
-      { name: "Expertise", url: "/expertise" },
-      { name: "Products", url: "/products" },
-      { name: "Works", url: "/works" },
-      { name: "Blogs", url: "/blogs" },
-      { name: "Careers", url: "/careers" },
-      { name: "Socials", url: "/socials" },
-      { name: "Contact", url: "/contact" },
+      ["Work", "/works"],
+      ["Services", "/expertise"],
+      ["About", "/agency"],
+      ["Products", "/products"],
+      ["Blogs", "/blogs"],
+      ["Careers", "/careers"],
+      ["Contact", "/contact"],
+      ["Socials", "/socials"],
     ],
   },
   {
     title: "Services",
     links: [
-      ...FOOTER_SERVICES.map(([slug, name]) => ({
-        name,
-        url: `/expertise/${slug}`,
-      })),
-      { name: "SEO Services", url: "/seo" },
-      { name: "All Services", url: "/expertise" },
-      { name: "Free Website Audit", url: "/free-website-audit" },
+      ["Web Design", "/expertise/web-design"],
+      ["Web Development", "/expertise/web-development"],
+      ["Site Maintenance", "/expertise/website-maintenance"],
+      ["Digital Marketing", "/expertise/digital-marketing"],
+      ["SEO Services", "/seo"],
+      ["Free Website Audit", "/free-website-audit"],
     ],
   },
   {
     title: "Legal",
     links: [
-      { name: "Privacy Policy", url: "/legal/privacy-policy" },
-      { name: "Terms of Service", url: "/legal/terms" },
-      { name: "Refund Policy", url: "/legal/refund-cancellation-policy" },
-      { name: "Cookie Policy", url: "/legal/cookiepolicy" },
-      { name: "Data Protection", url: "/legal/data-protection" },
-      { name: "Imprint", url: "/legal/imprint" },
+      ["Privacy Policy", "/legal/privacy-policy"],
+      ["Terms of Service", "/legal/terms"],
+      ["Refund Policy", "/legal/refund-cancellation-policy"],
+      ["Cookie Policy", "/legal/cookiepolicy"],
+      ["Data Protection", "/legal/data-protection"],
+      ["Imprint", "/legal/imprint"],
     ],
-  },
-  {
-    title: "Socials",
-    links: SOCIALS.map(({ name, url, iconPath }) => ({ name, url, iconPath })),
   },
 ];
 
-const LINK =
-  "text-text-muted hover:text-accent inline-flex items-center gap-2.5 whitespace-nowrap text-[15px] leading-6 transition-colors";
-const HEADING =
-  "text-accent font-big text-2xl leading-none font-black tracking-tight uppercase";
+export default function Footer() {
+  const lenis = useLenis();
+  const toTop = () =>
+    lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" });
 
-const FooterLink = ({ link }) => {
-  const content = (
-    <>
-      {link.iconPath && (
-        <span className="border-border/60 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border">
-          <SocialIcon path={link.iconPath} size={12} />
-        </span>
-      )}
-      {link.name}
-    </>
-  );
-  return link.url.startsWith("/") ? (
-    <TransitionLink href={link.url} className={LINK}>
-      {content}
-    </TransitionLink>
-  ) : (
-    <a
-      href={link.url}
-      className={LINK}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {content}
-    </a>
-  );
-};
-
-const LinkList = ({ links }) => (
-  <ul className="flex flex-col gap-3">
-    {links.map((link) => (
-      <li key={link.url} className="flex h-6 items-center">
-        <FooterLink link={link} />
-      </li>
-    ))}
-  </ul>
-);
-
-const AccordionItem = ({ column, isLast, isOpen, onToggle }) => {
-  const contentRef = useRef(null);
-
+  // Sticky-footer reveal: the contents lag 45% behind the footer, so they are
+  // uncovered as it slides up and settle when the page reaches the end.
+  const footer = useRef(null);
   useEffect(() => {
-    const el = contentRef.current;
-    if (!el) return;
-    if (isOpen) {
-      gsap.fromTo(
-        el,
-        { height: 0, marginTop: 0 },
-        { height: "auto", marginTop: 16, duration: 0.35, ease: "power2.out" }
-      );
-    } else {
-      gsap.to(el, {
-        height: 0,
-        marginTop: 0,
-        duration: 0.3,
-        ease: "power2.in",
+    const el = footer.current;
+    const inner = el.firstElementChild;
+    const media = window.matchMedia(PINNED);
+    let st;
+    const stop = () => {
+      st?.kill();
+      st = null;
+      inner.style.transform = "";
+    };
+    const paint = (self) => {
+      const lag = -0.45 * (1 - self.progress) * window.innerHeight;
+      inner.style.transform = `translate3d(0, ${lag}px, 0)`;
+    };
+    const start = () => {
+      stop();
+      if (!media.matches) return;
+      st = ScrollTrigger.create({
+        trigger: el,
+        start: "top bottom",
+        end: "top top",
+        onUpdate: paint,
+        onRefresh: paint,
       });
-    }
-  }, [isOpen]);
+      paint(st);
+    };
+    start();
+    media.addEventListener("change", start);
+    return () => {
+      media.removeEventListener("change", start);
+      stop();
+    };
+  }, []);
 
   return (
-    <div>
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        className="flex w-full cursor-pointer items-center justify-between"
-      >
-        <h3 className={HEADING}>{column.title}</h3>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          style={{
-            transition: "transform 0.3s ease",
-            transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-          }}
-          className="text-text-muted"
-        >
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </button>
-      <div ref={contentRef} className="h-0 overflow-hidden">
-        <LinkList links={column.links} />
-      </div>
-      {!isLast && <hr className="border-border/10 mt-5 border-t" />}
-    </div>
-  );
-};
-
-const MobileColumns = () => {
-  const [openIndex, setOpenIndex] = useState(null);
-  return (
-    <div className="flex flex-col gap-5 md:hidden">
-      {linkColumns.map((column, index) => (
-        <AccordionItem
-          key={column.title}
-          column={column}
-          isLast={index === linkColumns.length - 1}
-          isOpen={openIndex === index}
-          onToggle={() => setOpenIndex((p) => (p === index ? null : index))}
-        />
-      ))}
-    </div>
-  );
-};
-
-function Footer() {
-  return (
-    <section className="to-bg-footer font-neue relative overflow-x-clip bg-linear-to-b from-transparent pt-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Brand + contact: one block, so the left side is part of the grid */}
-          <div className="flex flex-col gap-8 lg:col-span-4">
-            <div className="flex flex-col gap-3">
-              <TransitionLink href="/" className="w-fit">
-                <p className="text-text-primary text-2xl font-medium md:text-4xl">
-                  WEFIK
-                </p>
-              </TransitionLink>
-              <p className="text-text-muted max-w-sm leading-relaxed">
-                From websites and apps to design, branding, and digital
-                campaigns, we turn your ideas into reality.
-              </p>
-            </div>
-            <address className="text-text-muted flex flex-col gap-3 text-[15px] leading-6 not-italic">
-              <a
-                href={officeMapUrl(SEO.offices[0])}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-accent w-fit transition-colors"
-              >
-                {SEO.offices[0].street},
-                <br />
-                {SEO.offices[0].city} {SEO.offices[0].postalCode}
-              </a>
-              <a
-                href="mailto:info@wefik.in"
-                className="hover:text-accent w-fit transition-colors"
-              >
-                info@wefik.in
-              </a>
-              <a
-                href="tel:+919609653522"
-                className="hover:text-accent w-fit whitespace-nowrap transition-colors"
-              >
-                +91 96096 53522
-              </a>
-            </address>
-          </div>
-
-          <div className="lg:col-span-8">
-            <MobileColumns />
-            <div className="hidden gap-8 md:grid md:grid-cols-4 lg:gap-10">
-              {linkColumns.map((column) => (
-                <div key={column.title} className="flex flex-col gap-5">
-                  <h3 className={HEADING}>{column.title}</h3>
-                  <LinkList links={column.links} />
+    <>
+      <Closer />
+      <footer className="ft on-dark" ref={footer}>
+        <div className="ft-inner">
+          <div className="wrap">
+            <div className="ft-cols">
+              <address>
+                <a href={`mailto:${SEO.contact.email}`}>{SEO.contact.email}</a>
+                <a href={`tel:${SEO.contact.phone}`}>
+                  {SEO.contact.phoneDisplay}
+                </a>
+                <a
+                  href={officeMapUrl(SEO.offices[0])}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {officeLine(SEO.offices[0])}
+                </a>
+                <div>
+                  <Cta />
+                </div>
+              </address>
+              {COLUMNS.map((c) => (
+                <div key={c.title}>
+                  <h3>{c.title}</h3>
+                  <ul>
+                    {c.links.map(([name, href]) => (
+                      <li key={href}>
+                        <TransitionLink href={href}>{name}</TransitionLink>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
+              <div>
+                <h3>Connect</h3>
+                <ul>
+                  {SOCIALS.map((s) => (
+                    <li key={s.url}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">
+                        {s.name} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="ft-bottom">
+              <span>
+                © {new Date().getFullYear()} Wefik. All rights reserved.
+              </span>
+              {process.env.NEXT_PUBLIC_PORTAL_ENABLED === "true" && (
+                <TransitionLink href="/login">Staff Portal</TransitionLink>
+              )}
+              <button type="button" onClick={toTop}>
+                Back to top ↑
+              </button>
             </div>
           </div>
+          <DotWord />
         </div>
-
-        <div className="border-border/10 mt-16 mb-5 flex flex-col items-center gap-4 border-t pt-6 md:flex-row md:justify-between">
-          <p className="text-text-subtle text-sm">
-            © {new Date().getFullYear()}{" "}
-            <span className="text-accent">WEFIK</span>. All rights reserved.
-          </p>
-          {process.env.NEXT_PUBLIC_PORTAL_ENABLED === "true" && (
-            <TransitionLink
-              href="/login"
-              className="text-text-muted hover:text-text-primary text-sm transition"
-            >
-              Staff Portal
-            </TransitionLink>
-          )}
-        </div>
-      </div>
-      <div className="border-border/10 border-t pt-5">
-        <CallToActionCom />
-      </div>
-    </section>
+      </footer>
+    </>
   );
 }
-
-export default Footer;

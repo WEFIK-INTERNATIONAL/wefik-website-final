@@ -94,31 +94,49 @@ export const useViewTransition = () => {
           router.push(href);
           if (onRouteChange) onRouteChange();
         }
-      }, 2500);
+      }, 6000);
 
-      gsap
-        .timeline({ onComplete: () => cleanup(overlay) })
+      const tl = gsap.timeline({ onComplete: () => cleanup(overlay) });
+
+      // Keep the cover up until the new route is really on screen.
+      const holdUntilArrived = () => {
+        const target = new URL(href, window.location.href).pathname;
+        const started = performance.now();
+        tl.pause();
+        const check = () => {
+          if (
+            window.location.pathname === target ||
+            performance.now() - started > 4000
+          )
+            tl.resume();
+          else requestAnimationFrame(check);
+        };
+        check();
+      };
+
+      tl
         .set(overlayPath, { attr: { d: PATHS.step1.unfilled } })
 
         .call(() => {
           overlay.style.pointerEvents = "all";
         })
         .to(overlayPath, {
-          duration: 0.55,
+          duration: 0.26,
           ease: "power4.in",
           attr: { d: PATHS.step1.inBetween },
         })
         .to(overlayPath, {
-          duration: 0.2,
+          duration: 0.1,
           ease: "power1.in",
           attr: { d: PATHS.step1.filled },
           onComplete: () => {
             setIsTransitioning(true);
             router.push(href);
             if (onRouteChange) onRouteChange();
+            holdUntilArrived();
           },
         })
-        .to({}, { duration: 0.6 })
+        .to({}, { duration: 0.12 })
 
         .set(overlayPath, { attr: { d: PATHS.step2.filled } })
         .call(() => {
@@ -126,12 +144,12 @@ export const useViewTransition = () => {
           setIsTransitioning(false);
         })
         .to(overlayPath, {
-          duration: 0.15,
+          duration: 0.08,
           ease: "sine.in",
           attr: { d: PATHS.step2.inBetween },
         })
         .to(overlayPath, {
-          duration: 0.95,
+          duration: 0.45,
           ease: "power4.out",
           attr: { d: PATHS.step2.unfilled },
         });

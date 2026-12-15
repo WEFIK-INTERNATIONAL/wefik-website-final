@@ -33,6 +33,11 @@ export default function SmoothScroll({ children }) {
     const rafId = requestAnimationFrame(() => {
       lenis.resize();
       ScrollTrigger.refresh();
+      // Hash links land on their target after a route change.
+      const target =
+        window.location.hash &&
+        document.getElementById(window.location.hash.slice(1));
+      if (target) lenis.scrollTo(target, { offset: -100, force: true });
     });
 
     return () => cancelAnimationFrame(rafId);
