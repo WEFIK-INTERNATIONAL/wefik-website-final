@@ -9,7 +9,7 @@ export default function ShareButton({
   variant = "icon",
   alwaysVisible = false,
 }) {
-  const [status, setStatus] = useState("idle"); 
+  const [status, setStatus] = useState("idle");
 
   const handleShare = useCallback(
     async (e) => {
@@ -22,8 +22,7 @@ export default function ShareButton({
         try {
           await navigator.share(shareData);
           setStatus("shared");
-        } catch {
-        }
+        } catch {}
         setTimeout(() => setStatus("idle"), 2000);
         return;
       }
@@ -70,9 +69,9 @@ export default function ShareButton({
             gap: 0.5rem;
             padding: 0.625rem 1.25rem;
             border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--color-text-muted, #a0a0a0);
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--color-text-primary);
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.15em;
@@ -125,7 +124,11 @@ export default function ShareButton({
         {isActive ? <CheckIcon /> : <ShareIcon />}
 
         <span className="share-icon-tooltip">
-          {status === "copied" ? "Copied!" : status === "shared" ? "Shared!" : "Share"}
+          {status === "copied"
+            ? "Copied!"
+            : status === "shared"
+              ? "Shared!"
+              : "Share"}
         </span>
       </button>
 
@@ -173,7 +176,10 @@ export default function ShareButton({
         .share-icon-btn--active {
           opacity: 1 !important;
           pointer-events: auto !important;
-          background: rgba(var(--color-accent-rgb, 200, 160, 80), 0.15) !important;
+          background: rgba(
+            var(--color-accent-rgb, 200, 160, 80),
+            0.15
+          ) !important;
           border-color: rgba(
             var(--color-accent-rgb, 200, 160, 80),
             0.35

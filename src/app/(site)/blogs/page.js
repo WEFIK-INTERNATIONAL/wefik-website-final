@@ -1,10 +1,6 @@
 import React from "react";
 import { getAllBlogs } from "@/sanity/lib/queries";
-import BlogHero from "@/components/blog/BlogHero";
-import BlogCard from "@/components/blog/BlogCard";
-import BlogGrid from "@/components/blog/BlogGrid";
-import ContactCTA from "@/components/ui/ContactCTA";
-import AuditBanner from "@/components/ui/AuditBanner";
+import BlogIndex from "@/components/blog/BlogIndex";
 import { SEO, canonical } from "@/lib/seo";
 
 export const metadata = {
@@ -40,10 +36,6 @@ export const metadata = {
 
 export default async function BlogListingPage() {
   const posts = await getAllBlogs();
-  const [featuredPost, ...otherPosts] = posts;
-  const topicCount = new Set(
-    posts.flatMap((p) => (p.categories || []).map((c) => c.title))
-  ).size;
 
   const blogSchema = {
     "@context": "https://schema.org",
@@ -70,44 +62,12 @@ export default async function BlogListingPage() {
   };
 
   return (
-    <main id="main" className="bg-bg-primary min-h-screen">
+    <main id="main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
       />
-
-      <BlogHero postCount={posts.length} topicCount={topicCount} />
-
-      <section className="relative pb-24 md:pb-32">
-        <div className="mx-auto max-w-7xl px-6">
-          {posts.length > 0 ? (
-            <div className="flex flex-col gap-6 md:gap-8">
-              <BlogCard post={featuredPost} featured />
-              {otherPosts.length > 0 && (
-                <>
-                  <h2 className="text-text-subtle mt-6 [font-family:inherit] text-xs font-bold tracking-[0.2em] uppercase md:mt-10">
-                    More articles
-                  </h2>
-                  <BlogGrid posts={otherPosts} />
-                </>
-              )}
-            </div>
-          ) : (
-            <div className="border-text-primary/10 bg-bg-card flex min-h-[400px] flex-col items-center justify-center rounded-3xl border px-6 text-center">
-              <h2 className="text-text-primary text-2xl font-bold">
-                No posts found yet.
-              </h2>
-              <p className="text-text-muted mt-4 max-w-md">
-                We&apos;re crafting some amazing stories. Check back soon for
-                our latest updates!
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <AuditBanner />
-      <ContactCTA />
+      <BlogIndex posts={posts} />
     </main>
   );
 }

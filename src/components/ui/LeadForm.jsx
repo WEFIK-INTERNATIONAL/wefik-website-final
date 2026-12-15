@@ -4,9 +4,11 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { SERVICES } from "@/lib/services";
 import { trackEvent } from "@/lib/analytics/track";
+import SelectField from "@/components/ui/SelectField";
 
 const FIELD =
   "border-border bg-bg-primary text-text-primary placeholder:text-text-subtle focus:border-accent w-full rounded-2xl border px-4 py-3.5 text-[15px] transition-colors outline-none";
+
 const LABEL =
   "font-accent text-text-muted mb-2 block text-[9px] font-bold tracking-[0.38em] uppercase";
 
@@ -160,21 +162,17 @@ export default function LeadForm({
         <label htmlFor="lead-service" className={LABEL}>
           What do you need?
         </label>
-        <select
+        <SelectField
           id="lead-service"
           name="service"
           defaultValue={defaultService}
-          className={FIELD}
-        >
-          <option value="">Not sure yet</option>
-          <option value="Free Website Audit">Free Website Audit</option>
-          <option value="SEO Services">SEO Services</option>
-          {SERVICES.map((s) => (
-            <option key={s.slug} value={s.name}>
-              {s.name}
-            </option>
-          ))}
-        </select>
+          options={[
+            { value: "", label: "Not sure yet" },
+            { value: "Free Website Audit", label: "Free Website Audit" },
+            { value: "SEO Services", label: "SEO Services" },
+            ...SERVICES.map((s) => ({ value: s.name, label: s.name })),
+          ]}
+        />
       </div>
       <div className="md:col-span-2">
         <label htmlFor="lead-message" className={LABEL}>

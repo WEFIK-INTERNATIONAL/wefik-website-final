@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import { RevealObserver } from "@/components/studio/Effects";
 import ChatbotLoader from "@/components/chatbot/ChatbotLoader";
 import { isChatbotAvailable } from "@/lib/ai/providers";
 
@@ -17,6 +18,7 @@ export default function SiteLayout({ children }) {
       >
         Skip to content
       </a>
+      <RevealObserver />
       <Navbar />
       {children}
       <Footer />

@@ -1,4 +1,8 @@
-import ExpertiseClient from "@/components/expertise/ExpertiseClient";
+import ServiceRows from "@/components/studio/ServiceRows";
+import Care from "@/components/studio/Care";
+import ProcessPath from "@/components/studio/ProcessPath";
+import SeoDirectory from "@/components/seo/SeoDirectory";
+import { PageHero } from "@/components/studio/ui";
 import { SERVICES } from "@/lib/services";
 import { SEO, canonical } from "@/lib/seo";
 
@@ -35,13 +39,31 @@ const schema = {
 };
 
 export default function ExpertisePage() {
+  const items = SERVICES.map((s) => ({
+    href: `/expertise/${s.slug}`,
+    title: s.name,
+    sub: s.h1,
+    text: s.metaDescription,
+    tags: s.includes.slice(0, 3).map(([name]) => name),
+    image: `/services/${s.slug}.svg`,
+  }));
   return (
-    <>
+    <main id="main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <ExpertiseClient />
-    </>
+      <PageHero
+        eyebrow="Services"
+        title="One studio. One process. From idea to launch."
+        text="Web design and development, maintenance, cloud, CRM, custom software, branding and digital marketing from one team."
+      />
+      <section className="wrap" style={{ paddingBottom: 96 }}>
+        <ServiceRows items={items} />
+      </section>
+      <ProcessPath />
+      <Care />
+      <SeoDirectory />
+    </main>
   );
 }

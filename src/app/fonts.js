@@ -92,7 +92,7 @@ export const bigShouldersDisplay = localFont({
   src: "./fonts/big-shoulders-display/BigShouldersDisplay.woff2",
   variable: "--font-big-shoulders",
   display: "swap",
-  preload: true,
+  preload: false,
 
   adjustFontFallback: false,
   fallback: ["Arial", "sans-serif"],
