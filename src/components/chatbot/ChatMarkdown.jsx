@@ -58,7 +58,7 @@ const INLINE =
   /\[([^\]\n]{1,80})\]\(([^)\s]{1,300})\)|\*\*([^*\n]{1,200})\*\*|(https?:\/\/[^\s)<>"]+[^\s)<>".,!?:;])|((?<![\w/.])\/(?:expertise|products|works|agency|blogs|careers|contact|seo|free-website-audit|socials)(?:\/[a-z0-9-]+)*\/?)|([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})|(\+91[\s-]?\d{5}[\s-]?\d{5})/gi;
 
 const LINK_CLASS =
-  "font-medium text-[var(--color-accent,#51731a)] underline decoration-[var(--color-accent,#51731a)]/40 underline-offset-2 hover:decoration-current dark:text-[var(--color-accent,#a3e635)]";
+  "font-medium text-[var(--color-accent)] underline decoration-[var(--color-accent)]/40 underline-offset-2 hover:decoration-current";
 
 function ChatLink({ href, children, onNavigate }) {
   const target = safeHref(href);
@@ -197,7 +197,7 @@ export default function ChatMarkdown({ text, onNavigate }) {
           return (
             <Tag
               key={bi}
-              className={`space-y-1 pl-5 ${b.ordered ? "list-decimal" : "list-disc"} marker:text-[var(--color-accent,#51731a)] dark:marker:text-[var(--color-accent,#a3e635)]`}
+              className={`space-y-1 pl-5 ${b.ordered ? "list-decimal" : "list-disc"} marker:text-[var(--color-accent)]`}
             >
               {b.items.map((item, ii) => (
                 <li key={ii} className="pl-0.5">

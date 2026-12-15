@@ -32,7 +32,7 @@ const BOOK_CALL_URL = "https://cal.com/wefik/30min";
 const WELCOME = `Hey! I'm ${MASCOT_NAME}, WEFIK's resident AI sidekick. I know our services, products and process inside out (and I never take coffee breaks).\n\nWhat are you working on?`;
 
 const CHIP =
-  "inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-card,#ffffff)] px-3 py-1 text-[12.5px] font-medium text-[var(--color-text-primary,#0f1a05)] transition-colors hover:border-[var(--color-accent,#51731a)] hover:text-[var(--color-accent,#51731a)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none motion-reduce:transition-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-card,#141414)] dark:text-white dark:hover:border-[var(--color-accent,#a3e635)] dark:hover:text-[var(--color-accent,#a3e635)]";
+  "inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--color-bg-card)] px-3 py-1 text-[12.5px] font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none motion-reduce:transition-none";
 
 // Next steps under the latest answer: pages it mentioned, plus a human
 // and a call, so nobody hits a dead end.
@@ -385,25 +385,25 @@ export default function ChatPanel({ onClose }) {
       role="dialog"
       aria-label="WeFu, WEFIK's assistant and contact panel"
       aria-modal="true"
-      className="wefu-chat font-body flex h-[min(640px,calc(100dvh-84px))] max-h-[calc(100dvh-24px)] w-[calc(100vw-16px)] flex-col overflow-hidden rounded-2xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-card,#ffffff)] text-[var(--color-text-primary,#0f1a05)] shadow-2xl transition-all select-text motion-reduce:transition-none sm:h-[min(680px,calc(100dvh-120px))] sm:max-h-[min(680px,calc(100dvh-48px))] sm:w-[400px] sm:rounded-[20px] dark:border-[var(--color-border,#1e1e1e)] dark:bg-[var(--color-bg-card,#141414)] dark:text-white"
+      className="wefu-chat font-body flex h-[min(640px,calc(100dvh-84px))] max-h-[calc(100dvh-24px)] w-[calc(100vw-16px)] flex-col overflow-hidden rounded-[28px] border border-[var(--line)] bg-[var(--color-bg-card)] text-[var(--color-text-primary)] shadow-[0_40px_80px_-20px_rgb(0_0_0/0.45)] transition-all select-text motion-reduce:transition-none sm:h-[min(680px,calc(100dvh-120px))] sm:max-h-[min(680px,calc(100dvh-48px))] sm:w-[400px]"
     >
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-secondary,#eef4de)] px-4 dark:border-[var(--color-border,#1e1e1e)] dark:bg-[var(--color-bg-secondary,#111111)]">
+      <div className="relative flex h-[72px] shrink-0 items-center justify-between overflow-hidden bg-[linear-gradient(200deg,#4d7c0f_0%,#2f4a0c_35%,#121f04_85%)] px-4 text-white">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent,#51731a)]/15 text-[var(--color-accent,#51731a)] dark:bg-[var(--color-accent,#a3e635)]/20 dark:text-[var(--color-accent,#a3e635)]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-white/20 text-[var(--lime)] shadow-[0_8px_20px_rgb(0_0_0/0.25)] backdrop-blur">
             <MascotIcon className="h-5 w-5" isSpeaking={isLoading} />
           </div>
           <div>
             <div className="flex items-center gap-2 leading-none">
-              <span className="text-sm font-semibold tracking-tight">
+              <span className="text-[15px] font-medium tracking-tight">
                 {MASCOT_NAME}
               </span>
               <span
-                className="h-2 w-2 shrink-0 rounded-full bg-emerald-500"
+                className="h-2 w-2 shrink-0 rounded-full bg-[var(--lime)] shadow-[0_0_0_3px_rgb(163_230_53/0.3)]"
                 aria-hidden="true"
               />
               <span className="sr-only">Online</span>
             </div>
-            <p className="mt-1 text-[11px] leading-none font-normal text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
+            <p className="mt-1.5 text-[11px] leading-none font-normal text-white/80">
               WEFIK&apos;s AI sidekick · replies instantly
             </p>
           </div>
@@ -416,7 +416,7 @@ export default function ChatPanel({ onClose }) {
               onClick={handleResetChat}
               aria-label="Restart conversation"
               title="Restart conversation"
-              className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--color-text-muted,#5a6e3a)] transition-colors hover:bg-[var(--color-bg-card,#ffffff)]/60 hover:text-[var(--color-text-primary,#0f1a05)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none motion-reduce:transition-none dark:text-[var(--color-text-muted,#c8ccd4)] dark:hover:bg-[var(--color-bg-card,#141414)]/60 dark:hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none motion-reduce:transition-none"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -425,7 +425,7 @@ export default function ChatPanel({ onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close assistant panel"
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--color-text-muted,#5a6e3a)] transition-colors hover:bg-[var(--color-bg-card,#ffffff)]/60 hover:text-[var(--color-text-primary,#0f1a05)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none motion-reduce:transition-none dark:text-[var(--color-text-muted,#c8ccd4)] dark:hover:bg-[var(--color-bg-card,#141414)]/60 dark:hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none motion-reduce:transition-none"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -435,7 +435,7 @@ export default function ChatPanel({ onClose }) {
       <div
         role="tablist"
         aria-label="Assistant modes"
-        className="grid shrink-0 grid-cols-2 border-b border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] px-1 pt-1 dark:border-[var(--color-border,#1e1e1e)] dark:bg-[var(--color-bg-primary,#0a0a0a)]"
+        className="mx-4 mt-3 mb-1 grid shrink-0 grid-cols-2 gap-1 rounded-full border border-[var(--line)] bg-[var(--color-bg-primary)] p-1"
       >
         <button
           ref={tabAiRef}
@@ -447,10 +447,10 @@ export default function ChatPanel({ onClose }) {
           tabIndex={activeTab === "ai" ? 0 : -1}
           onClick={() => switchTab("ai")}
           onKeyDown={(e) => handleTabKeyDown(e, "ai")}
-          className={`flex h-10 items-center justify-center gap-2 rounded-t-lg border-b-2 text-xs transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none motion-reduce:transition-none ${
+          className={`flex h-10 items-center justify-center gap-2 rounded-full text-xs transition-all focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none motion-reduce:transition-none ${
             activeTab === "ai"
-              ? "border-[var(--color-accent,#51731a)] bg-[var(--color-bg-card,#ffffff)] font-semibold text-[var(--color-accent,#51731a)] dark:border-[var(--color-accent,#a3e635)] dark:bg-[var(--color-bg-card,#141414)] dark:text-[var(--color-accent,#a3e635)]"
-              : "border-transparent font-medium text-[var(--color-text-muted,#5a6e3a)] hover:text-[var(--color-text-primary,#0f1a05)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+              ? "bg-[var(--color-text-primary)] font-medium text-[var(--color-bg-primary)]"
+              : "font-medium text-[var(--color-text-subtle)] hover:text-[var(--color-text-primary)]"
           }`}
         >
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -467,10 +467,10 @@ export default function ChatPanel({ onClose }) {
           tabIndex={activeTab === "human" ? 0 : -1}
           onClick={() => switchTab("human")}
           onKeyDown={(e) => handleTabKeyDown(e, "human")}
-          className={`flex h-10 items-center justify-center gap-2 rounded-t-lg border-b-2 text-xs transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none motion-reduce:transition-none ${
+          className={`flex h-10 items-center justify-center gap-2 rounded-full text-xs transition-all focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none motion-reduce:transition-none ${
             activeTab === "human"
-              ? "border-[var(--color-accent,#51731a)] bg-[var(--color-bg-card,#ffffff)] font-semibold text-[var(--color-accent,#51731a)] dark:border-[var(--color-accent,#a3e635)] dark:bg-[var(--color-bg-card,#141414)] dark:text-[var(--color-accent,#a3e635)]"
-              : "border-transparent font-medium text-[var(--color-text-muted,#5a6e3a)] hover:text-[var(--color-text-primary,#0f1a05)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+              ? "bg-[var(--color-text-primary)] font-medium text-[var(--color-bg-primary)]"
+              : "font-medium text-[var(--color-text-subtle)] hover:text-[var(--color-text-primary)]"
           }`}
         >
           <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -502,7 +502,7 @@ export default function ChatPanel({ onClose }) {
                     key={idx}
                     className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
                   >
-                    <div className="mb-1 flex items-center gap-1.5 px-1 text-[11px] font-medium text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
+                    <div className="mb-1 flex items-center gap-1.5 px-1 text-[11px] font-medium text-[var(--color-text-subtle)]">
                       <span>{isUser ? "You" : MASCOT_NAME}</span>
                       {msg.timestamp && (
                         <span className="text-[10px] font-normal tabular-nums opacity-80">
@@ -512,10 +512,10 @@ export default function ChatPanel({ onClose }) {
                     </div>
 
                     <div
-                      className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[14px] leading-[1.55] tracking-normal break-words ${
+                      className={`max-w-[88%] rounded-[20px] px-4 py-3 text-[14px] leading-[1.55] tracking-normal break-words ${
                         isUser
-                          ? "rounded-br-sm bg-[var(--color-accent,#51731a)] text-white dark:text-[#0f1a05]"
-                          : "rounded-bl-sm border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-secondary,#eef4de)] text-[var(--color-text-primary,#0f1a05)] dark:border-[var(--color-border,#222222)] dark:bg-[var(--color-bg-secondary,#161616)] dark:text-white"
+                          ? "rounded-br-md bg-[linear-gradient(135deg,#a3e635,#4d7c0f)] font-medium text-[#0f1a05] shadow-[0_8px_20px_-10px_rgb(77_124_15/0.7)]"
+                          : "rounded-bl-md border border-[var(--line)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]"
                       }`}
                     >
                       <span className="sr-only">
@@ -533,7 +533,7 @@ export default function ChatPanel({ onClose }) {
                           />
                         )
                       ) : (
-                        <div className="flex items-center gap-1.5 py-1 text-[var(--color-text-muted,#5a6e3a)]">
+                        <div className="flex items-center gap-1.5 py-1 text-[var(--color-text-subtle)]">
                           <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
                           <span className="h-1.5 w-1.5 rounded-full bg-current opacity-85" />
                           <span className="h-1.5 w-1.5 rounded-full bg-current" />
@@ -557,7 +557,7 @@ export default function ChatPanel({ onClose }) {
               })}
 
               {errorMsg && (
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-600 dark:text-red-400">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-600">
                   <div className="flex items-center gap-2">
                     <AlertCircle
                       className="h-4 w-4 shrink-0"
@@ -568,7 +568,7 @@ export default function ChatPanel({ onClose }) {
                   <button
                     type="button"
                     onClick={() => handleSendMessage(lastUserQuestion)}
-                    className="rounded px-1.5 py-1 text-[11px] font-semibold underline hover:opacity-80 focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none"
+                    className="rounded px-1.5 py-1 text-[11px] font-semibold underline hover:opacity-80 focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none"
                   >
                     Retry
                   </button>
@@ -579,8 +579,8 @@ export default function ChatPanel({ onClose }) {
             </div>
 
             {!hasUserMessages && !isLoading && (
-              <div className="mt-4 border-t border-[var(--color-border,#dde8c0)] pt-3 dark:border-[var(--color-border,#1e1e1e)]">
-                <div className="mb-2 text-[11px] font-medium tracking-normal text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
+              <div className="mt-4 border-t border-[var(--line)] pt-3">
+                <div className="mb-2 text-[11px] font-medium tracking-normal text-[var(--color-text-subtle)]">
                   Popular questions
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -589,7 +589,7 @@ export default function ChatPanel({ onClose }) {
                       key={idx}
                       type="button"
                       onClick={() => handleSendMessage(s)}
-                      className="min-h-[36px] rounded-full border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-secondary,#eef4de)] px-3.5 py-1.5 text-left text-[13px] text-[var(--color-text-primary,#0f1a05)] transition-colors hover:bg-[var(--color-accent-subtle,#d4f07a)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none active:scale-[0.99] motion-reduce:transition-none dark:border-[var(--color-border,#222222)] dark:bg-[var(--color-bg-secondary,#161616)] dark:text-white dark:hover:bg-[var(--color-accent-subtle,#1e2e08)]"
+                      className="min-h-[38px] rounded-full border border-[var(--line)] bg-transparent px-4 py-1.5 text-left text-[13px] text-[var(--color-text-primary)] transition-colors hover:border-[var(--lime)] hover:bg-[var(--lime)] hover:text-[#0f1a05] focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none active:scale-[0.99] motion-reduce:transition-none"
                     >
                       {s}
                     </button>
@@ -612,13 +612,13 @@ export default function ChatPanel({ onClose }) {
                   aria-hidden="true"
                 />
                 <h4 className="text-sm font-semibold">Message Sent</h4>
-                <p className="text-xs leading-[1.45] text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
+                <p className="text-xs leading-[1.45] text-[var(--color-text-subtle)]">
                   {formResponseMsg}
                 </p>
                 <button
                   type="button"
                   onClick={() => setFormStatus("idle")}
-                  className="mt-3 inline-flex min-h-[44px] items-center rounded px-2 text-xs font-semibold text-[var(--color-accent,#51731a)] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none dark:text-[var(--color-accent,#a3e635)]"
+                  className="mt-3 inline-flex min-h-[44px] items-center rounded px-2 text-xs font-semibold text-[var(--color-accent)] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none"
                 >
                   Send another message
                 </button>
@@ -633,7 +633,7 @@ export default function ChatPanel({ onClose }) {
                   <h4 className="mb-0.5 text-[15px] font-semibold">
                     Talk to a human
                   </h4>
-                  <p className="text-[13px] leading-[1.45] text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
+                  <p className="text-[13px] leading-[1.45] text-[var(--color-text-subtle)]">
                     Send a direct message and we will reply within 24 hours.
                   </p>
                 </div>
@@ -654,11 +654,11 @@ export default function ChatPanel({ onClose }) {
                 <div>
                   <label
                     htmlFor="support-name"
-                    className="mb-1 block text-xs font-semibold text-[var(--color-text-primary,#0f1a05)] dark:text-white"
+                    className="mb-1 block text-xs font-semibold text-[var(--color-text-primary)]"
                   >
                     Your name{" "}
                     <span
-                      className="text-[var(--color-accent,#51731a)]"
+                      className="text-[var(--color-accent)]"
                       aria-hidden="true"
                     >
                       *
@@ -683,16 +683,16 @@ export default function ChatPanel({ onClose }) {
                         setFormErrors({ ...formErrors, name: null });
                     }}
                     placeholder="Your full name"
-                    className={`h-11 w-full rounded-xl border bg-[var(--color-bg-primary,#f5f8ee)] px-3.5 text-xs dark:bg-[var(--color-bg-primary,#0a0a0a)] ${
+                    className={`h-11 w-full rounded-2xl border bg-[var(--color-bg-primary)] px-4 text-[13px] ${
                       formErrors.name
                         ? "border-red-500 focus-visible:ring-red-500"
-                        : "border-[var(--color-border,#dde8c0)] focus-visible:ring-[var(--color-accent,#51731a)] dark:border-[var(--color-border,#262626)]"
-                    } text-[var(--color-text-primary,#0f1a05)] focus-visible:ring-2 focus-visible:outline-none dark:text-white`}
+                        : "border-[var(--line)] focus-visible:ring-[var(--lime)]"
+                    } text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:outline-none`}
                   />
                   {formErrors.name && (
                     <p
                       id="error-name"
-                      className="mt-1 text-[11px] text-red-600 dark:text-red-400"
+                      className="mt-1 text-[11px] text-red-600"
                       role="alert"
                     >
                       {formErrors.name}
@@ -703,11 +703,11 @@ export default function ChatPanel({ onClose }) {
                 <div>
                   <label
                     htmlFor="support-email"
-                    className="mb-1 block text-xs font-semibold text-[var(--color-text-primary,#0f1a05)] dark:text-white"
+                    className="mb-1 block text-xs font-semibold text-[var(--color-text-primary)]"
                   >
                     Work email{" "}
                     <span
-                      className="text-[var(--color-accent,#51731a)]"
+                      className="text-[var(--color-accent)]"
                       aria-hidden="true"
                     >
                       *
@@ -733,16 +733,16 @@ export default function ChatPanel({ onClose }) {
                         setFormErrors({ ...formErrors, email: null });
                     }}
                     placeholder="name@example.com"
-                    className={`h-11 w-full rounded-xl border bg-[var(--color-bg-primary,#f5f8ee)] px-3.5 text-xs dark:bg-[var(--color-bg-primary,#0a0a0a)] ${
+                    className={`h-11 w-full rounded-2xl border bg-[var(--color-bg-primary)] px-4 text-[13px] ${
                       formErrors.email
                         ? "border-red-500 focus-visible:ring-red-500"
-                        : "border-[var(--color-border,#dde8c0)] focus-visible:ring-[var(--color-accent,#51731a)] dark:border-[var(--color-border,#262626)]"
-                    } text-[var(--color-text-primary,#0f1a05)] focus-visible:ring-2 focus-visible:outline-none dark:text-white`}
+                        : "border-[var(--line)] focus-visible:ring-[var(--lime)]"
+                    } text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:outline-none`}
                   />
                   {formErrors.email && (
                     <p
                       id="error-email"
-                      className="mt-1 text-[11px] text-red-600 dark:text-red-400"
+                      className="mt-1 text-[11px] text-red-600"
                       role="alert"
                     >
                       {formErrors.email}
@@ -753,11 +753,11 @@ export default function ChatPanel({ onClose }) {
                 <div>
                   <label
                     htmlFor="support-message"
-                    className="mb-1 block text-xs font-semibold text-[var(--color-text-primary,#0f1a05)] dark:text-white"
+                    className="mb-1 block text-xs font-semibold text-[var(--color-text-primary)]"
                   >
                     Message{" "}
                     <span
-                      className="text-[var(--color-accent,#51731a)]"
+                      className="text-[var(--color-accent)]"
                       aria-hidden="true"
                     >
                       *
@@ -779,16 +779,16 @@ export default function ChatPanel({ onClose }) {
                         setFormErrors({ ...formErrors, message: null });
                     }}
                     placeholder="How can we help?"
-                    className={`min-h-[88px] w-full rounded-xl border bg-[var(--color-bg-primary,#f5f8ee)] px-3.5 py-2.5 text-xs dark:bg-[var(--color-bg-primary,#0a0a0a)] ${
+                    className={`min-h-[88px] w-full rounded-2xl border bg-[var(--color-bg-primary)] px-4 py-3 text-[13px] ${
                       formErrors.message
                         ? "border-red-500 focus-visible:ring-red-500"
-                        : "border-[var(--color-border,#dde8c0)] focus-visible:ring-[var(--color-accent,#51731a)] dark:border-[var(--color-border,#262626)]"
-                    } resize-none text-[var(--color-text-primary,#0f1a05)] focus-visible:ring-2 focus-visible:outline-none dark:text-white`}
+                        : "border-[var(--line)] focus-visible:ring-[var(--lime)]"
+                    } resize-none text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:outline-none`}
                   />
                   {formErrors.message && (
                     <p
                       id="error-message"
-                      className="mt-1 text-[11px] text-red-600 dark:text-red-400"
+                      className="mt-1 text-[11px] text-red-600"
                       role="alert"
                     >
                       {formErrors.message}
@@ -798,7 +798,7 @@ export default function ChatPanel({ onClose }) {
 
                 {formStatus === "error" && (
                   <div
-                    className="flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400"
+                    className="flex items-center gap-1.5 text-xs text-red-600"
                     role="alert"
                   >
                     <AlertCircle
@@ -812,7 +812,7 @@ export default function ChatPanel({ onClose }) {
                 <button
                   type="submit"
                   disabled={formStatus === "sending"}
-                  className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent,#51731a)] text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover,#3a5212)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50 motion-reduce:transition-none"
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#a3e635,#4d7c0f)] text-[13px] font-medium text-[#0f1a05] shadow-[0_14px_30px_-10px_rgb(77_124_15/0.7)] transition-all hover:brightness-105 focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50 motion-reduce:transition-none"
                 >
                   {formStatus === "sending" ? (
                     <>
@@ -838,7 +838,7 @@ export default function ChatPanel({ onClose }) {
             e.preventDefault();
             handleSendMessage();
           }}
-          className="flex min-h-[60px] shrink-0 items-end gap-2 border-t border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-secondary,#eef4de)] px-3 py-2 dark:border-[var(--color-border,#1e1e1e)] dark:bg-[var(--color-bg-secondary,#111111)]"
+          className="flex min-h-[60px] shrink-0 items-end gap-2 border-t border-[var(--line)] bg-[var(--color-bg-card)] px-3 py-2"
         >
           <div className="relative flex-1">
             <textarea
@@ -851,7 +851,7 @@ export default function ChatPanel({ onClose }) {
               placeholder={`Ask ${MASCOT_NAME} anything about WEFIK…`}
               aria-label="Ask a question"
               disabled={isLoading}
-              className="max-h-[120px] min-h-[44px] w-full resize-none rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-card,#ffffff)] px-3.5 py-2.5 text-[16px] leading-[1.45] text-[var(--color-text-primary,#0f1a05)] placeholder:text-[var(--color-text-muted,#5a6e3a)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none disabled:opacity-50 sm:text-[14px] dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-card,#141414)] dark:text-white"
+              className="max-h-[120px] min-h-[44px] w-full resize-none rounded-2xl border border-[var(--line)] bg-[var(--color-bg-primary)] px-4 py-2.5 text-[16px] leading-[1.45] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-subtle)] focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none disabled:opacity-50 sm:text-[14px]"
             />
           </div>
 
@@ -859,7 +859,7 @@ export default function ChatPanel({ onClose }) {
             type="submit"
             disabled={!input.trim() || isLoading}
             aria-label="Send question"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent,#51731a)] text-white transition-colors hover:bg-[var(--color-accent-hover,#3a5212)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:outline-none disabled:opacity-40 motion-reduce:transition-none"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#a3e635,#4d7c0f)] text-[#0f1a05] transition-all hover:brightness-105 focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none disabled:opacity-40 motion-reduce:transition-none"
           >
             {isLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
