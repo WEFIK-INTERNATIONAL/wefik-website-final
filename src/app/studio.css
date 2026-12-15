@@ -2684,12 +2684,14 @@
   align-items: center;
   justify-content: space-between;
   white-space: nowrap;
-  font-size: clamp(44px, 12vw, 220px);
+  /* the three parts must fit the 1232px wrap: 6.5em at most */
+  font-size: clamp(44px, 12vw, 185px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.05em;
 }
 .bc-logo {
+  flex: none;
   display: grid;
   place-items: center;
   width: 0.86em;
@@ -5101,13 +5103,230 @@
   margin-top: 0;
   aspect-ratio: 16 / 9;
 }
-.wk-shots + .bp-next,
-.wk-cover + .bp-next {
-  margin-top: 0;
-}
 .bp-next {
   margin-top: clamp(48px, 6vw, 80px);
 }
 .bp-meta .ct-btn {
   margin-top: 0;
+}
+
+/* ---------- first-visit splash ---------- */
+/* Six dark panels with rounded bottoms lift away in turn, one after the other,
+   after the mark has shown for --spl-at. Keep the timings in step with
+   Preloader.jsx. */
+.spl {
+  --spl-at: 1.45s;
+  --spl-col: 0.7s;
+  --spl-stag: 80ms;
+  --spl-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  cursor: pointer;
+}
+.spl-cols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.spl-col {
+  position: relative;
+  margin-right: -1px;
+  border-radius: 0 0 24px 24px;
+  background: #0e0e0e;
+  will-change: transform;
+  animation: spl-up var(--spl-col) var(--spl-ease)
+    calc(var(--spl-at) + var(--i) * var(--spl-stag)) both;
+}
+/* squares the rounded corners off as a panel leaves, so no seam shows */
+.spl-col::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 24px;
+  background: #0e0e0e;
+  content: "";
+  animation: spl-corner calc(var(--spl-col) * 0.45) ease-out
+    calc(var(--spl-at) + var(--i) * var(--spl-stag)) both;
+}
+.spl-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  will-change: opacity, scale;
+  animation: spl-mark 1.65s linear both;
+}
+@keyframes spl-up {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes spl-corner {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes spl-mark {
+  0% {
+    opacity: 0;
+    scale: 0.94;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  27% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+  82% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+/* click or key: the panels go early and quicker */
+.spl.is-skip {
+  --spl-at: 0s;
+  --spl-col: 0.375s;
+  --spl-stag: 40ms;
+  cursor: default;
+}
+.spl.is-skip .spl-col {
+  animation-name: spl-up-skip;
+}
+.spl.is-skip .spl-col::after {
+  animation-name: spl-corner-skip;
+}
+@keyframes spl-up-skip {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes spl-corner-skip {
+  to {
+    opacity: 0;
+  }
+}
+.spl.is-skip .spl-logo {
+  animation: spl-out 0.12s ease-in-out forwards;
+}
+@keyframes spl-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spl-col,
+  .spl-col::after,
+  .spl-logo {
+    animation: none;
+  }
+  .spl {
+    animation: spl-fade 0.3s 0.5s both;
+  }
+  @keyframes spl-fade {
+    to {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  .spl {
+    display: none;
+  }
+}
+
+/* ---------- service page hero ---------- */
+.ex-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+.ex-hero h1 {
+  max-width: 14ch;
+}
+.ex-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 36px;
+  color: #fff;
+  background: linear-gradient(
+    200deg,
+    #4d7c0f 0%,
+    var(--deep) 35%,
+    var(--deeper) 85%
+  );
+  box-shadow: 0 40px 80px -30px rgb(20 40 4 / 0.55);
+}
+.ex-card .ct-glow {
+  background: rgb(163 230 53 / 0.45);
+}
+.ex-card > :not(.ct-glow) {
+  position: relative;
+}
+.ex-mark {
+  display: block;
+  margin-bottom: 28px;
+}
+.ex-kicker {
+  margin: 0 0 14px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.7);
+}
+.ex-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ex-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(6px);
+  font-size: 15px;
+}
+.ex-list b {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--lime);
+}
+.ex-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.85);
+}
+@media (max-width: 860px) {
+  .ex-hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .ex-card {
+    max-width: none;
+  }
 }

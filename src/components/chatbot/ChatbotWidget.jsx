@@ -187,7 +187,7 @@ export default function ChatbotWidget() {
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close WeFu" : "Chat with WeFu"}
-        className="flex h-12 min-h-[48px] w-12 min-w-[48px] items-center justify-center rounded-full bg-[var(--color-accent,#51731a)] text-white shadow-lg transition-all duration-200 hover:bg-[var(--color-accent-hover,#3a5212)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent,#51731a)] focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 motion-reduce:transition-none sm:h-14 sm:w-14"
+        className="flex h-12 min-h-[48px] w-12 min-w-[48px] items-center justify-center rounded-full border border-white/15 bg-[#161616] text-[var(--lime)] shadow-[0_14px_34px_-8px_rgb(0_0_0/0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--lime)] hover:text-[#0f1a05] focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 motion-reduce:transition-none sm:h-14 sm:w-14"
       >
         {isOpen ? (
           <X className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
+import Mark from "@/components/studio/Mark";
 import TransitionLink from "@/components/ui/TransitionLink";
-import LeadForm from "@/components/ui/LeadForm";
 import Faq from "@/components/studio/Faq";
 import { Cta } from "@/components/studio/ui";
 import { SERVICES, getService } from "@/lib/services";
@@ -128,24 +128,44 @@ export default async function ServicePage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <header className="wrap page-hero">
-        <nav aria-label="Breadcrumb" className="mb-4">
-          <TransitionLink href="/expertise" className="more">
-            ← All services
-          </TransitionLink>
-        </nav>
-        <p className="eyebrow">{service.name}</p>
-        <h1>{service.h1}</h1>
-        <p className="lead">{service.intro[0]}</p>
-        <div className="cta-row">
-          <Cta />
-          <a href="#enquire" className="more">
-            Get a free consultation
-          </a>
+      <header className="wrap page-hero ex-hero">
+        <div className="ex-copy">
+          <nav aria-label="Breadcrumb" className="mb-4">
+            <TransitionLink href="/expertise" className="more">
+              ← All services
+            </TransitionLink>
+          </nav>
+          <p className="eyebrow">{service.name}</p>
+          <h1>{service.h1}</h1>
+          <p className="lead">{service.intro[0]}</p>
+          <div className="cta-row">
+            <Cta />
+            <TransitionLink href="/contact" className="more">
+              Get a free consultation
+            </TransitionLink>
+          </div>
         </div>
+
+        <aside className="ex-card" aria-label={`${service.name} at a glance`}>
+          <span className="ct-glow" aria-hidden="true" />
+          <Mark size={44} className="ex-mark" />
+          <p className="ex-kicker">What you get</p>
+          <ul className="ex-list">
+            {service.includes.slice(0, 5).map(([title], i) => (
+              <li key={title}>
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                <span>{title}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="ex-foot">
+            <span className="bc-dot" aria-hidden="true" />
+            We reply within 24 hours
+          </p>
+        </aside>
       </header>
 
-      <section className="wrap sec">
+      <section className="wrap sec !pb-12">
         <p className="eyebrow">Why it matters</p>
         <h2 className="mt-4 mb-5">How we work on it.</h2>
         <p className="lead max-w-2xl">{service.intro.slice(1).join(" ")}</p>
@@ -167,7 +187,7 @@ export default async function ServicePage({ params }) {
         </div>
       </section>
 
-      <section className="wrap sec">
+      <section className="wrap sec !pt-16 !pb-0">
         <p className="eyebrow">Who it&apos;s for</p>
         <h2 className="mt-4 mb-8">Is this you?</h2>
         <ul className="grid gap-3 md:grid-cols-3">
@@ -181,17 +201,6 @@ export default async function ServicePage({ params }) {
       </section>
 
       <Faq items={service.faqs} title="Questions about this service." />
-
-      <section id="enquire" className="wrap scroll-mt-28 pb-24">
-        <div className="max-w-2xl">
-          <p className="eyebrow">Enquire</p>
-          <h2 className="mt-4 mb-8">Tell us about your project.</h2>
-          <LeadForm
-            defaultService={service.name}
-            source={`/expertise/${slug}`}
-          />
-        </div>
-      </section>
 
       <section className="panel on-dark">
         <div className="wrap">
