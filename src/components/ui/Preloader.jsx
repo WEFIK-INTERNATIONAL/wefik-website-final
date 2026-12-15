@@ -1,132 +1,91 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
-import { useGSAP } from "@gsap/react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLoader } from "@/components/ui/LoaderProvider";
+import Mark from "@/components/studio/Mark";
 
-const MIN_MS = 1400; // long enough to read, short enough not to annoy
-const MAX_MS = 3500; // never hold a slow connection hostage
+const COLS = 6;
+const COL_MS = 700; // keep in step with --spl-col in studio.css
+const STAGGER_MS = 80;
+const HOLD_MS = 1450; // the mark shows this long before the panels lift
 
-// First-visit splash: a counter that follows the page really loading, the
-// glass mark turning, then the panel lifts off to reveal the site.
+// First-visit splash, after the reference studio: the mark appears on a dark
+// screen, then six panels lift away one after another. Pure CSS animation, so
+// it keeps running while the page is still hydrating. Click or a key skips it.
+// Phones and tablets get no splash at all (faster, and nothing to wait for).
 const Preloader = ({ onComplete }) => {
   const { setIsPreloaderDone } = useLoader();
-  const ref = useRef(null);
+  const root = useRef(null);
+  const [skipped, setSkipped] = useState(false);
+  const doneRef = useRef(false);
+  const started = useRef(0);
+
+  const finish = () => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    document.body.style.overflow = "";
+    setIsPreloaderDone(true);
+    onComplete?.();
+  };
 
   useEffect(() => {
-    const prev = document.body.style.overflow;
+    // no splash on touch or small screens: finish straight away
+    const lite = window.matchMedia(
+      "(max-width: 1023px), (hover: none) and (pointer: coarse)"
+    ).matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (lite) {
+      finish();
+      return undefined;
+    }
+
     document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
+    started.current = performance.now();
+    const total = reduce
+      ? 800
+      : HOLD_MS + (COLS - 1) * STAGGER_MS + COL_MS + 200;
+    const stop = setTimeout(finish, total + 1500); // safety net
+    const skip = () => {
+      if (reduce || performance.now() - started.current >= HOLD_MS - 50) return;
+      setSkipped(true);
+      setTimeout(finish, (COLS - 1) * 40 + 190 + 150);
     };
+    document.addEventListener("keydown", skip, true);
+    document.addEventListener("pointerdown", skip, true);
+    return () => {
+      clearTimeout(stop);
+      document.removeEventListener("keydown", skip, true);
+      document.removeEventListener("pointerdown", skip, true);
+      document.body.style.overflow = "";
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useGSAP(
-    () => {
-      const finish = () => {
-        document.body.style.overflow = "";
-        setIsPreloaderDone(true);
-        onComplete?.();
-      };
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return void finish();
-      }
-
-      const num = ref.current.querySelector(".spl-num");
-      const bar = ref.current.querySelector(".spl-bar i");
-      const state = { p: 0 };
-      const paint = () => {
-        const v = Math.round(state.p * 100);
-        num.textContent = String(v).padStart(3, "0");
-        bar.style.transform = `scaleX(${state.p})`;
-      };
-
-      const started = performance.now();
-      let leaving = false;
-
-      const leave = () => {
-        if (leaving) return;
-        leaving = true;
-        crawl.kill();
-        gsap
-          .timeline({ onComplete: finish })
-          .to(state, {
-            p: 1,
-            duration: 0.45,
-            ease: "power2.out",
-            onUpdate: paint,
-          })
-          .to(
-            ".spl-body",
-            { opacity: 0, y: -30, duration: 0.4, ease: "power2.in" },
-            "+=0.15"
-          )
-          .to(ref.current, {
-            clipPath: "inset(0% 0% 100% 0%)",
-            duration: 0.85,
-            ease: "expo.inOut",
-          });
-      };
-
-      // Creeps toward 90% so the counter never looks stuck, then the real
-      // "page is ready" signal carries it to 100%.
-      const crawl = gsap.to(state, {
-        p: 0.9,
-        duration: 3.2,
-        ease: "power2.out",
-        onUpdate: paint,
-      });
-
-      gsap.from(".spl-body > *", {
-        y: 24,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: "power3.out",
-      });
-
-      // Fonts are not awaited: they swap in on their own, and waiting for
-      // all of them held slow connections on the splash for seconds.
-      const ready =
-        document.readyState === "complete"
-          ? Promise.resolve()
-          : new Promise((r) =>
-              window.addEventListener("load", r, { once: true })
-            );
-      ready.then(() => {
-        const wait = Math.max(0, MIN_MS - (performance.now() - started));
-        gsap.delayedCall(wait / 1000, leave);
-      });
-      gsap.delayedCall(MAX_MS / 1000, leave);
-    },
-    { scope: ref }
-  );
-
   return (
-    <div ref={ref} id="preloader-container" aria-hidden="true" className="spl">
-      <div className="spl-body">
-        <p className="spl-top">
-          <span>Wefik Studio</span>
-          <span>Digital agency · Kolkata</span>
-        </p>
-        <div className="spl-logo">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/wefik-glass.webp"
-            alt=""
-            width={160}
-            height={91}
-            fetchPriority="high"
-          />
-        </div>
-        <div className="spl-foot">
-          <span className="spl-num">000</span>
-          <span className="spl-label">Loading experience</span>
-        </div>
-        <div className="spl-bar">
-          <i />
-        </div>
+    <div
+      ref={root}
+      id="preloader-container"
+      aria-hidden="true"
+      className={`spl${skipped ? " is-skip" : ""}`}
+      onAnimationEnd={(e) => {
+        // the last panel finishing its lift ends the splash
+        if (
+          /^spl-up/.test(e.animationName) &&
+          e.target === root.current.querySelector(".spl-col:last-child")
+        ) {
+          finish();
+        }
+      }}
+    >
+      <div className="spl-cols">
+        {Array.from({ length: COLS }, (_, i) => (
+          <span key={i} className="spl-col" style={{ "--i": i }} />
+        ))}
+      </div>
+      <div className="spl-logo">
+        <Mark size={96} />
       </div>
     </div>
   );

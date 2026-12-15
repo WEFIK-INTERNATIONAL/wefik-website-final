@@ -5111,79 +5111,135 @@
 }
 
 /* ---------- first-visit splash ---------- */
+/* Six dark panels with rounded bottoms lift away in turn, one after the other,
+   after the mark has shown for --spl-at. Keep the timings in step with
+   Preloader.jsx. */
 .spl {
+  --spl-at: 1.45s;
+  --spl-col: 0.7s;
+  --spl-stag: 80ms;
+  --spl-ease: cubic-bezier(0.65, 0, 0.35, 1);
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: #0b0b0b;
-  clip-path: inset(0% 0% 0% 0%);
-  color: #fff;
+  overflow: hidden;
+  cursor: pointer;
 }
-.spl-body {
+.spl-cols {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: clamp(20px, 3vw, 40px);
-  padding-bottom: calc(clamp(20px, 3vw, 40px) + 6px);
+  grid-template-columns: repeat(6, 1fr);
 }
-.spl-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font: 400 12px var(--font-monolith);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #9a9a9a;
+.spl-col {
+  position: relative;
+  margin-right: -1px;
+  border-radius: 0 0 24px 24px;
+  background: #0e0e0e;
+  will-change: transform;
+  animation: spl-up var(--spl-col) var(--spl-ease)
+    calc(var(--spl-at) + var(--i) * var(--spl-stag)) both;
 }
-.spl-logo {
-  display: grid;
-  place-items: center;
-  perspective: 900px;
-}
-.spl-logo img {
-  width: clamp(110px, 14vw, 190px);
-  height: auto;
-  animation: spin3d 4s linear infinite;
-  filter: drop-shadow(0 20px 50px rgb(163 230 53 / 0.25));
-}
-.spl-foot {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-.spl-num {
-  font-size: clamp(88px, 20vw, 280px);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.06em;
-  line-height: 0.8;
-}
-.spl-label {
-  padding-bottom: 4px;
-  font: 400 12px var(--font-monolith);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lime);
-}
-.spl-bar {
+/* squares the rounded corners off as a panel leaves, so no seam shows */
+.spl-col::after {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
-  height: 6px;
-  background: rgb(255 255 255 / 0.1);
+  height: 24px;
+  background: #0e0e0e;
+  content: "";
+  animation: spl-corner calc(var(--spl-col) * 0.45) ease-out
+    calc(var(--spl-at) + var(--i) * var(--spl-stag)) both;
 }
-.spl-bar i {
-  display: block;
-  height: 100%;
-  background: var(--lime);
-  transform: scaleX(0);
-  transform-origin: left;
+.spl-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  will-change: opacity, scale;
+  animation: spl-mark 1.65s linear both;
 }
-@media (max-width: 640px) {
-  .spl-top span:last-child {
+@keyframes spl-up {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes spl-corner {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes spl-mark {
+  0% {
+    opacity: 0;
+    scale: 0.94;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  27% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: linear;
+  }
+  82% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+/* click or key: the panels go early and quicker */
+.spl.is-skip {
+  --spl-at: 0s;
+  --spl-col: 0.375s;
+  --spl-stag: 40ms;
+  cursor: default;
+}
+.spl.is-skip .spl-col {
+  animation-name: spl-up-skip;
+}
+.spl.is-skip .spl-col::after {
+  animation-name: spl-corner-skip;
+}
+@keyframes spl-up-skip {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes spl-corner-skip {
+  to {
+    opacity: 0;
+  }
+}
+.spl.is-skip .spl-logo {
+  animation: spl-out 0.12s ease-in-out forwards;
+}
+@keyframes spl-out {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spl-col,
+  .spl-col::after,
+  .spl-logo {
+    animation: none;
+  }
+  .spl {
+    animation: spl-fade 0.3s 0.5s both;
+  }
+  @keyframes spl-fade {
+    to {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  .spl {
     display: none;
   }
 }
