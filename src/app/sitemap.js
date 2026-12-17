@@ -3,12 +3,26 @@ import { SEO } from "@/lib/seo";
 import { SERVICES } from "@/lib/services";
 import { PRODUCTS } from "@/lib/products";
 import { SEO_PAGES } from "@/lib/seo-pages";
+import { urlFor } from "@/sanity/lib/image";
 
 export const revalidate = 3600;
 
+// Cover image of a CMS entry for the image sitemap (Google Images).
+function coverImages(doc) {
+  if (!doc.coverImage?.asset) return {};
+  try {
+    return { images: [urlFor(doc.coverImage).width(1200).url()] };
+  } catch {
+    return {};
+  }
+}
+
 export default async function sitemap() {
   const baseUrl = SEO.domain;
-  const now = new Date().toISOString();
+  // Code-defined pages change only when the site is deployed, so their
+  // lastmod is the build time (set in next.config.mjs), not "now" on every
+  // regeneration, which search engines learn to ignore.
+  const now = process.env.SITE_BUILD_TIME || new Date().toISOString();
 
   const staticRoutes = [
     {
@@ -71,12 +85,19 @@ export default async function sitemap() {
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    ...PRODUCTS.map((p) => ({
-      url: `${baseUrl}/products/${p.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    })),
+    ...PRODUCTS.map((p) => {
+      // Real product logo and screenshots, so they can show in Google Images.
+      const images = [p.logo, ...(p.screenshots ?? []).map((shot) => shot.src)]
+        .filter(Boolean)
+        .map((src) => `${baseUrl}${src}`);
+      return {
+        url: `${baseUrl}/products/${p.slug}`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.8,
+        ...(images.length ? { images } : {}),
+      };
+    }),
     {
       url: `${baseUrl}/free-website-audit`,
       lastModified: now,
@@ -141,16 +162,18 @@ export default async function sitemap() {
 
     blogRoutes = blogs.map((post) => ({
       url: `${baseUrl}/blogs/${post.slug.current}`,
-      lastModified: post.publishedAt ?? now,
+      lastModified: post._updatedAt ?? post.publishedAt ?? now,
       changeFrequency: "monthly",
       priority: 0.7,
+      ...coverImages(post),
     }));
 
     workRoutes = works.map((work) => ({
       url: `${baseUrl}/works/${work.slug.current}`,
-      lastModified: now,
+      lastModified: work._updatedAt ?? now,
       changeFrequency: "monthly",
       priority: 0.8,
+      ...coverImages(work),
     }));
 
     careerRoutes = jobs.map((job) => ({

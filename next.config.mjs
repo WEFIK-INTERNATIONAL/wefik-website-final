@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Build time, used as the sitemap lastmod of code-defined pages.
+  env: {
+    SITE_BUILD_TIME: new Date().toISOString(),
+  },
   images: {
     remotePatterns: [
       {

@@ -436,7 +436,7 @@ export const SERVICES = [
     h1: "Affordable Website Maintenance Services",
     metaTitle: "Affordable Website Maintenance Services in Kolkata",
     metaDescription:
-      "Affordable website maintenance from WEFIK: updates, backups, security, speed fixes and content changes for WordPress, Shopify and custom sites, at a fair monthly cost.",
+      "Website maintenance by WEFIK: updates, backups, security, speed fixes and content edits for WordPress, Shopify and custom sites, at an affordable monthly fee.",
     intro: [
       "Website maintenance is where WEFIK shines. We keep business websites fast, secure and up to date, at a cost that makes sense for startups and small businesses as well as growing brands. You get an experienced team looking after your site without paying agency premiums.",
       "Updates, backups, security checks, bug fixes, speed tuning and content changes are handled for you, so your website keeps working while you run your business. We maintain WordPress, Shopify, Next.js and custom-built sites, including ones we didn't build.",

@@ -9,7 +9,7 @@ export async function getAllBlogs() {
   return fetchOr(
     [],
     `*[_type == "blog"] | order(publishedAt desc){
-      title, slug, excerpt, publishedAt,
+      title, slug, excerpt, publishedAt, _updatedAt,
       coverImage{
         asset->{
           _id,
@@ -28,7 +28,7 @@ export async function getBlogBySlug(slug) {
   return fetchOr(
     null,
     `*[_type == "blog" && slug.current == $slug][0]{
-      title, slug, excerpt, publishedAt, body,
+      title, slug, excerpt, publishedAt, _updatedAt, body,
       coverImage{
         asset->{
           _id,
@@ -47,7 +47,7 @@ export async function getAllWorks() {
   return fetchOr(
     [],
     `*[_type == "work"] | order(completedAt desc){
-      _type,
+      _type, _updatedAt,
       title, slug, description, tags, featured, completedAt,
       "category": category->{ title, slug },
       coverImage{

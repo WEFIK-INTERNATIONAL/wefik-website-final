@@ -20,6 +20,8 @@ export const PRODUCTS = [
         alt: "Kuracode web app: saved code snippets with tags, search and one-click copy",
       },
     ],
+    // Free to use, per the product itself (its official social card says "Free browser extension for Chrome, Edge and Firefox").
+    free: true,
     color: ["#7c3aed", "#c084fc"],
     category: "Productivity Tools",
     schemaCategory: "BrowserApplication",
@@ -422,6 +424,8 @@ export const PRODUCTS = [
     name: "Mimic Manager",
     icon: "folder",
     logo: "/products/mimic-manager/logo.svg",
+    // Free to use, per the product itself (its plugin readme: "100% free software under the GPL-2.0-or-later license").
+    free: true,
     color: ["#2563eb", "#60a5fa"],
     category: "AI WordPress Plugin",
     schemaCategory: "UtilitiesApplication",

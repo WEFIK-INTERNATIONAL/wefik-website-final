@@ -71,7 +71,11 @@ export default async function BlogPostPage({ params }) {
     description: post.excerpt ?? "",
     image: ogImage,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    // Last edit in the CMS, never earlier than the publish date.
+    dateModified:
+      post._updatedAt && post._updatedAt > post.publishedAt
+        ? post._updatedAt
+        : post.publishedAt,
     author: {
       "@type": "Person",
       name: post.author?.name ?? SEO.founder.name,

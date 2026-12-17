@@ -12,6 +12,7 @@ import {
 import TransitionLink from "@/components/ui/TransitionLink";
 import ApplySection from "@/components/careers/ApplySection";
 import { SEO, canonical } from "@/lib/seo";
+import { EMPLOYMENT_TYPES, jobDescriptionHtml } from "@/lib/jobs";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -62,31 +63,43 @@ export default async function JobDetailPage({ params }) {
 
   const url = canonical(`/careers/${slug}`);
 
+  const remote = job.location === "Remote";
   const jobPostingSchema = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     "@id": `${url}/#jobposting`,
     url,
     title: job.title,
-    description: job.description ?? "",
+    description: jobDescriptionHtml(job),
     datePosted: job.postedAt,
-    employmentType: job.type?.toUpperCase().replace(/\s/g, "_") ?? "FULL_TIME",
-    hiringOrganization: { "@id": `${SEO.domain}/#organization` },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: job.location ?? "Kolkata",
-        addressCountry: "IN",
-      },
+    employmentType: EMPLOYMENT_TYPES[job.type] ?? "FULL_TIME",
+    hiringOrganization: {
+      "@type": "Organization",
+      "@id": `${SEO.domain}/#organization`,
+      name: SEO.siteName,
+      sameAs: SEO.domain,
+      logo: `${SEO.domain}/icon-512.png`,
     },
-    applicantLocationRequirements: {
-      "@type": "Country",
-      name: "India",
-    },
-    jobLocationType: job.location?.toLowerCase().includes("remote")
-      ? "TELECOMMUTE"
-      : undefined,
+    // "location" in the CMS is the work arrangement (Remote / On-site /
+    // Hybrid), not a city: on-site and hybrid roles are at the main office.
+    ...(remote
+      ? {
+          jobLocationType: "TELECOMMUTE",
+          applicantLocationRequirements: { "@type": "Country", name: "India" },
+        }
+      : {
+          jobLocation: {
+            "@type": "Place",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: SEO.address.street,
+              addressLocality: SEO.address.city,
+              addressRegion: SEO.address.state,
+              postalCode: SEO.address.postalCode,
+              addressCountry: SEO.address.countryCode,
+            },
+          },
+        }),
     directApply: !!job.applyUrl,
     ...(job.applyUrl
       ? { applicationContact: { "@type": "ContactPoint", url: job.applyUrl } }

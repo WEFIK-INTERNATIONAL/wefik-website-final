@@ -106,6 +106,17 @@ export default async function ProductPage({ params }) {
       ...(p.screenshots?.length
         ? { screenshot: p.screenshots.map((s) => canonical(s.src)) }
         : {}),
+      ...(p.free
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "INR",
+              url: p.cta.url,
+            },
+            isAccessibleForFree: true,
+          }
+        : {}),
       featureList: p.features.map(([t]) => t),
       keywords: p.keywords.join(", "),
       creator: { "@id": `${SEO.domain}/#organization` },
