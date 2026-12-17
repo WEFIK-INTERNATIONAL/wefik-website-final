@@ -1,13 +1,25 @@
 // WEFIK's own products. One entry per landing page at /products/[slug].
 // Copy describes what each product does; no invented usage numbers,
-// prices or ratings. To show real screenshots, put images in
-// public/products/<slug>/ and list their paths in `screenshots`.
+// prices or ratings. Real logos and screenshots live in
+// public/products/<slug>/ and come from each product's own repository
+// (brand folders, store listings). `logo` is shown on a white app-icon tile;
+// `logoFit: "full"` is for icons that are already a full square tile.
+// Products without a `logo` keep the gradient glyph tile.
 
 export const PRODUCTS = [
   {
     slug: "kuracode",
     name: "Kuracode",
     icon: "puzzle",
+    logo: "/products/kuracode/logo.svg",
+    screenshots: [
+      {
+        src: "/products/kuracode/screenshot-1.webp",
+        width: 1364,
+        height: 654,
+        alt: "Kuracode web app: saved code snippets with tags, search and one-click copy",
+      },
+    ],
     color: ["#7c3aed", "#c084fc"],
     category: "Productivity Tools",
     schemaCategory: "BrowserApplication",
@@ -88,6 +100,17 @@ export const PRODUCTS = [
     slug: "weclip",
     name: "WeClip",
     icon: "clapperboard",
+    logo: "/products/weclip/logo.png",
+    // The WeClip app icon is already a full square tile.
+    logoFit: "full",
+    screenshots: [
+      {
+        src: "/products/weclip/screenshot-1.webp",
+        width: 1200,
+        height: 630,
+        alt: "WeClip video editor: preview, layout panel and timeline",
+      },
+    ],
     color: ["#e11d48", "#fb7185"],
     category: "AI Video Editing",
     schemaCategory: "MultimediaApplication",
@@ -174,6 +197,7 @@ export const PRODUCTS = [
     slug: "tillivo",
     name: "Tillivo",
     icon: "receipt",
+    logo: "/products/tillivo/logo.svg",
     color: ["#0891b2", "#22d3ee"],
     category: "Inventory & Billing",
     schemaCategory: "BusinessApplication",
@@ -316,6 +340,15 @@ export const PRODUCTS = [
     slug: "site-checkup",
     name: "Site Checkup",
     icon: "shield",
+    logo: "/products/site-checkup/logo.svg",
+    screenshots: [
+      {
+        src: "/products/site-checkup/screenshot-1.webp",
+        width: 1440,
+        height: 900,
+        alt: "Site Checkup in the WordPress dashboard: security checklist coverage, web server, backup and checklist sections",
+      },
+    ],
     color: ["#15803d", "#4ade80"],
     category: "WordPress Security Plugin",
     schemaCategory: "SecurityApplication",
@@ -388,6 +421,7 @@ export const PRODUCTS = [
     slug: "mimic-manager",
     name: "Mimic Manager",
     icon: "folder",
+    logo: "/products/mimic-manager/logo.svg",
     color: ["#2563eb", "#60a5fa"],
     category: "AI WordPress Plugin",
     schemaCategory: "UtilitiesApplication",

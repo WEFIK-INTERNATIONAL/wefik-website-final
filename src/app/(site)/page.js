@@ -139,6 +139,8 @@ function toFolders(projects) {
     title: p.name,
     subtitle: p.tagline,
     badge: "Wefik product",
+    // Real screenshot on the folder's files when the product has one.
+    image: p.screenshots?.[0]?.src ?? null,
     product: p,
   }));
 }

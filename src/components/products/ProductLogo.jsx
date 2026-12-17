@@ -20,21 +20,44 @@ const ICONS = {
   bot: Bot,
 };
 
-// Product mark: a gradient tile with the product's glyph. Pass `logo`
-// (an image path in public/) on the product to use a real logo instead.
+// Product mark. With a real `logo` (an image in public/products/<slug>/),
+// the logo sits on a white app-icon tile of the same size, radius and shadow
+// as the gradient tile, so it reads on every coloured card in both themes.
+// `logoFit: "full"` shows icons that are already a square tile edge to edge.
+// Without a logo: a gradient tile with the product's glyph.
 export default function ProductLogo({ product, size = 56, className = "" }) {
   const Icon = ICONS[product.icon] ?? Puzzle;
   const [from, to] = product.color;
   if (product.logo) {
+    const full = product.logoFit === "full";
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={product.logo}
-        alt={`${product.name} logo`}
-        width={size}
-        height={size}
-        className={`shrink-0 rounded-2xl object-contain ${className}`}
-      />
+      <span
+        role="img"
+        aria-label={`${product.name} logo`}
+        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${className}`}
+        style={{
+          width: size,
+          height: size,
+          borderRadius: size * 0.3,
+          background: full ? "transparent" : "#ffffff",
+          boxShadow: `0 10px 30px -12px ${from}`,
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={product.logo}
+          alt=""
+          width={size}
+          height={size}
+          decoding="async"
+          draggable={false}
+          style={{
+            width: full ? "100%" : "72%",
+            height: full ? "100%" : "72%",
+            objectFit: full ? "cover" : "contain",
+          }}
+        />
+      </span>
     );
   }
   return (

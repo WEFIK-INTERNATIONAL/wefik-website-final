@@ -49,7 +49,7 @@ export default function WorkFolder({
             {title}
             <small>{subtitle}</small>
           </span>
-          {!image && product && (
+          {product && (
             <span className="fc-logo">
               <ProductLogo product={product} size={64} />
             </span>

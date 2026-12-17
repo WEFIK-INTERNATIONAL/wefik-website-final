@@ -14,6 +14,25 @@ export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
+// Link-preview image: the product's real screenshot when it has one,
+// otherwise the site-wide WEFIK card.
+function shareImage(p) {
+  const shot = p.screenshots?.[0];
+  if (shot)
+    return {
+      url: canonical(shot.src),
+      width: shot.width,
+      height: shot.height,
+      alt: shot.alt,
+    };
+  return {
+    url: SEO.ogImage.url,
+    width: 1200,
+    height: 630,
+    alt: `${p.name} by WEFIK`,
+  };
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = getProduct(slug);
@@ -29,14 +48,15 @@ export async function generateMetadata({ params }) {
       url,
       title: `${p.metaTitle} | ${SEO.siteName}`,
       description: p.metaDescription,
-      images: [
-        {
-          url: SEO.ogImage.url,
-          width: 1200,
-          height: 630,
-          alt: `${p.name} by WEFIK`,
-        },
-      ],
+      images: [shareImage(p)],
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: SEO.social.twitterHandle,
+      creator: SEO.social.twitterHandle,
+      title: `${p.metaTitle} | ${SEO.siteName}`,
+      description: p.metaDescription,
+      images: [shareImage(p).url],
     },
   };
 }
@@ -82,6 +102,10 @@ export default async function ProductPage({ params }) {
       url,
       sameAs: [p.cta.url],
       ...(p.cta.download ? { downloadUrl: p.cta.url } : {}),
+      ...(p.logo ? { image: canonical(p.logo) } : {}),
+      ...(p.screenshots?.length
+        ? { screenshot: p.screenshots.map((s) => canonical(s.src)) }
+        : {}),
       featureList: p.features.map(([t]) => t),
       keywords: p.keywords.join(", "),
       creator: { "@id": `${SEO.domain}/#organization` },

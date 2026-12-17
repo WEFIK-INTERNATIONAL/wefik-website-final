@@ -1,26 +1,43 @@
+import Image from "next/image";
 import ProductLogo from "./ProductLogo";
 import { productHost } from "@/lib/products";
 
-// A drawn interface preview in a browser frame, built from the product's
-// own feature list. Used until real screenshots are added to the product
-// (`screenshots`), which are shown instead.
+// The product's interface in a browser frame: its real screenshot when the
+// product has one (`screenshots`), otherwise a drawn preview built from its
+// own feature list.
 export default function ProductPreview({ product }) {
   const [from, to] = product.color;
 
   if (product.screenshots?.length) {
+    const [shot] = product.screenshots;
     return (
-      <div className="grid gap-4">
-        {product.screenshots.map((src, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={src}
-            src={src}
-            alt={`${product.name} screenshot ${i + 1}`}
-            className="border-border w-full rounded-2xl border"
-            loading="lazy"
+      <figure className="m-0 min-w-0">
+        <div className="border-border bg-bg-card overflow-hidden rounded-3xl border shadow-2xl shadow-black/10">
+          {/* Browser bar (same frame as the drawn preview) */}
+          <div className="border-border flex items-center gap-3 border-b px-4 py-3">
+            <span className="flex gap-1.5" aria-hidden>
+              <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-green-500/80" />
+            </span>
+            <span className="bg-bg-primary text-text-subtle mx-auto max-w-xs flex-1 truncate rounded-full px-4 py-1 text-center text-xs">
+              {productHost(product)}
+            </span>
+          </div>
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            width={shot.width}
+            height={shot.height}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="block h-auto w-full"
+            priority
           />
-        ))}
-      </div>
+        </div>
+        <figcaption className="text-text-subtle mt-3 text-center text-xs">
+          {product.name} screenshot
+        </figcaption>
+      </figure>
     );
   }
 

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import TransitionLink from "@/components/ui/TransitionLink";
 import ProductLogo from "./ProductLogo";
@@ -121,7 +122,22 @@ export default function ProductCard({ product: p }) {
             <i />
             <i />
           </span>
-          <span className={`pc-body pc-body--${p.slug}`}>{MOCKS[p.slug]}</span>
+          {p.screenshots?.length ? (
+            // Real screenshot of the product in the card's window.
+            <span className="pc-shot">
+              <Image
+                src={p.screenshots[0].src}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 380px, 90vw"
+                className="pc-shot-img"
+              />
+            </span>
+          ) : (
+            <span className={`pc-body pc-body--${p.slug}`}>
+              {MOCKS[p.slug]}
+            </span>
+          )}
         </span>
         <span className="pc-logo">
           <ProductLogo product={p} size={52} />

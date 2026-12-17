@@ -1716,6 +1716,17 @@
   gap: 9px;
   padding: 14px 14px 0;
 }
+/* Real product screenshot inside the card window (fills the space the
+   drawn mock uses; the window's bottom edge is already off the card). */
+.pc-shot {
+  position: relative;
+  display: block;
+  height: calc(100% - 28px);
+}
+.pc-shot-img {
+  object-fit: cover;
+  object-position: top left;
+}
 /* shared drawing pieces */
 .pm-bar {
   display: block;
