@@ -567,6 +567,9 @@ export const PRODUCTS = [
     slug: "wefu",
     name: "WeFu",
     icon: "bot",
+    // Drawn from the WeFu chat launcher's mascot (src/components/chatbot/MascotIcon.jsx).
+    logo: "/products/wefu/logo.svg",
+    logoFit: "full",
     color: ["#0f766e", "#2dd4bf"],
     category: "AI Chatbot & Support",
     schemaCategory: "BusinessApplication",
