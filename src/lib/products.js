@@ -268,6 +268,7 @@ export const PRODUCTS = [
     slug: "wefik-hrms",
     name: "WEFIK HRMS",
     icon: "users",
+    logo: "/products/wefik-hrms/logo.webp",
     color: ["#4d7c0f", "#a3e635"],
     category: "HR Management",
     schemaCategory: "BusinessApplication",
@@ -498,6 +499,9 @@ export const PRODUCTS = [
     slug: "zueat",
     name: "ZuEat",
     icon: "utensils",
+    logo: "/products/zueat/logo.webp",
+    // The ZuEat (Zuno) app icon is already a full square tile.
+    logoFit: "full",
     color: ["#ea580c", "#fb923c"],
     category: "Restaurant Management",
     schemaCategory: "BusinessApplication",
