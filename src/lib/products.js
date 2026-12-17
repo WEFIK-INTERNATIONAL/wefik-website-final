@@ -2,7 +2,8 @@
 // Copy describes what each product does; no invented usage numbers,
 // prices or ratings. Real logos and screenshots live in
 // public/products/<slug>/ and come from each product's own repository
-// (brand folders, store listings). `logo` is shown on a white app-icon tile;
+// (brand folders, store listings); the WEFIK HRMS, ZuEat and WeFu marks were
+// drawn for this site. `logo` is shown on a white app-icon tile;
 // `logoFit: "full"` is for icons that are already a full square tile.
 // Products without a `logo` keep the gradient glyph tile.
 
@@ -268,7 +269,8 @@ export const PRODUCTS = [
     slug: "wefik-hrms",
     name: "WEFIK HRMS",
     icon: "users",
-    logo: "/products/wefik-hrms/logo.webp",
+    logo: "/products/wefik-hrms/logo.svg",
+    logoFit: "full",
     color: ["#4d7c0f", "#a3e635"],
     category: "HR Management",
     schemaCategory: "BusinessApplication",
@@ -499,8 +501,7 @@ export const PRODUCTS = [
     slug: "zueat",
     name: "ZuEat",
     icon: "utensils",
-    logo: "/products/zueat/logo.webp",
-    // The ZuEat (Zuno) app icon is already a full square tile.
+    logo: "/products/zueat/logo.svg",
     logoFit: "full",
     color: ["#ea580c", "#fb923c"],
     category: "Restaurant Management",
