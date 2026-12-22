@@ -20,7 +20,9 @@ export async function generateMetadata({ params }) {
   return {
     title: `${project.title} — Case Study`,
     description: project.description
-      ? `${project.description.slice(0, 155)}…`
+      ? project.description.length > 156
+        ? `${project.description.slice(0, 155).trimEnd()}…`
+        : project.description
       : `Explore the ${project.title} project by Wefik — a Kolkata-based digital agency.`,
     keywords: [
       ...(project.tags ?? []),

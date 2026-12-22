@@ -4664,6 +4664,9 @@
   font-size: 12px;
   color: #e11d48;
 }
+.dark .ap-err {
+  color: #fb7185;
+}
 .ap-fail {
   display: flex;
   align-items: center;

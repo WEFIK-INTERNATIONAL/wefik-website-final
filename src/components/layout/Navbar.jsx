@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/hooks/usePagePath";
 import { useLenis } from "lenis/react";
 import {
   Briefcase,
@@ -61,7 +61,7 @@ const holds = (link, path) =>
     : COMPANY.some((c) => isActive(c.href, path));
 
 export default function Navbar() {
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const [drop, setDrop] = useState(null); // which dropdown is open
   const [sheet, setSheet] = useState(false);
   const [pill, setPill] = useState({ x: 0, w: 0, on: false });

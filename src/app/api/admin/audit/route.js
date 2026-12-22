@@ -29,7 +29,8 @@ export async function GET() {
   const { data: auditLogs, error } = await supabase
     .from("audit_logs")
     .select("id, actor_id, action, target_id, details, created_at")
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .limit(200);
 
   if (error) {
     return NextResponse.json(

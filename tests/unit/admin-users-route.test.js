@@ -5,6 +5,7 @@ const state = {
   targetRole: "employee",
   updates: [],
   audits: [],
+  blocked: false,
 };
 
 function makeSupabase() {
@@ -36,8 +37,14 @@ function makeSupabase() {
         update(values) {
           return {
             eq(_col, id) {
-              state.updates.push({ id, ...values });
-              return Promise.resolve({ error: null });
+              if (!state.blocked) state.updates.push({ id, ...values });
+              return {
+                select: () =>
+                  Promise.resolve({
+                    data: state.blocked ? [] : [{ id }],
+                    error: null,
+                  }),
+              };
             },
           };
         },
@@ -75,6 +82,7 @@ describe("POST /api/admin/users", () => {
     state.targetRole = "employee";
     state.updates = [];
     state.audits = [];
+    state.blocked = false;
   });
 
   it("lets an admin change another member's role and writes an audit row", async () => {
@@ -124,5 +132,11 @@ describe("POST /api/admin/users", () => {
     state.targetRole = null;
     const res = await post({ targetUserId: "target-1", newRole: "viewer" });
     expect(res.status).toBe(404);
+  });
+
+  it("does not report success when the database blocks the update", async () => {
+    state.blocked = true;
+    const res = await post({ targetUserId: "target-1", newRole: "manager" });
+    expect(res.status).toBe(500);
   });
 });

@@ -22,7 +22,8 @@ export function redactPii(text) {
 
 export function hasPii(text) {
   if (!text || typeof text !== "string") return false;
-  return EMAIL_REGEX.test(text) || PHONE_REGEX.test(text);
+  // not .test(): global regexes remember their position between calls
+  return redactPii(text) !== text;
 }
 
 // Aliases for convenience

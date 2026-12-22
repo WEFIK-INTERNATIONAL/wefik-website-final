@@ -158,12 +158,15 @@ export async function POST(req) {
       }
     }
 
-    const { error } = await supabase
+    // Row-level security blocks an update silently (no error, no rows), so
+    // ask for the changed row back before reporting success.
+    const { data: updated, error } = await supabase
       .from("profiles")
       .update({ role: newRole })
-      .eq("id", targetUserId);
+      .eq("id", targetUserId)
+      .select("id");
 
-    if (error) {
+    if (error || !updated?.length) {
       return NextResponse.json(
         { error: "Failed to update role." },
         { status: 500 }

@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
+import { useMounted } from "@/hooks/useMounted";
 import Tag from "@/components/ui/Tag";
 import { urlFor } from "@/sanity/lib/image";
 import { useViewTransition } from "@/hooks/useViewTransition";
@@ -97,8 +98,7 @@ export default function SelectedWorks({ projects = [] }) {
   const { navigateWithTransition } = useViewTransition();
 
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  React.useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   const isDark = !mounted ? true : resolvedTheme === "dark";
 
   const [isDown, setIsDown] = useState(false);

@@ -7,7 +7,9 @@ const MAX_BODY_BYTES = 16 * 1024;
 const supportSchema = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
-  message: z.string().trim().min(5).max(2000),
+  // The lead form prepends service, website, phone and source to the text,
+  // so this is higher than the 1800 characters a visitor can type.
+  message: z.string().trim().min(5).max(3000),
   hp_website: z.string().max(200).optional(),
   // Optional structured fields (sent by the lead form; the chatbot sends
   // only name/email/message).

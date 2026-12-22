@@ -5,6 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
+import { useMounted } from "@/hooks/useMounted";
 
 gsap.registerPlugin(useGSAP);
 
@@ -12,15 +13,11 @@ export function ThemeSwitcher() {
   // resolvedTheme reflects what is actually on screen (theme can be "system"),
   // so the first click always flips the visible theme.
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
+  const mounted = useMounted();
   const buttonRef = React.useRef(null);
   const ringRef = React.useRef(null);
   const overlayRef = React.useRef(null);
   const isAnimating = React.useRef(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useGSAP(() => {
     const overlay = document.createElement("div");

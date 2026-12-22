@@ -15,7 +15,8 @@ import React, { Suspense } from "react";
 import { urlFor } from "@/sanity/lib/image";
 import { SERVICES, getService } from "@/lib/services";
 import { PRODUCTS } from "@/lib/products";
-import { getHomeFeaturedWorks } from "@/sanity/lib/queries";
+import { getAllWorks, getHomeFeaturedWorks } from "@/sanity/lib/queries";
+import { featuredWorkHref } from "@/lib/featured-works";
 import { SEO, canonical, postalAddress } from "@/lib/seo";
 import { SOCIALS } from "@/lib/socials";
 
@@ -125,10 +126,10 @@ const cover = (p) =>
     : null;
 
 // CMS projects first; without any, show WEFIK's own products instead.
-function toFolders(projects) {
+function toFolders(projects, works) {
   if (projects.length)
     return projects.slice(0, 4).map((p, i) => ({
-      href: p.slug?.current ? `/works/${p.slug.current}` : "/works",
+      href: featuredWorkHref(p, works),
       title: p.title,
       subtitle: p.tags?.join(" · ") || p.category,
       badge: p.category || `0${i + 1}`,
@@ -146,8 +147,11 @@ function toFolders(projects) {
 }
 
 export default async function Home() {
-  const projects = await getHomeFeaturedWorks();
-  const folders = toFolders(projects);
+  const [projects, works] = await Promise.all([
+    getHomeFeaturedWorks(),
+    getAllWorks(),
+  ]);
+  const folders = toFolders(projects, works);
   const services = SERVICES.slice(0, 8).map((s) => ({
     href: `/expertise/${s.slug}`,
     title: s.name,

@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics/track";
 import SelectField from "@/components/ui/SelectField";
 
 const FIELD =
-  "border-border bg-bg-primary text-text-primary placeholder:text-text-subtle focus:border-accent w-full rounded-2xl border px-4 py-3.5 text-[15px] transition-colors outline-none";
+  "border-border bg-bg-primary text-text-primary placeholder:text-text-subtle focus:border-accent w-full rounded-2xl border px-4 py-3.5 text-base transition-colors outline-none md:text-[15px]";
 
 const LABEL =
   "font-accent text-text-muted mb-2 block text-[9px] font-bold tracking-[0.38em] uppercase";
@@ -203,7 +203,7 @@ export default function LeadForm({
       <div className="flex flex-col gap-3 md:col-span-2 md:flex-row md:items-center md:justify-between">
         <p className="text-text-muted text-sm" aria-live="polite">
           {status === "error" ? (
-            <span className="text-red-600">
+            <span className="text-red-600 dark:text-red-400">
               {error} You can also email{" "}
               <a href="mailto:info@wefik.in" className="underline">
                 info@wefik.in

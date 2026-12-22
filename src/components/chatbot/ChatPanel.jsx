@@ -198,7 +198,7 @@ export default function ChatPanel({ onClose }) {
     }
   };
 
-  const handleSendMessage = async (textToSend) => {
+  const handleSendMessage = async (textToSend, { retry = false } = {}) => {
     const text = (textToSend || input).trim();
     if (!text || isLoading) return;
 
@@ -212,7 +212,9 @@ export default function ChatPanel({ onClose }) {
     });
 
     const userMessage = { role: "user", content: text, timestamp: timeStr };
-    const updatedMessages = [...messages, userMessage];
+    // a retry replaces the failed question and answer instead of repeating them
+    const previous = retry ? messages.slice(0, -2) : messages;
+    const updatedMessages = [...previous, userMessage];
 
     setMessages(updatedMessages);
     // no message text is sent to analytics
@@ -313,14 +315,20 @@ export default function ChatPanel({ onClose }) {
     e.preventDefault();
     const errors = {};
 
-    if (!formState.name.trim()) errors.name = "Please enter your name.";
+    // same limits as /api/support, so the server never rejects the form
+    if (formState.name.trim().length < 2) {
+      errors.name = "Please enter your name.";
+    }
     if (!formState.email.trim()) {
       errors.email = "Please enter your email.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email.trim())) {
       errors.email = "Please enter a valid email address.";
     }
-    if (!formState.message.trim()) {
+    const messageLength = formState.message.trim().length;
+    if (messageLength < 5) {
       errors.message = "Please describe your question or project.";
+    } else if (messageLength > 3000) {
+      errors.message = "Please keep your message under 3000 characters.";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -557,7 +565,7 @@ export default function ChatPanel({ onClose }) {
               })}
 
               {errorMsg && (
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-600">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-600 dark:text-red-400">
                   <div className="flex items-center gap-2">
                     <AlertCircle
                       className="h-4 w-4 shrink-0"
@@ -567,7 +575,9 @@ export default function ChatPanel({ onClose }) {
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleSendMessage(lastUserQuestion)}
+                    onClick={() =>
+                      handleSendMessage(lastUserQuestion, { retry: true })
+                    }
                     className="rounded px-1.5 py-1 text-[11px] font-semibold underline hover:opacity-80 focus-visible:ring-2 focus-visible:ring-[var(--lime)] focus-visible:outline-none"
                   >
                     Retry
@@ -683,7 +693,7 @@ export default function ChatPanel({ onClose }) {
                         setFormErrors({ ...formErrors, name: null });
                     }}
                     placeholder="Your full name"
-                    className={`h-11 w-full rounded-2xl border bg-[var(--color-bg-primary)] px-4 text-[13px] ${
+                    className={`h-11 w-full rounded-2xl border bg-[var(--color-bg-primary)] px-4 text-base sm:text-[13px] ${
                       formErrors.name
                         ? "border-red-500 focus-visible:ring-red-500"
                         : "border-[var(--line)] focus-visible:ring-[var(--lime)]"
@@ -692,7 +702,7 @@ export default function ChatPanel({ onClose }) {
                   {formErrors.name && (
                     <p
                       id="error-name"
-                      className="mt-1 text-[11px] text-red-600"
+                      className="mt-1 text-[11px] text-red-600 dark:text-red-400"
                       role="alert"
                     >
                       {formErrors.name}
@@ -733,7 +743,7 @@ export default function ChatPanel({ onClose }) {
                         setFormErrors({ ...formErrors, email: null });
                     }}
                     placeholder="name@example.com"
-                    className={`h-11 w-full rounded-2xl border bg-[var(--color-bg-primary)] px-4 text-[13px] ${
+                    className={`h-11 w-full rounded-2xl border bg-[var(--color-bg-primary)] px-4 text-base sm:text-[13px] ${
                       formErrors.email
                         ? "border-red-500 focus-visible:ring-red-500"
                         : "border-[var(--line)] focus-visible:ring-[var(--lime)]"
@@ -742,7 +752,7 @@ export default function ChatPanel({ onClose }) {
                   {formErrors.email && (
                     <p
                       id="error-email"
-                      className="mt-1 text-[11px] text-red-600"
+                      className="mt-1 text-[11px] text-red-600 dark:text-red-400"
                       role="alert"
                     >
                       {formErrors.email}
@@ -779,7 +789,7 @@ export default function ChatPanel({ onClose }) {
                         setFormErrors({ ...formErrors, message: null });
                     }}
                     placeholder="How can we help?"
-                    className={`min-h-[88px] w-full rounded-2xl border bg-[var(--color-bg-primary)] px-4 py-3 text-[13px] ${
+                    className={`min-h-[88px] w-full rounded-2xl border bg-[var(--color-bg-primary)] px-4 py-3 text-base sm:text-[13px] ${
                       formErrors.message
                         ? "border-red-500 focus-visible:ring-red-500"
                         : "border-[var(--line)] focus-visible:ring-[var(--lime)]"
@@ -788,7 +798,7 @@ export default function ChatPanel({ onClose }) {
                   {formErrors.message && (
                     <p
                       id="error-message"
-                      className="mt-1 text-[11px] text-red-600"
+                      className="mt-1 text-[11px] text-red-600 dark:text-red-400"
                       role="alert"
                     >
                       {formErrors.message}
@@ -798,7 +808,7 @@ export default function ChatPanel({ onClose }) {
 
                 {formStatus === "error" && (
                   <div
-                    className="flex items-center gap-1.5 text-xs text-red-600"
+                    className="flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400"
                     role="alert"
                   >
                     <AlertCircle

@@ -1,4 +1,3 @@
-/* eslint-disable */
 // @ts-nocheck
 "use client";
 import "./hero-38.css";

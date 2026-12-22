@@ -114,6 +114,8 @@ describe("processLead", () => {
       chat_id: "111",
       parse_mode: "HTML",
     });
+    // Telegram rejects the whole message if a button links to mailto:
+    expect(init.body).not.toContain("mailto:");
   });
 
   it("reports failure when every configured channel fails", async () => {

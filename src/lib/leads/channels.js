@@ -98,12 +98,10 @@ export const telegramAlert = (lead) =>
               chat_id,
               text,
               parse_mode: "HTML",
+              // No "reply by email" button: Telegram refuses mailto: button
+              // links, which made it reject the whole alert. The address in
+              // the text is tappable anyway.
               disable_web_page_preview: true,
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: "✉️ Reply by email", url: `mailto:${lead.email}` }],
-                ],
-              },
             }
           )
         )
