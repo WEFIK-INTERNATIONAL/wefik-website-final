@@ -81,9 +81,9 @@ WEFIK also builds and owns its own software products:
 - [Tillivo](https://www.wefik.in/products/tillivo): Tillivo by WEFIK is easy-to-use inventory and billing management software that simplifies retail operations, sales and stock management. Official site: https://tillivo.pages.dev/
 - [WEFIK HRMS](https://www.wefik.in/products/wefik-hrms): WEFIK HRMS is a complete end-to-end human resource management system and employee portal for managing your organisation's HR operations. Official site: https://hr.wefik.in
 - [Site Checkup](https://www.wefik.in/products/site-checkup): Site Checkup is a WordPress security plugin by WEFIK that helps strengthen, protect and enhance the security of WordPress websites. Official site: https://www.genioussonu.me/plugin/genioussonu-site-checkup
-- [Mimic Manager](https://www.wefik.in/products/mimic-manager): Mimic Manager by WEFIK is an AI-powered file management plugin for WordPress that makes managing your website's files smarter and more efficient. Official site: https://mimicmanger.wefik.in
-- [ZuEat](https://www.wefik.in/products/zueat): ZuEat by WEFIK is a restaurant management and billing solution with billing, table reservations and office food ordering in one system. Official site: https://zueat.wefik.in
-- [WeFu](https://www.wefik.in/products/wefu): WeFu by WEFIK is an AI-powered chatbot and complete customer support system that integrates with virtually any website or technology stack. Official site: https://wefu.wefik.in
+- [Mimic Manager](https://www.wefik.in/products/mimic-manager): Mimic Manager by WEFIK is an AI-powered file management plugin for WordPress that makes managing your website's files smarter and more efficient. Official site: https://mimic-manager.vercel.app
+- [ZuEat](https://www.wefik.in/products/zueat): ZuEat by WEFIK is a restaurant management and billing solution with billing, table reservations and office food ordering in one system.
+- [WeFu](https://www.wefik.in/products/wefu): WeFu by WEFIK is an AI-powered chatbot and complete customer support system that integrates with virtually any website or technology stack.
 
 ## Key Pages
 - [Home](https://www.wefik.in/): Agency overview, featured works, services, process and client testimonials.

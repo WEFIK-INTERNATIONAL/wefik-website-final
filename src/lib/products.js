@@ -447,7 +447,7 @@ export const PRODUCTS = [
     ],
     cta: {
       label: "Download Plugin",
-      url: "https://mimicmanger.wefik.in",
+      url: "https://mimic-manager.vercel.app",
       download: true,
     },
     story: [
@@ -519,7 +519,10 @@ export const PRODUCTS = [
       "table reservation system",
       "office food ordering",
     ],
-    cta: { label: "Visit ZuEat", url: "https://zueat.wefik.in" },
+    cta: {
+      label: "Ask about ZuEat",
+      url: "https://www.wefik.in/contact#contact-form",
+    },
     story: [
       "Restaurants run on speed: fast billing, smooth reservations and orders that don't get lost. ZuEat brings these into one easy system.",
       "Beyond the restaurant floor, ZuEat also supports office food ordering, helping restaurants serve workplaces with less back-and-forth.",
@@ -561,7 +564,10 @@ export const PRODUCTS = [
         "Does ZuEat support table bookings?",
         "Yes. ZuEat includes table reservation management.",
       ],
-      ["Where can I learn more?", "Visit zueat.wefik.in to see ZuEat."],
+      [
+        "Where can I learn more?",
+        "Send us a message and we will show you ZuEat.",
+      ],
     ],
   },
   {
@@ -587,7 +593,10 @@ export const PRODUCTS = [
       "AI customer support software",
       "website chatbot integration",
     ],
-    cta: { label: "Get Started with WeFu", url: "https://wefu.wefik.in" },
+    cta: {
+      label: "Get Started with WeFu",
+      url: "https://www.wefik.in/contact#contact-form",
+    },
     story: [
       "Customers expect instant answers, at any hour. Most businesses can't staff support around the clock, and generic chatbots often frustrate more than they help.",
       "WeFu combines an AI chatbot with a complete support system, and is built to plug into virtually any technology stack, so businesses can answer customers instantly wherever they are.",

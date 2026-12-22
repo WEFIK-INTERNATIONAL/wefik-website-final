@@ -100,7 +100,8 @@ export default async function ProductPage({ params }) {
       applicationCategory: p.schemaCategory,
       operatingSystem: p.platforms.join(", "),
       url,
-      sameAs: [p.cta.url],
+      // Products without a site of their own link to our contact page.
+      ...(p.cta.url.includes("/contact") ? {} : { sameAs: [p.cta.url] }),
       ...(p.cta.download ? { downloadUrl: p.cta.url } : {}),
       ...(p.logo ? { image: canonical(p.logo) } : {}),
       ...(p.screenshots?.length

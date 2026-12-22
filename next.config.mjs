@@ -119,6 +119,7 @@ const nextConfig = {
       { source: "/handles", destination: "/socials", permanent: true },
       { source: "/services", destination: "/expertise", permanent: true },
       { source: "/links", destination: "/socials", permanent: true },
+      { source: "/blog", destination: "/blogs", permanent: true },
       {
         source: "/:path+/",
         destination: "/:path+",
