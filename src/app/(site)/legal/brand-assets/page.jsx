@@ -205,10 +205,11 @@ export default function BrandAssetsPage() {
             <h2>Using the WEFIK name</h2>
             <p>
               <strong>WEFIK</strong> in capitals and <strong>Wefik</strong> in
-              sentence case are both correct — use whichever suits your copy.
-              The wordmark artwork is lowercase <strong>wefik</strong>. The
-              legal entity is {BRAND.legalName}. Never We-Fik, WeFik with a
-              capital F, or Wefik Inc.
+              sentence case are both correct — use whichever suits your copy,
+              and the wordmark artwork is lowercase <strong>wefik</strong>.
+              Please keep the word whole: no hyphen and no capital letter in the
+              middle, so We-Fik and WeFik are the two to avoid. The company is{" "}
+              {BRAND.legalName}, so the name never takes Inc. or Corp. after it.
             </p>
           </div>
           <div>
@@ -300,10 +301,7 @@ export default function BrandAssetsPage() {
         <section id="rules" className="ba-sec">
           <div className="ba-head">
             <h2>Do and don&apos;t</h2>
-            <p>
-              Five things that keep the logo looking like the logo, and five
-              that do not.
-            </p>
+            <p>What keeps the logo looking like the logo, and what does not.</p>
           </div>
           <div className="ba-rules">
             <div className="ba-rule is-do">

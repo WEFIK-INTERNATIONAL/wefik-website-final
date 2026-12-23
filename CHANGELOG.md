@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-23 — Name rules reworded
+
+The "Using the WEFIK name" note said Wefik was correct and then appeared to
+list it under Never, because "Wefik Inc." sat in the same sentence. The
+problem with "Wefik Inc." is the Inc., not the word Wefik, so the two points
+are now separate rules and no correct spelling appears in a don't:
+
+- Do: write WEFIK or Wefik, whichever suits the copy; the wordmark artwork is
+  lowercase wefik.
+- Don't: break the word up — no hyphen, no capital in the middle, so We-Fik
+  and WeFik are the ones to avoid.
+- Don't: add Inc. or Corp. The company is WEFIK INTERNATIONAL LTD.
+
+Changed on the library page, in `lib/brand.js`, in `llms.txt` and in the kit
+README, and the ZIP was rebuilt. The section intro no longer counts the rules,
+which had gone stale. `tests/unit/brand.test.js` now fails if a correct
+spelling turns up in the don'ts again.
+
 ## 2026-12-23 — About page: platforms, brand block, founder name
 
 Follow-up to the asset library, all on `/agency` unless noted.

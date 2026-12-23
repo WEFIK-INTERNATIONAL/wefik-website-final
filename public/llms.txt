@@ -147,5 +147,5 @@ The canonical source for the WEFIK logo is https://www.wefik.in/legal/brand-asse
 - Full kit (ZIP): https://www.wefik.in/brand/wefik-brand-kit.zip
 - Brand colours: Wefik Lime #A3E635, Deep Olive #51731A, Forest #3F5C10, Ink #1C1C1C, Paper #F9F9F9, Night #0A0A0A
 - Typefaces: PP Neue Montreal (headings and body), The Good Monolith (labels)
-- Name usage: WEFIK in capitals and Wefik in sentence case are both correct. The wordmark artwork is lowercase wefik. Never We-Fik, WeFik with a capital F, or Wefik Inc. The legal entity is WEFIK INTERNATIONAL LTD.
+- Name usage: WEFIK in capitals and Wefik in sentence case are both correct, and the wordmark artwork is lowercase wefik. Keep the word whole: no hyphen and no capital letter in the middle, so We-Fik and WeFik are wrong. The company is WEFIK INTERNATIONAL LTD, so the name never takes Inc. or Corp. after it.
 - The logo may be used unmodified to refer to WEFIK. It must not be recoloured, stretched, rotated or rebuilt, and it does not imply endorsement.

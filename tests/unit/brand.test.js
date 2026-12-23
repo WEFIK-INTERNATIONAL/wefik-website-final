@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ALL_ASSETS, BRAND, COLOURS, LOGO_GROUPS } from "@/lib/brand";
+import { ALL_ASSETS, BRAND, COLOURS, LOGO_GROUPS, RULES } from "@/lib/brand";
 
 const inPublic = (href) => path.join(process.cwd(), "public", href);
 const hrefs = ALL_ASSETS.flatMap((a) => [
@@ -48,6 +48,23 @@ describe("brand asset library", () => {
     const hexes = COLOURS.map((c) => c.hex);
     expect(hexes).toContain("#A3E635");
     expect(hexes).toContain("#51731A");
+  });
+
+  it("never lists a correct spelling of the name as a thing not to do", () => {
+    // The don'ts used to read "Never ... Wefik Inc.", which looked like a ban
+    // on "Wefik" itself. Wrong spellings break the word or add a suffix; the
+    // word on its own must not appear in that list.
+    for (const rule of RULES.dont) {
+      expect(rule).not.toMatch(/\bWefik Inc\b/);
+      expect(rule).not.toMatch(/\bWefik Corp\b/);
+    }
+  });
+
+  it("says both WEFIK and Wefik are correct", () => {
+    const dos = RULES.do.join(" ");
+    expect(dos).toMatch(/\bWEFIK\b/);
+    expect(dos).toMatch(/\bWefik\b/);
+    expect(dos).toMatch(/both are correct/i);
   });
 
   it("groups every asset under a titled section", () => {

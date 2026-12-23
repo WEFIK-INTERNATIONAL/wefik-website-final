@@ -341,14 +341,15 @@ export const RULES = {
     "Leave clear space around the logo of at least the height of the mark.",
     "Keep the mark at 24px tall or more on screen, 8mm or more in print.",
     "Pick the light logo on dark backgrounds and the dark logo on light ones.",
-    "Write us as WEFIK or Wefik — both are correct. The wordmark artwork is lowercase wefik.",
+    "Write us as WEFIK or Wefik — both are correct, so use whichever suits your copy. The wordmark artwork is lowercase wefik.",
   ],
   dont: [
     "Do not recolour the logo, add gradients to it, or swap the two greens.",
     "Do not stretch, squash, rotate or add a shadow, outline or glow.",
     "Do not rebuild the lock-up — never re-set the wordmark in another font.",
     "Do not place the logo on a busy photo or a colour that fights the greens.",
-    "Do not write We-Fik, WeFik with a capital F, or Wefik Inc.",
+    "Do not break the word up: no hyphen and no capital letter in the middle, so We-Fik and WeFik are wrong.",
+    "Do not add Inc. or Corp. to the name. The company is WEFIK INTERNATIONAL LTD.",
     "Do not use our logo to suggest WEFIK endorses or partners with you unless we have said so in writing.",
   ],
 };
