@@ -139,8 +139,16 @@ export default function BrandAssetsLayout({ children }) {
         name: SEO.siteName,
         legalName: BRAND.legalName,
         url: SEO.domain,
-        logo: { "@id": `${SEO.domain}${PATH}/#mark-colour` },
-        image: { "@id": `${SEO.domain}${PATH}/#logo-h-dark` },
+        // Spelled out rather than referenced: a parser that does not resolve
+        // @id still reads a usable logo, and the licence points back here.
+        logo: {
+          "@type": "ImageObject",
+          url: `${SEO.domain}/brand/wefik-mark.svg`,
+          contentUrl: `${SEO.domain}/brand/wefik-mark.svg`,
+          license: `${SEO.domain}${PATH}`,
+          acquireLicensePage: `${SEO.domain}${PATH}`,
+        },
+        image: `${SEO.domain}/brand/wefik-banner-1200x630.png`,
         slogan: BRAND.tagline,
       },
     ],

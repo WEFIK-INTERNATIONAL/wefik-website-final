@@ -5702,9 +5702,9 @@
   line-height: 1.55;
   color: var(--color-text-subtle);
 }
+/* size alone sets this line back: fading it drops the contrast below 4.5:1 */
 .ba-licence {
   font-size: 13px !important;
-  opacity: 0.8;
 }
 .ba-type .ba-btn {
   margin-top: 10px;

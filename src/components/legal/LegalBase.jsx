@@ -32,8 +32,12 @@ export default function LegalBase({
         <h1>{title}</h1>
         {intro && <p className="lead">{intro}</p>}
         {actions}
+        {/* The prose pages keep the lead-sized line they have always had; on
+            the wide page it follows the buttons, where that size is too heavy. */}
         {lastUpdated && (
-          <p className="lead ba-updated">Last updated: {lastUpdated}</p>
+          <p className={wide ? "ba-updated" : "lead"}>
+            Last updated: {lastUpdated}
+          </p>
         )}
       </header>
       <div className="wrap grid gap-12 pb-24 lg:grid-cols-[240px_1fr]">
