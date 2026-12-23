@@ -1,5 +1,46 @@
 # Changelog
 
+## 2026-12-23 — About page: platforms, brand block, founder name
+
+Follow-up to the asset library, all on `/agency` unless noted.
+
+- **Founder's name corrected** to Sk. Sahinur Islam, in the team list, the
+  about-page keywords, `lib/seo.js` (which feeds the Organization schema on
+  every page) and `llms.txt`. The old spelling is gone from the repository.
+- **Name-usage rule widened.** WEFIK and Wefik are both correct now; the
+  wordmark artwork stays lowercase. We-Fik, WeFik with a capital F and
+  Wefik Inc. are still wrong, and that is now its own "don't". Updated on the
+  library page, in `lib/brand.js`, in `llms.txt` and in the kit's README, and
+  the ZIP was rebuilt.
+- **Platforms we work with** — a static grid of twelve platforms in three
+  groups: advertising and measurement, commerce and content, and hosting,
+  data and reviews. Marks come from `simple-icons`, which the site already
+  uses; Trustindex has no mark there, so it shows as a wordmark.
+- **Brand and press block** linking to the asset library, with the stacked
+  logo on a lime-to-olive card.
+
+A note on the heading. Google Partner and Meta Business Partner are programs
+that issue their own badge artwork, and a partnership may only be claimed with
+the badge the program gives you. So the section says "Platforms we work with",
+which is accurate either way, and carries the trademark line. `lib/partners.js`
+has a `badge` field ready for the day we hold an official badge — drop in the
+artwork they supply rather than re-lettering it.
+
+### Being found
+
+- The about page's `AboutPage` schema gains `significantLink` and `hasPart`
+  pointing at the asset library, and `mainEntity` naming the founder and the
+  twelve platforms.
+- A Platforms section in `llms.txt`.
+- Every platform is real text on the page, not an image, so the list is
+  indexable.
+
+`tests/unit/partners.test.js` checks the data and fails if the copy starts
+claiming a certification or partnership we have not been issued.
+
+Lighthouse desktop, local production build: `/agency` 98 performance,
+100 accessibility, 100 SEO, CLS 0.
+
 ## 2026-12-23 — Brand & Asset Library
 
 A public press and partner page at `/legal/brand-assets`, listed in the footer's

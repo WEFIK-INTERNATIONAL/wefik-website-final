@@ -204,10 +204,11 @@ export default function BrandAssetsPage() {
           <div>
             <h2>Using the WEFIK name</h2>
             <p>
-              Write it <strong>WEFIK</strong> in capitals in body copy, or{" "}
-              <strong>wefik</strong> when you are using the wordmark artwork.
-              The legal entity is {BRAND.legalName}. Never We-Fik, WeFik or
-              Wefik Inc.
+              <strong>WEFIK</strong> in capitals and <strong>Wefik</strong> in
+              sentence case are both correct — use whichever suits your copy.
+              The wordmark artwork is lowercase <strong>wefik</strong>. The
+              legal entity is {BRAND.legalName}. Never We-Fik, WeFik with a
+              capital F, or Wefik Inc.
             </p>
           </div>
           <div>

@@ -45,7 +45,7 @@ export const SEO = {
   },
 
   founder: {
-    name: "Sk. Shahinur Islam",
+    name: "Sk. Sahinur Islam",
   },
 
   services: [

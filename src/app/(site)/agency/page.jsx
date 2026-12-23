@@ -2,6 +2,8 @@ import { PageHero, Marquee } from "@/components/studio/ui";
 import Mark from "@/components/studio/Mark";
 import TransitionLink from "@/components/ui/TransitionLink";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
+import Partners from "@/components/studio/Partners";
+import { ALL_ASSETS } from "@/lib/brand";
 
 const stats = [
   { value: 3, suffix: "+", label: "Years in the game" },
@@ -30,7 +32,7 @@ const values = [
 ];
 
 const team = [
-  { name: "Sk. Shahinur Islam", role: "Founder", since: "2022" },
+  { name: "Sk. Sahinur Islam", role: "Founder", since: "2022" },
   { name: "Sandip Samanta", role: "Co-Founder", since: "2022" },
   { name: "Supratik Sahis", role: "Head Designer", since: "2023" },
   { name: "Parthiv Sarker", role: "Lead Developer", since: "2023" },
@@ -161,6 +163,50 @@ export default function AgencyPage() {
           ))}
           <TransitionLink href="/careers" className="more accent">
             Join the team →
+          </TransitionLink>
+        </div>
+      </section>
+
+      <Partners />
+
+      <section className="wrap sec pt-sec" aria-labelledby="press-title">
+        <div className="ag-press">
+          <div>
+            <p className="eyebrow">Brand and press</p>
+            <h2 className="mt-4" id="press-title">
+              Our logos, free to use.
+            </h2>
+            <p className="lead mt-3">
+              Writing about Wefik, listing us in a directory, or putting our
+              mark on a partner page? The asset library has every official WEFIK
+              logo as SVG and PNG, the 3D mark, ready-made banners, our colour
+              codes and the rules for using them — {ALL_ASSETS.length} files in
+              all, or the lot as one download.
+            </p>
+            <ul className="ag-press-list">
+              <li>Logo, wordmark and 3D mark — SVG, PNG and WebP</li>
+              <li>Banners for link previews, social headers and avatars</li>
+              <li>Brand colours as hex, RGB, HSL and CMYK</li>
+              <li>What you may and may not do with the mark</li>
+            </ul>
+            <TransitionLink href="/legal/brand-assets" className="more accent">
+              Open the asset library →
+            </TransitionLink>
+          </div>
+          <TransitionLink
+            href="/legal/brand-assets"
+            className="ag-press-art"
+            aria-label="Open the WEFIK brand and asset library"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/wefik-logo-stacked-light.svg"
+              alt="The WEFIK logo: the two-tone green W mark above the wefik wordmark"
+              width="320"
+              height="275"
+              loading="lazy"
+            />
+            <span>Open the library</span>
           </TransitionLink>
         </div>
       </section>

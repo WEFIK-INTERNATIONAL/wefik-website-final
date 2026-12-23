@@ -104,7 +104,7 @@ WEFIK also builds and owns its own software products:
 - How do I hire WEFIK? Send an enquiry at https://www.wefik.in/contact, email info@wefik.in or call +91 9609653522. WEFIK replies to every enquiry within 24 hours.
 
 ## Company Details
-- Founder: Sk. Shahinur Islam
+- Founder: Sk. Sahinur Islam
 - Office: 111 A, Dr. G.S. Bose Road, Kolkata, West Bengal 700039, India
 - Branch Office: Krishnapur, Kestopur, Kolkata, West Bengal 700102, India
 - Email: info@wefik.in
@@ -119,6 +119,12 @@ WEFIK also builds and owns its own software products:
 - Behance: https://www.behance.net/wefik
 - Medium: https://wefikindia.medium.com/
 - Quora: https://www.quora.com/profile/WEFIK
+
+## Platforms We Work With
+Advertising and measurement: Google Ads, Google AdSense, Meta (Facebook and Instagram), Google Analytics.
+Commerce and content: Shopify, WordPress, Razorpay, Sanity.
+Hosting, data and reviews: Cloudflare, Vercel, Supabase, Trustindex.
+All product names and logos are the property of their respective owners; listing them states which platforms WEFIK works on and implies no endorsement or affiliation.
 
 ## Legal & Policies
 - [Privacy Policy](https://www.wefik.in/legal/privacy-policy)
@@ -141,5 +147,5 @@ The canonical source for the WEFIK logo is https://www.wefik.in/legal/brand-asse
 - Full kit (ZIP): https://www.wefik.in/brand/wefik-brand-kit.zip
 - Brand colours: Wefik Lime #A3E635, Deep Olive #51731A, Forest #3F5C10, Ink #1C1C1C, Paper #F9F9F9, Night #0A0A0A
 - Typefaces: PP Neue Montreal (headings and body), The Good Monolith (labels)
-- Name usage: write WEFIK in capitals, or wefik when using the wordmark artwork. The legal entity is WEFIK INTERNATIONAL LTD.
+- Name usage: WEFIK in capitals and Wefik in sentence case are both correct. The wordmark artwork is lowercase wefik. Never We-Fik, WeFik with a capital F, or Wefik Inc. The legal entity is WEFIK INTERNATIONAL LTD.
 - The logo may be used unmodified to refer to WEFIK. It must not be recoloured, stretched, rotated or rebuilt, and it does not imply endorsement.

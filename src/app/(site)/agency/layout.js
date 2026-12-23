@@ -1,4 +1,5 @@
 import { SEO, canonical } from "@/lib/seo";
+import { ALL_PLATFORMS } from "@/lib/partners";
 
 export const metadata = {
   title: "About Us — Our Story & Values",
@@ -8,9 +9,12 @@ export const metadata = {
     "about wefik",
     "digital agency Kolkata",
     "web agency India",
-    "Sk Shahinur Islam",
+    "Sk Sahinur Islam",
+    "Sahinur Islam",
     "wefik team",
     "wefik agency story",
+    "wefik brand assets",
+    "wefik logo",
   ],
   alternates: { canonical: canonical("/agency") },
   openGraph: {
@@ -40,6 +44,24 @@ export default function AgencyLayout({ children }) {
     description:
       "Wefik is a Kolkata-based digital agency building premium web and brand experiences.",
     isPartOf: { "@id": `${SEO.domain}/#website` },
+    about: { "@id": `${SEO.domain}/#organization` },
+    // The brand library is the canonical source of our logo, so the about
+    // page points at it rather than leaving engines to guess.
+    significantLink: canonical("/legal/brand-assets"),
+    mainEntity: {
+      "@type": "Organization",
+      "@id": `${SEO.domain}/#organization`,
+      founder: { "@type": "Person", name: SEO.founder.name },
+      // Named so a reader of the markup sees the same list as the page.
+      knowsAbout: ALL_PLATFORMS.map((p) => p.name),
+    },
+    hasPart: {
+      "@type": "WebPageElement",
+      name: "Brand & Asset Library",
+      description:
+        "Official WEFIK logos, wordmark, 3D mark, banners, colour codes and usage rules, free to download.",
+      url: canonical("/legal/brand-assets"),
+    },
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
