@@ -5344,3 +5344,469 @@
     max-width: none;
   }
 }
+
+/* ---------- brand asset library (/legal/brand-assets) ---------- */
+.ba-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 8px;
+}
+/* the one primary action on the page: lime pill, same voice as .cta */
+.ba-kit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding-inline: 26px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 10px 24px -14px rgb(90 130 20 / 0.7);
+  transition: transform 0.35s var(--ease-out-soft);
+}
+.ba-kit:hover {
+  transform: translateY(-2px);
+}
+.ba-kit span {
+  font: 400 11px/1 var(--font-monolith);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+.ba-updated {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--color-text-subtle);
+}
+
+.ba {
+  display: grid;
+  gap: clamp(56px, 6vw, 88px);
+}
+.ba-sec {
+  scroll-margin-top: 120px;
+}
+.ba-head {
+  margin-bottom: 28px;
+}
+.ba-head h2 {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+.ba-head p {
+  max-width: 62ch;
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--color-text-subtle);
+}
+
+/* short pair of notes above the grids */
+.ba-note {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px 40px;
+  padding: clamp(24px, 3vw, 32px);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  background: var(--color-bg-secondary);
+}
+.ba-note h2 {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.ba-note p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-subtle);
+}
+.ba-note strong {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+/* asset grid */
+.ba-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ba-grid.is-wide {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+.ba-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-bg-card);
+  transition:
+    border-color 0.3s var(--ease-out-soft),
+    translate 0.35s var(--ease-out-soft);
+}
+.ba-card:hover {
+  translate: 0 -4px;
+  border-color: var(--color-accent);
+}
+/* the preview sits on the background the file is made for */
+.ba-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  padding: 26px;
+  border-bottom: 1px solid var(--color-border);
+}
+.ba-stage.is-light {
+  background: #ffffff;
+  background-image:
+    linear-gradient(45deg, #f1f2f0 25%, transparent 25%),
+    linear-gradient(-45deg, #f1f2f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f1f2f0 75%),
+    linear-gradient(-45deg, transparent 75%, #f1f2f0 75%);
+  background-size: 18px 18px;
+  background-position:
+    0 0,
+    0 9px,
+    9px -9px,
+    -9px 0;
+}
+.ba-stage.is-dark {
+  background: var(--deeper);
+}
+/* files that carry their own background need no checkerboard behind them */
+.ba-stage.is-plain {
+  padding: 18px;
+  background: var(--color-bg-secondary);
+}
+.ba-stage img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+.ba-stage.is-plain img {
+  border-radius: 8px;
+  /* the file carries its own background, so give it an edge against the card */
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+.dark .ba-stage.is-plain img {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.ba-meta {
+  padding: 18px 20px 0;
+}
+.ba-meta h3 {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.ba-meta p {
+  margin-top: 4px;
+  font: 400 12px/18px var(--font-monolith);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+.ba-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding: 16px 20px 20px;
+}
+
+/* pill button, used for every copy and download action */
+.ba-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+.ba-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text-primary);
+}
+.ba-btn.is-solid {
+  border-color: transparent;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+.ba-btn.is-solid:hover {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent);
+}
+.ba-btn[data-copied] {
+  border-color: transparent;
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+/* colours */
+.ba-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ba-swatch {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-bg-card);
+}
+.ba-chip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  height: 128px;
+  padding: 16px 18px;
+  border: 0;
+  font-family: var(--font-monolith);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  /* a near-white swatch would otherwise vanish into the card */
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.07);
+}
+.ba-chip:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ba-swatch h3 {
+  margin: 16px 18px 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.ba-swatch > p {
+  margin: 4px 18px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-subtle);
+}
+.ba-codes {
+  display: grid;
+  gap: 2px;
+  margin: 14px 18px 0;
+}
+.ba-codes div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ba-codes dt {
+  font: 400 11px/18px var(--font-monolith);
+  letter-spacing: 0.08em;
+  color: var(--color-text-label);
+}
+.ba-codes dd {
+  margin: 0;
+}
+.ba-codes button {
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-monolith);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.ba-codes button:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+.ba-codes button[data-copied] {
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+
+/* typography */
+.ba-type {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ba-type li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-bg-card);
+}
+.ba-sample {
+  margin-bottom: 14px;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+}
+.ba-sample.is-mono {
+  font-family: var(--font-monolith);
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ba-type h3 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.ba-role {
+  font: 400 12px/18px var(--font-monolith);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.ba-type p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-subtle);
+}
+.ba-licence {
+  font-size: 13px !important;
+  opacity: 0.8;
+}
+.ba-type .ba-btn {
+  margin-top: 10px;
+}
+
+/* do and don't */
+.ba-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.ba-rule {
+  padding: clamp(24px, 2.8vw, 32px);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  background: var(--color-bg-card);
+}
+.ba-rule h3 {
+  margin-bottom: 16px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.ba-rule ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ba-rule li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+.ba-rule li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-weight: 500;
+}
+.ba-rule.is-do {
+  border-color: color-mix(in srgb, var(--lime) 45%, var(--color-border));
+}
+.ba-rule.is-do li::before {
+  content: "✓";
+  color: var(--color-accent);
+}
+.ba-rule.is-dont li::before {
+  content: "✕";
+  color: #b91c1c;
+}
+.dark .ba-rule.is-dont li::before {
+  color: #f87171;
+}
+
+.ba-contact {
+  padding: clamp(28px, 3.4vw, 44px);
+  border-radius: 32px;
+  background: linear-gradient(
+    200deg,
+    #4d7c0f 0%,
+    var(--deep) 60%,
+    var(--deeper) 100%
+  );
+  color: #fff;
+}
+.ba-contact h2 {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.ba-contact p {
+  max-width: 56ch;
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.85);
+}
+.ba-contact a {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .ba-grid,
+  .ba-grid.is-wide,
+  .ba-swatches {
+    grid-template-columns: 1fr;
+  }
+  .ba-kit {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* socials → brand library pointer */
+.so-brand-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.so-brand-link:hover {
+  color: var(--color-accent-bright);
+}

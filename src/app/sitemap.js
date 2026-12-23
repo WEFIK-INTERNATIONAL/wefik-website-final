@@ -3,6 +3,7 @@ import { SEO } from "@/lib/seo";
 import { SERVICES } from "@/lib/services";
 import { PRODUCTS } from "@/lib/products";
 import { SEO_PAGES } from "@/lib/seo-pages";
+import { ALL_ASSETS } from "@/lib/brand";
 import { urlFor } from "@/sanity/lib/image";
 
 export const revalidate = 3600;
@@ -111,6 +112,25 @@ export default async function sitemap() {
       priority: 0.8,
     },
 
+    {
+      // Every brand file is listed as an image of this page, so a search for
+      // "wefik logo" in Google Images lands on the library, not on a stray
+      // screenshot from somewhere else.
+      url: `${baseUrl}/legal/brand-assets`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: [
+        ...new Set(
+          ALL_ASSETS.flatMap((a) => [
+            a.preview,
+            ...a.files
+              .filter((f) => !f.href.endsWith(".ico"))
+              .map((f) => f.href),
+          ])
+        ),
+      ].map((src) => `${baseUrl}${src}`),
+    },
     {
       url: `${baseUrl}/legal/privacy-policy`,
       lastModified: now,

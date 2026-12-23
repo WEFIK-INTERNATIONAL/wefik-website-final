@@ -127,3 +127,19 @@ WEFIK also builds and owns its own software products:
 - [Data Protection](https://www.wefik.in/legal/data-protection)
 - [Imprint](https://www.wefik.in/legal/imprint)
 - [Refund and Cancellation Policy](https://www.wefik.in/legal/refund-cancellation-policy)
+- [Brand & Asset Library](https://www.wefik.in/legal/brand-assets): Official WEFIK logos, wordmark, 3D mark, banners, colour codes and usage rules. Free to download for press, partners and directories.
+
+## Brand Assets
+The canonical source for the WEFIK logo is https://www.wefik.in/legal/brand-assets.
+- Primary logo (SVG, for light backgrounds): https://www.wefik.in/brand/wefik-logo-horizontal-dark.svg
+- Primary logo (SVG, for dark backgrounds): https://www.wefik.in/brand/wefik-logo-horizontal-light.svg
+- Logo mark, full colour (SVG): https://www.wefik.in/brand/wefik-mark.svg
+- Logo mark (PNG, 1024px): https://www.wefik.in/brand/wefik-mark-1024.png
+- Logo mark, 3D glass (PNG): https://www.wefik.in/brand/wefik-3d-glass.png
+- Wordmark (SVG): https://www.wefik.in/brand/wefik-wordmark-black.svg
+- Brand banner, 1200x630 (PNG): https://www.wefik.in/brand/wefik-banner-1200x630.png
+- Full kit (ZIP): https://www.wefik.in/brand/wefik-brand-kit.zip
+- Brand colours: Wefik Lime #A3E635, Deep Olive #51731A, Forest #3F5C10, Ink #1C1C1C, Paper #F9F9F9, Night #0A0A0A
+- Typefaces: PP Neue Montreal (headings and body), The Good Monolith (labels)
+- Name usage: write WEFIK in capitals, or wefik when using the wordmark artwork. The legal entity is WEFIK INTERNATIONAL LTD.
+- The logo may be used unmodified to refer to WEFIK. It must not be recoloured, stretched, rotated or rebuilt, and it does not imply endorsement.

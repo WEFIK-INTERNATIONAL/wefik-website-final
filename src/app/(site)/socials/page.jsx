@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import SocialIcon from "@/components/ui/SocialIcon";
+import TransitionLink from "@/components/ui/TransitionLink";
 import { SOCIALS } from "@/lib/socials";
 import { copyText } from "@/lib/copyText";
 
@@ -83,6 +84,13 @@ export default function SocialsPage() {
         <p className="lead">
           Reels, launches, hiring news and behind the scenes. Tap a card to open
           the profile, or copy the handle in one click.
+        </p>
+        <p className="lead">
+          Writing about us or tagging us?{" "}
+          <TransitionLink href="/legal/brand-assets" className="so-brand-link">
+            Grab our logos and brand colours
+          </TransitionLink>{" "}
+          from the asset library.
         </p>
         <ul className="so-icons">
           {SOCIALS.map(({ id, name, url, iconPath }) => (

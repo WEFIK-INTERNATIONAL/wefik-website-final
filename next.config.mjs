@@ -84,6 +84,19 @@ const nextConfig = {
         ],
       },
       {
+        // Brand files are immutable once published: a new logo gets a new
+        // filename, so they can be cached hard and served to hotlinkers fast.
+        source: "/brand/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value:
+              "public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400",
+          },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+      {
         source: "/fonts/(.*)",
         headers: [
           {
@@ -120,6 +133,22 @@ const nextConfig = {
       { source: "/services", destination: "/expertise", permanent: true },
       { source: "/links", destination: "/socials", permanent: true },
       { source: "/blog", destination: "/blogs", permanent: true },
+      // Everything a partner or journalist is likely to try for the logo.
+      ...[
+        "/brand",
+        "/brand-assets",
+        "/brand-kit",
+        "/press",
+        "/press-kit",
+        "/media-kit",
+        "/logo",
+        "/logos",
+        "/assets",
+      ].map((source) => ({
+        source,
+        destination: "/legal/brand-assets",
+        permanent: true,
+      })),
       {
         source: "/:path+/",
         destination: "/:path+",

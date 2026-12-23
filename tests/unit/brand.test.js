@@ -1,0 +1,58 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { ALL_ASSETS, BRAND, COLOURS, LOGO_GROUPS } from "@/lib/brand";
+
+const inPublic = (href) => path.join(process.cwd(), "public", href);
+const hrefs = ALL_ASSETS.flatMap((a) => [
+  a.preview,
+  ...a.files.map((f) => f.href),
+]);
+
+describe("brand asset library", () => {
+  it("ships every file it offers, so no download 404s", () => {
+    const missing = hrefs.filter((href) => !existsSync(inPublic(href)));
+    expect(missing).toEqual([]);
+  });
+
+  it("offers the downloadable kit", () => {
+    expect(existsSync(inPublic(BRAND.kit))).toBe(true);
+  });
+
+  it("gives every asset a unique id and at least one file", () => {
+    const ids = ALL_ASSETS.map((a) => a.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const asset of ALL_ASSETS)
+      expect(asset.files.length).toBeGreaterThan(0);
+  });
+
+  it("writes alt text for every asset, which is also the image schema caption", () => {
+    for (const asset of ALL_ASSETS) {
+      expect(asset.alt.length).toBeGreaterThan(20);
+      expect(asset.alt.toLowerCase()).toContain("wefik");
+    }
+  });
+
+  it("keeps a raster asset's dimensions where the layout needs them", () => {
+    for (const asset of ALL_ASSETS.filter((a) => a.opaque)) {
+      expect(asset.width).toBeGreaterThan(0);
+      expect(asset.height).toBeGreaterThan(0);
+    }
+  });
+
+  it("states colours as six-digit hex, which is what the copy button writes", () => {
+    for (const colour of COLOURS) expect(colour.hex).toMatch(/^#[0-9A-F]{6}$/);
+  });
+
+  it("covers the two tones the logo mark is drawn in", () => {
+    const hexes = COLOURS.map((c) => c.hex);
+    expect(hexes).toContain("#A3E635");
+    expect(hexes).toContain("#51731A");
+  });
+
+  it("groups every asset under a titled section", () => {
+    const grouped = LOGO_GROUPS.flatMap((g) => g.assets);
+    expect(grouped).toHaveLength(ALL_ASSETS.length);
+    for (const group of LOGO_GROUPS) expect(group.title).toBeTruthy();
+  });
+});

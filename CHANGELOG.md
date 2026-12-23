@@ -1,5 +1,59 @@
 # Changelog
 
+## 2026-12-23 — Brand & Asset Library
+
+A public press and partner page at `/legal/brand-assets`, listed in the footer's
+Legal column and in the legal sidebar, so anyone who needs the WEFIK logo can
+take the right file without asking us or screenshotting the site.
+
+### The page
+
+- Every logo in one grid: horizontal and stacked lock-ups, the mark on its own
+  (full colour, white, black, lime and the 3D glass render), the wordmark, and
+  ready-made banners at 1200×630, 1500×500, 1080×1080 and 512×512.
+- One click per action: download SVG/PNG/WebP/ICO, copy the SVG source, copy the
+  absolute file address, copy a colour as hex, RGB, HSL or CMYK, or copy the CSS
+  font rule. One "Copied" state at a time, announced to screen readers.
+- Colours, typography, and a do / don't list with the name-usage and permission
+  terms. Previews sit on the background each file is made for: a checkerboard
+  for transparent files, a dark panel for the light artwork.
+- The whole kit as a single ZIP (`/brand/wefik-brand-kit.zip`, 1.7 MB) with a
+  README that repeats the colours and the rules offline.
+
+### The files
+
+Generated from the site's own source, not redrawn: the lock-ups use the exact
+path data from `components/studio/Mark.jsx`, and the wordmark is PP Neue
+Montreal Medium converted to outlines at the site's −0.025em tracking, so it
+renders without the licensed font. Banners are composed from the live theme
+tokens. All of it lives in `public/brand/`.
+
+### Being found
+
+The point of the page is that a search for "wefik logo" lands here rather than
+on a stray screenshot.
+
+- `ImageObject` structured data for all 16 assets, each with `license` and
+  `acquireLicensePage` pointing at this page — the markup Google Images uses to
+  show licence details beside a picture — inside a `CollectionPage` →
+  `ImageGallery` graph with a breadcrumb and the Organization logo restated.
+- 26 brand files listed as `<image:loc>` entries on the page's sitemap URL.
+- Descriptive filenames, real `alt` text on every preview, SVGs served as plain
+  `<img>` so they are indexed at the address they are served from.
+- Permanent redirects from `/brand`, `/brand-assets`, `/brand-kit`, `/press`,
+  `/press-kit`, `/media-kit`, `/logo`, `/logos` and `/assets`.
+- A Brand Assets section in `llms.txt`, and links from the imprint and socials
+  pages.
+
+### Also
+
+- `LegalBase` takes `wide`, `eyebrow`, `intro` and `actions`; the other legal
+  pages are unchanged.
+- `src/lib/brand.js` is the single source for the page, its structured data and
+  the sitemap. `tests/unit/brand.test.js` fails if an asset it offers is not on
+  disk, so a broken download cannot ship.
+- Long cache headers for `/brand/*`.
+
 ## 2026-12-10 — PageSpeed performance pass
 
 Goal: improve Lighthouse/PageSpeed results without removing or redesigning

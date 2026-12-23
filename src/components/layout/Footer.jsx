@@ -44,6 +44,7 @@ const COLUMNS = [
       ["Cookie Policy", "/legal/cookiepolicy"],
       ["Data Protection", "/legal/data-protection"],
       ["Imprint", "/legal/imprint"],
+      ["Brand & Asset Library", "/legal/brand-assets"],
     ],
   },
 ];

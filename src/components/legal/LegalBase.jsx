@@ -10,16 +10,31 @@ const legalLinks = [
   { name: "Imprint", href: "/legal/imprint" },
   { name: "Refund & Cancellation", href: "/legal/refund-cancellation-policy" },
   { name: "Data Protection", href: "/legal/data-protection" },
+  { name: "Brand & Asset Library", href: "/legal/brand-assets" },
 ];
 
-export default function LegalBase({ title, children, lastUpdated }) {
+// `wide` drops the reading measure: the brand library needs the full column
+// for its asset grid, every other legal page wants prose width.
+export default function LegalBase({
+  title,
+  children,
+  lastUpdated,
+  eyebrow = "Legal",
+  intro,
+  actions,
+  wide = false,
+}) {
   const pathname = usePathname();
   return (
     <main id="main">
       <header className="wrap page-hero">
-        <p className="eyebrow">Legal</p>
+        <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
-        {lastUpdated && <p className="lead">Last updated: {lastUpdated}</p>}
+        {intro && <p className="lead">{intro}</p>}
+        {actions}
+        {lastUpdated && (
+          <p className="lead ba-updated">Last updated: {lastUpdated}</p>
+        )}
       </header>
       <div className="wrap grid gap-12 pb-24 lg:grid-cols-[240px_1fr]">
         <nav aria-label="Legal pages" className="h-max lg:sticky lg:top-28">
@@ -42,7 +57,7 @@ export default function LegalBase({ title, children, lastUpdated }) {
             ))}
           </ul>
         </nav>
-        <article className="max-w-3xl">{children}</article>
+        <article className={wide ? undefined : "max-w-3xl"}>{children}</article>
       </div>
     </main>
   );

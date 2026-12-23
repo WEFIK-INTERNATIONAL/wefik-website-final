@@ -69,6 +69,31 @@ export default function ImprintPage() {
 
         <section className="space-y-6">
           <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+            Press and Brand Assets
+          </h2>
+          <p>
+            Official WEFIK logos, the wordmark, brand colours and ready-made
+            banners are free to download from our{" "}
+            <a
+              href="/legal/brand-assets"
+              className="text-accent hover:text-accent-bright font-bold underline transition-all"
+            >
+              Brand &amp; Asset Library
+            </a>
+            , together with the rules for using them. For anything else, write
+            to{" "}
+            <a
+              href="mailto:info@wefik.in"
+              className="text-accent hover:text-accent-bright font-bold underline transition-all"
+            >
+              info@wefik.in
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="space-y-6">
+          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
             Disclaimer
           </h2>
           <p>
