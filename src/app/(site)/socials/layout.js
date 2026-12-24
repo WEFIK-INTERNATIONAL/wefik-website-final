@@ -1,5 +1,5 @@
 import { SEO, canonical } from "@/lib/seo";
-import { SOCIALS } from "@/lib/socials";
+import { SOCIALS, LINKS_HUB } from "@/lib/socials";
 
 export const metadata = {
   title: "Socials — Find WEFIK Everywhere",
@@ -41,7 +41,7 @@ export default function SocialsLayout({ children }) {
       "@type": "Organization",
       name: SEO.siteName,
       url: SEO.domain,
-      sameAs: SOCIALS.map((s) => s.url),
+      sameAs: [...SOCIALS.map((s) => s.url), LINKS_HUB.url],
     },
     breadcrumb: {
       "@type": "BreadcrumbList",

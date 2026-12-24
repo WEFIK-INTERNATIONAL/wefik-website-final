@@ -18,7 +18,7 @@ import { PRODUCTS } from "@/lib/products";
 import { getAllWorks, getHomeFeaturedWorks } from "@/sanity/lib/queries";
 import { featuredWorkHref } from "@/lib/featured-works";
 import { SEO, canonical, postalAddress } from "@/lib/seo";
-import { SOCIALS } from "@/lib/socials";
+import { SOCIALS, LINKS_HUB } from "@/lib/socials";
 
 export const metadata = {
   title: {
@@ -103,7 +103,7 @@ const localBusinessSchema = {
       closes: "19:00",
     },
   ],
-  sameAs: SOCIALS.map((s) => s.url),
+  sameAs: [...SOCIALS.map((s) => s.url), LINKS_HUB.url],
 };
 
 const breadcrumbSchema = {

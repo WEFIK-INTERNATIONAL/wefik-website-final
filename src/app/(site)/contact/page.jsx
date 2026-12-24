@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   CalendarClock,
+  Link2,
   Mail,
   Phone,
   MapPin,
@@ -11,7 +12,7 @@ import SocialIcon from "@/components/ui/SocialIcon";
 import Faq from "@/components/studio/Faq";
 import BookACall from "@/components/ui/BookACall";
 import Mark from "@/components/studio/Mark";
-import { SOCIALS } from "@/lib/socials";
+import { SOCIALS, LINKS_HUB } from "@/lib/socials";
 import { SERVICES } from "@/lib/services";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
 
@@ -141,6 +142,15 @@ export default function ContactPage() {
                   <SocialIcon path={s.iconPath} size={15} />
                 </a>
               ))}
+              <a
+                href={LINKS_HUB.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="All WEFIK links"
+                title="All WEFIK links"
+              >
+                <Link2 size={15} aria-hidden="true" />
+              </a>
             </div>
           </aside>
         </div>

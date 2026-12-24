@@ -9,7 +9,7 @@ import "./studio.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { LoaderProvider } from "@/components/ui/LoaderProvider";
 import { SEO, postalAddress } from "@/lib/seo";
-import { SOCIALS } from "@/lib/socials";
+import { SOCIALS, LINKS_HUB } from "@/lib/socials";
 import { SERVICES } from "@/lib/services";
 import { AnalyticsHead, AnalyticsBody } from "@/components/analytics/Analytics";
 import ClickTracker from "@/components/analytics/ClickTracker";
@@ -128,7 +128,7 @@ const organizationSchema = {
     "@type": "Person",
     name: SEO.founder.name,
   },
-  sameAs: SOCIALS.map((s) => s.url),
+  sameAs: [...SOCIALS.map((s) => s.url), LINKS_HUB.url],
   contactPoint: [
     {
       "@type": "ContactPoint",

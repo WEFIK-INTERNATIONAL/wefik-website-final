@@ -6,7 +6,7 @@ import { useLenis } from "lenis/react";
 import Closer, { PINNED } from "@/components/studio/Closer";
 import DotWord from "@/components/studio/DotWord";
 import { Cta } from "@/components/studio/ui";
-import { SOCIALS } from "@/lib/socials";
+import { SOCIALS, LINKS_HUB } from "@/lib/socials";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
 import { ScrollTrigger } from "@/lib/gsap";
 
@@ -136,6 +136,15 @@ export default function Footer() {
                       </a>
                     </li>
                   ))}
+                  <li>
+                    <a
+                      href={LINKS_HUB.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {LINKS_HUB.name} ↗
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>

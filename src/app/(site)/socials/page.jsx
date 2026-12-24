@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import SocialIcon from "@/components/ui/SocialIcon";
 import TransitionLink from "@/components/ui/TransitionLink";
-import { SOCIALS } from "@/lib/socials";
+import { SOCIALS, LINKS_HUB } from "@/lib/socials";
 import { copyText } from "@/lib/copyText";
 
 const COPIED_MS = 1800;
@@ -91,6 +91,18 @@ export default function SocialsPage() {
             Grab our logos and brand colours
           </TransitionLink>{" "}
           from the asset library.
+        </p>
+        <p className="lead">
+          Every WEFIK link, products included, lives at{" "}
+          <a
+            href={LINKS_HUB.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="so-brand-link"
+          >
+            links.wefik.in
+          </a>
+          .
         </p>
         <ul className="so-icons">
           {SOCIALS.map(({ id, name, url, iconPath }) => (

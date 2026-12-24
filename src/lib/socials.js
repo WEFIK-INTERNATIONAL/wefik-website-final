@@ -2,6 +2,9 @@
 // Used by the /socials page, the footer and the contact page.
 // To add a platform, append an entry here; icon paths are from Simple Icons (CC0), 24x24 viewBox.
 
+// WEFIK's own link-sharing page, with every official link in one place.
+export const LINKS_HUB = { name: "All links", url: "https://links.wefik.in" };
+
 export const SOCIALS = [
   {
     id: "instagram",
