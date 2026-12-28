@@ -16,7 +16,7 @@ import { urlFor } from "@/sanity/lib/image";
 import { SERVICES, getService } from "@/lib/services";
 import { PRODUCTS } from "@/lib/products";
 import { getAllWorks, getHomeFeaturedWorks } from "@/sanity/lib/queries";
-import { featuredWorkHref } from "@/lib/featured-works";
+import { featuredWorkHref, featuredSwap } from "@/lib/featured-works";
 import { SEO, canonical, postalAddress } from "@/lib/seo";
 import { SOCIALS, LINKS_HUB } from "@/lib/socials";
 
@@ -128,13 +128,25 @@ const cover = (p) =>
 // CMS projects first; without any, show WEFIK's own products instead.
 function toFolders(projects, works) {
   if (projects.length)
-    return projects.slice(0, 4).map((p, i) => ({
-      href: featuredWorkHref(p, works),
-      title: p.title,
-      subtitle: p.tags?.join(" · ") || p.category,
-      badge: p.category || `0${i + 1}`,
-      image: cover(p),
-    }));
+    return projects.slice(0, 4).map((p, i) => {
+      // Some slots show a client case study in place of the CMS entry.
+      const w = featuredSwap(p, works);
+      if (w)
+        return {
+          href: `/works/${w.slug.current}`,
+          title: w.title,
+          subtitle: w.tags?.slice(0, 4).join(" · ") || w.category?.title,
+          badge: w.category?.title || `0${i + 1}`,
+          image: cover(w) ?? w.cover?.src ?? null,
+        };
+      return {
+        href: featuredWorkHref(p, works),
+        title: p.title,
+        subtitle: p.tags?.join(" · ") || p.category,
+        badge: p.category || `0${i + 1}`,
+        image: cover(p),
+      };
+    });
   return PRODUCTS.slice(0, 4).map((p) => ({
     href: `/products/${p.slug}`,
     title: p.name,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { featuredWorkHref } from "@/lib/featured-works";
+import { featuredWorkHref, featuredSwap } from "@/lib/featured-works";
 import { normalizePath } from "@/hooks/usePagePath";
 import { hasPii } from "@/lib/ai/redact";
 
@@ -21,6 +21,22 @@ describe("featuredWorkHref", () => {
     expect(featuredWorkHref(featured("techverse-2-0"), works)).toBe("/works");
     expect(featuredWorkHref(featured(null), works)).toBe("/works");
     expect(featuredWorkHref(featured("x"), [])).toBe("/works");
+  });
+});
+
+describe("featuredSwap", () => {
+  const all = [
+    { slug: { current: "bollywood-bites" }, title: "Bollywood Bites" },
+    { slug: { current: "adsoc" }, title: "ADSOC" },
+  ];
+  it("shows Bollywood Bites and ADSOC in the ZoroX and TechVerse slots", () => {
+    expect(featuredSwap({ title: "ZoroX Landing Page" }, all).title).toBe("Bollywood Bites");
+    expect(featuredSwap({ title: "TechVerse 2.0 " }, all).title).toBe("ADSOC");
+  });
+  it("leaves other slots, and slots whose case study is missing, alone", () => {
+    expect(featuredSwap({ title: "StoryFinder Portfolio" }, all)).toBeNull();
+    expect(featuredSwap({ title: "TechVerse 2.0" }, [])).toBeNull();
+    expect(featuredSwap({}, all)).toBeNull();
   });
 });
 
