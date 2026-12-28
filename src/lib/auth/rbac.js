@@ -7,8 +7,25 @@ export const ROLES = {
   SUPER_ADMIN: "super_admin",
   ADMIN: "admin",
   MANAGER: "manager",
+  HR: "hr",
   EMPLOYEE: "employee",
+  INTERN: "intern",
   VIEWER: "viewer",
+};
+
+// The one account with a real inbox. Only it can reset other people's
+// passwords, because @wefik.in staff addresses cannot receive email.
+export const SUPER_ADMIN_EMAIL = "info@wefik.in";
+export const STAFF_EMAIL_DOMAIN = "wefik.in";
+
+export const ROLE_LABELS = {
+  super_admin: "Super admin",
+  admin: "Admin",
+  manager: "Manager",
+  hr: "HR",
+  employee: "Employee",
+  intern: "Intern",
+  viewer: "Viewer",
 };
 
 export const PERMISSIONS = {
@@ -18,6 +35,9 @@ export const PERMISSIONS = {
   LISTINGS_WRITE: "listings.write",
   CONTENT_PUBLISH: "content.publish",
   AUDIT_READ: "audit.read",
+  LEADS_READ: "leads.read",
+  APPS_MANAGE: "apps.manage",
+  PASSWORDS_RESET: "passwords.reset",
 };
 
 export const ROLE_PERMISSIONS = {
@@ -28,6 +48,9 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.LISTINGS_WRITE,
     PERMISSIONS.CONTENT_PUBLISH,
     PERMISSIONS.AUDIT_READ,
+    PERMISSIONS.LEADS_READ,
+    PERMISSIONS.APPS_MANAGE,
+    PERMISSIONS.PASSWORDS_RESET,
   ],
   [ROLES.ADMIN]: [
     PERMISSIONS.USERS_READ,
@@ -36,13 +59,18 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.LISTINGS_WRITE,
     PERMISSIONS.CONTENT_PUBLISH,
     PERMISSIONS.AUDIT_READ,
+    PERMISSIONS.LEADS_READ,
+    PERMISSIONS.APPS_MANAGE,
   ],
   [ROLES.MANAGER]: [
     PERMISSIONS.USERS_READ,
     PERMISSIONS.LISTINGS_WRITE,
     PERMISSIONS.CONTENT_PUBLISH,
+    PERMISSIONS.LEADS_READ,
   ],
+  [ROLES.HR]: [PERMISSIONS.USERS_READ],
   [ROLES.EMPLOYEE]: [PERMISSIONS.USERS_READ, PERMISSIONS.CONTENT_PUBLISH],
+  [ROLES.INTERN]: [PERMISSIONS.USERS_READ],
   [ROLES.VIEWER]: [PERMISSIONS.USERS_READ],
 };
 
@@ -81,4 +109,38 @@ export function canModifyRole(
   return (
     targetCurrentRole !== ROLES.SUPER_ADMIN && newRole !== ROLES.SUPER_ADMIN
   );
+}
+
+/**
+ * Whether an actor may manage another person's account (create, suspend,
+ * reactivate). Nobody manages their own account this way, only admins and the
+ * super admin manage accounts, and only the super admin touches admin or
+ * super admin accounts.
+ */
+export function canManageAccount(actorId, actorRole, targetId, targetRole) {
+  if (!actorId || actorId === targetId) return false;
+  if (actorRole === ROLES.SUPER_ADMIN) return true;
+  if (actorRole !== ROLES.ADMIN) return false;
+  return targetRole !== ROLES.SUPER_ADMIN && targetRole !== ROLES.ADMIN;
+}
+
+/**
+ * Only the super admin resets passwords, and never their own through this
+ * path (they change it like everyone else, or by email recovery).
+ */
+export function canResetPassword(actorId, actorRole, targetId) {
+  return (
+    Boolean(actorId) && actorId !== targetId && actorRole === ROLES.SUPER_ADMIN
+  );
+}
+
+/** Roles an actor may give to a new or existing account. */
+export function assignableRoles(actorRole) {
+  if (actorRole === ROLES.SUPER_ADMIN) return Object.values(ROLES);
+  if (actorRole === ROLES.ADMIN) {
+    return Object.values(ROLES).filter(
+      (r) => r !== ROLES.SUPER_ADMIN && r !== ROLES.ADMIN
+    );
+  }
+  return [];
 }

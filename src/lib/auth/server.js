@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { createServerClient } from "@supabase/ssr";
 import { hasPermission } from "./rbac";
 
@@ -69,7 +70,7 @@ export async function getServerUser() {
 
     const { data: profile } = await supabase
       .from("profiles")
-      .select("id, email, full_name, role, status")
+      .select("id, email, full_name, role, status, must_change_password")
       .eq("id", user.id)
       .single();
 
@@ -83,7 +84,10 @@ export async function getServerUser() {
  * Guard utility for server actions and API routes.
  * Fails closed: 503 if unconfigured, 401 if unauthenticated, 403 if unauthorized.
  */
-export async function requireServerPermission(requiredPermission) {
+export async function requireServerPermission(
+  requiredPermission,
+  { allowPasswordChange = false } = {}
+) {
   if (!isSupabaseConfigured()) {
     return {
       authorized: false,
@@ -106,7 +110,18 @@ export async function requireServerPermission(requiredPermission) {
     return {
       authorized: false,
       status: 403,
+      suspended: true,
       error: "Account suspended or inactive.",
+    };
+  }
+
+  // Someone signed in with a temporary password must set their own first.
+  if (profile.must_change_password && !allowPasswordChange) {
+    return {
+      authorized: false,
+      status: 403,
+      passwordChangeRequired: true,
+      error: "Set a new password first.",
     };
   }
 
@@ -116,4 +131,21 @@ export async function requireServerPermission(requiredPermission) {
   }
 
   return { authorized: true, user, profile };
+}
+
+/**
+ * For portal pages: returns the signed-in profile, or redirects to sign-in,
+ * to the password page, or back to the portal home when access is denied.
+ */
+export async function requirePortalPage(
+  requiredPermission,
+  { deniedTo = "/portal", allowPasswordChange = false } = {}
+) {
+  const check = await requireServerPermission(requiredPermission, {
+    allowPasswordChange,
+  });
+  if (check.authorized) return check;
+  if (check.passwordChangeRequired) redirect("/portal/password");
+  if (check.status === 403 && !check.suspended) redirect(deniedTo);
+  redirect("/login");
 }
