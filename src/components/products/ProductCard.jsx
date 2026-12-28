@@ -127,7 +127,7 @@ export default function ProductCard({ product: p }) {
             <span className="pc-shot">
               <Image
                 src={p.screenshots[0].src}
-                alt=""
+                alt={p.screenshots[0].alt ?? ""}
                 fill
                 sizes="(min-width: 1024px) 380px, 90vw"
                 className="pc-shot-img"

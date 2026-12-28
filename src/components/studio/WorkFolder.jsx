@@ -27,7 +27,9 @@ export default function WorkFolder({
       {image && (
         <Image
           src={image}
-          alt=""
+          // Named once (centre file) so image search can read it; the side
+          // files repeat the same picture.
+          alt={side === "c" ? `${title}: project preview` : ""}
           fill
           sizes="220px"
           unoptimized

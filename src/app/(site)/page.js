@@ -55,6 +55,8 @@ export const metadata = {
     ],
   },
   twitter: {
+    card: "summary_large_image",
+    images: [SEO.ogImage.url],
     title: `${SEO.siteName} — ${SEO.tagline}`,
     description:
       "WEFIK is a Kolkata web design & development agency building websites, apps, UI/UX, Shopify stores and brands across India.",

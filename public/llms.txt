@@ -2,6 +2,8 @@
 
 > WEFIK (wefik.in) is a web design, web development and digital marketing agency based in Kolkata, India. It designs and builds websites, web apps, Shopify and WordPress stores, UI/UX and brand identities, runs digital marketing campaigns, and provides affordable website maintenance, cloud and server setup and migration, CRM solutions, custom software and digital transformation for startups and businesses across India. WEFIK is also a product company that builds and owns software including WeClip, Tillivo, WEFIK HRMS, ZuEat, WeFu, Kuracode, Site Checkup and Mimic Manager.
 
+Full profile with every product, service and case study: https://www.wefik.in/llms-full.txt
+
 ## Services
 - [Web Design](https://www.wefik.in/expertise/web-design): WEFIK designs fast, responsive, SEO-ready websites for startups and businesses in Kolkata and across India. Custom design, no templates.
 - [Web Development](https://www.wefik.in/expertise/web-development): WEFIK builds fast, secure, scalable websites and web platforms with Next.js, React and more. A web development company in Kolkata serving all of India.
