@@ -10,6 +10,9 @@ export const revalidate = 3600;
 
 // Cover image of a CMS entry for the image sitemap (Google Images).
 function coverImages(doc) {
+  if (doc.cover?.src && !doc.cover.src.endsWith(".svg")) {
+    return { images: [`${SEO.domain}${doc.cover.src}`] };
+  }
   if (!doc.coverImage?.asset) return {};
   try {
     return { images: [urlFor(doc.coverImage).width(1200).url()] };

@@ -15,7 +15,7 @@ const toFolder = (w) => ({
     : w.category?.title,
   image: w.coverImage?.asset
     ? urlFor(w.coverImage).width(900).height(675).auto("format").url()
-    : null,
+    : (w.cover?.src ?? null),
 });
 
 export default function WorksGallery({ initialWorks, categories }) {

@@ -14,7 +14,9 @@ export async function generateMetadata({ params }) {
 
   const ogImage = project.coverImage?.asset
     ? urlFor(project.coverImage).width(1200).height(630).url()
-    : `${SEO.domain}/opengraph-image.jpg`;
+    : project.cover?.src && !project.cover.src.endsWith(".svg")
+      ? `${SEO.domain}${project.cover.src}`
+      : `${SEO.domain}/opengraph-image.jpg`;
   const url = canonical(`/works/${slug}`);
 
   return {
@@ -60,7 +62,9 @@ export default async function WorkDetailPage({ params }) {
   const url = canonical(`/works/${slug}`);
   const ogImage = project.coverImage?.asset
     ? urlFor(project.coverImage).width(1200).height(630).url()
-    : `${SEO.domain}/opengraph-image.jpg`;
+    : project.cover?.src && !project.cover.src.endsWith(".svg")
+      ? `${SEO.domain}${project.cover.src}`
+      : `${SEO.domain}/opengraph-image.jpg`;
 
   const creativeWorkSchema = {
     "@context": "https://schema.org",
@@ -150,6 +154,36 @@ export default async function WorkDetailPage({ params }) {
               />
             </div>
           </div>
+        )}
+
+        {!project.coverImage?.asset && project.cover?.src && (
+          <div className="wrap">
+            <div className="bp-cover wk-cover">
+              <Image
+                src={project.cover.src}
+                alt={project.cover.alt || project.title}
+                fill
+                priority
+                unoptimized={project.cover.src.endsWith(".svg")}
+                sizes="(max-width: 1280px) 100vw, 1232px"
+              />
+            </div>
+          </div>
+        )}
+
+        {project.gallery?.length > 0 && (
+          <section className="wrap wk-shots" aria-label="Project images">
+            {project.gallery.map((image) => (
+              <div key={image.src} className="bp-cover wk-shot">
+                <Image
+                  src={image.src}
+                  alt={image.alt || project.title}
+                  fill
+                  sizes="(max-width: 1280px) 100vw, 1232px"
+                />
+              </div>
+            ))}
+          </section>
         )}
 
         {project.images && project.images.length > 0 && (

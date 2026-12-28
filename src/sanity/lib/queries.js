@@ -1,4 +1,5 @@
 import { serverClient as client } from "./client";
+import { mergeWorks, getClientWork } from "@/lib/client-works";
 
 function fetchOr(fallback, query, params = {}) {
   if (!client) return Promise.resolve(fallback);
@@ -43,8 +44,9 @@ export async function getBlogBySlug(slug) {
   );
 }
 
+// CMS case studies plus the client works kept in code (src/lib/client-works.js).
 export async function getAllWorks() {
-  return fetchOr(
+  const cms = await fetchOr(
     [],
     `*[_type == "work"] | order(completedAt desc){
       _type, _updatedAt,
@@ -60,16 +62,18 @@ export async function getAllWorks() {
     }`,
     {}
   );
+  return mergeWorks(cms);
 }
 
 export async function getWorkBySlug(slug) {
-  return fetchOr(
+  const cms = await fetchOr(
     null,
     `*[_type == "work" && slug.current == $slug][0]{
       title, slug, coverImage, images, description, tags, projectUrl, completedAt
     }`,
     { slug }
   );
+  return cms ?? getClientWork(slug);
 }
 
 export async function getHomeFeaturedWorks() {
