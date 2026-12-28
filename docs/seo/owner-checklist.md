@@ -50,7 +50,7 @@ and someone outside WEFIK can sign up and use it.
 
 ## 5. Articles
 
-Drafts are in `drafts/`. Nothing goes live until you say yes. Each draft has
+Final articles are in `content/blog/` (text + cover) and go to Sanity with `node scripts/blog/publish.mjs`. Earlier drafts had
 `[YOU]` marks where only you know the answer (a number, a story, a screenshot).
 
 ## 6. Fixes from the external audit (28 Dec 2026)
