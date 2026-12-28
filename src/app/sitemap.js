@@ -3,6 +3,9 @@ import { SEO } from "@/lib/seo";
 import { SERVICES } from "@/lib/services";
 import { PRODUCTS } from "@/lib/products";
 import { SEO_PAGES } from "@/lib/seo-pages";
+import { INDUSTRIES } from "@/lib/landing/industries";
+import { SOLUTIONS } from "@/lib/landing/solutions";
+import { LOCATIONS } from "@/lib/landing/locations";
 import { ALL_ASSETS } from "@/lib/brand";
 import { urlFor } from "@/sanity/lib/image";
 
@@ -222,9 +225,30 @@ export default async function sitemap() {
     priority: 0.9,
   }));
 
+  // Industry, solution and location pages, each with its directory page.
+  const landingRoutes = [
+    ["industries", INDUSTRIES],
+    ["solutions", SOLUTIONS],
+    ["locations", LOCATIONS],
+  ].flatMap(([section, pages]) => [
+    {
+      url: `${baseUrl}/${section}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...pages.map((p) => ({
+      url: `${baseUrl}/${section}/${p.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })),
+  ]);
+
   return [
     ...staticRoutes,
     ...serviceRoutes,
+    ...landingRoutes,
     ...blogRoutes,
     ...workRoutes,
     ...careerRoutes,

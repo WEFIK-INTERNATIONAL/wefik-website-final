@@ -7,6 +7,8 @@ import { Cta } from "@/components/studio/ui";
 import { SERVICES, getService } from "@/lib/services";
 import { SEO, canonical } from "@/lib/seo";
 import { getSeoPage, seoPath } from "@/lib/seo-pages";
+import { INDUSTRIES } from "@/lib/landing/industries";
+import { SOLUTIONS } from "@/lib/landing/solutions";
 
 // SEO pages most relevant to each service, linked from the service page.
 const SEO_LINKS = {
@@ -69,6 +71,15 @@ export default async function ServicePage({ params }) {
   const url = canonical(`/expertise/${slug}`);
   const related = service.related.map(getService).filter(Boolean);
   const seoLinks = (SEO_LINKS[slug] ?? []).map(getSeoPage).filter(Boolean);
+  // A few industries and solutions built with this service (kept short).
+  const usedBy = [
+    ...INDUSTRIES.filter((i) => i.services.includes(slug))
+      .slice(0, 3)
+      .map((i) => [i.name, `/industries/${i.slug}`]),
+    ...SOLUTIONS.filter((x) => x.services.includes(slug))
+      .slice(0, 2)
+      .map((x) => [x.name, `/solutions/${x.slug}`]),
+  ];
 
   const schema = [
     {
@@ -215,6 +226,11 @@ export default async function ServicePage({ params }) {
             {seoLinks.map((p) => (
               <TransitionLink key={p.slug} href={seoPath(p.slug)}>
                 {p.name}
+              </TransitionLink>
+            ))}
+            {usedBy.map(([name, href]) => (
+              <TransitionLink key={href} href={href}>
+                {name}
               </TransitionLink>
             ))}
           </div>

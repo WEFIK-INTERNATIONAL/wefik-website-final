@@ -33,6 +33,8 @@ const COLUMNS = [
       ["Site Maintenance", "/expertise/website-maintenance"],
       ["Digital Marketing", "/expertise/digital-marketing"],
       ["SEO Services", "/seo"],
+      ["Industries", "/industries"],
+      ["Solutions", "/solutions"],
       ["Free Website Audit", "/free-website-audit"],
     ],
   },

@@ -8,7 +8,14 @@ const text = (v) =>
   Array.isArray(v) ? v.filter(Boolean).join(": ") : (v ?? "");
 const list = (items, fmt) => (items ?? []).map(fmt).filter(Boolean).join("\n");
 
-export function buildLlmsFull({ products = [], services = [], works = [] }) {
+export function buildLlmsFull({
+  products = [],
+  services = [],
+  works = [],
+  industries = [],
+  solutions = [],
+  locations = [],
+}) {
   const out = [];
   out.push(`# ${SEO.siteName}`);
   out.push(`> ${SEO.description}`);
@@ -65,6 +72,22 @@ export function buildLlmsFull({ products = [], services = [], works = [] }) {
       `${WEFIK_WORLD.description} Most WEFIK products and exclusives are published there; some products launch on WEFIK World and some are WEFIK Exclusive.`,
       `Coming soon: ${SLEEK.name}, ${SLEEK.summary.toLowerCase()} (${SLEEK.parts.join(", ")} and more). Not released yet.`,
     ].join("\n")
+  );
+
+  const landing = (title, section, pages) => {
+    if (!pages?.length) return;
+    out.push(`## ${title}`);
+    for (const p of pages)
+      out.push(
+        `### ${p.name}\nPage: ${url(`/${section}/${p.slug}`)}\n${p.metaDescription}`
+      );
+  };
+  landing("Industries WEFIK builds for", "industries", industries);
+  landing("Software solutions", "solutions", solutions);
+  landing(
+    "Clients by country (WEFIK works remotely from Kolkata)",
+    "locations",
+    locations
   );
 
   out.push("## Client work (case studies)");

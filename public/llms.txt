@@ -6,6 +6,10 @@ WEFIK World (https://www.wefik.world/) is WEFIK's own marketplace: WordPress the
 
 Full profile with every product, service and case study: https://www.wefik.in/llms-full.txt
 
+Industries WEFIK builds websites and software for: https://www.wefik.in/industries
+Software solutions (ordering, billing, quotations, HR, bookings, AI support): https://www.wefik.in/solutions
+Clients worldwide (India, UK, USA, Canada, Malaysia, Austria): https://www.wefik.in/locations
+
 ## Services
 - [Web Design](https://www.wefik.in/expertise/web-design): WEFIK designs fast, responsive, SEO-ready websites for startups and businesses in Kolkata and across India. Custom design, no templates.
 - [Web Development](https://www.wefik.in/expertise/web-development): WEFIK builds fast, secure, scalable websites and web platforms with Next.js, React and more. A web development company in Kolkata serving all of India.
