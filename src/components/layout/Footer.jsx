@@ -7,6 +7,7 @@ import Closer, { PINNED } from "@/components/studio/Closer";
 import DotWord from "@/components/studio/DotWord";
 import { Cta } from "@/components/studio/ui";
 import { SOCIALS, LINKS_HUB } from "@/lib/socials";
+import { PORTAL_ENABLED, PORTAL_LOGIN_HREF } from "@/lib/portal/url";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
 import { ScrollTrigger } from "@/lib/gsap";
 
@@ -152,9 +153,7 @@ export default function Footer() {
               <span>
                 © {new Date().getFullYear()} Wefik. All rights reserved.
               </span>
-              {process.env.NEXT_PUBLIC_PORTAL_ENABLED === "true" && (
-                <TransitionLink href="/login">Staff Portal</TransitionLink>
-              )}
+              {PORTAL_ENABLED && <a href={PORTAL_LOGIN_HREF}>Team login</a>}
               <button type="button" onClick={toTop}>
                 Back to top ↑
               </button>

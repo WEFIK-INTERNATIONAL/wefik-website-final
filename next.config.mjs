@@ -1,3 +1,18 @@
+// WEFIK Workspace lives on its own subdomain once NEXT_PUBLIC_PORTAL_URL is
+// set (e.g. https://portal.wefik.in). Same app, same deploy: the host decides
+// what is shown.
+const PORTAL_HOST = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_PORTAL_URL
+      ? new URL(process.env.NEXT_PUBLIC_PORTAL_URL).host
+      : "";
+  } catch {
+    return "";
+  }
+})();
+const MAIN_HOSTS = ["wefik.in", "www.wefik.in"];
+const NOINDEX = { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" };
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Build time, used as the sitemap lastmod of code-defined pages.
@@ -28,7 +43,14 @@ const nextConfig = {
     inlineCss: false,
   },
   async headers() {
+    const portalHostHeaders = PORTAL_HOST
+      ? [{ source: "/:path*", has: [{ type: "host", value: PORTAL_HOST }], headers: [NOINDEX] }]
+      : [];
     return [
+      ...portalHostHeaders,
+      ...["/login", "/portal", "/portal/:path*", "/api/portal/:path*", "/api/admin/:path*"].map(
+        (source) => ({ source, headers: [NOINDEX] })
+      ),
       {
         source: "/(.*)",
         headers: [
@@ -127,8 +149,50 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    if (!PORTAL_HOST) return [];
+    const onPortal = [{ type: "host", value: PORTAL_HOST }];
+    return {
+      beforeFiles: [
+        // And tells search engines to stay out entirely.
+        { source: "/robots.txt", has: onPortal, destination: "/portal-robots.txt" },
+      ],
+    };
+  },
   async redirects() {
+    // On wefik.in, the sign-in and portal pages move to the subdomain, so
+    // login cookies only ever belong to portal.wefik.in.
+    const toPortal = PORTAL_HOST
+      ? MAIN_HOSTS.flatMap((host) => [
+          {
+            source: "/login",
+            has: [{ type: "host", value: host }],
+            destination: `https://${PORTAL_HOST}/login`,
+            permanent: false,
+          },
+          {
+            source: "/portal/:path*",
+            has: [{ type: "host", value: host }],
+            destination: `https://${PORTAL_HOST}/portal/:path*`,
+            permanent: false,
+          },
+        ])
+      : [];
+    // portal.wefik.in opens straight into the Workspace. A redirect, not a
+    // rewrite, so the session-refreshing proxy runs on /portal.
+    const portalHome = PORTAL_HOST
+      ? [
+          {
+            source: "/",
+            has: [{ type: "host", value: PORTAL_HOST }],
+            destination: "/portal",
+            permanent: false,
+          },
+        ]
+      : [];
     return [
+      ...portalHome,
+      ...toPortal,
       { source: "/handles", destination: "/socials", permanent: true },
       { source: "/services", destination: "/expertise", permanent: true },
       { source: "/links", destination: "/socials", permanent: true },

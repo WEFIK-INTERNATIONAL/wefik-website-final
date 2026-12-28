@@ -105,10 +105,9 @@ export function canModifyRole(
   }
   if (actorRole === ROLES.SUPER_ADMIN) return true;
   if (actorRole !== ROLES.ADMIN) return false;
-  // only a super admin may grant super admin or change an existing one
-  return (
-    targetCurrentRole !== ROLES.SUPER_ADMIN && newRole !== ROLES.SUPER_ADMIN
-  );
+  // Only the super admin grants or changes admin and super admin roles.
+  const senior = [ROLES.SUPER_ADMIN, ROLES.ADMIN];
+  return !senior.includes(targetCurrentRole) && !senior.includes(newRole);
 }
 
 /**

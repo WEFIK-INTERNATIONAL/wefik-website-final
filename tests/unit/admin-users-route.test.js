@@ -114,12 +114,25 @@ describe("POST /api/admin/users", () => {
     expect(state.updates).toHaveLength(0);
   });
 
-  it("lets a super_admin grant super_admin", async () => {
+  it("keeps super_admin for the info@wefik.in account only", async () => {
     state.actor = { id: "actor-1", role: "super_admin" };
     const res = await post({
       targetUserId: "target-1",
       newRole: "super_admin",
     });
+    expect(res.status).toBe(403);
+    expect(state.updates).toHaveLength(0);
+  });
+
+  it("stops an admin from granting admin", async () => {
+    const res = await post({ targetUserId: "target-1", newRole: "admin" });
+    expect(res.status).toBe(403);
+    expect(state.updates).toHaveLength(0);
+  });
+
+  it("lets the super admin make someone an admin", async () => {
+    state.actor = { id: "actor-1", role: "super_admin" };
+    const res = await post({ targetUserId: "target-1", newRole: "admin" });
     expect(res.status).toBe(200);
   });
 

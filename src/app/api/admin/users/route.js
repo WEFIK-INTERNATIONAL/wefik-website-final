@@ -4,7 +4,12 @@ import {
   requireServerPermission,
   createServerSupabaseClient,
 } from "@/lib/auth/server";
-import { PERMISSIONS, ROLES, canModifyRole } from "@/lib/auth/rbac";
+import {
+  PERMISSIONS,
+  ROLES,
+  SUPER_ADMIN_EMAIL,
+  canModifyRole,
+} from "@/lib/auth/rbac";
 
 export const dynamic = "force-dynamic";
 
@@ -91,7 +96,7 @@ export async function POST(req) {
 
     const { data: target, error: targetError } = await supabase
       .from("profiles")
-      .select("id, role")
+      .select("id, role, email")
       .eq("id", targetUserId)
       .maybeSingle();
 
@@ -103,6 +108,17 @@ export async function POST(req) {
     }
     if (!target) {
       return NextResponse.json({ error: "User not found." }, { status: 404 });
+    }
+
+    // WEFIK has one super admin: the info@ account with a real inbox.
+    if (
+      (newRole === ROLES.SUPER_ADMIN && target.email !== SUPER_ADMIN_EMAIL) ||
+      (target.email === SUPER_ADMIN_EMAIL && newRole !== ROLES.SUPER_ADMIN)
+    ) {
+      return NextResponse.json(
+        { error: `Only ${SUPER_ADMIN_EMAIL} is the super admin.` },
+        { status: 403 }
+      );
     }
 
     const canChange = canModifyRole(

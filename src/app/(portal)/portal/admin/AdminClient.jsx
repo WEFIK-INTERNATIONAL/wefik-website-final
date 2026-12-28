@@ -217,7 +217,9 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
                 {users.map((u) => {
                   const isSelf = u.id === currentUser.id;
                   const roleEditable = canModifyRole(currentUser.id, currentUser.role, u.id, u.role, u.role);
-                  const options = [...new Set([u.role, ...roles])];
+                  const options = [...new Set([u.role, ...roles])].filter(
+                    (r) => r !== ROLES.SUPER_ADMIN || u.email === SUPER_ADMIN_EMAIL
+                  );
                   const manageable =
                     canManageAccount(currentUser.id, currentUser.role, u.id, u.role) &&
                     u.email !== SUPER_ADMIN_EMAIL;

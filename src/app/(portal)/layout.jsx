@@ -9,7 +9,7 @@ import { isPortalEnabled } from "@/lib/auth/server";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Wefik Staff Portal",
+  title: { default: "WEFIK Workspace", template: "%s · WEFIK Workspace" },
   robots: {
     index: false,
     follow: false,
@@ -36,7 +36,7 @@ export default function PortalLayout({ children }) {
               </div>
               <span className="font-extrabold tracking-wider">WEFIK</span>
               <span className="rounded-full bg-[var(--color-accent-subtle,#d4f07a)] px-2 py-0.5 font-mono text-[11px] text-[var(--color-accent,#51731a)] dark:bg-[var(--color-accent-subtle,#1e2e08)] dark:text-[var(--color-accent,#a3e635)]">
-                PORTAL
+                WORKSPACE
               </span>
             </Link>
 
@@ -53,8 +53,8 @@ export default function PortalLayout({ children }) {
 
         {/* Portal Footer */}
         <footer className="border-t border-[var(--color-border,#dde8c0)] px-6 py-4 text-center text-xs text-[var(--color-text-subtle,#8fa060)] dark:border-[var(--color-border,#1e1e1e)] dark:text-[var(--color-text-subtle,#666666)]">
-          Wefik Internal Staff Portal &copy; {new Date().getFullYear()} &bull;
-          Strictly Confidential &bull; Authorized Personnel Only
+          WEFIK Workspace &copy; {new Date().getFullYear()} &bull; For the
+          WEFIK team only &bull; Every sign-in is recorded
         </footer>
       </div>
     </ThemeProvider>
