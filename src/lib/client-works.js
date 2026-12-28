@@ -21,6 +21,7 @@ export const CLIENT_WORKS = [
     description:
       "A complete redesign for Bollywood Bites, a modern Indian restaurant in Westwood, Los Angeles, that also runs catering and food trucks. We designed and built a new mobile-first website in Next.js with GSAP motion: a cinematic home page, separate menus for the restaurant, lunch, food truck and weddings, catering and food-truck pages, reservations, press and media, all set up for search.",
     tags: ["Restaurant", "Web Design", "Next.js", "GSAP", "SEO"],
+    projectUrl: "https://thebollywoodbites.com",
     cover: {
       src: "/works/bollywood-bites/home.webp",
       alt: "Bollywood Bites home page: Finest Indian Taste, with Order online and Book a table buttons",
@@ -30,36 +31,6 @@ export const CLIENT_WORKS = [
       { src: "/works/bollywood-bites/menu.webp", alt: "Bollywood Bites menus page" },
       { src: "/works/bollywood-bites/catering.webp", alt: "Bollywood Bites catering services page" },
     ],
-  },
-  {
-    title: "AI Content Pipeline for WordPress",
-    slug: { current: "ai-content-pipeline-wordpress" },
-    category: category("SaaS & Technology", "saas-and-technology"),
-    completedAt: "2026-01-17",
-    description:
-      "For an Upwork client running a WordPress site with AI-written content, we worked on the bridge between Google Gemini and the live site: Node.js scripts that turn Gemini output into clean, responsive Gutenberg blocks, a staging and review step so AI content never goes straight to production, and fixes for existing WordPress bugs.",
-    tags: ["WordPress", "Node.js", "Gemini AI", "Gutenberg", "Automation"],
-    cover: { src: "/works/ai-content-pipeline-wordpress/cover.svg", alt: "" },
-  },
-  {
-    title: "React and Python Apps Rebuilt in WordPress",
-    slug: { current: "react-python-apps-to-wordpress" },
-    category: category("SaaS & Technology", "saas-and-technology"),
-    completedAt: "2026-03-18",
-    description:
-      "An Upwork client asked us to move two web apps, one in React and one in Python, onto WordPress using plugins, so their team could run them without a developer. We delivered the first pages, then came back for a second engagement of bug fixes, debugging and more pages, finished in March 2026.",
-    tags: ["WordPress", "React", "Python", "Migration", "Maintenance"],
-    cover: { src: "/works/react-python-apps-to-wordpress/cover.svg", alt: "" },
-  },
-  {
-    title: "Figma to WordPress for an Ad Agency",
-    slug: { current: "figma-to-wordpress-ad-agency" },
-    category: category("Corporate / Business", "corporate-business"),
-    completedAt: "2025-06-25",
-    description:
-      "An urgent build for an advertising agency on Upwork: their approved Figma design turned into a responsive WordPress website, with a home page, inner pages such as about, services and contact, and the animations from the design. They then hired us again to fix a custom WordPress plugin so changes made in the admin panel showed correctly on the live site.",
-    tags: ["WordPress", "Figma to Web", "Elementor", "Custom Plugin", "PHP"],
-    cover: { src: "/works/figma-to-wordpress-ad-agency/cover.svg", alt: "" },
   },
   {
     title: "Home Appliance Repair Service Website",
@@ -74,11 +45,11 @@ export const CLIENT_WORKS = [
   {
     title: "Salankara.store",
     slug: { current: "salankara-store" },
-    category: category("E-Commerce & Fashion", "e-commerce-and-fashion"),
+    category: category("General", "general"),
     completedAt: "2023-11-26",
     description:
-      "Salankara.store, an online store, was WEFIK's first client. In November 2023 we quoted for and invoiced our first project for them, invoice WFK23015C001: customer number one in WEFIK's books.",
-    tags: ["E-Commerce", "Online Store", "First Client"],
+      "Salankara.store was WEFIK's first client. In November 2023 we built their website under our Social Sites & Personal Website service, and it became invoice WFK23015C001: customer number one in WEFIK's books.",
+    tags: ["Web Development", "Website", "First Client"],
     cover: { src: "/works/salankara-store/cover.svg", alt: "" },
   },
 ];
