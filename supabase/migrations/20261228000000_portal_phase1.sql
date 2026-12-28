@@ -106,3 +106,8 @@ create policy "Audit logs insert policy" on public.audit_logs
 alter table public.profiles drop constraint if exists profiles_role_fkey;
 alter table public.profiles
   add constraint profiles_role_fkey foreign key (role) references public.roles (id);
+
+-- 9. Hardening from the Supabase security advisor ---------------------------
+revoke execute on function public.has_permission(uuid, text) from public, anon;
+grant execute on function public.has_permission(uuid, text) to authenticated, service_role;
+alter function public.prevent_self_role_change() set search_path = public;
