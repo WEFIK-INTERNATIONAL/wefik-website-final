@@ -1,45 +1,50 @@
-import { redirect } from "next/navigation";
-import {
-  requireServerPermission,
-  createServerSupabaseClient,
-} from "@/lib/auth/server";
+import { requirePortalPage, createServerSupabaseClient } from "@/lib/auth/server";
 import { PERMISSIONS } from "@/lib/auth/rbac";
 import AdminClient from "./AdminClient";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "People and apps" };
 
-export default async function AdminAccessPage() {
-  const authCheck = await requireServerPermission(PERMISSIONS.USERS_ROLES);
-
-  if (!authCheck.authorized) {
-    redirect(authCheck.status === 403 ? "/portal" : "/login");
-  }
+export default async function AdminAccessPage({ searchParams }) {
+  const { profile } = await requirePortalPage(PERMISSIONS.USERS_ROLES);
+  const params = await searchParams;
 
   let users = [];
+  let apps = [];
   let auditLogs = [];
 
   const supabase = await createServerSupabaseClient();
   if (supabase) {
-    const [{ data: userRows }, { data: auditRows }] = await Promise.all([
+    const [userRes, appRes, auditRes] = await Promise.all([
       supabase
         .from("profiles")
-        .select("id, email, full_name, role, status")
+        .select("id, email, full_name, role, status, must_change_password")
         .order("created_at", { ascending: false }),
+      supabase
+        .from("portal_apps")
+        .select("id, name, description, url, allowed_roles, sort")
+        .order("sort", { ascending: true })
+        .order("name", { ascending: true }),
       supabase
         .from("audit_logs")
         .select("id, actor_id, action, target_id, details, created_at")
-        .order("created_at", { ascending: false }),
+        .order("created_at", { ascending: false })
+        .limit(200),
     ]);
-
-    users = userRows || [];
-    auditLogs = auditRows || [];
+    users = userRes.data || [];
+    apps = appRes.data || [];
+    auditLogs = auditRes.data || [];
   }
+
+  const tab = ["people", "apps", "audit"].includes(params?.tab) ? params.tab : "people";
 
   return (
     <AdminClient
-      currentUser={authCheck.profile}
+      currentUser={profile}
       initialUsers={users}
+      initialApps={apps}
       initialAuditLogs={auditLogs}
+      initialTab={tab}
     />
   );
 }
