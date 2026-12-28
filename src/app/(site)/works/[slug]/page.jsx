@@ -15,7 +15,9 @@ export async function generateMetadata({ params }) {
   const ogImage = project.coverImage?.asset
     ? urlFor(project.coverImage).width(1200).height(630).url()
     : project.cover?.src && !project.cover.src.endsWith(".svg")
-      ? `${SEO.domain}${project.cover.src}`
+      ? project.cover.src.startsWith("http")
+        ? project.cover.src
+        : `${SEO.domain}${project.cover.src}`
       : `${SEO.domain}/opengraph-image.jpg`;
   const url = canonical(`/works/${slug}`);
 
@@ -63,7 +65,9 @@ export default async function WorkDetailPage({ params }) {
   const ogImage = project.coverImage?.asset
     ? urlFor(project.coverImage).width(1200).height(630).url()
     : project.cover?.src && !project.cover.src.endsWith(".svg")
-      ? `${SEO.domain}${project.cover.src}`
+      ? project.cover.src.startsWith("http")
+        ? project.cover.src
+        : `${SEO.domain}${project.cover.src}`
       : `${SEO.domain}/opengraph-image.jpg`;
 
   const creativeWorkSchema = {

@@ -27,10 +27,33 @@ export const CLIENT_WORKS = [
       alt: "Bollywood Bites home page: Finest Indian Taste, with Order online and Book a table buttons",
     },
     gallery: [
-      { src: "/works/bollywood-bites/home2.webp", alt: "Bollywood Bites home page: restaurant, catering and food truck sections" },
-      { src: "/works/bollywood-bites/menu.webp", alt: "Bollywood Bites menus page" },
-      { src: "/works/bollywood-bites/catering.webp", alt: "Bollywood Bites catering services page" },
+      {
+        src: "/works/bollywood-bites/home2.webp",
+        alt: "Bollywood Bites home page: restaurant, catering and food truck sections",
+      },
+      {
+        src: "/works/bollywood-bites/menu.webp",
+        alt: "Bollywood Bites menus page",
+      },
+      {
+        src: "/works/bollywood-bites/catering.webp",
+        alt: "Bollywood Bites catering services page",
+      },
     ],
+  },
+  {
+    title: "StoryFinder",
+    slug: { current: "storyfinder" },
+    category: category("Photography & Portfolio", "photography-and-portfolio"),
+    completedAt: "2026-04-10",
+    description:
+      "An interactive photography portfolio for Supratik Sahis, a visual storyteller from Bankura based in Kolkata. We built it in Next.js with a Sanity CMS so he can publish his own work, GSAP and Lenis for smooth scroll storytelling, and a WebGL gallery in React Three Fiber. It has galleries for portrait, documentary, editorial and wildlife work, a featured section, before-and-after edits, a blog, and photos that are watermarked automatically.",
+    tags: ["Next.js", "Sanity", "GSAP", "React Three Fiber", "Photography"],
+    // The cover already used for StoryFinder on the home page, from WEFIK's CMS.
+    cover: {
+      src: "https://cdn.sanity.io/images/31yqrqxn/wefik-db/a841a1d3922952915942c39292b8787bc24ca1b7-2752x1536.png",
+      alt: "StoryFinder photography portfolio",
+    },
   },
   {
     title: "Home Appliance Repair Service Website",
@@ -40,7 +63,10 @@ export const CLIENT_WORKS = [
     description:
       "A professional WordPress website for a home appliance repair business, built for an Upwork client: home, about, services and contact pages, a quick service request form, a join-as-partner form, and the terms, refund and privacy pages the business needs.",
     tags: ["WordPress", "Service Business", "Lead Forms", "Responsive"],
-    cover: { src: "/works/appliance-repair-service-website/cover.svg", alt: "" },
+    cover: {
+      src: "/works/appliance-repair-service-website/cover.svg",
+      alt: "",
+    },
   },
   {
     title: "Salankara.store",
@@ -62,7 +88,10 @@ export function getClientWork(slug) {
 export function mergeWorks(cmsWorks) {
   const list = Array.isArray(cmsWorks) ? cmsWorks : [];
   const have = new Set(list.map((w) => w.slug?.current));
-  const merged = [...list, ...CLIENT_WORKS.filter((w) => !have.has(w.slug.current))];
+  const merged = [
+    ...list,
+    ...CLIENT_WORKS.filter((w) => !have.has(w.slug.current)),
+  ];
   const time = (w) => (w.completedAt ? Date.parse(w.completedAt) : 0);
   return merged.sort((a, b) => time(b) - time(a));
 }

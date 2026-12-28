@@ -4,8 +4,9 @@ import { normalizePath } from "@/hooks/usePagePath";
 import { hasPii } from "@/lib/ai/redact";
 
 const works = [
-  { slug: { current: "niva-homoeo" } },
-  { slug: { current: "braindx" } },
+  { slug: { current: "niva-homoeo" }, title: "Niva Homoeo" },
+  { slug: { current: "braindx" }, title: "BrainDx" },
+  { slug: { current: "storyfinder" }, title: "StoryFinder" },
 ];
 const featured = (slug) => ({ slug: slug && { current: slug } });
 
@@ -15,6 +16,28 @@ describe("featuredWorkHref", () => {
       "/works/niva-homoeo"
     );
     expect(featuredWorkHref(featured("braindx"), works)).toBe("/works/braindx");
+  });
+
+  it("never opens a different project when the CMS slug is wrong", () => {
+    // The live StoryFinder card was saved with the slug "braindx".
+    expect(
+      featuredWorkHref(
+        { title: "StoryFinder Portfolio", slug: { current: "braindx" } },
+        works
+      )
+    ).toBe("/works/storyfinder");
+    expect(
+      featuredWorkHref(
+        { title: "Something Else", slug: { current: "braindx" } },
+        works
+      )
+    ).toBe("/works");
+    expect(
+      featuredWorkHref(
+        { title: "NivaHomoeo  Store", slug: { current: "nivahomoeo" } },
+        works
+      )
+    ).toBe("/works/niva-homoeo");
   });
 
   it("falls back to the list when there is no project page", () => {
@@ -30,7 +53,9 @@ describe("featuredSwap", () => {
     { slug: { current: "adsoc" }, title: "ADSOC" },
   ];
   it("shows Bollywood Bites and ADSOC in the ZoroX and TechVerse slots", () => {
-    expect(featuredSwap({ title: "ZoroX Landing Page" }, all).title).toBe("Bollywood Bites");
+    expect(featuredSwap({ title: "ZoroX Landing Page" }, all).title).toBe(
+      "Bollywood Bites"
+    );
     expect(featuredSwap({ title: "TechVerse 2.0 " }, all).title).toBe("ADSOC");
   });
   it("leaves other slots, and slots whose case study is missing, alone", () => {

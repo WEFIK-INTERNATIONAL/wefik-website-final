@@ -16,22 +16,43 @@ describe("client works", () => {
     }
   });
 
-  it("points only at images that exist in /public", () => {
+  it("points only at images in /public or WEFIK's own CMS image store", () => {
     for (const w of CLIENT_WORKS) {
       for (const img of [w.cover, ...(w.gallery ?? [])]) {
-        expect(fs.existsSync(path.join(process.cwd(), "public", img.src)), img.src).toBe(true);
+        if (img.src.startsWith("https://")) {
+          expect(img.src).toMatch(
+            /^https:\/\/cdn\.sanity\.io\/images\/31yqrqxn\/wefik-db\//
+          );
+          continue;
+        }
+        expect(
+          fs.existsSync(path.join(process.cwd(), "public", img.src)),
+          img.src
+        ).toBe(true);
       }
     }
   });
 
   it("keeps CMS works, lets a CMS work win on the same slug, and sorts newest first", () => {
     const cms = [
-      { title: "Old CMS", slug: { current: "old-cms" }, completedAt: "2020-01-01" },
-      { title: "CMS Bollywood", slug: { current: "bollywood-bites" }, completedAt: "2021-01-01" },
+      {
+        title: "Old CMS",
+        slug: { current: "old-cms" },
+        completedAt: "2020-01-01",
+      },
+      {
+        title: "CMS Bollywood",
+        slug: { current: "bollywood-bites" },
+        completedAt: "2021-01-01",
+      },
     ];
     const merged = mergeWorks(cms);
-    expect(merged.filter((w) => w.slug.current === "bollywood-bites")).toHaveLength(1);
-    expect(merged.find((w) => w.slug.current === "bollywood-bites").title).toBe("CMS Bollywood");
+    expect(
+      merged.filter((w) => w.slug.current === "bollywood-bites")
+    ).toHaveLength(1);
+    expect(merged.find((w) => w.slug.current === "bollywood-bites").title).toBe(
+      "CMS Bollywood"
+    );
     expect(merged).toHaveLength(CLIENT_WORKS.length + 1);
     const times = merged.map((w) => Date.parse(w.completedAt));
     expect([...times].sort((a, b) => b - a)).toEqual(times);
