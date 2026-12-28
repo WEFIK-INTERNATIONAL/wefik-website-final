@@ -111,3 +111,7 @@ alter table public.profiles
 revoke execute on function public.has_permission(uuid, text) from public, anon;
 grant execute on function public.has_permission(uuid, text) to authenticated, service_role;
 alter function public.prevent_self_role_change() set search_path = public;
+alter policy "Users can view own profile" on public.profiles to authenticated;
+alter policy "Admins can update user profiles" on public.profiles to authenticated;
+alter policy "Admins can view and manage user permissions" on public.user_permissions to authenticated;
+alter policy "Audit logs read policy" on public.audit_logs to authenticated;
