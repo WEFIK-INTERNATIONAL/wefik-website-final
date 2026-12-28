@@ -1,6 +1,6 @@
 # WEFIK Workspace — plan
 
-Status: agreed direction, not built yet. Updated with the owner's decisions.
+Status: Phase 1 (login gateway) is live at portal.wefik.in. Phases 2 to 4 are planned.
 
 ## The idea
 
