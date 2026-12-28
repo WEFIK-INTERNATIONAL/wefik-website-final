@@ -2,15 +2,7 @@
 
 import React, { useState } from "react";
 import { validatePassword, PASSWORD_MIN, PASSWORD_MAX } from "@/lib/auth/password";
-import WeFuGuard from "../../login/WeFuGuard";
-import {
-  AuthScene,
-  AuthField,
-  LockIcon,
-  AlertIcon,
-  CheckIcon,
-  Dots,
-} from "../../login/AuthKit";
+import { AuthLogo, AuthField, AlertIcon, Spinner } from "../../login/AuthKit";
 import { sendJson } from "../../ui";
 
 export default function PasswordClient({ email, mustChange }) {
@@ -18,7 +10,6 @@ export default function PasswordClient({ email, mustChange }) {
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [shown, setShown] = useState(false);
-  const [focus, setFocus] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | loading | error | success
   const [error, setError] = useState("");
   const [shake, setShake] = useState(false);
@@ -58,42 +49,24 @@ export default function PasswordClient({ email, mustChange }) {
     setStatus("success");
     // A fresh page load, so nothing cached from the old session is reused.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load is the point here
-    setTimeout(() => window.location.assign("/portal"), 900);
+    window.location.assign("/portal");
   };
-
-  let mood = "idle";
-  if (status === "success") mood = "success";
-  else if (status === "loading") mood = "loading";
-  else if (status === "error") mood = "error";
-  else if (focus) mood = shown ? "peek" : "password";
 
   const busy = status === "loading" || status === "success";
   const ready = current && next && confirm;
 
   return (
     <>
-      <AuthScene />
       <div className="wa-wrap">
         <div
-          className={`wa-card${shake ? " is-shaking" : ""}${status === "success" ? " is-leaving" : ""}`}
-          data-status={status}
+          className={`wa-card${shake ? " is-shaking" : ""}`}
           onAnimationEnd={(e) => {
             if (e.animationName === "wa-shake") setShake(false);
           }}
         >
-          <div className="wa-beam" aria-hidden="true" />
-          <WeFuGuard mood={mood} />
+          <AuthLogo />
           <div className="wa-head">
-            <div className="wa-kicker">
-              <i aria-hidden="true" /> WEFIK Workspace
-            </div>
-            <h1 className="wa-title">
-              {mustChange ? (
-                <>Make it <span>yours</span></>
-              ) : (
-                <>Change <span>password</span></>
-              )}
-            </h1>
+            <h1 className="wa-title">{mustChange ? "Choose your password" : "Change password"}</h1>
             <p className="wa-sub">
               {mustChange
                 ? "You signed in with a temporary password. Choose your own to continue."
@@ -101,21 +74,18 @@ export default function PasswordClient({ email, mustChange }) {
             </p>
           </div>
 
-          <form onSubmit={submit} className="wa-stagger" noValidate>
+          <form onSubmit={submit} noValidate>
             {/* Lets password managers save the new password for the right account. */}
             <input type="hidden" name="username" autoComplete="username" value={email} readOnly />
             <AuthField
               id="current-password"
               label={mustChange ? "Temporary password" : "Current password"}
               type="password"
-              icon={<LockIcon className="wa-icon" aria-hidden="true" />}
               value={current}
               onChange={edit(setCurrent)}
               bad={status === "error" && /current/i.test(error)}
               shown={shown}
               onToggleShown={() => setShown((v) => !v)}
-              onFocus={() => setFocus(true)}
-              onBlur={() => setFocus(false)}
               autoComplete="current-password"
               maxLength={200}
               disabled={busy}
@@ -124,13 +94,10 @@ export default function PasswordClient({ email, mustChange }) {
               id="new-password"
               label="New password"
               type="password"
-              icon={<LockIcon className="wa-icon" aria-hidden="true" />}
               value={next}
               onChange={edit(setNext)}
               shown={shown}
               onToggleShown={() => setShown((v) => !v)}
-              onFocus={() => setFocus(true)}
-              onBlur={() => setFocus(false)}
               autoComplete="new-password"
               maxLength={PASSWORD_MAX}
               aria-describedby="pw-hints"
@@ -140,19 +107,16 @@ export default function PasswordClient({ email, mustChange }) {
               id="confirm-password"
               label="Confirm new password"
               type="password"
-              icon={<LockIcon className="wa-icon" aria-hidden="true" />}
               value={confirm}
               onChange={edit(setConfirm)}
               shown={shown}
-              onFocus={() => setFocus(true)}
-              onBlur={() => setFocus(false)}
               autoComplete="new-password"
               maxLength={PASSWORD_MAX}
               disabled={busy}
             />
 
             <ul id="pw-hints" className="wa-hints">
-              <li data-ok={longEnough}>At least {PASSWORD_MIN} characters (a short sentence works well)</li>
+              <li data-ok={longEnough}>At least {PASSWORD_MIN} characters</li>
               <li data-ok={matches}>Both new passwords match</li>
             </ul>
 
@@ -163,20 +127,9 @@ export default function PasswordClient({ email, mustChange }) {
               </div>
             )}
 
-            <button type="submit" className="wa-btn" disabled={busy || !ready}>
-              {status === "loading" ? (
-                <>
-                  <span>Saving</span>
-                  <Dots />
-                </>
-              ) : status === "success" ? (
-                <>
-                  <CheckIcon />
-                  <span>Saved. Taking you in</span>
-                </>
-              ) : (
-                <span>Save password</span>
-              )}
+            <button type="submit" className="wa-btn" data-busy={busy} disabled={busy || !ready}>
+              {busy && <Spinner />}
+              <span>{status === "success" ? "Saved, opening Workspace" : busy ? "Saving" : "Save password"}</span>
             </button>
 
             {!mustChange && (

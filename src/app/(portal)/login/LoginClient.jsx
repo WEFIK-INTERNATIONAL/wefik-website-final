@@ -4,17 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { SUPER_ADMIN_EMAIL } from "@/lib/auth/rbac";
 import { validatePassword, PASSWORD_MIN, PASSWORD_MAX } from "@/lib/auth/password";
-import WeFuGuard from "./WeFuGuard";
-import {
-  AuthScene,
-  AuthField,
-  MailIcon,
-  LockIcon,
-  AlertIcon,
-  CheckIcon,
-  Dots,
-  LockRing,
-} from "./AuthKit";
+import { AuthLogo, AuthField, AlertIcon, Spinner, formatWait } from "./AuthKit";
 
 // After a successful sign-in, load the next page fresh rather than through
 // the client router: a router-cached "/portal -> /login" redirect from before
@@ -27,7 +17,6 @@ export default function LoginClient({ configured }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [shown, setShown] = useState(false);
-  const [focus, setFocus] = useState(null);
   const [status, setStatus] = useState("idle"); // idle | loading | error | locked | success
   const [message, setMessage] = useState("");
   const [shake, setShake] = useState(false);
@@ -131,7 +120,7 @@ export default function LoginClient({ configured }) {
       }
       setStatus("success");
       setMessage("");
-      setTimeout(() => go(data.mustChangePassword ? "/portal/password" : "/portal"), 900);
+      go(data.mustChangePassword ? "/portal/password" : "/portal");
     } catch {
       fail("Network error. Check your connection and try again.");
     }
@@ -157,209 +146,146 @@ export default function LoginClient({ configured }) {
     const { error } = await supabase.auth.updateUser({ password: newPassword });
     if (error) return fail("Could not save the password. Try again.");
     setStatus("success");
-    setTimeout(() => go("/portal"), 900);
+    go("/portal");
   };
 
-  // What the robot is doing.
-  let mood = "idle";
-  if (status === "success") mood = "success";
-  else if (status === "locked") mood = "locked";
-  else if (status === "loading") mood = "loading";
-  else if (status === "error") mood = "error";
-  else if (focus === "password") mood = shown ? "peek" : "password";
-  else if (focus === "email") mood = "email";
-  const look = focus === "email" ? Math.min(email.length, 28) / 14 - 1 : 0;
-
   const busy = status === "loading" || status === "success";
-  const cardClass = `wa-card${shake ? " is-shaking" : ""}${status === "success" ? " is-leaving" : ""}`;
+  const cardClass = `wa-card${shake ? " is-shaking" : ""}`;
 
   const button = (idleLabel, ready = true) => (
     <button
       type="submit"
       className="wa-btn"
+      data-busy={busy}
       disabled={busy || status === "locked" || !ready}
-      aria-live="polite"
     >
-      {status === "loading" ? (
-        <>
-          <span>Checking</span>
-          <Dots />
-        </>
-      ) : status === "success" ? (
-        <>
-          <CheckIcon />
-          <span>Welcome in</span>
-        </>
-      ) : status === "locked" ? (
-        <span>Locked for now</span>
-      ) : (
-        <>
-          <span>{idleLabel}</span>
-          <svg className="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </>
-      )}
+      {busy && <Spinner />}
+      <span>{status === "success" ? "Signing you in" : busy ? "Checking" : idleLabel}</span>
     </button>
   );
 
   return (
-    <>
-      <AuthScene />
-      <div className="wa-wrap">
-        <div
-          className={cardClass}
-          data-status={status}
-          onAnimationEnd={(e) => {
-            if (e.animationName === "wa-shake") setShake(false);
-          }}
-        >
-          <div className="wa-beam" aria-hidden="true" />
-          <WeFuGuard mood={mood} look={look} />
-
-          <div className="wa-head">
-            <div className="wa-kicker">
-              <i aria-hidden="true" /> WEFIK Workspace
-            </div>
-            <h1 className="wa-title">
-              {isRecovery ? (
-                <>Set a <span>new password</span></>
-              ) : (
-                <>Welcome <span>back</span></>
-              )}
-            </h1>
-            <p className="wa-sub">
-              {isRecovery ? "Choose a new password for the admin account." : "For the WEFIK team only."}
-            </p>
-          </div>
-
-          {!configured ? (
-            <div className="wa-msg bad" role="alert">
-              <AlertIcon />
-              <span>Sign-in is not set up yet. Contact the WEFIK admin.</span>
-            </div>
-          ) : isRecovery ? (
-            <form onSubmit={handleSetPassword} className="wa-stagger" noValidate>
-              <AuthField
-                id="new-password"
-                label="New password"
-                type="password"
-                icon={<LockIcon className="wa-icon" aria-hidden="true" />}
-                value={newPassword}
-                onChange={edit(setNewPassword)}
-                shown={shown}
-                onToggleShown={() => setShown((v) => !v)}
-                onFocus={() => setFocus("password")}
-                onBlur={() => setFocus(null)}
-                autoComplete="new-password"
-                minLength={PASSWORD_MIN}
-                maxLength={PASSWORD_MAX}
-                required
-              />
-              <AuthField
-                id="confirm-password"
-                label="Confirm password"
-                type="password"
-                icon={<LockIcon className="wa-icon" aria-hidden="true" />}
-                value={confirmPassword}
-                onChange={edit(setConfirmPassword)}
-                shown={shown}
-                onFocus={() => setFocus("password")}
-                onBlur={() => setFocus(null)}
-                autoComplete="new-password"
-                maxLength={PASSWORD_MAX}
-                required
-              />
-              {message && (
-                <div className="wa-msg bad" role="alert">
-                  <AlertIcon />
-                  <span>{message}</span>
-                </div>
-              )}
-              {button("Save password", Boolean(newPassword && confirmPassword))}
-            </form>
-          ) : (
-            <form onSubmit={handleLogin} className="wa-stagger" noValidate>
-              <AuthField
-                id="login-email"
-                label="Work email"
-                type="email"
-                inputRef={emailRef}
-                icon={<MailIcon className="wa-icon" aria-hidden="true" />}
-                value={email}
-                onChange={edit(setEmail)}
-                onFocus={() => setFocus("email")}
-                onBlur={() => setFocus(null)}
-                placeholder="name@wefik.in"
-                autoComplete="username"
-                inputMode="email"
-                maxLength={254}
-                required
-                disabled={busy}
-              />
-              <AuthField
-                id="login-password"
-                label="Password"
-                type="password"
-                inputRef={passwordRef}
-                icon={<LockIcon className="wa-icon" aria-hidden="true" />}
-                value={password}
-                onChange={edit(setPassword)}
-                bad={status === "error"}
-                shown={shown}
-                onToggleShown={() => setShown((v) => !v)}
-                onFocus={() => setFocus("password")}
-                onBlur={() => setFocus(null)}
-                placeholder="••••••••••"
-                autoComplete="current-password"
-                maxLength={200}
-                required
-                disabled={busy}
-              />
-
-              {message && (
-                <div className="wa-msg bad" role="alert">
-                  {status === "locked" ? <LockRing seconds={lock.left} total={lock.total} /> : <AlertIcon />}
-                  <span>
-                    {message}
-                    {status === "locked" && (
-                      <>
-                        {" "}Try again when the timer ends, or ask the WEFIK admin.
-                      </>
-                    )}
-                  </span>
-                </div>
-              )}
-              {resetSent && (
-                <div className="wa-msg ok" role="status">
-                  <CheckIcon />
-                  <span>A reset link is on its way to {SUPER_ADMIN_EMAIL}.</span>
-                </div>
-              )}
-
-              <div>{button("Sign in", Boolean(email.trim() && password))}</div>
-
-              <p className="wa-foot">
-                Forgot your password? Ask the WEFIK admin to reset it.
-                {isSuperAdminEmail && !resetSent && (
-                  <>
-                    <br />
-                    <button type="button" className="wa-link" onClick={handleSuperAdminReset}>
-                      Email me a reset link
-                    </button>
-                  </>
-                )}
-              </p>
-            </form>
-          )}
-
-          <div className="wa-secure" aria-hidden="true">
-            <span><i />Encrypted</span>
-            <span><i />Attempt-limited</span>
-            <span><i />Audited</span>
-          </div>
+    <div className="wa-wrap">
+      <div
+        className={cardClass}
+        onAnimationEnd={(e) => {
+          if (e.animationName === "wa-shake") setShake(false);
+        }}
+      >
+        <AuthLogo />
+        <div className="wa-head">
+          <h1 className="wa-title">{isRecovery ? "Set a new password" : "Sign in to WEFIK Workspace"}</h1>
+          <p className="wa-sub">
+            {isRecovery ? "Choose a new password for the admin account." : "For the WEFIK team only."}
+          </p>
         </div>
+
+        {!configured ? (
+          <div className="wa-msg bad" role="alert">
+            <AlertIcon />
+            <span>Sign-in is not set up yet. Contact the WEFIK admin.</span>
+          </div>
+        ) : isRecovery ? (
+          <form onSubmit={handleSetPassword} noValidate>
+            <AuthField
+              id="new-password"
+              label="New password"
+              type="password"
+              value={newPassword}
+              onChange={edit(setNewPassword)}
+              shown={shown}
+              onToggleShown={() => setShown((v) => !v)}
+              autoComplete="new-password"
+              minLength={PASSWORD_MIN}
+              maxLength={PASSWORD_MAX}
+              required
+            />
+            <AuthField
+              id="confirm-password"
+              label="Confirm password"
+              type="password"
+              value={confirmPassword}
+              onChange={edit(setConfirmPassword)}
+              shown={shown}
+              autoComplete="new-password"
+              maxLength={PASSWORD_MAX}
+              required
+            />
+            {message && (
+              <div className="wa-msg bad" role="alert">
+                <AlertIcon />
+                <span>{message}</span>
+              </div>
+            )}
+            {button("Save password", Boolean(newPassword && confirmPassword))}
+          </form>
+        ) : (
+          <form onSubmit={handleLogin} noValidate>
+            <AuthField
+              id="login-email"
+              label="Work email"
+              type="email"
+              inputRef={emailRef}
+              value={email}
+              onChange={edit(setEmail)}
+              placeholder="name@wefik.in"
+              autoComplete="username"
+              inputMode="email"
+              maxLength={254}
+              required
+              disabled={busy}
+            />
+            <AuthField
+              id="login-password"
+              label="Password"
+              type="password"
+              inputRef={passwordRef}
+              value={password}
+              onChange={edit(setPassword)}
+              bad={status === "error"}
+              shown={shown}
+              onToggleShown={() => setShown((v) => !v)}
+              autoComplete="current-password"
+              maxLength={200}
+              required
+              disabled={busy}
+            />
+
+            {message && (
+              <div className="wa-msg bad" role="alert">
+                <AlertIcon />
+                <span>
+                  {message}
+                  {status === "locked" && (
+                    <>
+                      {" "}You can try again in <b>{formatWait(lock.left)}</b>, or ask the WEFIK admin.
+                    </>
+                  )}
+                </span>
+              </div>
+            )}
+            {resetSent && (
+              <div className="wa-msg ok" role="status">
+                <span>A reset link is on its way to {SUPER_ADMIN_EMAIL}.</span>
+              </div>
+            )}
+
+            {button("Sign in", Boolean(email.trim() && password))}
+
+            <p className="wa-foot">
+              Forgot your password? Ask the WEFIK admin to reset it.
+              {isSuperAdminEmail && !resetSent && (
+                <>
+                  <br />
+                  <button type="button" className="wa-link" onClick={handleSuperAdminReset}>
+                    Email me a reset link
+                  </button>
+                </>
+              )}
+            </p>
+          </form>
+        )}
       </div>
-    </>
+    </div>
   );
 }
