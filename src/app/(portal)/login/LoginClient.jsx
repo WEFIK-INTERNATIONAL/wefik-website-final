@@ -4,6 +4,13 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, Mail, ArrowRight, AlertCircle, Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { SUPER_ADMIN_EMAIL } from "@/lib/auth/rbac";
+import { validatePassword } from "@/lib/auth/password";
+import { label, input, primaryButton, errorBox, okBox } from "../ui";
+
+const iconInput = input.replace("px-3.5", "pr-3.5 pl-10");
+const fieldIcon =
+  "absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted,#5a6e3a)]";
 
 export default function LoginClient({ configured }) {
   const router = useRouter();
@@ -16,23 +23,17 @@ export default function LoginClient({ configured }) {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const isConfigured =
-    configured ??
-    Boolean(
-      process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    );
+  const isSuperAdminEmail = email.trim().toLowerCase() === SUPER_ADMIN_EMAIL;
 
+  // Email recovery exists only for the super admin, the one address with an
+  // inbox. The link from that email lands here with ?reset=true.
   useEffect(() => {
-    if (!isConfigured) return;
+    if (!configured) return;
 
     const params = new URLSearchParams(window.location.search);
     const linkError = params.get("error_description");
     const timer = linkError
-      ? setTimeout(
-          () => setErrorMsg("This reset link is invalid or has expired."),
-          0
-        )
+      ? setTimeout(() => setErrorMsg("This reset link is invalid or has expired."), 0)
       : null;
 
     const {
@@ -51,78 +52,59 @@ export default function LoginClient({ configured }) {
       if (timer) clearTimeout(timer);
       subscription.unsubscribe();
     };
-  }, [isConfigured]);
+  }, [configured]);
 
   const handleSetPassword = async (e) => {
     e.preventDefault();
     setErrorMsg("");
-
-    if (newPassword.length < 8) {
-      setErrorMsg("Password must be at least 8 characters.");
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setErrorMsg("Passwords do not match.");
-      return;
-    }
+    const problem = validatePassword(newPassword, SUPER_ADMIN_EMAIL);
+    if (problem) return setErrorMsg(problem);
+    if (newPassword !== confirmPassword) return setErrorMsg("Passwords do not match.");
 
     setIsLoading(true);
-    try {
-      const { error } = await supabase.auth.updateUser({
-        password: newPassword,
-      });
-      if (error) throw new Error("Could not update password. Try again.");
-      router.replace("/portal");
-      router.refresh();
-    } catch (err) {
-      setErrorMsg(err.message || "Could not update password.");
-    } finally {
-      setIsLoading(false);
-    }
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    setIsLoading(false);
+    if (error) return setErrorMsg("Could not update password. Try again.");
+    router.replace("/portal");
+    router.refresh();
   };
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    if (!isConfigured) return;
-
+    if (!configured) return;
     setErrorMsg("");
     setIsLoading(true);
-
     try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
+      const res = await fetch("/api/portal/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), password }),
       });
-
-      if (error) {
-        throw new Error("Invalid email or password.");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || "Sign-in failed. Try again.");
+        setPassword("");
+        return;
       }
-
-      router.replace("/portal");
+      router.replace(data.mustChangePassword ? "/portal/password" : "/portal");
       router.refresh();
-    } catch (err) {
-      setErrorMsg(err.message || "Authentication failed.");
+    } catch {
+      setErrorMsg("Network error. Try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handlePasswordReset = async () => {
-    if (!isConfigured) return;
-    if (!email.trim()) {
-      setErrorMsg("Enter your email address first.");
-      return;
-    }
-
+  const handleSuperAdminReset = async () => {
+    setErrorMsg("");
     try {
-      setErrorMsg("");
-      await supabase.auth.resetPasswordForEmail(email.trim(), {
+      await supabase.auth.resetPasswordForEmail(SUPER_ADMIN_EMAIL, {
         redirectTo: `${window.location.origin}/login?reset=true`,
       });
-      setResetSent(true);
     } catch {
-      setResetSent(true);
+      // Same message either way.
     }
+    setResetSent(true);
   };
 
   return (
@@ -133,81 +115,75 @@ export default function LoginClient({ configured }) {
             <Lock className="h-6 w-6" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight">
-            {isRecovery ? "Set New Password" : "Staff Sign In"}
+            {isRecovery ? "Set a new password" : "Sign in to WEFIK Workspace"}
           </h1>
           <p className="mt-1 text-xs text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
             {isRecovery
-              ? "Choose a new password for your account"
-              : "Access the internal staff dashboard"}
+              ? "Choose a new password for the admin account"
+              : "For the WEFIK team only"}
           </p>
         </div>
 
-        {!isConfigured ? (
+        {!configured ? (
           <div className="space-y-2 rounded-xl border border-amber-500/20 bg-amber-500/10 p-4 text-center text-xs text-amber-700 dark:text-amber-400">
-            <p className="font-semibold">Sign in unavailable</p>
+            <p className="font-semibold">Sign-in unavailable</p>
             <p className="text-[11px] opacity-80">
-              Authentication service is not configured. Please contact the
-              administrator.
+              The sign-in service is not set up yet. Contact the WEFIK admin.
             </p>
           </div>
         ) : (
           <>
             {errorMsg && (
-              <div className="mb-6 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-600 dark:text-red-400">
+              <div role="alert" className={`mb-6 ${errorBox}`}>
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
             {resetSent && (
-              <div className="mb-6 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-center text-xs text-emerald-600 dark:text-emerald-400">
-                If an account exists, password recovery instructions have been
-                sent.
+              <div role="status" className={`mb-6 ${okBox}`}>
+                A reset link has been sent to {SUPER_ADMIN_EMAIL}.
               </div>
             )}
 
             {isRecovery ? (
               <form onSubmit={handleSetPassword} className="space-y-4">
                 <div>
-                  <label
-                    htmlFor="new-password"
-                    className="mb-1.5 block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
-                  >
+                  <label htmlFor="new-password" className={label}>
                     New password
                   </label>
                   <input
                     id="new-password"
                     type="password"
                     required
-                    minLength={8}
+                    minLength={10}
+                    maxLength={72}
                     autoComplete="new-password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] px-3.5 py-3 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
+                    className={input}
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="confirm-password"
-                    className="mb-1.5 block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
-                  >
+                  <label htmlFor="confirm-password" className={label}>
                     Confirm password
                   </label>
                   <input
                     id="confirm-password"
                     type="password"
                     required
-                    minLength={8}
+                    minLength={10}
+                    maxLength={72}
                     autoComplete="new-password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] px-3.5 py-3 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
+                    className={input}
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isLoading || !newPassword || !confirmPassword}
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent,#51731a)] py-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover,#3a5212)] disabled:opacity-50"
+                  className={`mt-2 w-full ${primaryButton}`}
                 >
                   {isLoading ? (
                     <>
@@ -216,7 +192,7 @@ export default function LoginClient({ configured }) {
                     </>
                   ) : (
                     <>
-                      <span>Save Password</span>
+                      <span>Save password</span>
                       <ArrowRight className="h-4 w-4" />
                     </>
                   )}
@@ -225,54 +201,41 @@ export default function LoginClient({ configured }) {
             ) : (
               <form onSubmit={handleLogin} className="space-y-4">
                 <div>
-                  <label
-                    htmlFor="login-email"
-                    className="mb-1.5 block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
-                  >
+                  <label htmlFor="login-email" className={label}>
                     Email
                   </label>
                   <div className="relative">
-                    <Mail className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted,#5a6e3a)]" />
+                    <Mail className={fieldIcon} />
                     <input
                       id="login-email"
                       type="email"
                       required
-                      autoComplete="email"
+                      autoComplete="username"
+                      maxLength={254}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@wefik.in"
-                      className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] py-3 pr-3.5 pl-10 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
+                      className={iconInput}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <div className="mb-1.5 flex items-center justify-between">
-                    <label
-                      htmlFor="login-password"
-                      className="block text-xs font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
-                    >
-                      Password
-                    </label>
-                    <button
-                      type="button"
-                      onClick={handlePasswordReset}
-                      className="text-[11px] text-[var(--color-accent,#51731a)] hover:underline dark:text-[var(--color-accent,#a3e635)]"
-                    >
-                      Forgot password?
-                    </button>
-                  </div>
+                  <label htmlFor="login-password" className={label}>
+                    Password
+                  </label>
                   <div className="relative">
-                    <Lock className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted,#5a6e3a)]" />
+                    <Lock className={fieldIcon} />
                     <input
                       id="login-password"
                       type="password"
                       required
                       autoComplete="current-password"
+                      maxLength={200}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••••••"
-                      className="w-full rounded-xl border border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-primary,#f5f8ee)] py-3 pr-3.5 pl-10 text-xs text-[var(--color-text-primary,#0f1a05)] focus:ring-1 focus:ring-[var(--color-accent,#51731a)] focus:outline-none dark:border-[var(--color-border,#262626)] dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white"
+                      className={iconInput}
                     />
                   </div>
                 </div>
@@ -280,7 +243,7 @@ export default function LoginClient({ configured }) {
                 <button
                   type="submit"
                   disabled={isLoading || !email.trim() || !password}
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-accent,#51731a)] py-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover,#3a5212)] disabled:opacity-50"
+                  className={`mt-2 w-full ${primaryButton}`}
                 >
                   {isLoading ? (
                     <>
@@ -289,11 +252,27 @@ export default function LoginClient({ configured }) {
                     </>
                   ) : (
                     <>
-                      <span>Sign In</span>
+                      <span>Sign in</span>
                       <ArrowRight className="h-4 w-4" />
                     </>
                   )}
                 </button>
+
+                <p className="pt-2 text-center text-[11px] text-[var(--color-text-muted,#5a6e3a)] dark:text-[var(--color-text-muted,#c8ccd4)]">
+                  Forgot your password? Ask the WEFIK admin to reset it.
+                  {isSuperAdminEmail && !resetSent && (
+                    <>
+                      {" "}
+                      <button
+                        type="button"
+                        onClick={handleSuperAdminReset}
+                        className="text-[var(--color-accent,#51731a)] hover:underline dark:text-[var(--color-accent,#a3e635)]"
+                      >
+                        Email me a reset link
+                      </button>
+                    </>
+                  )}
+                </p>
               </form>
             )}
           </>

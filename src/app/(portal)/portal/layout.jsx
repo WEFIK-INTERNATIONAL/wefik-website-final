@@ -1,5 +1,4 @@
-import { redirect } from "next/navigation";
-import { requireServerPermission } from "@/lib/auth/server";
+import { requirePortalPage } from "@/lib/auth/server";
 import { PERMISSIONS } from "@/lib/auth/rbac";
 
 export const dynamic = "force-dynamic";
@@ -12,11 +11,11 @@ export const metadata = {
 };
 
 export default async function AuthenticatedPortalLayout({ children }) {
-  const authCheck = await requireServerPermission(PERMISSIONS.USERS_READ);
-
-  if (!authCheck.authorized) {
-    redirect("/login");
-  }
-
+  // Every portal page needs a signed-in, active WEFIK account. Each page
+  // then checks its own permission and the temporary-password rule.
+  await requirePortalPage(PERMISSIONS.USERS_READ, {
+    allowPasswordChange: true,
+    deniedTo: "/login",
+  });
   return children;
 }

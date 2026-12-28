@@ -1,16 +1,36 @@
-import { redirect } from "next/navigation";
-import { requireServerPermission } from "@/lib/auth/server";
-import { PERMISSIONS } from "@/lib/auth/rbac";
+import { requirePortalPage, createServerSupabaseClient } from "@/lib/auth/server";
+import { PERMISSIONS, hasPermission } from "@/lib/auth/rbac";
 import PortalClient from "./PortalClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function PortalDashboardPage() {
-  const authCheck = await requireServerPermission(PERMISSIONS.USERS_READ);
+  const { profile } = await requirePortalPage(PERMISSIONS.USERS_READ, {
+    deniedTo: "/login",
+  });
 
-  if (!authCheck.authorized) {
-    redirect("/login");
+  // Row-level security returns only the tiles this person's role may see.
+  let apps = [];
+  const supabase = await createServerSupabaseClient();
+  if (supabase) {
+    const { data } = await supabase
+      .from("portal_apps")
+      .select("id, name, description, url, allowed_roles, sort")
+      .order("sort", { ascending: true })
+      .order("name", { ascending: true });
+    apps = data || [];
   }
 
-  return <PortalClient profile={authCheck.profile} />;
+  const can = (p) => hasPermission(profile.role, p);
+  return (
+    <PortalClient
+      profile={profile}
+      apps={apps}
+      access={{
+        admin: can(PERMISSIONS.USERS_ROLES),
+        leads: can(PERMISSIONS.LEADS_READ),
+        studio: can(PERMISSIONS.CONTENT_PUBLISH),
+      }}
+    />
+  );
 }

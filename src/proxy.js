@@ -2,7 +2,13 @@ import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 export const config = {
-  matcher: ["/login", "/portal", "/portal/:path*", "/api/admin/:path*"],
+  matcher: [
+    "/login",
+    "/portal",
+    "/portal/:path*",
+    "/api/admin/:path*",
+    "/api/portal/:path*",
+  ],
 };
 
 export async function proxy(request) {
