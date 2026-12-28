@@ -52,3 +52,33 @@ and someone outside WEFIK can sign up and use it.
 
 Drafts are in `drafts/`. Nothing goes live until you say yes. Each draft has
 `[YOU]` marks where only you know the answer (a number, a story, a screenshot).
+
+## 6. Fixes from the external audit (28 Dec 2026)
+
+The site is technically healthy. What holds rankings back is reputation
+outside the site. In order:
+
+1. **One identity everywhere.** Use exactly: WEFIK (legal name WEFIK INTERNATIONAL LTD),
+   main office 111 A, Dr. G.S. Bose Road, Kolkata 700039, branch Krishnapur, Kestopur,
+   Kolkata 700102, +91 9609653522, info@wefik.in, https://www.wefik.in.
+   - LinkedIn shows only 700102: add the main office.
+   - Sortlist shows a Dhakuria / Ballygunge address: change it to the main office.
+   - Pick one founding year and use it on LinkedIn (2019), Crunchbase and Sortlist alike.
+2. **Google Business Profile.** None was found. Create or claim it (section 2). This is
+   what puts WEFIK in the map results for "web design agency Kolkata".
+3. **Real reviews.** Ask 5 past clients (Bollywood Bites, R. Jayabalan, Niva Homoeo,
+   ADSOC, StoryFinder) for a Google review, then Sortlist and Clutch. Never buy or write them.
+4. **Crunchbase.** Fix the 1 Jan 1970 events and the founding date; add the products.
+5. **Clutch.** Create a proper profile (clutch.co), not only the Clutchpilot listing;
+   it needs client references to get reviews.
+6. **AmbitionBox.** One 1-star employee review was seen in search. Read it and reply
+   calmly and factually as the company. Don't ask for removal unless it breaks their rules.
+7. **"WEFIK Kolkata" spelling.** Google corrects it to "WEFIT". It stops once more sites
+   say "WEFIK, Kolkata" together: the Business Profile, directories and press mentions.
+   The site now names its legal name, other names and official profiles in its
+   structured data to help.
+8. **GitHub.** Pin 3–4 public repos (WEFIK World, a plugin), add a profile README
+   linking wefik.in and wefik.world.
+9. **Track the same queries monthly:** WEFIK, WEFIK Kolkata, web design agency Kolkata,
+   web development company Kolkata, digital marketing agency Kolkata, SEO agency Kolkata,
+   WordPress development company Kolkata, Next.js development company Kolkata.

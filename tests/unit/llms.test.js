@@ -24,6 +24,12 @@ describe("llms-full.txt", () => {
     expect(text).not.toMatch(/undefined|null|\[object Object\]/);
   });
 
+  it("presents WEFIK World and keeps Sleek as not released", () => {
+    expect(text).toContain("https://www.wefik.world/");
+    expect(text).toMatch(/Coming soon: Sleek[^\n]*Not released yet/);
+    expect(text).toContain("WEFIK INTERNATIONAL LTD");
+  });
+
   it("works with no case studies", () => {
     expect(() =>
       buildLlmsFull({ products: PRODUCTS, services: SERVICES, works: null })

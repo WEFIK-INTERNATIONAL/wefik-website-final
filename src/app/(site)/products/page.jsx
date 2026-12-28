@@ -3,6 +3,7 @@ import TransitionLink from "@/components/ui/TransitionLink";
 import ContactCTA from "@/components/ui/ContactCTA";
 import ProductLogo from "@/components/products/ProductLogo";
 import ProductCard from "@/components/products/ProductCard";
+import WefikWorldBanner from "@/components/products/WefikWorldBanner";
 import { More } from "@/components/studio/ui";
 import { PRODUCTS } from "@/lib/products";
 import { SEO, canonical } from "@/lib/seo";
@@ -146,6 +147,12 @@ export default function ProductsPage() {
               Explore all products
             </More>
           </div>
+        </div>
+      </section>
+
+      <section className="px-5 pb-8 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl">
+          <WefikWorldBanner />
         </div>
       </section>
 

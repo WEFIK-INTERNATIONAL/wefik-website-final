@@ -1,4 +1,5 @@
 import { SEO, officeLine } from "@/lib/seo";
+import { WEFIK_WORLD, SLEEK } from "@/lib/wefik-world";
 
 // llms-full.txt: the long, plain-text profile of WEFIK for AI assistants.
 // Built only from the site's own data, so it never says more than the site.
@@ -16,6 +17,7 @@ export function buildLlmsFull({ products = [], services = [], works = [] }) {
       `Website: ${SEO.domain}`,
       `Email: ${SEO.contact.email}`,
       `Phone: ${SEO.contact.phoneDisplay}`,
+      `Legal name: ${SEO.legalName}`,
       `Founder: ${SEO.founder.name}`,
       ...SEO.offices.map((o) => `${o.label}: ${officeLine(o)}`),
       `Serves: startups and businesses across India and worldwide.`,
@@ -55,6 +57,15 @@ export function buildLlmsFull({ products = [], services = [], works = [] }) {
         .join("\n")
     );
   }
+
+  out.push(
+    [
+      `## ${WEFIK_WORLD.name} (marketplace)`,
+      `Site: ${WEFIK_WORLD.url}`,
+      `${WEFIK_WORLD.description} Most WEFIK products and exclusives are published there; some products launch on WEFIK World and some are WEFIK Exclusive.`,
+      `Coming soon: ${SLEEK.name}, ${SLEEK.summary.toLowerCase()} (${SLEEK.parts.join(", ")} and more). Not released yet.`,
+    ].join("\n")
+  );
 
   out.push("## Client work (case studies)");
   for (const w of works ?? []) {

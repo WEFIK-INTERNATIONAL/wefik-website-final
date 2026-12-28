@@ -111,7 +111,16 @@ const organizationSchema = {
   "@type": "Organization",
   "@id": `${SEO.domain}/#organization`,
   name: SEO.siteName,
-  alternateName: "Wefik India",
+  legalName: SEO.legalName,
+  alternateName: SEO.alternateNames,
+  foundingLocation: { "@type": "Place", name: "Kolkata, West Bengal, India" },
+  areaServed: { "@type": "Country", name: "India" },
+  // WEFIK World is WEFIK's own marketplace.
+  subOrganization: {
+    "@type": "Organization",
+    name: "WEFIK World",
+    url: "https://www.wefik.world/",
+  },
   url: SEO.domain,
   logo: {
     "@type": "ImageObject",
@@ -128,7 +137,7 @@ const organizationSchema = {
     "@type": "Person",
     name: SEO.founder.name,
   },
-  sameAs: [...SOCIALS.map((s) => s.url), LINKS_HUB.url],
+  sameAs: [...SOCIALS.map((s) => s.url), LINKS_HUB.url, ...SEO.profiles],
   contactPoint: [
     {
       "@type": "ContactPoint",

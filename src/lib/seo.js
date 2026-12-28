@@ -1,5 +1,14 @@
 export const SEO = {
   siteName: "WEFIK",
+  legalName: "WEFIK INTERNATIONAL LTD",
+  // Other names people search for, so search engines tie them to one company.
+  alternateNames: ["Wefik India", "Wefik International", "WEFIK Kolkata"],
+  // Official profiles beyond the social links, for structured data sameAs.
+  profiles: [
+    "https://github.com/WEFIK-INTERNATIONAL",
+    "https://www.crunchbase.com/organization/wefik",
+    "https://www.wefik.world/",
+  ],
   tagline: "Real Life Genie of Your Idea",
   domain: "https://www.wefik.in",
   locale: "en_IN",

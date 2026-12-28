@@ -1,5 +1,6 @@
 import { SectionHead } from "@/components/studio/ui";
 import ProductCard from "./ProductCard";
+import WefikWorldBanner from "./WefikWorldBanner";
 import { PRODUCTS } from "@/lib/products";
 
 const FEATURED = ["weclip", "tillivo", "wefik-hrms"];
@@ -33,6 +34,7 @@ export default function ProductsShowcase() {
           </li>
         ))}
       </ul>
+      <WefikWorldBanner className="mt-10" />
     </section>
   );
 }

@@ -105,7 +105,7 @@ const localBusinessSchema = {
       closes: "19:00",
     },
   ],
-  sameAs: [...SOCIALS.map((s) => s.url), LINKS_HUB.url],
+  sameAs: [...SOCIALS.map((s) => s.url), LINKS_HUB.url, ...SEO.profiles],
 };
 
 const breadcrumbSchema = {
