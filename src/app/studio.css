@@ -233,9 +233,18 @@
     opacity 0.3s;
 }
 /* out of the way over the footer, but never while it holds keyboard focus */
-.nb.is-away:not(:focus-within) {
+/* Out of the way over the footer. It stays only for keyboard focus: a link
+   clicked with the mouse keeps focus after navigating, which used to hold
+   the bar over the footer's links. */
+.nb.is-away:not(:has(:focus-visible)) {
   translate: 0 calc(-100% - 24px);
   opacity: 0;
+}
+@supports not selector(:has(*)) {
+  .nb.is-away:not(:focus-within) {
+    translate: 0 calc(-100% - 24px);
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .nb {
