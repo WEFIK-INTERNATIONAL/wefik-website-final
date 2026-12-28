@@ -52,7 +52,7 @@ export default function PortalLayout({ children }) {
         </main>
 
         {/* Portal Footer */}
-        <footer className="border-t border-[var(--color-border,#dde8c0)] px-6 py-4 text-center text-xs text-[var(--color-text-subtle,#8fa060)] dark:border-[var(--color-border,#1e1e1e)] dark:text-[var(--color-text-subtle,#666666)]">
+        <footer className="relative z-10 border-t border-[var(--color-border,#dde8c0)] px-6 py-4 text-center text-xs text-[var(--color-text-subtle,#8fa060)] dark:border-[var(--color-border,#1e1e1e)] dark:text-[var(--color-text-subtle,#666666)]">
           WEFIK Workspace &copy; {new Date().getFullYear()} &bull; For the
           WEFIK team only &bull; Every sign-in is recorded
         </footer>

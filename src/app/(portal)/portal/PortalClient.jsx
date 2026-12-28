@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   Users,
   Inbox,
@@ -57,14 +56,14 @@ function Tile({ href, external, icon: Icon, title, text, cta }) {
 }
 
 export default function PortalClient({ profile, apps = [], access = {} }) {
-  const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
 
   const handleSignOut = async () => {
     setSigningOut(true);
     await sendJson("/api/portal/logout", "POST", {});
-    router.replace("/login");
-    router.refresh();
+    // A full page load, so no cached portal page survives signing out.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load is the point here
+    window.location.assign("/login");
   };
 
   return (

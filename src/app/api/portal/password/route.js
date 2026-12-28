@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { isPortalEnabled, getServerUser } from "@/lib/auth/server";
+import {
+  isPortalEnabled,
+  getServerUser,
+  createServerSupabaseClient,
+} from "@/lib/auth/server";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import {
   clientIp,
@@ -97,6 +101,12 @@ export async function POST(request) {
   if (updateError) return json({ error: "Could not save the password." }, 500);
 
   await admin.from("profiles").update({ must_change_password: false }).eq("id", user.id);
+
+  // Changing the password ends the person's sessions, so sign them straight
+  // back in with the new one. Otherwise the next page would bounce them to
+  // the sign-in screen.
+  const session = await createServerSupabaseClient();
+  await session?.auth.signInWithPassword({ email, password: next }).catch(() => {});
   await writeAudit(admin, {
     actor_id: user.id,
     action: "password_changed",
