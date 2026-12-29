@@ -12,7 +12,7 @@ Most websites have a robots.txt file that tells crawlers where they may go, and 
 
 ## What it is
 
-llms.txt is a proposed convention, described at [llmstxt.org](https://llmstxt.org/), for a Markdown file at the root of a website (for example `yoursite.com/llms.txt`). It gives large language models and AI tools a short, clean summary of the site: who you are, what you offer, and links to the pages that matter most.
+llms.txt is a proposed convention, described at [llmstxt.org](https://llmstxt.org/), for a Markdown file at the root of a website (for example "yoursite.com/llms.txt"). It gives large language models and AI tools a short, clean summary of the site: who you are, what you offer, and links to the pages that matter most.
 
 Websites are built for people and browsers: menus, scripts, layouts and pop-ups. An AI tool trying to understand a business has to dig through all of that. llms.txt hands it the essentials in a format that's easy to read.
 
