@@ -1,4 +1,4 @@
-import { serverClient as client } from "./client";
+import { readClient as client } from "./client";
 import { mergeWorks, getClientWork } from "@/lib/client-works";
 
 function fetchOr(fallback, query, params = {}) {

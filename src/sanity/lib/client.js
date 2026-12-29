@@ -17,6 +17,16 @@ export const client = isSanityConfigured
     })
   : null;
 
+// Page reads: the dataset is public, so published content needs no token.
+// Keeping the token out means an expired token cannot break the site.
+export const readClient = isSanityConfigured
+  ? createClient({
+      ...config,
+      useCdn: false,
+      perspective: "published",
+    })
+  : null;
+
 // the token can read drafts, so public reads are pinned to published content
 export const serverClient = isSanityConfigured
   ? createClient({
