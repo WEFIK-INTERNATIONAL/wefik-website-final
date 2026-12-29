@@ -54,6 +54,17 @@ A plugin is one layer. These still depend on you or whoever maintains your site:
 
 Our [WordPress security checklist](/blogs/wordpress-security-checklist) covers all of these in order of importance.
 
+## Signs your WordPress site needs a security check now
+
+- You don't know when WordPress or its plugins were last updated.
+- The site was built by someone who's no longer around, and you don't have all the logins.
+- There are admin accounts you don't recognise.
+- Visitors mention strange redirects, pop-ups or warnings from their browser.
+- Google Search Console has reported a security issue.
+- Your host has emailed about malware or unusual activity.
+
+If any of these apply, run a check today. It's far easier to fix weaknesses before they're used than to clean up after.
+
 ## Who it's for
 
 - Small business owners who run their own WordPress site.

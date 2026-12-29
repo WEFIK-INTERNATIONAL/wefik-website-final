@@ -51,6 +51,16 @@ A few habits make a big difference, whatever you use:
 4. **Add captions.** Many people watch with the sound off.
 5. **Post consistently.** A few clips a week beats a burst followed by silence.
 
+## Where to use the clips
+
+- **Instagram Reels and YouTube Shorts** to reach new viewers.
+- **LinkedIn** for talks, interviews and expert explanations.
+- **Your website**, embedded on service or course pages, so visitors see you before they enquire.
+- **WhatsApp channels and groups**, where short clips get shared on.
+- **Ads**, testing several clips to see which message works best.
+
+One recording, cut well, can feed all of these for a week.
+
 We've written a longer walkthrough on [turning long videos into short clips](/blogs/how-to-turn-long-videos-into-short-clips).
 
 ## Try WeClip
