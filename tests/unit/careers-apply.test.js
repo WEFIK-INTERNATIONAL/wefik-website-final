@@ -40,7 +40,7 @@ vi.mock("@/lib/careers/applications", () => ({
 const notify = vi.fn(async () => []);
 vi.mock("@/lib/careers/notify", () => ({
   notifyNewApplication: (...a) => notify(...a),
-  HR_EMAIL: "hr@wefik.in",
+  HR_EMAIL: "info@wefik.in",
 }));
 
 const { POST } = await import("@/app/api/careers/apply/route");
@@ -142,6 +142,6 @@ describe("POST /api/careers/apply", () => {
     state.storage = false;
     const res = await POST(req({}, pdf()));
     expect(res.status).toBe(503);
-    expect((await res.json()).error).toMatch(/hr@wefik.in/);
+    expect((await res.json()).error).toMatch(/info@wefik.in/);
   });
 });

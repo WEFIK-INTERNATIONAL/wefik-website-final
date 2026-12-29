@@ -4,16 +4,18 @@ import { teamEmail, telegramAlert, whatsappAlert } from "@/lib/leads/channels";
 import { safeFirstName } from "@/lib/leads/format";
 
 const env = (k) => process.env[k]?.trim() || "";
-export const HR_EMAIL = "hr@wefik.in";
+// All careers email goes to the main inbox for now (forwarded to HR later).
+export const HR_EMAIL = "info@wefik.in";
 
 /**
  * Tells the team about a new application on every alert channel that is set
- * up (email to SUPPORT_NOTIFICATION_EMAIL, Telegram, WhatsApp), and confirms
+ * up (email to info@wefik.in, Telegram, WhatsApp), and confirms
  * receipt to the applicant. Never throws; returns each channel's result.
  */
 export async function notifyNewApplication({ job, fields, resumeLink }) {
   const alert = {
     title: "🧑‍💼 New job application",
+    to: HR_EMAIL,
     subject: `New application: ${fields.fullName} · ${job.title}`,
     serviceLabel: "Role",
     service: job.title,

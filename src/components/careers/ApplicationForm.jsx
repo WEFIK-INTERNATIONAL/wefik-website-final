@@ -75,7 +75,7 @@ export default function ApplicationForm({
       } else {
         throw new Error(
           result.error ||
-            "Your application could not be sent. Please email your resume to hr@wefik.in."
+            "Your application could not be sent. Please email your resume to info@wefik.in."
         );
       }
     } catch (err) {

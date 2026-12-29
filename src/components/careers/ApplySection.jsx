@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import ApplicationForm from "./ApplicationForm";
 
-const HR_EMAIL = "hr@wefik.in";
+const HR_EMAIL = "info@wefik.in";
 const LINKEDIN_PAGE = "https://www.linkedin.com/company/wefik/";
 
 // Three ways to apply: the form here (resume upload), email to HR, or the

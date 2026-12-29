@@ -42,12 +42,12 @@ async function postJson(url, body, headers = {}) {
 export const teamEmail = (lead) =>
   run(
     "email",
-    env("RESEND_API_KEY") && env("SUPPORT_NOTIFICATION_EMAIL"),
+    env("RESEND_API_KEY") && (lead.to || env("SUPPORT_NOTIFICATION_EMAIL")),
     async () => {
       const { error } = await getResend().emails.send({
         from:
           env("SUPPORT_FROM_EMAIL") || "WEFIK Leads <onboarding@resend.dev>",
-        to: env("SUPPORT_NOTIFICATION_EMAIL"),
+        to: lead.to || env("SUPPORT_NOTIFICATION_EMAIL"),
         replyTo: lead.email,
         subject:
           lead.subject ||
