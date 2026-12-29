@@ -12,6 +12,7 @@ import {
   KeyRound,
   AppWindow,
   Briefcase,
+  Target,
 } from "lucide-react";
 import { ROLE_LABELS } from "@/lib/auth/rbac";
 import {
@@ -130,6 +131,16 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
               title="Leads"
               text="Enquiries from the website contact forms and WeFu chat."
               cta="View leads"
+            />
+          )}
+
+          {access.prospects && (
+            <Tile
+              href="/portal/prospects"
+              icon={Target}
+              title="Prospects"
+              text="The WEFIK Lead Sheet: leads to review, follow-ups due and the outreach log."
+              cta="Open prospects"
             />
           )}
 

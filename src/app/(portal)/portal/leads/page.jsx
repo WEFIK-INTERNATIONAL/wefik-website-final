@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { requirePortalPage, createServerSupabaseClient } from "@/lib/auth/server";
+import {
+  requirePortalPage,
+  createServerSupabaseClient,
+} from "@/lib/auth/server";
 import { PERMISSIONS } from "@/lib/auth/rbac";
 import { card, muted, tableHead, tableBody } from "../../ui";
 
@@ -22,7 +25,9 @@ export default async function LeadsPage() {
   if (supabase) {
     const { data, error } = await supabase
       .from("leads")
-      .select("id, created_at, name, email, phone, service, source, message, status")
+      .select(
+        "id, created_at, name, email, phone, service, source, message, status"
+      )
       .order("created_at", { ascending: false })
       .limit(200);
     leads = data || [];
@@ -41,13 +46,16 @@ export default async function LeadsPage() {
         </Link>
         <h1 className="text-2xl font-bold tracking-tight">Leads</h1>
         <p className={muted}>
-          The latest {leads.length} enquiries from the website, newest first. Times are IST.
+          The latest {leads.length} enquiries from the website, newest first.
+          Times are IST.
         </p>
       </div>
 
       <div className={`overflow-hidden ${card}`}>
         {failed ? (
-          <p className="p-8 text-center text-xs text-red-600">Could not load leads. Refresh to try again.</p>
+          <p className="p-8 text-center text-xs text-red-600">
+            Could not load leads. Refresh to try again.
+          </p>
         ) : leads.length === 0 ? (
           <p className={`p-8 text-center ${muted}`}>No leads yet.</p>
         ) : (
@@ -65,19 +73,32 @@ export default async function LeadsPage() {
               <tbody className={tableBody}>
                 {leads.map((lead) => (
                   <tr key={lead.id} className="align-top">
-                    <td className="p-4 whitespace-nowrap">{dateFmt.format(new Date(lead.created_at))}</td>
+                    <td className="p-4 whitespace-nowrap">
+                      {dateFmt.format(new Date(lead.created_at))}
+                    </td>
                     <td className="p-4">
                       <div className="font-semibold">{lead.name}</div>
-                      <a href={`mailto:${lead.email}`} className="block underline">{lead.email}</a>
+                      <a
+                        href={`mailto:${lead.email}`}
+                        className="block underline"
+                      >
+                        {lead.email}
+                      </a>
                       {lead.phone && (
-                        <a href={`tel:${lead.phone}`} className="block">{lead.phone}</a>
+                        <a href={`tel:${lead.phone}`} className="block">
+                          {lead.phone}
+                        </a>
                       )}
                     </td>
                     <td className="p-4">
                       {lead.service || "—"}
-                      {lead.source && <div className={muted}>via {lead.source}</div>}
+                      {lead.source && (
+                        <div className={muted}>via {lead.source}</div>
+                      )}
                     </td>
-                    <td className="max-w-md p-4 whitespace-pre-line">{lead.message}</td>
+                    <td className="max-w-md p-4 whitespace-pre-line">
+                      {lead.message}
+                    </td>
                     <td className="p-4 capitalize">{lead.status}</td>
                   </tr>
                 ))}

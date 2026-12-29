@@ -22,6 +22,9 @@ import {
   canModifyRole,
   canManageAccount,
   canResetPassword,
+  canGrantPermission,
+  hasPermission,
+  PERMISSIONS,
 } from "@/lib/auth/rbac";
 import {
   card,
@@ -71,13 +74,23 @@ function TempPasswordNotice({ notice, onClose }) {
     }
   };
   return (
-    <div role="status" className={`space-y-3 p-5 ${card} border-[var(--color-accent,#51731a)]`}>
+    <div
+      role="status"
+      className={`space-y-3 p-5 ${card} border-[var(--color-accent,#51731a)]`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-bold">Temporary password for {notice.name}</p>
+          <p className="text-sm font-bold">
+            Temporary password for {notice.name}
+          </p>
           <p className={muted}>{notice.email}</p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close" className={smallButton}>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className={smallButton}
+        >
           <X className="h-3.5 w-3.5" />
         </button>
       </div>
@@ -98,9 +111,21 @@ function TempPasswordNotice({ notice, onClose }) {
   );
 }
 
-function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
+function PeopleTab({
+  currentUser,
+  users,
+  setUsers,
+  flash,
+  setNotice,
+  overrides,
+  setOverrides,
+}) {
   const roles = assignableRoles(currentUser.role);
-  const [form, setForm] = useState({ fullName: "", email: "", role: ROLES.EMPLOYEE });
+  const [form, setForm] = useState({
+    fullName: "",
+    email: "",
+    role: ROLES.EMPLOYEE,
+  });
   const [busy, setBusy] = useState("");
 
   const create = async (e) => {
@@ -110,7 +135,11 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
     setBusy("");
     if (!ok) return flash(data.error || "Could not create the account.", true);
     setUsers((prev) => [data.user, ...prev]);
-    setNotice({ name: data.user.full_name, email: data.user.email, password: data.tempPassword });
+    setNotice({
+      name: data.user.full_name,
+      email: data.user.email,
+      password: data.tempPassword,
+    });
     setForm({ fullName: "", email: "", role: ROLES.EMPLOYEE });
   };
 
@@ -122,8 +151,30 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
     });
     setBusy("");
     if (!ok) return flash(data.error || "Could not change the role.", true);
-    setUsers((prev) => prev.map((x) => (x.id === u.id ? { ...x, role: newRole } : x)));
+    setUsers((prev) =>
+      prev.map((x) => (x.id === u.id ? { ...x, role: newRole } : x))
+    );
     flash(`${u.full_name} is now ${ROLE_LABELS[newRole]}.`);
+  };
+
+  // Lead Sheet editing: role default, granted, or removed for this person.
+  const setLeadAccess = async (u, state) => {
+    setBusy(u.id);
+    const { ok, data } = await sendJson("/api/admin/permissions", "PUT", {
+      userId: u.id,
+      permission: PERMISSIONS.PROSPECTS_EDIT,
+      state,
+    });
+    setBusy("");
+    if (!ok)
+      return flash(data.error || "Could not change Lead Sheet access.", true);
+    setOverrides((prev) => {
+      const next = { ...prev };
+      if (state === "default") delete next[u.id];
+      else next[u.id] = state === "grant";
+      return next;
+    });
+    flash(`${u.full_name}: Lead Sheet access updated.`);
   };
 
   const act = async (u, action) => {
@@ -141,19 +192,38 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
     setBusy("");
     if (!ok) return flash(data.error || "Could not update the account.", true);
     if (action === "reset_password") {
-      setUsers((prev) => prev.map((x) => (x.id === u.id ? { ...x, must_change_password: true } : x)));
-      setNotice({ name: u.full_name, email: u.email, password: data.tempPassword });
+      setUsers((prev) =>
+        prev.map((x) =>
+          x.id === u.id ? { ...x, must_change_password: true } : x
+        )
+      );
+      setNotice({
+        name: u.full_name,
+        email: u.email,
+        password: data.tempPassword,
+      });
     } else {
-      setUsers((prev) => prev.map((x) => (x.id === u.id ? { ...x, status: data.status } : x)));
-      flash(action === "suspend" ? `${u.full_name} is suspended.` : `${u.full_name} is active again.`);
+      setUsers((prev) =>
+        prev.map((x) => (x.id === u.id ? { ...x, status: data.status } : x))
+      );
+      flash(
+        action === "suspend"
+          ? `${u.full_name} is suspended.`
+          : `${u.full_name} is active again.`
+      );
     }
   };
 
   return (
     <div className="space-y-6">
-      <form onSubmit={create} className={`grid gap-4 p-5 sm:grid-cols-[1fr_1fr_12rem_auto] sm:items-end ${card}`}>
+      <form
+        onSubmit={create}
+        className={`grid gap-4 p-5 sm:grid-cols-[1fr_1fr_12rem_auto] sm:items-end ${card}`}
+      >
         <div>
-          <label htmlFor="new-name" className={label}>Full name</label>
+          <label htmlFor="new-name" className={label}>
+            Full name
+          </label>
           <input
             id="new-name"
             required
@@ -165,7 +235,9 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
           />
         </div>
         <div>
-          <label htmlFor="new-email" className={label}>WEFIK email</label>
+          <label htmlFor="new-email" className={label}>
+            WEFIK email
+          </label>
           <input
             id="new-email"
             type="email"
@@ -179,7 +251,9 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
           />
         </div>
         <div>
-          <label htmlFor="new-role" className={label}>Role</label>
+          <label htmlFor="new-role" className={label}>
+            Role
+          </label>
           <select
             id="new-role"
             value={form.role}
@@ -189,11 +263,17 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
             {roles
               .filter((r) => r !== ROLES.SUPER_ADMIN)
               .map((r) => (
-                <option key={r} value={r}>{ROLE_LABELS[r]}</option>
+                <option key={r} value={r}>
+                  {ROLE_LABELS[r]}
+                </option>
               ))}
           </select>
         </div>
-        <button type="submit" disabled={busy === "create"} className={primaryButton}>
+        <button
+          type="submit"
+          disabled={busy === "create"}
+          className={primaryButton}
+        >
           <UserPlus className="h-4 w-4" />
           <span>{busy === "create" ? "Creating..." : "Add person"}</span>
         </button>
@@ -210,26 +290,49 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
                   <th className="p-4 font-semibold">Person</th>
                   <th className="p-4 font-semibold">Role</th>
                   <th className="p-4 font-semibold">Status</th>
+                  <th className="p-4 font-semibold">Lead Sheet</th>
                   <th className="p-4 font-semibold">Actions</th>
                 </tr>
               </thead>
               <tbody className={tableBody}>
                 {users.map((u) => {
                   const isSelf = u.id === currentUser.id;
-                  const roleEditable = canModifyRole(currentUser.id, currentUser.role, u.id, u.role, u.role);
+                  const roleEditable = canModifyRole(
+                    currentUser.id,
+                    currentUser.role,
+                    u.id,
+                    u.role,
+                    u.role
+                  );
                   const options = [...new Set([u.role, ...roles])].filter(
-                    (r) => r !== ROLES.SUPER_ADMIN || u.email === SUPER_ADMIN_EMAIL
+                    (r) =>
+                      r !== ROLES.SUPER_ADMIN || u.email === SUPER_ADMIN_EMAIL
                   );
                   const manageable =
-                    canManageAccount(currentUser.id, currentUser.role, u.id, u.role) &&
-                    u.email !== SUPER_ADMIN_EMAIL;
-                  const resettable = canResetPassword(currentUser.id, currentUser.role, u.id);
+                    canManageAccount(
+                      currentUser.id,
+                      currentUser.role,
+                      u.id,
+                      u.role
+                    ) && u.email !== SUPER_ADMIN_EMAIL;
+                  const resettable = canResetPassword(
+                    currentUser.id,
+                    currentUser.role,
+                    u.id
+                  );
                   return (
-                    <tr key={u.id} className={u.status === "suspended" ? "opacity-60" : ""}>
+                    <tr
+                      key={u.id}
+                      className={u.status === "suspended" ? "opacity-60" : ""}
+                    >
                       <td className="p-4">
                         <div className="font-semibold">
                           {u.full_name}
-                          {isSelf && <span className="ml-1 font-mono text-[10px] text-emerald-600">(you)</span>}
+                          {isSelf && (
+                            <span className="ml-1 font-mono text-[10px] text-emerald-600">
+                              (you)
+                            </span>
+                          )}
                         </div>
                         <div className={muted}>{u.email}</div>
                       </td>
@@ -243,11 +346,15 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
                             className={select}
                           >
                             {options.map((r) => (
-                              <option key={r} value={r}>{ROLE_LABELS[r] || r}</option>
+                              <option key={r} value={r}>
+                                {ROLE_LABELS[r] || r}
+                              </option>
                             ))}
                           </select>
                         ) : (
-                          <span className="font-semibold">{ROLE_LABELS[u.role] || u.role}</span>
+                          <span className="font-semibold">
+                            {ROLE_LABELS[u.role] || u.role}
+                          </span>
                         )}
                       </td>
                       <td className="p-4">
@@ -261,13 +368,77 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
                           {u.status}
                         </span>
                         {u.must_change_password && u.status === "active" && (
-                          <div className={`mt-1 ${muted}`}>Temporary password</div>
+                          <div className={`mt-1 ${muted}`}>
+                            Temporary password
+                          </div>
                         )}
+                      </td>
+                      <td className="p-4">
+                        {(() => {
+                          const o = overrides[u.id];
+                          const canEdit = hasPermission(
+                            u.role,
+                            PERMISSIONS.PROSPECTS_EDIT,
+                            o === true ? [PERMISSIONS.PROSPECTS_EDIT] : [],
+                            o === false ? [PERMISSIONS.PROSPECTS_EDIT] : []
+                          );
+                          const byRole = hasPermission(
+                            u.role,
+                            PERMISSIONS.PROSPECTS_EDIT
+                          );
+                          if (
+                            !canGrantPermission(
+                              currentUser.id,
+                              currentUser.role,
+                              u.id,
+                              u.role,
+                              PERMISSIONS.PROSPECTS_EDIT
+                            )
+                          ) {
+                            return (
+                              <span className="font-semibold">
+                                {canEdit ? "Can edit" : "View only"}
+                              </span>
+                            );
+                          }
+                          return (
+                            <select
+                              aria-label={`Lead Sheet access for ${u.full_name}`}
+                              value={
+                                o === undefined
+                                  ? "default"
+                                  : o
+                                    ? "grant"
+                                    : "revoke"
+                              }
+                              disabled={busy === u.id}
+                              onChange={(e) => setLeadAccess(u, e.target.value)}
+                              className={select}
+                            >
+                              <option value="default">
+                                {byRole
+                                  ? "Can edit (role)"
+                                  : "View only (role)"}
+                              </option>
+                              {!byRole && (
+                                <option value="grant">Can edit</option>
+                              )}
+                              {byRole && (
+                                <option value="revoke">View only</option>
+                              )}
+                            </select>
+                          );
+                        })()}
                       </td>
                       <td className="p-4">
                         <div className="flex flex-wrap gap-2">
                           {resettable && (
-                            <button type="button" disabled={busy === u.id} onClick={() => act(u, "reset_password")} className={smallButton}>
+                            <button
+                              type="button"
+                              disabled={busy === u.id}
+                              onClick={() => act(u, "reset_password")}
+                              className={smallButton}
+                            >
                               <KeyRound className="h-3.5 w-3.5" />
                               <span>Reset password</span>
                             </button>
@@ -276,13 +447,26 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
                             <button
                               type="button"
                               disabled={busy === u.id}
-                              onClick={() => act(u, u.status === "suspended" ? "activate" : "suspend")}
+                              onClick={() =>
+                                act(
+                                  u,
+                                  u.status === "suspended"
+                                    ? "activate"
+                                    : "suspend"
+                                )
+                              }
                               className={smallButton}
                             >
-                              <span>{u.status === "suspended" ? "Reactivate" : "Suspend"}</span>
+                              <span>
+                                {u.status === "suspended"
+                                  ? "Reactivate"
+                                  : "Suspend"}
+                              </span>
                             </button>
                           )}
-                          {!resettable && !manageable && <span className={muted}>—</span>}
+                          {!resettable && !manageable && (
+                            <span className={muted}>—</span>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -300,7 +484,14 @@ function PeopleTab({ currentUser, users, setUsers, flash, setNotice }) {
   );
 }
 
-const EMPTY_APP = { id: null, name: "", url: "", description: "", allowedRoles: [], sort: 0 };
+const EMPTY_APP = {
+  id: null,
+  name: "",
+  url: "",
+  description: "",
+  allowedRoles: [],
+  sort: 0,
+};
 
 function AppsTab({ apps, setApps, flash }) {
   const [form, setForm] = useState(EMPTY_APP);
@@ -311,12 +502,18 @@ function AppsTab({ apps, setApps, flash }) {
     e.preventDefault();
     setBusy(true);
     const payload = { ...form, sort: Number.parseInt(form.sort, 10) || 0 };
-    const { ok, data } = await sendJson("/api/admin/apps", form.id ? "PATCH" : "POST", payload);
+    const { ok, data } = await sendJson(
+      "/api/admin/apps",
+      form.id ? "PATCH" : "POST",
+      payload
+    );
     setBusy(false);
     if (!ok) return flash(data.error || "Could not save the app.", true);
     setApps((prev) => {
       const rest = prev.filter((a) => a.id !== data.app.id);
-      return [...rest, data.app].sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name));
+      return [...rest, data.app].sort(
+        (a, b) => a.sort - b.sort || a.name.localeCompare(b.name)
+      );
     });
     flash(form.id ? `${data.app.name} saved.` : `${data.app.name} added.`);
     setForm(EMPTY_APP);
@@ -324,7 +521,9 @@ function AppsTab({ apps, setApps, flash }) {
 
   const remove = async (app) => {
     if (!window.confirm(`Remove ${app.name} from everyone's launcher?`)) return;
-    const { ok, data } = await sendJson("/api/admin/apps", "DELETE", { id: app.id });
+    const { ok, data } = await sendJson("/api/admin/apps", "DELETE", {
+      id: app.id,
+    });
     if (!ok) return flash(data.error || "Could not remove the app.", true);
     setApps((prev) => prev.filter((a) => a.id !== app.id));
     flash(`${app.name} removed.`);
@@ -341,31 +540,70 @@ function AppsTab({ apps, setApps, flash }) {
   return (
     <div className="space-y-6">
       <form onSubmit={save} className={`space-y-4 p-5 ${card}`}>
-        <h2 className="text-sm font-bold">{form.id ? `Edit ${form.name}` : "Add an app"}</h2>
+        <h2 className="text-sm font-bold">
+          {form.id ? `Edit ${form.name}` : "Add an app"}
+        </h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="app-name" className={label}>Name</label>
-            <input id="app-name" required maxLength={60} placeholder="WEFIK HRMS" value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })} className={input} />
+            <label htmlFor="app-name" className={label}>
+              Name
+            </label>
+            <input
+              id="app-name"
+              required
+              maxLength={60}
+              placeholder="WEFIK HRMS"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              className={input}
+            />
           </div>
           <div>
-            <label htmlFor="app-url" className={label}>Web address</label>
-            <input id="app-url" type="url" required pattern="https://.+" title="Starts with https://"
-              placeholder="https://" value={form.url}
-              onChange={(e) => setForm({ ...form, url: e.target.value })} className={input} />
+            <label htmlFor="app-url" className={label}>
+              Web address
+            </label>
+            <input
+              id="app-url"
+              type="url"
+              required
+              pattern="https://.+"
+              title="Starts with https://"
+              placeholder="https://"
+              value={form.url}
+              onChange={(e) => setForm({ ...form, url: e.target.value })}
+              className={input}
+            />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="app-desc" className={label}>Short description (optional)</label>
-            <input id="app-desc" maxLength={160} value={form.description}
-              onChange={(e) => setForm({ ...form, description: e.target.value })} className={input} />
+            <label htmlFor="app-desc" className={label}>
+              Short description (optional)
+            </label>
+            <input
+              id="app-desc"
+              maxLength={160}
+              value={form.description}
+              onChange={(e) =>
+                setForm({ ...form, description: e.target.value })
+              }
+              className={input}
+            />
           </div>
         </div>
         <fieldset>
-          <legend className={label}>Who sees it (leave all unticked for everyone)</legend>
+          <legend className={label}>
+            Who sees it (leave all unticked for everyone)
+          </legend>
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             {staffRoles.map((r) => (
-              <label key={r} className="inline-flex items-center gap-1.5 text-xs">
-                <input type="checkbox" checked={form.allowedRoles.includes(r)} onChange={() => toggleRole(r)} />
+              <label
+                key={r}
+                className="inline-flex items-center gap-1.5 text-xs"
+              >
+                <input
+                  type="checkbox"
+                  checked={form.allowedRoles.includes(r)}
+                  onChange={() => toggleRole(r)}
+                />
                 {ROLE_LABELS[r]}
               </label>
             ))}
@@ -373,16 +611,29 @@ function AppsTab({ apps, setApps, flash }) {
         </fieldset>
         <div className="flex flex-wrap items-end gap-3">
           <div className="w-28">
-            <label htmlFor="app-sort" className={label}>Order</label>
-            <input id="app-sort" type="number" min={-999} max={999} value={form.sort}
-              onChange={(e) => setForm({ ...form, sort: e.target.value })} className={input} />
+            <label htmlFor="app-sort" className={label}>
+              Order
+            </label>
+            <input
+              id="app-sort"
+              type="number"
+              min={-999}
+              max={999}
+              value={form.sort}
+              onChange={(e) => setForm({ ...form, sort: e.target.value })}
+              className={input}
+            />
           </div>
           <button type="submit" disabled={busy} className={primaryButton}>
             <AppWindow className="h-4 w-4" />
             <span>{busy ? "Saving..." : form.id ? "Save app" : "Add app"}</span>
           </button>
           {form.id && (
-            <button type="button" onClick={() => setForm(EMPTY_APP)} className={secondaryButton}>
+            <button
+              type="button"
+              onClick={() => setForm(EMPTY_APP)}
+              className={secondaryButton}
+            >
               Cancel
             </button>
           )}
@@ -392,7 +643,8 @@ function AppsTab({ apps, setApps, flash }) {
       <div className={`overflow-hidden ${card}`}>
         {apps.length === 0 ? (
           <p className={`p-8 text-center ${muted}`}>
-            No apps yet. Add WEFIK HRMS, the leads sheet and the other WEFIK apps above.
+            No apps yet. Add WEFIK HRMS, the leads sheet and the other WEFIK
+            apps above.
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -409,14 +661,21 @@ function AppsTab({ apps, setApps, flash }) {
                   <tr key={app.id}>
                     <td className="p-4">
                       <div className="font-semibold">{app.name}</div>
-                      <a href={app.url} target="_blank" rel="noopener noreferrer" className={`break-all underline ${muted}`}>
+                      <a
+                        href={app.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`break-all underline ${muted}`}
+                      >
                         {app.url}
                       </a>
                     </td>
                     <td className="p-4">
                       {app.allowed_roles.length === 0
                         ? "Everyone"
-                        : app.allowed_roles.map((r) => ROLE_LABELS[r] || r).join(", ")}
+                        : app.allowed_roles
+                            .map((r) => ROLE_LABELS[r] || r)
+                            .join(", ")}
                     </td>
                     <td className="p-4">
                       <div className="flex flex-wrap gap-2">
@@ -436,7 +695,11 @@ function AppsTab({ apps, setApps, flash }) {
                         >
                           Edit
                         </button>
-                        <button type="button" className={smallButton} onClick={() => remove(app)}>
+                        <button
+                          type="button"
+                          className={smallButton}
+                          onClick={() => remove(app)}
+                        >
                           Remove
                         </button>
                       </div>
@@ -453,7 +716,10 @@ function AppsTab({ apps, setApps, flash }) {
 }
 
 function AuditTab({ auditLogs, users }) {
-  const names = useMemo(() => Object.fromEntries(users.map((u) => [u.id, u.full_name || u.email])), [users]);
+  const names = useMemo(
+    () => Object.fromEntries(users.map((u) => [u.id, u.full_name || u.email])),
+    [users]
+  );
   return (
     <div className={`overflow-hidden ${card}`}>
       {auditLogs.length === 0 ? (
@@ -470,15 +736,24 @@ function AuditTab({ auditLogs, users }) {
             </thead>
             <tbody className={tableBody}>
               {auditLogs.map((log) => {
-                const target = log.details?.email || log.details?.name || names[log.target_id];
+                const target =
+                  log.details?.email ||
+                  log.details?.name ||
+                  names[log.target_id];
                 return (
                   <tr key={log.id}>
-                    <td className="p-4 whitespace-nowrap">{dateFmt.format(new Date(log.created_at))}</td>
+                    <td className="p-4 whitespace-nowrap">
+                      {dateFmt.format(new Date(log.created_at))}
+                    </td>
                     <td className="p-4">{names[log.actor_id] || "Unknown"}</td>
                     <td className="p-4">
                       {ACTION_LABELS[log.action] || log.action}
-                      {target && log.target_id !== log.actor_id ? `: ${target}` : ""}
-                      {log.details?.new_role ? ` → ${ROLE_LABELS[log.details.new_role] || log.details.new_role}` : ""}
+                      {target && log.target_id !== log.actor_id
+                        ? `: ${target}`
+                        : ""}
+                      {log.details?.new_role
+                        ? ` → ${ROLE_LABELS[log.details.new_role] || log.details.new_role}`
+                        : ""}
                     </td>
                   </tr>
                 );
@@ -503,7 +778,9 @@ export default function AdminClient({
   initialApps = [],
   initialAuditLogs = [],
   initialTab = "people",
+  initialOverrides = {},
 }) {
+  const [overrides, setOverrides] = useState(initialOverrides);
   const [users, setUsers] = useState(initialUsers);
   const [apps, setApps] = useState(initialApps);
   const [tab, setTab] = useState(initialTab);
@@ -530,20 +807,36 @@ export default function AdminClient({
       </div>
 
       {message && (
-        <div role={message.isError ? "alert" : "status"} className={message.isError ? errorBox : okBox}>
-          {message.isError ? <AlertCircle className="h-4 w-4 shrink-0" /> : <CheckCircle className="h-4 w-4 shrink-0" />}
+        <div
+          role={message.isError ? "alert" : "status"}
+          className={message.isError ? errorBox : okBox}
+        >
+          {message.isError ? (
+            <AlertCircle className="h-4 w-4 shrink-0" />
+          ) : (
+            <CheckCircle className="h-4 w-4 shrink-0" />
+          )}
           <span className="flex-1">{message.text}</span>
           {message.isError && (
-            <button type="button" onClick={() => setMessage(null)} aria-label="Dismiss">
+            <button
+              type="button"
+              onClick={() => setMessage(null)}
+              aria-label="Dismiss"
+            >
               <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
       )}
 
-      {notice && <TempPasswordNotice notice={notice} onClose={() => setNotice(null)} />}
+      {notice && (
+        <TempPasswordNotice notice={notice} onClose={() => setNotice(null)} />
+      )}
 
-      <div role="tablist" className="flex gap-2 border-b border-[var(--color-border,#dde8c0)] pb-1 dark:border-[var(--color-border,#1e1e1e)]">
+      <div
+        role="tablist"
+        className="flex gap-2 border-b border-[var(--color-border,#dde8c0)] pb-1 dark:border-[var(--color-border,#1e1e1e)]"
+      >
         {TABS.map(({ id, label: text, icon: Icon }) => (
           <button
             key={id}
@@ -559,17 +852,33 @@ export default function AdminClient({
             <Icon className="h-4 w-4" />
             <span>
               {text}
-              {id === "people" ? ` (${users.length})` : id === "apps" ? ` (${apps.length})` : ""}
+              {id === "people"
+                ? ` (${users.length})`
+                : id === "apps"
+                  ? ` (${apps.length})`
+                  : ""}
             </span>
           </button>
         ))}
       </div>
 
       {tab === "people" && (
-        <PeopleTab currentUser={currentUser} users={users} setUsers={setUsers} flash={flash} setNotice={setNotice} />
+        <PeopleTab
+          currentUser={currentUser}
+          users={users}
+          setUsers={setUsers}
+          flash={flash}
+          setNotice={setNotice}
+          overrides={overrides}
+          setOverrides={setOverrides}
+        />
       )}
-      {tab === "apps" && <AppsTab apps={apps} setApps={setApps} flash={flash} />}
-      {tab === "audit" && <AuditTab auditLogs={initialAuditLogs} users={users} />}
+      {tab === "apps" && (
+        <AppsTab apps={apps} setApps={setApps} flash={flash} />
+      )}
+      {tab === "audit" && (
+        <AuditTab auditLogs={initialAuditLogs} users={users} />
+      )}
     </div>
   );
 }

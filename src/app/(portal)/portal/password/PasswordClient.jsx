@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { validatePassword, PASSWORD_MIN, PASSWORD_MAX } from "@/lib/auth/password";
+import {
+  validatePassword,
+  PASSWORD_MIN,
+  PASSWORD_MAX,
+} from "@/lib/auth/password";
 import { AuthLogo, AuthField, AlertIcon, Spinner } from "../../login/AuthKit";
 import { sendJson } from "../../ui";
 
@@ -66,7 +70,9 @@ export default function PasswordClient({ email, mustChange }) {
         >
           <AuthLogo />
           <div className="wa-head">
-            <h1 className="wa-title">{mustChange ? "Choose your password" : "Change password"}</h1>
+            <h1 className="wa-title">
+              {mustChange ? "Choose your password" : "Change password"}
+            </h1>
             <p className="wa-sub">
               {mustChange
                 ? "You signed in with a temporary password. Choose your own to continue."
@@ -76,7 +82,13 @@ export default function PasswordClient({ email, mustChange }) {
 
           <form onSubmit={submit} noValidate>
             {/* Lets password managers save the new password for the right account. */}
-            <input type="hidden" name="username" autoComplete="username" value={email} readOnly />
+            <input
+              type="hidden"
+              name="username"
+              autoComplete="username"
+              value={email}
+              readOnly
+            />
             <AuthField
               id="current-password"
               label={mustChange ? "Temporary password" : "Current password"}
@@ -127,14 +139,27 @@ export default function PasswordClient({ email, mustChange }) {
               </div>
             )}
 
-            <button type="submit" className="wa-btn" data-busy={busy} disabled={busy || !ready}>
+            <button
+              type="submit"
+              className="wa-btn"
+              data-busy={busy}
+              disabled={busy || !ready}
+            >
               {busy && <Spinner />}
-              <span>{status === "success" ? "Saved, opening Workspace" : busy ? "Saving" : "Save password"}</span>
+              <span>
+                {status === "success"
+                  ? "Saved, opening Workspace"
+                  : busy
+                    ? "Saving"
+                    : "Save password"}
+              </span>
             </button>
 
             {!mustChange && (
               <p className="wa-foot">
-                <a href="/portal" className="wa-link">Back to Workspace</a>
+                <a href="/portal" className="wa-link">
+                  Back to Workspace
+                </a>
               </p>
             )}
           </form>

@@ -40,7 +40,13 @@ export const PERMISSIONS = {
   PASSWORDS_RESET: "passwords.reset",
   CAREERS_READ: "careers.read",
   CAREERS_MANAGE: "careers.manage",
+  PROSPECTS_VIEW: "prospects.view",
+  PROSPECTS_EDIT: "prospects.edit",
 };
+
+// Permissions an admin may grant to (or take from) one person, on top of
+// their role. Stored in public.user_permissions.
+export const GRANTABLE = [PERMISSIONS.PROSPECTS_EDIT];
 
 export const ROLE_PERMISSIONS = {
   [ROLES.SUPER_ADMIN]: [
@@ -55,6 +61,8 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.PASSWORDS_RESET,
     PERMISSIONS.CAREERS_READ,
     PERMISSIONS.CAREERS_MANAGE,
+    PERMISSIONS.PROSPECTS_VIEW,
+    PERMISSIONS.PROSPECTS_EDIT,
   ],
   [ROLES.ADMIN]: [
     PERMISSIONS.USERS_READ,
@@ -67,6 +75,8 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.APPS_MANAGE,
     PERMISSIONS.CAREERS_READ,
     PERMISSIONS.CAREERS_MANAGE,
+    PERMISSIONS.PROSPECTS_VIEW,
+    PERMISSIONS.PROSPECTS_EDIT,
   ],
   [ROLES.MANAGER]: [
     PERMISSIONS.USERS_READ,
@@ -74,29 +84,62 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.CONTENT_PUBLISH,
     PERMISSIONS.LEADS_READ,
     PERMISSIONS.CAREERS_READ,
+    PERMISSIONS.PROSPECTS_VIEW,
   ],
   // HR reviews applicants: sees them, opens resumes, shortlists, adds notes.
   [ROLES.HR]: [
     PERMISSIONS.USERS_READ,
     PERMISSIONS.CAREERS_READ,
     PERMISSIONS.CAREERS_MANAGE,
+    PERMISSIONS.PROSPECTS_VIEW,
   ],
-  [ROLES.EMPLOYEE]: [PERMISSIONS.USERS_READ, PERMISSIONS.CONTENT_PUBLISH],
-  [ROLES.INTERN]: [PERMISSIONS.USERS_READ],
-  [ROLES.VIEWER]: [PERMISSIONS.USERS_READ],
+  // Everyone else views the Lead Sheet; editing is granted per person.
+  [ROLES.EMPLOYEE]: [
+    PERMISSIONS.USERS_READ,
+    PERMISSIONS.CONTENT_PUBLISH,
+    PERMISSIONS.PROSPECTS_VIEW,
+  ],
+  [ROLES.INTERN]: [PERMISSIONS.USERS_READ, PERMISSIONS.PROSPECTS_VIEW],
+  [ROLES.VIEWER]: [PERMISSIONS.USERS_READ, PERMISSIONS.PROSPECTS_VIEW],
 };
 
 /**
  * Checks whether a given role possesses a requested permission
  */
-export function hasPermission(role, permission, customPermissions = []) {
+export function hasPermission(
+  role,
+  permission,
+  customPermissions = [],
+  revoked = []
+) {
   if (!role) return false;
 
-  // Custom permission overrides take precedence
+  // Per-person overrides: only grantable permissions, and never for the
+  // super admin, whose access can't be reduced.
+  const grantable =
+    GRANTABLE.includes(permission) && role !== ROLES.SUPER_ADMIN;
+  if (grantable && revoked.includes(permission)) return false;
   if (customPermissions.includes(permission)) return true;
 
   const allowedPermissions = ROLE_PERMISSIONS[role] || [];
   return allowedPermissions.includes(permission);
+}
+
+/** Whether an actor may grant or remove a per-person permission for target. */
+export function canGrantPermission(
+  actorId,
+  actorRole,
+  targetId,
+  targetRole,
+  permission
+) {
+  if (!GRANTABLE.includes(permission)) return false;
+  if (!actorId || actorId === targetId) return false;
+  if (![ROLES.SUPER_ADMIN, ROLES.ADMIN].includes(actorRole)) return false;
+  // Admins and the super admin have it by role; only the super admin changes admins.
+  if (targetRole === ROLES.SUPER_ADMIN) return false;
+  if (targetRole === ROLES.ADMIN) return actorRole === ROLES.SUPER_ADMIN;
+  return true;
 }
 
 /**

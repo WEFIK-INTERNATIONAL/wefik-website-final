@@ -75,9 +75,16 @@ export const LOCKOUT_RULES = {
  * wait, or 0 if they may try now. Failures before the last success are
  * forgiven.
  */
-export function lockoutSeconds(failures, rule, now = Date.now(), lastSuccess = null) {
+export function lockoutSeconds(
+  failures,
+  rule,
+  now = Date.now(),
+  lastSuccess = null
+) {
   const recent = failures
-    .filter((t) => t > now - rule.windowMs && (lastSuccess == null || t > lastSuccess))
+    .filter(
+      (t) => t > now - rule.windowMs && (lastSuccess == null || t > lastSuccess)
+    )
     .sort((a, b) => b - a);
   if (recent.length < rule.max) return 0;
   // Locked until the oldest of the counted failures leaves the window.

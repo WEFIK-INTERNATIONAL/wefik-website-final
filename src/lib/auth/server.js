@@ -2,7 +2,29 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createServerClient } from "@supabase/ssr";
-import { hasPermission } from "./rbac";
+import { hasPermission, GRANTABLE } from "./rbac";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
+
+/**
+ * A person's own grants and removals of grantable permissions, read with the
+ * server's service role. Fails closed: on any error, no overrides.
+ */
+export async function getPermissionOverrides(userId) {
+  try {
+    const { data, error } = await getSupabaseAdmin()
+      .from("user_permissions")
+      .select("permission_id, is_granted")
+      .eq("user_id", userId)
+      .in("permission_id", GRANTABLE);
+    if (error) return { granted: [], revoked: [] };
+    return {
+      granted: data.filter((r) => r.is_granted).map((r) => r.permission_id),
+      revoked: data.filter((r) => !r.is_granted).map((r) => r.permission_id),
+    };
+  } catch {
+    return { granted: [], revoked: [] };
+  }
+}
 
 export function isPortalEnabled() {
   return process.env["NEXT_PUBLIC_PORTAL_ENABLED"] === "true";
@@ -125,7 +147,15 @@ export async function requireServerPermission(
     };
   }
 
-  const isAllowed = hasPermission(profile.role, requiredPermission);
+  const overrides = GRANTABLE.includes(requiredPermission)
+    ? await getPermissionOverrides(user.id)
+    : { granted: [], revoked: [] };
+  const isAllowed = hasPermission(
+    profile.role,
+    requiredPermission,
+    overrides.granted,
+    overrides.revoked
+  );
   if (!isAllowed) {
     return { authorized: false, status: 403, error: "Access denied." };
   }

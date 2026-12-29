@@ -1,5 +1,9 @@
-import { requirePortalPage, createServerSupabaseClient } from "@/lib/auth/server";
-import { PERMISSIONS } from "@/lib/auth/rbac";
+import {
+  requirePortalPage,
+  createServerSupabaseClient,
+} from "@/lib/auth/server";
+import { PERMISSIONS, GRANTABLE } from "@/lib/auth/rbac";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import AdminClient from "./AdminClient";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +40,21 @@ export default async function AdminAccessPage({ searchParams }) {
     auditLogs = auditRes.data || [];
   }
 
-  const tab = ["people", "apps", "audit"].includes(params?.tab) ? params.tab : "people";
+  // Per-person Lead Sheet edit grants: { userId: true (granted) | false (removed) }.
+  let overrides = {};
+  try {
+    const { data } = await getSupabaseAdmin()
+      .from("user_permissions")
+      .select("user_id, permission_id, is_granted")
+      .in("permission_id", GRANTABLE);
+    for (const r of data || []) overrides[r.user_id] = r.is_granted;
+  } catch {
+    overrides = {};
+  }
+
+  const tab = ["people", "apps", "audit"].includes(params?.tab)
+    ? params.tab
+    : "people";
 
   return (
     <AdminClient
@@ -44,6 +62,7 @@ export default async function AdminAccessPage({ searchParams }) {
       initialUsers={users}
       initialApps={apps}
       initialAuditLogs={auditLogs}
+      initialOverrides={overrides}
       initialTab={tab}
     />
   );

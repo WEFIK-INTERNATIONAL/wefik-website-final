@@ -33,6 +33,7 @@ export default async function PortalDashboardPage() {
         admin: can(PERMISSIONS.USERS_ROLES),
         leads: can(PERMISSIONS.LEADS_READ),
         careers: can(PERMISSIONS.CAREERS_READ),
+        prospects: can(PERMISSIONS.PROSPECTS_VIEW),
         studio: can(PERMISSIONS.CONTENT_PUBLISH),
       }}
     />

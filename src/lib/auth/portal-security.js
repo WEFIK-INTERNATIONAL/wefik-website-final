@@ -31,7 +31,9 @@ export function isSameOrigin(request) {
  * from this IP, or 0. Reads only with the service-role client.
  */
 export async function loginLockout(admin, email, ip, now = Date.now()) {
-  const since = new Date(now - LOCKOUT_RULES.accountDaily.windowMs).toISOString();
+  const since = new Date(
+    now - LOCKOUT_RULES.accountDaily.windowMs
+  ).toISOString();
   const ipSince = new Date(now - LOCKOUT_RULES.ip.windowMs).toISOString();
 
   const [byEmail, byIp] = await Promise.all([
@@ -54,8 +56,12 @@ export async function loginLockout(admin, email, ip, now = Date.now()) {
 
   const rows = byEmail.data || [];
   const lastSuccessRow = rows.find((r) => r.success);
-  const lastSuccess = lastSuccessRow ? Date.parse(lastSuccessRow.created_at) : null;
-  const fails = rows.filter((r) => !r.success).map((r) => Date.parse(r.created_at));
+  const lastSuccess = lastSuccessRow
+    ? Date.parse(lastSuccessRow.created_at)
+    : null;
+  const fails = rows
+    .filter((r) => !r.success)
+    .map((r) => Date.parse(r.created_at));
   const ipFails = (byIp.data || []).map((r) => Date.parse(r.created_at));
 
   return Math.max(
@@ -69,7 +75,9 @@ export async function recordLoginAttempt(admin, email, ip, success) {
   await admin.from("login_attempts").insert({ email, ip, success });
   if (success) {
     // Keep the table small: drop rows older than 30 days.
-    const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const cutoff = new Date(
+      Date.now() - 30 * 24 * 60 * 60 * 1000
+    ).toISOString();
     await admin.from("login_attempts").delete().lt("created_at", cutoff);
   }
 }
