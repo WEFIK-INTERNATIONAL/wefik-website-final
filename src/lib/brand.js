@@ -10,8 +10,10 @@ export const BRAND = {
   tagline: "Real Life Genie of Your Idea",
   // Shown on the page and used as the licence terms in the ImageObject schema.
   licenceUrl: "/legal/brand-assets",
-  // The full kit, kept on Cloudinary with the high-resolution images.
-  kit: "https://res.cloudinary.com/bc6o8gyy/raw/upload/wefik/brand/wefik-brand-kit.zip",
+  // Served from the site: Cloudinary refuses ZIP delivery until "Allow
+  // delivery of PDF and ZIP files" is on (copy also uploaded to
+  // wefik/brand/wefik-brand-kit.zip there).
+  kit: "/brand/wefik-brand-kit.zip",
   updated: "29 December 2026",
 };
 
