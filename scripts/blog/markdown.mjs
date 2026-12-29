@@ -69,6 +69,9 @@ export function toPortableText(md) {
       (flush(), out.push(block(line.slice(3), "h2")));
     else if (line.startsWith("> "))
       (flush(), out.push(block(line.slice(2), "blockquote")));
+    else if (/^\d+\. /.test(line))
+      (flush(),
+        out.push(block(line.replace(/^\d+\. /, ""), "normal", "number")));
     else if (line.startsWith("- "))
       (flush(), out.push(block(line.slice(2), "normal", "bullet")));
     else para.push(line);

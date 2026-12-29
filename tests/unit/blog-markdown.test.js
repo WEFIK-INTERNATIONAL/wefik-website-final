@@ -38,25 +38,91 @@ describe("article markdown to Sanity", () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
-  it("the two articles are complete: no placeholders, every field set", () => {
+  it("every article is complete: no placeholders, every field set", () => {
     for (const f of fs
       .readdirSync("content/blog")
       .filter((f) => f.endsWith(".md"))) {
       const src = fs.readFileSync(`content/blog/${f}`, "utf8");
       const { meta, body } = parseArticle(src);
-      for (const k of [
-        "title",
-        "slug",
-        "category",
-        "excerpt",
-        "cover",
-        "coverAlt",
-      ])
+      for (const k of ["title", "slug", "category", "excerpt", "coverAlt"])
         expect(meta[k], `${f} ${k}`).toBeTruthy();
       expect(f).toBe(`${meta.slug}.md`);
-      expect(fs.existsSync(`content/blog/${meta.slug}.jpg`)).toBe(true);
-      expect(src).not.toMatch(/\[YOU|TODO|TBD/);
+      expect(fs.existsSync(`content/blog/${meta.slug}.jpg`), `${f} cover`).toBe(
+        true
+      );
+      expect(src).not.toMatch(/\[YOU|TODO|TBD|lorem/i);
       expect(toPortableText(body).length).toBeGreaterThan(8);
+    }
+  });
+});
+
+import { toPortableText as tpt } from "../../scripts/blog/markdown.mjs";
+describe("numbered lists and quotes", () => {
+  it("turns numbered lines into a numbered list and > into a quote", () => {
+    const out = tpt("1. One\n2. Two\n\n> Note here");
+    expect(out.map((b) => [b.listItem ?? b.style, b.children[0].text])).toEqual(
+      [
+        ["number", "One"],
+        ["number", "Two"],
+        ["blockquote", "Note here"],
+      ]
+    );
+  });
+});
+
+// Scheduled articles (those with publishAt) meet the programme's rules:
+// docs/superpowers/specs/2026-12-29-scheduled-blog-design.md
+describe("scheduled articles: quality gate", () => {
+  const CATEGORIES = [
+    "ai-and-technology",
+    "saas-and-technology",
+    "e-commerce-and-fashion",
+    "healthcare-and-wellness",
+    "education",
+    "legal-and-professional-services",
+    "corporate-business",
+    "services",
+    "general",
+    "government-and-ngo",
+  ];
+  const TYPES = ["guide", "trend", "product", "concept", "case"];
+  const all = fs
+    .readdirSync("content/blog")
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => ({
+      f,
+      ...parseArticle(fs.readFileSync(`content/blog/${f}`, "utf8")),
+    }))
+    .filter((a) => a.meta.publishAt);
+
+  it("has the right fields and enough substance", () => {
+    for (const { f, meta, body } of all) {
+      expect(CATEGORIES, f).toContain(meta.category);
+      expect(TYPES, f).toContain(meta.type);
+      expect(meta.keyword, f).toBeTruthy();
+      expect(Number.isNaN(Date.parse(meta.publishAt)), f).toBe(false);
+      expect(meta.title.length, f).toBeLessThanOrEqual(90);
+      expect(meta.excerpt.length, f).toBeGreaterThanOrEqual(100);
+      expect(meta.excerpt.length, f).toBeLessThanOrEqual(230);
+      expect(body.split(/\s+/).length, `${f} words`).toBeGreaterThanOrEqual(
+        450
+      );
+      // links to at least one WEFIK page
+      expect(body, f).toMatch(/\]\(\/[a-z]/);
+      // concept pieces say so in the title
+      if (meta.type === "concept")
+        expect(meta.title, f).toMatch(/^(Concept|Idea)/);
+      // a percentage needs a linked source on the same line
+      for (const line of body.split("\n"))
+        if (/\d\s?%/.test(line))
+          expect(line, `${f}: unsourced %`).toMatch(/\]\(https?:\/\//);
+    }
+  });
+
+  it("never repeats a title, keyword or publish time", () => {
+    for (const k of ["title", "keyword", "publishAt", "slug"]) {
+      const v = all.map((a) => a.meta[k].toLowerCase());
+      expect(new Set(v).size, k).toBe(v.length);
     }
   });
 });

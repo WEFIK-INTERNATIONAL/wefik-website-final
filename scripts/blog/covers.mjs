@@ -56,7 +56,7 @@ const hash = (s) =>
 function html(a) {
   const h = hash(a.slug);
   const glowX = [15, 80, 60, 30][h % 4];
-  const glowY = [20, 75, 30, 85][(h >> 3) % 4];
+  const glowY = [20, 75, 30, 65][(h >> 3) % 4];
   const len = a.title.length;
   const size = len > 80 ? 64 : len > 60 ? 74 : len > 40 ? 86 : 98;
   return `<!doctype html><html><head><style>
@@ -64,7 +64,7 @@ function html(a) {
 @font-face{font-family:M;src:url(${FONTS.mono})}
 *{margin:0;box-sizing:border-box}
 body{width:1440px;height:810px;background:#0a0a0a;color:#f9f9f9;font-family:H,sans-serif;overflow:hidden;position:relative}
-.glow{position:absolute;inset:0;background:radial-gradient(900px 600px at ${glowX}% ${glowY}%,rgba(163,230,53,.28),transparent 60%),radial-gradient(700px 500px at ${100 - glowX}% ${100 - glowY}%,rgba(81,115,26,.35),transparent 65%)}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 600px at ${glowX}% ${glowY}%,rgba(163,230,53,.34),transparent 60%),radial-gradient(700px 500px at ${100 - glowX}% ${100 - glowY}%,rgba(81,115,26,.45),transparent 65%)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:72px 72px}
 .wrap{position:absolute;inset:88px 96px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:18px;font-family:M,monospace;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
