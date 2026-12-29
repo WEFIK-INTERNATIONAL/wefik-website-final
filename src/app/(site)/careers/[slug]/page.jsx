@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
       : `Wefik is hiring a ${job.title} in ${job.location}. Join our Kolkata-based digital agency.`,
     keywords: [
       `${job.title} job India`,
-      `${job.type} job Kolkata`,
+      `${job.title} remote job`,
       "digital agency jobs India",
       "wefik careers",
       "web design jobs Kolkata",
@@ -75,7 +75,10 @@ export default async function JobDetailPage({ params }) {
     title: job.title,
     description: jobDescriptionHtml(job),
     datePosted: job.postedAt,
-    employmentType: EMPLOYMENT_TYPES[job.type] ?? "FULL_TIME",
+    // Only when the role states it; no guessed default.
+    ...(EMPLOYMENT_TYPES[job.type]
+      ? { employmentType: EMPLOYMENT_TYPES[job.type] }
+      : {}),
     hiringOrganization: {
       "@type": "Organization",
       "@id": `${SEO.domain}/#organization`,
@@ -139,9 +142,11 @@ export default async function JobDetailPage({ params }) {
           </TransitionLink>
           <h1>{job.title}</h1>
           <ul className="cr-facts">
-            <li>
-              <Briefcase size={15} aria-hidden="true" /> {job.type}
-            </li>
+            {job.type && (
+              <li>
+                <Briefcase size={15} aria-hidden="true" /> {job.type}
+              </li>
+            )}
             <li>
               <MapPin size={15} aria-hidden="true" /> {job.location}
             </li>

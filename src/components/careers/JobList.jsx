@@ -37,9 +37,11 @@ export default function JobList({ jobs }) {
             </span>
             <span className="cr-job-title">{job.title}</span>
             <span className="cr-job-tags">
-              <span>
-                <Briefcase size={13} aria-hidden="true" /> {job.type}
-              </span>
+              {job.type && (
+                <span>
+                  <Briefcase size={13} aria-hidden="true" /> {job.type}
+                </span>
+              )}
               <span>
                 <MapPin size={13} aria-hidden="true" /> {job.location}
               </span>
