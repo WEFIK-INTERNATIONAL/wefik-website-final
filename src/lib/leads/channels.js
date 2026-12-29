@@ -49,7 +49,9 @@ export const teamEmail = (lead) =>
           env("SUPPORT_FROM_EMAIL") || "WEFIK Leads <onboarding@resend.dev>",
         to: env("SUPPORT_NOTIFICATION_EMAIL"),
         replyTo: lead.email,
-        subject: `New lead: ${lead.name}${lead.service ? ` · ${lead.service}` : ""}`,
+        subject:
+          lead.subject ||
+          `New lead: ${lead.name}${lead.service ? ` · ${lead.service}` : ""}`,
         text: leadText(lead),
       });
       if (error) throw new Error(error.message || "Resend rejected the email");

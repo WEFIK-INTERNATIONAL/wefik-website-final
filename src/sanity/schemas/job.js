@@ -36,8 +36,27 @@ const jobSchema = {
       type: "array",
       of: [{ type: "string" }],
     },
-    { name: "applyUrl", title: "Apply URL", type: "url" },
+    {
+      name: "linkedinUrl",
+      title: "LinkedIn job post",
+      type: "url",
+      description:
+        'The same vacancy on LinkedIn. Shown as "Apply on LinkedIn" next to the website form.',
+    },
+    {
+      name: "applyUrl",
+      title: "Other apply link (optional)",
+      type: "url",
+      description: "Another job board, if the role is also posted there.",
+    },
     { name: "postedAt", title: "Posted At", type: "datetime" },
+    {
+      name: "closesAt",
+      title: "Closes on (optional)",
+      type: "date",
+      description:
+        "After this date the role is hidden and stops taking applications.",
+    },
     {
       name: "isOpen",
       title: "Is Open",
@@ -45,6 +64,13 @@ const jobSchema = {
       initialValue: true,
     },
   ],
+  preview: {
+    select: { title: "title", type: "type", isOpen: "isOpen" },
+    prepare: ({ title, type, isOpen }) => ({
+      title,
+      subtitle: `${type ?? ""}${isOpen === false ? " · closed" : ""}`,
+    }),
+  },
 };
 
 export default jobSchema;

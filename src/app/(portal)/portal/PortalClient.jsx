@@ -11,6 +11,7 @@ import {
   LogOut,
   KeyRound,
   AppWindow,
+  Briefcase,
 } from "lucide-react";
 import { ROLE_LABELS } from "@/lib/auth/rbac";
 import {
@@ -39,7 +40,9 @@ function Tile({ href, external, icon: Icon, title, text, cta }) {
         {external ? (
           <ExternalLink className="h-3.5 w-3.5" />
         ) : (
-          <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+          <span className="transition-transform group-hover:translate-x-1">
+            &rarr;
+          </span>
         )}
       </div>
     </>
@@ -68,9 +71,13 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
 
   return (
     <div className="space-y-8">
-      <div className={`flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8 ${card}`}>
+      <div
+        className={`flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8 ${card}`}
+      >
         <div className="space-y-1">
-          <div className={pill}>{ROLE_LABELS[profile.role] || profile.role}</div>
+          <div className={pill}>
+            {ROLE_LABELS[profile.role] || profile.role}
+          </div>
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
             Welcome back, {profile.full_name}
           </h1>
@@ -97,7 +104,10 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
       </div>
 
       <section aria-labelledby="apps-heading" className="space-y-4">
-        <h2 id="apps-heading" className="text-sm font-bold tracking-wider uppercase">
+        <h2
+          id="apps-heading"
+          className="text-sm font-bold tracking-wider uppercase"
+        >
           Your apps
         </h2>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -123,6 +133,16 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
             />
           )}
 
+          {access.careers && (
+            <Tile
+              href="/portal/careers"
+              icon={Briefcase}
+              title="Careers"
+              text="Applicants for every open role: resumes, shortlist, status and notes."
+              cta="Review applicants"
+            />
+          )}
+
           {access.admin && (
             <Tile
               href="/portal/admin"
@@ -134,7 +154,9 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
           )}
 
           <Tile
-            href={process.env.NEXT_PUBLIC_MATTERMOST_URL || "https://team.wefik.in"}
+            href={
+              process.env.NEXT_PUBLIC_MATTERMOST_URL || "https://team.wefik.in"
+            }
             external
             icon={MessageSquare}
             title="Team chat"
@@ -156,7 +178,10 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
         {apps.length === 0 && access.admin && (
           <p className={muted}>
             No other apps yet. Add WEFIK HRMS and the rest from{" "}
-            <Link href="/portal/admin?tab=apps" className="font-semibold underline">
+            <Link
+              href="/portal/admin?tab=apps"
+              className="font-semibold underline"
+            >
               People and apps
             </Link>
             .

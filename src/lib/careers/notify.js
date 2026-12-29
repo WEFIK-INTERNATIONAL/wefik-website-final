@@ -1,0 +1,75 @@
+import "server-only";
+import { getResend } from "@/lib/resend";
+import { teamEmail, telegramAlert, whatsappAlert } from "@/lib/leads/channels";
+import { safeFirstName } from "@/lib/leads/format";
+
+const env = (k) => process.env[k]?.trim() || "";
+export const HR_EMAIL = "hr@wefik.in";
+
+/**
+ * Tells the team about a new application on every alert channel that is set
+ * up (email to SUPPORT_NOTIFICATION_EMAIL, Telegram, WhatsApp), and confirms
+ * receipt to the applicant. Never throws; returns each channel's result.
+ */
+export async function notifyNewApplication({ job, fields, resumeLink }) {
+  const alert = {
+    title: "🧑‍💼 New job application",
+    subject: `New application: ${fields.fullName} · ${job.title}`,
+    serviceLabel: "Role",
+    service: job.title,
+    name: fields.fullName,
+    email: fields.email,
+    phone: fields.phone,
+    source: "Careers page on wefik.in",
+    message: [
+      fields.message,
+      "",
+      resumeLink
+        ? `Resume and full application: ${resumeLink}`
+        : "No resume attached.",
+      fields.portfolioUrl
+        ? `Portfolio / LinkedIn: ${fields.portfolioUrl}`
+        : null,
+    ]
+      .filter((l) => l !== null)
+      .join("\n"),
+  };
+  const results = await Promise.all([
+    teamEmail(alert),
+    telegramAlert(alert),
+    whatsappAlert(alert),
+    confirmToApplicant(job, fields),
+  ]);
+  return results;
+}
+
+async function confirmToApplicant(job, fields) {
+  if (!env("RESEND_API_KEY") || !env("SUPPORT_FROM_EMAIL")) {
+    return { channel: "applicant", status: "skipped" };
+  }
+  try {
+    const name = safeFirstName(fields.fullName);
+    const { error } = await getResend().emails.send({
+      from: env("SUPPORT_FROM_EMAIL"),
+      to: fields.email,
+      replyTo: HR_EMAIL,
+      subject: `We received your application: ${job.title}`,
+      text: [
+        `Hi${name ? ` ${name}` : ""},`,
+        "",
+        `Thank you for applying for the ${job.title} role at WEFIK. Your application has reached our hiring team.`,
+        "We review every application and will contact you if your profile matches the role.",
+        "",
+        `If you need to add anything, reply to this email or write to ${HR_EMAIL}.`,
+        "",
+        "WEFIK",
+        "https://www.wefik.in/careers",
+      ].join("\n"),
+    });
+    if (error) throw new Error(error.message);
+    return { channel: "applicant", status: "sent" };
+  } catch (err) {
+    console.error("[careers:applicant]", err?.message || err);
+    return { channel: "applicant", status: "failed" };
+  }
+}

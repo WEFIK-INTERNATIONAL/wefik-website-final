@@ -1,13 +1,45 @@
+// Job applications. The website stores them with private IDs
+// ("applications.<id>"), which Sanity never returns to public requests even
+// though the dataset is public. Resumes are private files on Cloudinary; the
+// "Open resume" link goes through the staff portal, which checks the sign-in.
+
+export const APPLICATION_STATUSES = [
+  { title: "New", value: "new" },
+  { title: "Shortlisted", value: "shortlisted" },
+  { title: "Interviewing", value: "interviewing" },
+  { title: "Offered", value: "offered" },
+  { title: "Hired", value: "hired" },
+  { title: "Rejected", value: "rejected" },
+  { title: "Withdrawn", value: "withdrawn" },
+];
+
 const jobApplication = {
   name: "jobApplication",
   title: "Job Applications",
   type: "document",
   fields: [
     {
-      name: "jobTitle",
-      title: "Job Title",
-      type: "string",
+      name: "job",
+      title: "Job",
+      type: "reference",
+      to: [{ type: "jobOpening" }],
+      weak: true,
       readOnly: true,
+    },
+    { name: "jobTitle", title: "Job Title", type: "string", readOnly: true },
+    {
+      name: "status",
+      title: "Application Status",
+      type: "string",
+      options: { list: APPLICATION_STATUSES, layout: "radio" },
+      initialValue: "new",
+    },
+    {
+      name: "notes",
+      title: "HR notes",
+      type: "text",
+      rows: 4,
+      description: "Private. Seen only by staff in Sanity and the portal.",
     },
     {
       name: "fullName",
@@ -21,51 +53,84 @@ const jobApplication = {
       type: "string",
       validation: (Rule) => Rule.required().email(),
     },
+    { name: "phone", title: "Phone Number", type: "string" },
+    { name: "portfolioUrl", title: "Portfolio / LinkedIn URL", type: "url" },
     {
-      name: "phone",
-      title: "Phone Number",
-      type: "string",
+      name: "resumeLink",
+      title: "Open resume",
+      type: "url",
+      readOnly: true,
+      description: "Opens through the staff portal (sign-in required).",
     },
     {
-      name: "portfolioUrl",
-      title: "Portfolio/LinkedIn URL",
-      type: "url",
+      name: "resume",
+      title: "Resume file",
+      type: "object",
+      readOnly: true,
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        { name: "fileName", title: "File name", type: "string" },
+        { name: "format", title: "Format", type: "string" },
+        { name: "bytes", title: "Stored size (bytes)", type: "number" },
+        {
+          name: "originalBytes",
+          title: "Uploaded size (bytes)",
+          type: "number",
+        },
+        { name: "publicId", title: "Storage ID", type: "string" },
+      ],
     },
     {
       name: "resumeUrl",
-      title: "Resume URL",
+      title: "Resume URL (link given by the applicant)",
       type: "url",
-      description: "Link to Google Drive or Dropbox resume",
     },
-    {
-      name: "message",
-      title: "Cover Letter / Message",
-      type: "text",
-    },
-    {
-      name: "status",
-      title: "Application Status",
-      type: "string",
-      options: {
-        list: [
-          { title: "New", value: "new" },
-          { title: "Shortlisted", value: "shortlisted" },
-          { title: "Rejected", value: "rejected" },
-          { title: "Interviewing", value: "interviewing" },
-          { title: "Hired", value: "hired" },
-        ],
-        layout: "radio",
-      },
-      initialValue: "new",
-    },
+    { name: "message", title: "Cover Letter / Message", type: "text" },
+    { name: "source", title: "Applied via", type: "string", readOnly: true },
     {
       name: "appliedAt",
       title: "Applied At",
       type: "datetime",
-      initialValue: new Date().toISOString(),
       readOnly: true,
     },
+    {
+      name: "history",
+      title: "History",
+      type: "array",
+      readOnly: true,
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "at", type: "datetime" },
+            { name: "by", type: "string" },
+            { name: "change", type: "string" },
+          ],
+          preview: {
+            select: { at: "at", by: "by", change: "change" },
+            prepare: ({ at, by, change }) => ({
+              title: change,
+              subtitle: `${by ?? ""} · ${at ? new Date(at).toLocaleString("en-IN") : ""}`,
+            }),
+          },
+        },
+      ],
+    },
   ],
+  orderings: [
+    {
+      title: "Newest first",
+      name: "appliedDesc",
+      by: [{ field: "appliedAt", direction: "desc" }],
+    },
+  ],
+  preview: {
+    select: { name: "fullName", job: "jobTitle", status: "status" },
+    prepare: ({ name, job, status }) => ({
+      title: name,
+      subtitle: `${job ?? ""} · ${status ?? "new"}`,
+    }),
+  },
 };
 
 export default jobApplication;

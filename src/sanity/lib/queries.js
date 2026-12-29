@@ -109,10 +109,11 @@ export async function getHomeFeaturedWorks() {
 export async function getOpenJobs() {
   return fetchOr(
     [],
-    `*[_type == "jobOpening" && isOpen == true] | order(postedAt desc){
-      title, slug, type, location, description, responsibilities, requirements, applyUrl, postedAt
+    `*[_type == "jobOpening" && isOpen == true
+       && (!defined(closesAt) || closesAt >= $today)] | order(postedAt desc){
+      title, slug, type, location, description, responsibilities, requirements, applyUrl, linkedinUrl, closesAt, postedAt
     }`,
-    {}
+    { today: new Date().toISOString().slice(0, 10) }
   );
 }
 

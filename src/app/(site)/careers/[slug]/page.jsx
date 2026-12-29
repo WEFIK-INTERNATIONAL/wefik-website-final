@@ -59,7 +59,10 @@ export default async function JobDetailPage({ params }) {
   const { slug } = await params;
   const job = await getJobBySlug(slug);
 
-  if (!job) notFound();
+  // Closed roles and roles past their closing date are gone from the site.
+  const today = new Date().toISOString().slice(0, 10);
+  if (!job || job.isOpen === false || (job.closesAt && job.closesAt < today))
+    notFound();
 
   const url = canonical(`/careers/${slug}`);
 
@@ -100,10 +103,9 @@ export default async function JobDetailPage({ params }) {
             },
           },
         }),
-    directApply: !!job.applyUrl,
-    ...(job.applyUrl
-      ? { applicationContact: { "@type": "ContactPoint", url: job.applyUrl } }
-      : {}),
+    // Applications are taken on this page (form with resume upload).
+    directApply: true,
+    ...(job.closesAt ? { validThrough: `${job.closesAt}T23:59:59+05:30` } : {}),
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
@@ -170,7 +172,12 @@ export default async function JobDetailPage({ params }) {
             </section>
           ))}
 
-          <ApplySection jobTitle={job.title} applyUrl={job.applyUrl} />
+          <ApplySection
+            jobTitle={job.title}
+            jobSlug={job.slug.current}
+            applyUrl={job.applyUrl}
+            linkedinUrl={job.linkedinUrl}
+          />
         </div>
       </article>
     </main>

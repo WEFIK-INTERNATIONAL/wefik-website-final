@@ -20,11 +20,12 @@ export function safeFirstName(name = "") {
 // Plain-text summary used by WhatsApp alerts and the team email.
 export function leadText(lead) {
   return [
-    `🔔 New WEFIK lead`,
+    lead.title || `🔔 New WEFIK lead`,
     `Name: ${CLIP(lead.name, 100)}`,
     `Email: ${lead.email}`,
     lead.phone && `Phone: ${CLIP(lead.phone, 40)}`,
-    lead.service && `Service: ${CLIP(lead.service, 80)}`,
+    lead.service &&
+      `${lead.serviceLabel || "Service"}: ${CLIP(lead.service, 80)}`,
     lead.website && `Website: ${CLIP(lead.website, 200)}`,
     `Source: ${CLIP(lead.source || "website", 120)}`,
     "",
@@ -39,11 +40,11 @@ export function leadTelegramHtml(lead) {
   const row = (label, value) =>
     value ? `<b>${label}:</b> ${escapeHtml(value)}` : null;
   return [
-    "🔔 <b>New WEFIK lead</b>",
+    `<b>${escapeHtml(lead.title || "🔔 New WEFIK lead")}</b>`,
     row("Name", CLIP(lead.name, 100)),
     row("Email", lead.email),
     row("Phone", CLIP(lead.phone, 40)),
-    row("Service", CLIP(lead.service, 80)),
+    row(lead.serviceLabel || "Service", CLIP(lead.service, 80)),
     row("Website", CLIP(lead.website, 200)),
     row("Source", CLIP(lead.source || "website", 120)),
     "",

@@ -1,4 +1,7 @@
-import { requirePortalPage, createServerSupabaseClient } from "@/lib/auth/server";
+import {
+  requirePortalPage,
+  createServerSupabaseClient,
+} from "@/lib/auth/server";
 import { PERMISSIONS, hasPermission } from "@/lib/auth/rbac";
 import PortalClient from "./PortalClient";
 
@@ -29,6 +32,7 @@ export default async function PortalDashboardPage() {
       access={{
         admin: can(PERMISSIONS.USERS_ROLES),
         leads: can(PERMISSIONS.LEADS_READ),
+        careers: can(PERMISSIONS.CAREERS_READ),
         studio: can(PERMISSIONS.CONTENT_PUBLISH),
       }}
     />

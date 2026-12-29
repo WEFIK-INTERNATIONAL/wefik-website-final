@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, CheckCircle, AlertCircle, X } from "lucide-react";
-import { submitApplication } from "@/app/actions/careers";
 import { applicationSchema as formSchema } from "@/lib/validation/careers";
 
 function Field({ id, label, error: msg, children }) {
@@ -17,10 +16,21 @@ function Field({ id, label, error: msg, children }) {
   );
 }
 
-export default function ApplicationForm({ jobTitle, isOpen, onClose }) {
+const MAX_MB = 4;
+const ACCEPT =
+  ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+export default function ApplicationForm({
+  jobTitle,
+  jobSlug,
+  isOpen,
+  onClose,
+}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState(null);
+  const [file, setFile] = useState(null);
+  const [fileError, setFileError] = useState("");
 
   const {
     register,
@@ -31,16 +41,42 @@ export default function ApplicationForm({ jobTitle, isOpen, onClose }) {
     resolver: zodResolver(formSchema),
   });
 
+  const pickFile = (e) => {
+    const f = e.target.files?.[0] ?? null;
+    setFileError("");
+    if (f && f.size > MAX_MB * 1024 * 1024) {
+      setFileError(`The file is larger than ${MAX_MB} MB.`);
+      e.target.value = "";
+      setFile(null);
+      return;
+    }
+    setFile(f);
+  };
+
   const onSubmit = async (data) => {
+    if (!file && !data.resumeUrl) {
+      setFileError("Attach your resume or paste a link to it.");
+      return;
+    }
     setIsSubmitting(true);
     setError(null);
     try {
-      const result = await submitApplication({ ...data, jobTitle });
-      if (result.success) {
+      const body = new FormData();
+      for (const [k, v] of Object.entries(data)) body.append(k, v ?? "");
+      body.append("jobSlug", jobSlug);
+      body.append("company", data.company ?? "");
+      if (file) body.append("resume", file);
+      const res = await fetch("/api/careers/apply", { method: "POST", body });
+      const result = await res.json().catch(() => ({}));
+      if (res.ok && result.success) {
         setIsSuccess(true);
+        setFile(null);
         reset();
       } else {
-        throw new Error(result.error || "Failed to submit application");
+        throw new Error(
+          result.error ||
+            "Your application could not be sent. Please email your resume to hr@wefik.in."
+        );
       }
     } catch (err) {
       setError(err.message);
@@ -155,8 +191,20 @@ export default function ApplicationForm({ jobTitle, isOpen, onClose }) {
                 </Field>
               </div>
               <Field
+                id="ap-file"
+                label={`Resume (PDF or Word, up to ${MAX_MB} MB) *`}
+                error={fileError}
+              >
+                <input
+                  id="ap-file"
+                  type="file"
+                  accept={ACCEPT}
+                  onChange={pickFile}
+                />
+              </Field>
+              <Field
                 id="ap-resume"
-                label="Resume link (Google Drive / Dropbox) *"
+                label="Or a link to your resume (Google Drive / Dropbox)"
                 error={errors.resumeUrl?.message}
               >
                 <input
@@ -165,6 +213,25 @@ export default function ApplicationForm({ jobTitle, isOpen, onClose }) {
                   placeholder="https://drive.google.com/..."
                 />
               </Field>
+              {/* Spam trap: hidden from people, filled in by bots. */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "-10000px",
+                  width: 1,
+                  height: 1,
+                  overflow: "hidden",
+                }}
+              >
+                <label htmlFor="ap-company">Company</label>
+                <input
+                  id="ap-company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  {...register("company")}
+                />
+              </div>
               <Field
                 id="ap-msg"
                 label="Cover letter / message *"
