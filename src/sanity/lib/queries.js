@@ -6,6 +6,20 @@ function fetchOr(fallback, query, params = {}) {
   return client.fetch(query, params, { next: { revalidate: 60 } });
 }
 
+// Single-document lookups: a CMS error is logged and treated as "not found",
+// so a bad request shows the 404 page instead of a server error.
+function fetchOneOr(fallback, query, params) {
+  return fetchOr(fallback, query, params).catch((err) => {
+    console.error(
+      "[sanity] lookup failed:",
+      params,
+      err?.statusCode ?? "",
+      err?.message
+    );
+    return fallback;
+  });
+}
+
 export async function getAllBlogs() {
   return fetchOr(
     [],
@@ -26,7 +40,7 @@ export async function getAllBlogs() {
 }
 
 export async function getBlogBySlug(slug) {
-  return fetchOr(
+  return fetchOneOr(
     null,
     `*[_type == "blog" && slug.current == $slug][0]{
       title, slug, excerpt, publishedAt, _updatedAt, body,
@@ -66,7 +80,7 @@ export async function getAllWorks() {
 }
 
 export async function getWorkBySlug(slug) {
-  const cms = await fetchOr(
+  const cms = await fetchOneOr(
     null,
     `*[_type == "work" && slug.current == $slug][0]{
       title, slug, coverImage, images, description, tags, projectUrl, completedAt
@@ -103,7 +117,11 @@ export async function getOpenJobs() {
 }
 
 export async function getJobBySlug(slug) {
-  return fetchOr(null, `*[_type == "jobOpening" && slug.current == $slug][0]`, {
-    slug,
-  });
+  return fetchOneOr(
+    null,
+    `*[_type == "jobOpening" && slug.current == $slug][0]`,
+    {
+      slug,
+    }
+  );
 }
