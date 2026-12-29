@@ -1,5 +1,6 @@
 // Article markdown (front matter + a small subset of markdown) to Sanity
 // Portable Text. Supports: ## and ### headings, paragraphs, "- " bullets,
+// "> " quotes,
 // **bold**, *italic* and [text](url) links: what the blog page renders.
 
 let n = 0;
@@ -66,6 +67,8 @@ export function toPortableText(md) {
       (flush(), out.push(block(line.slice(4), "h3")));
     else if (line.startsWith("## "))
       (flush(), out.push(block(line.slice(3), "h2")));
+    else if (line.startsWith("> "))
+      (flush(), out.push(block(line.slice(2), "blockquote")));
     else if (line.startsWith("- "))
       (flush(), out.push(block(line.slice(2), "normal", "bullet")));
     else para.push(line);

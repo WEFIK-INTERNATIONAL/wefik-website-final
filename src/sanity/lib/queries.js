@@ -20,10 +20,14 @@ function fetchOneOr(fallback, query, params) {
   });
 }
 
+// Posts are written ahead and go live at their publish time: until then they
+// are left out of the blog list, their own page and the sitemap.
+export const PUBLISHED = "defined(publishedAt) && publishedAt <= now()";
+
 export async function getAllBlogs() {
   return fetchOr(
     [],
-    `*[_type == "blog"] | order(publishedAt desc){
+    `*[_type == "blog" && ${PUBLISHED}] | order(publishedAt desc){
       title, slug, excerpt, publishedAt, _updatedAt,
       coverImage{
         asset->{
@@ -42,7 +46,7 @@ export async function getAllBlogs() {
 export async function getBlogBySlug(slug) {
   return fetchOneOr(
     null,
-    `*[_type == "blog" && slug.current == $slug][0]{
+    `*[_type == "blog" && slug.current == $slug && ${PUBLISHED}][0]{
       title, slug, excerpt, publishedAt, _updatedAt, body,
       coverImage{
         asset->{
