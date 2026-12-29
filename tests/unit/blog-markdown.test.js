@@ -119,6 +119,17 @@ describe("scheduled articles: quality gate", () => {
     }
   });
 
+  it("links only to blog posts that are live before it", () => {
+    const LIVE = ["why-wefik", "why-startups-fail-at-hiring-and-fixes", "ai-revolution-in-business-2026-complete-guide-to-ai-automation-and-growth", "bollywood-bites-restaurant-website-redesign", "how-to-turn-long-videos-into-short-clips"];
+    const when = Object.fromEntries(all.map((a) => [a.meta.slug, Date.parse(a.meta.publishAt)]));
+    for (const { f, meta, body } of all)
+      for (const [, slug] of body.matchAll(/\]\(\/blogs\/([a-z0-9-]+)\)/g)) {
+        if (LIVE.includes(slug)) continue;
+        expect(when[slug], `${f} links to unwritten /blogs/${slug}`).toBeDefined();
+        expect(when[slug] < Date.parse(meta.publishAt), `${f} links to later post ${slug}`).toBe(true);
+      }
+  });
+
   it("never repeats a title, keyword or publish time", () => {
     for (const k of ["title", "keyword", "publishAt", "slug"]) {
       const v = all.map((a) => a.meta[k].toLowerCase());
