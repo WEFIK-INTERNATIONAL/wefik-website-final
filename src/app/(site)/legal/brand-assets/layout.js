@@ -1,5 +1,5 @@
 import { SEO, canonical } from "@/lib/seo";
-import { ALL_ASSETS, BRAND } from "@/lib/brand";
+import { ALL_ASSETS, assetUrl, BRAND } from "@/lib/brand";
 
 const PATH = "/legal/brand-assets";
 const DESCRIPTION =
@@ -62,9 +62,9 @@ function imageSchema(asset) {
     alternateName: asset.alt,
     caption: asset.alt,
     description: `${asset.alt}. ${asset.use}.`,
-    contentUrl: `${SEO.domain}${file}`,
+    contentUrl: assetUrl(file, SEO.domain),
     url: `${SEO.domain}${PATH}#${asset.id}`,
-    thumbnailUrl: `${SEO.domain}${asset.preview}`,
+    thumbnailUrl: assetUrl(asset.preview, SEO.domain),
     encodingFormat: file.endsWith(".svg")
       ? "image/svg+xml"
       : file.endsWith(".webp")

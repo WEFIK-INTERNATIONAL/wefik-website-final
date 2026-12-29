@@ -247,6 +247,19 @@ export const LOGO_GROUPS = [
   },
 ];
 
+// Most files sit in /public/brand; large ones live on Cloudinary and are listed
+// by their full address. These two helpers let the page, the schema and the
+// sitemap treat both the same way.
+export const assetUrl = (href, domain) =>
+  href.startsWith("https://") ? href : `${domain}${href}`;
+
+// Browsers ignore the `download` attribute on another domain, so Cloudinary is
+// asked to send the file as an attachment instead.
+export const downloadUrl = (href) =>
+  href.startsWith("https://res.cloudinary.com/")
+    ? href.replace("/image/upload/", "/image/upload/fl_attachment/")
+    : href;
+
 export const ALL_ASSETS = LOGO_GROUPS.flatMap((g) => g.assets);
 
 // Brand colours. `hex` is what the copy button writes; the rest are shown

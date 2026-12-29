@@ -6,10 +6,18 @@ import { Check, Copy, Download, Link2, Mail } from "lucide-react";
 import LegalBase from "@/components/legal/LegalBase";
 import { copyText } from "@/lib/copyText";
 import { SEO } from "@/lib/seo";
-import { BRAND, COLOURS, LOGO_GROUPS, RULES, TYPEFACES } from "@/lib/brand";
+import {
+  assetUrl,
+  BRAND,
+  COLOURS,
+  downloadUrl,
+  LOGO_GROUPS,
+  RULES,
+  TYPEFACES,
+} from "@/lib/brand";
 
 const COPIED_MS = 1800;
-const absolute = (href) => `${SEO.domain}${href}`;
+const absolute = (href) => assetUrl(href, SEO.domain);
 
 // One copy state for the whole page: the last thing copied flashes "Copied"
 // and is announced once, instead of every button holding its own timer.
@@ -95,7 +103,7 @@ function AssetCard({ asset, copiedId, onCopy }) {
           <a
             key={f.href}
             className="ba-btn is-solid"
-            href={f.href}
+            href={downloadUrl(f.href)}
             download
             aria-label={`Download ${name} as ${f.label}`}
           >
