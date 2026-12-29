@@ -6,7 +6,7 @@ import { SEO_PAGES } from "@/lib/seo-pages";
 import { INDUSTRIES } from "@/lib/landing/industries";
 import { SOLUTIONS } from "@/lib/landing/solutions";
 import { LOCATIONS } from "@/lib/landing/locations";
-import { ALL_ASSETS } from "@/lib/brand";
+import { ALL_ASSETS, absoluteAsset, imageAddress } from "@/lib/brand";
 import { urlFor } from "@/sanity/lib/image";
 
 export const revalidate = 3600;
@@ -134,14 +134,18 @@ export default async function sitemap() {
       priority: 0.7,
       images: [
         ...new Set(
-          ALL_ASSETS.flatMap((a) => [
-            a.preview,
-            ...a.files
-              .filter((f) => !f.href.endsWith(".ico"))
-              .map((f) => f.href),
-          ])
+          ALL_ASSETS.flatMap((a) =>
+            a.cloud
+              ? [imageAddress(a.files[0])]
+              : [
+                  a.preview,
+                  ...a.files
+                    .filter((f) => !f.href.endsWith(".ico"))
+                    .map((f) => f.href),
+                ]
+          )
         ),
-      ].map((src) => `${baseUrl}${src}`),
+      ].map((src) => absoluteAsset(baseUrl, src)),
     },
     {
       url: `${baseUrl}/legal/privacy-policy`,

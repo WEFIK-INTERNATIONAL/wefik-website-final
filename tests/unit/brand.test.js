@@ -4,10 +4,11 @@ import { describe, expect, it } from "vitest";
 import { ALL_ASSETS, BRAND, COLOURS, LOGO_GROUPS, RULES } from "@/lib/brand";
 
 const inPublic = (href) => path.join(process.cwd(), "public", href);
+const isCloud = (href) => href.startsWith("https://res.cloudinary.com/bc6o8gyy/");
 const hrefs = ALL_ASSETS.flatMap((a) => [
   a.preview,
   ...a.files.map((f) => f.href),
-]);
+]).filter((href) => !isCloud(href));
 
 describe("brand asset library", () => {
   it("ships every file it offers, so no download 404s", () => {
@@ -15,8 +16,16 @@ describe("brand asset library", () => {
     expect(missing).toEqual([]);
   });
 
-  it("offers the downloadable kit", () => {
-    expect(existsSync(inPublic(BRAND.kit))).toBe(true);
+  it("offers the downloadable kit, with a copy kept in the repository", () => {
+    expect(isCloud(BRAND.kit)).toBe(true);
+    expect(existsSync(inPublic("/brand/wefik-brand-kit.zip"))).toBe(true);
+  });
+
+  it("forces a download and names the file for every Cloudinary format", () => {
+    for (const a of ALL_ASSETS.filter((x) => x.cloud)) {
+      expect(a.files.map((f) => f.label)).toEqual(["PNG", "JPG", "WebP"]);
+      for (const f of a.files) expect(f.href).toMatch(/fl_attachment:wefik-[a-z-]+\//);
+    }
   });
 
   it("gives every asset a unique id and at least one file", () => {

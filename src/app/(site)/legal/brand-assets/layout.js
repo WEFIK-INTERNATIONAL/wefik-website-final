@@ -1,5 +1,5 @@
 import { SEO, canonical } from "@/lib/seo";
-import { ALL_ASSETS, BRAND } from "@/lib/brand";
+import { ALL_ASSETS, BRAND, absoluteAsset, imageAddress } from "@/lib/brand";
 
 const PATH = "/legal/brand-assets";
 const DESCRIPTION =
@@ -54,7 +54,8 @@ export const metadata = {
 // make Google Images show the licence details alongside the picture, so a
 // search for "wefik logo" leads back to the terms on this page.
 function imageSchema(asset) {
-  const file = asset.files[0].href;
+  const first = asset.files[0];
+  const file = imageAddress(first);
   return {
     "@type": "ImageObject",
     "@id": `${SEO.domain}${PATH}/#${asset.id}`,
@@ -62,16 +63,18 @@ function imageSchema(asset) {
     alternateName: asset.alt,
     caption: asset.alt,
     description: `${asset.alt}. ${asset.use}.`,
-    contentUrl: `${SEO.domain}${file}`,
+    contentUrl: absoluteAsset(SEO.domain, file),
     url: `${SEO.domain}${PATH}#${asset.id}`,
-    thumbnailUrl: `${SEO.domain}${asset.preview}`,
-    encodingFormat: file.endsWith(".svg")
-      ? "image/svg+xml"
-      : file.endsWith(".webp")
-        ? "image/webp"
-        : file.endsWith(".ico")
-          ? "image/x-icon"
-          : "image/png",
+    thumbnailUrl: absoluteAsset(SEO.domain, asset.preview),
+    encodingFormat:
+      first.mime ??
+      (file.endsWith(".svg")
+        ? "image/svg+xml"
+        : file.endsWith(".webp")
+          ? "image/webp"
+          : file.endsWith(".ico")
+            ? "image/x-icon"
+            : "image/png"),
     ...(asset.width && asset.height
       ? { width: asset.width, height: asset.height }
       : {}),

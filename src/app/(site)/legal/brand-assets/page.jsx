@@ -6,10 +6,18 @@ import { Check, Copy, Download, Link2, Mail } from "lucide-react";
 import LegalBase from "@/components/legal/LegalBase";
 import { copyText } from "@/lib/copyText";
 import { SEO } from "@/lib/seo";
-import { BRAND, COLOURS, LOGO_GROUPS, RULES, TYPEFACES } from "@/lib/brand";
+import {
+  BRAND,
+  COLOURS,
+  LOGO_GROUPS,
+  RULES,
+  TYPEFACES,
+  absoluteAsset,
+  imageAddress,
+} from "@/lib/brand";
 
 const COPIED_MS = 1800;
-const absolute = (href) => `${SEO.domain}${href}`;
+const absolute = (href) => absoluteAsset(SEO.domain, href);
 
 // One copy state for the whole page: the last thing copied flashes "Copied"
 // and is announced once, instead of every button holding its own timer.
@@ -71,7 +79,19 @@ function AssetCard({ asset, copiedId, onCopy }) {
   return (
     <li className="ba-card">
       <div className={`ba-stage is-${opaque ? "plain" : tone}`}>
-        {raster ? (
+        {asset.cloud ? (
+          // Served by Cloudinary, already resized and in the best format for
+          // the browser, so it skips the site's own image optimizer.
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={preview}
+            alt={alt}
+            width={asset.width}
+            height={asset.height}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : raster ? (
           <Image
             src={preview}
             alt={alt}
@@ -123,7 +143,7 @@ function AssetCard({ asset, copiedId, onCopy }) {
           copiedId={copiedId}
           onCopy={onCopy}
           icon={Link2}
-          text={absolute(files[0].href)}
+          text={absolute(imageAddress(files[0]))}
           said="file address"
         >
           Link
@@ -190,7 +210,7 @@ export default function BrandAssetsPage() {
           <a className="ba-kit" href={BRAND.kit} download>
             <Download size={18} aria-hidden="true" />
             Download the full kit
-            <span>ZIP · 1.7 MB</span>
+            <span>ZIP · 2.2 MB</span>
           </a>
           <a className="ba-btn" href={`mailto:${SEO.contact.email}`}>
             <Mail size={14} aria-hidden="true" />

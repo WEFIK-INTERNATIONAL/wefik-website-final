@@ -10,9 +10,41 @@ export const BRAND = {
   tagline: "Real Life Genie of Your Idea",
   // Shown on the page and used as the licence terms in the ImageObject schema.
   licenceUrl: "/legal/brand-assets",
-  kit: "/brand/wefik-brand-kit.zip",
-  updated: "23 December 2026",
+  // The full kit, kept on Cloudinary with the high-resolution images.
+  kit: "https://res.cloudinary.com/bc6o8gyy/raw/upload/wefik/brand/wefik-brand-kit.zip",
+  updated: "29 December 2026",
 };
+
+// Brand images stored on Cloudinary (folder wefik/brand). One upload per
+// image; Cloudinary converts it to each download format on request, and
+// fl_attachment makes the browser save the file instead of opening it.
+const CLOUD = "https://res.cloudinary.com/bc6o8gyy/image/upload";
+const cld = (id, t = "") => `${CLOUD}/${t ? `${t}/` : ""}wefik/brand/${id}`;
+const cldFiles = (id) => [
+  {
+    label: "PNG",
+    href: cld(id, `f_png,fl_attachment:${id}`),
+    mime: "image/png",
+    src: cld(`${id}.png`),
+  },
+  {
+    label: "JPG",
+    href: cld(id, `f_jpg,q_95,fl_attachment:${id}`),
+    mime: "image/jpeg",
+  },
+  {
+    label: "WebP",
+    href: cld(id, `f_webp,q_90,fl_attachment:${id}`),
+    mime: "image/webp",
+  },
+];
+
+/** A full address for a file that may be on this site or on Cloudinary. */
+export const absoluteAsset = (base, href) =>
+  /^https?:\/\//.test(href) ? href : `${base}${href}`;
+
+/** The plain image address of a file (for search engines), never a forced download. */
+export const imageAddress = (f) => f.src ?? f.href;
 
 // Groups of downloadable files. `alt` is the image alt text and the schema
 // caption, so it is written for a reader, not stuffed with keywords.
@@ -242,6 +274,42 @@ export const LOGO_GROUPS = [
           { label: "PNG 192", href: "/icon-192.png" },
           { label: "ICO", href: "/brand/wefik-favicon.ico" },
         ],
+      },
+    ],
+  },
+  {
+    id: "print",
+    title: "Business card and backgrounds",
+    note: "High-resolution artwork for print and screens. Download it in the format you need; the files are stored on our image service at full size.",
+    wide: true,
+    assets: [
+      {
+        id: "business-card",
+        name: "Business card",
+        use: "2000 × 1146 — front, with address, phone, email and QR code",
+        alt: "WEFIK business card: the WEFIK logo, the Kolkata office address, phone number, email, website and a lime QR code on black",
+        preview: cld("wefik-business-card", "f_auto,q_auto,w_1200"),
+        tone: "dark",
+        raster: true,
+        opaque: true,
+        cloud: true,
+        width: 2000,
+        height: 1146,
+        files: cldFiles("wefik-business-card"),
+      },
+      {
+        id: "glass-mark-dark",
+        name: "3D glass mark on black",
+        use: "2000 × 1146 — slides, screens and wallpapers",
+        alt: "The WEFIK W mark as two glossy green glass triangles on a black background",
+        preview: cld("wefik-glass-mark-dark", "f_auto,q_auto,w_1200"),
+        tone: "dark",
+        raster: true,
+        opaque: true,
+        cloud: true,
+        width: 2000,
+        height: 1146,
+        files: cldFiles("wefik-glass-mark-dark"),
       },
     ],
   },
