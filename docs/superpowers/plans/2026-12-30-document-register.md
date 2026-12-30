@@ -15,12 +15,12 @@
 4. An old number typed with other spacing or slashes: found; and it can't be issued twice.
 5. Granting "Documents" must not change anyone's Lead Sheet access.
 
-- [ ] **1. Rules** `src/lib/documents/model.js`, tests in `tests/unit/documents-model.test.js`: `normalizeNumber`,
+- [x] **1. Rules** `src/lib/documents/model.js`, tests in `tests/unit/documents-model.test.js`: `normalizeNumber`,
   `formatCode`, `newCode`, `codeMatches`, `initials`, `publicView`, `validateIssue`, `parseImport`, `categoriesFor`
-- [ ] **2. Database** `supabase/migrations/20261230200000_documents.sql`, run for real in `tests/unit/documents-db.test.js`
+- [x] **2. Database** `supabase/migrations/20261230200000_documents.sql`, run for real in `tests/unit/documents-db.test.js`
   (PGlite): `issue_document(...)`, append-only rules
-- [ ] **3. Access** `PERMISSIONS.DOCUMENTS`, per-person grants keyed by permission, People page column
-- [ ] **4. Server routes** `/api/portal/documents` (GET, POST), `/[id]` (PATCH cancel, settle), `/import`, `/export`
-- [ ] **5. Portal page** `/portal/documents`
-- [ ] **6. Public page** `/verify`
-- [ ] **7. Check** in a browser, lint, all tests, build
+- [x] **3. Access** `PERMISSIONS.DOCUMENTS`, per-person grants keyed by permission, People page column
+- [x] **4. Server routes** `/api/portal/documents` (GET, POST), `/[id]` (PATCH cancel, settle), `/import`, `/export`
+- [x] **5. Portal page** `/portal/documents`
+- [x] **6. Public page** `/verify`
+- [x] **7. Check** in a browser, lint, all tests, build

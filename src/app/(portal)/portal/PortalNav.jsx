@@ -9,6 +9,7 @@ import {
   Briefcase,
   ClockCounterClockwise,
   UsersThree,
+  SealCheck,
 } from "@phosphor-icons/react";
 import { navLink, navLinkActive } from "../ui";
 
@@ -17,6 +18,7 @@ const ICONS = {
   prospects: Target,
   leads: Tray,
   careers: Briefcase,
+  documents: SealCheck,
   activity: ClockCounterClockwise,
   people: UsersThree,
 };

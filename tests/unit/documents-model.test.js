@@ -76,7 +76,9 @@ describe("what the public can see", () => {
     expect(publicView(doc, "AAAAAA").result).toBe("wrong_code");
   });
   it("says so when cancelled, unknown or under review", () => {
-    expect(publicView({ ...doc, status: "cancelled" }, "K7M4QX").result).toBe("cancelled");
+    expect(publicView({ ...doc, status: "cancelled" }, "K7M4QX").result).toBe(
+      "cancelled"
+    );
     expect(publicView(null).result).toBe("unknown");
     const review = publicView({ ...doc, code: null, status: "review" });
     expect(review.result).toBe("review");
@@ -99,7 +101,9 @@ describe("who can use what", () => {
 
 describe("creating a document", () => {
   it("cleans and accepts a good one", () => {
-    expect(validateIssue(good, types, ["people"], now).doc.holder).toBe("Asha Roy");
+    expect(validateIssue(good, types, ["people"], now).doc.holder).toBe(
+      "Asha Roy"
+    );
   });
   it.each([
     ["a type the person may not use", { type: "INV" }],
@@ -110,11 +114,21 @@ describe("creating a document", () => {
     ["a date far in the future", { issuedOn: "2027-06-01" }],
     ["no request key", { requestKey: undefined }],
   ])("refuses %s", (_, change) => {
-    expect(validateIssue({ ...good, ...change }, types, ["people"], now).error).toBeTruthy();
+    expect(
+      validateIssue({ ...good, ...change }, types, ["people"], now).error
+    ).toBeTruthy();
   });
   it("checks new types", () => {
-    expect(validateType({ code: "lor", name: "Letter of recommendation", category: "people" }).type.code).toBe("LOR");
-    expect(validateType({ code: "LO", name: "Letter", category: "people" }).error).toBeTruthy();
+    expect(
+      validateType({
+        code: "lor",
+        name: "Letter of recommendation",
+        category: "people",
+      }).type.code
+    ).toBe("LOR");
+    expect(
+      validateType({ code: "LO", name: "Letter", category: "people" }).error
+    ).toBeTruthy();
   });
   it("knows real dates", () => {
     expect(isDate("2028-02-29")).toBe(true);
@@ -124,10 +138,20 @@ describe("creating a document", () => {
 
 describe("importing old documents", () => {
   it("reads a pasted sheet and CSV", () => {
-    const tab = parseImport("Number\tName\tTitle\tType\tDate\nWFK230101006\tAsha Roy\tDesign\tOFR\t2023-11-14", types);
-    expect(tab).toMatchObject({ errors: [], rows: [{ number: "WFK230101006", status: "valid" }] });
+    const tab = parseImport(
+      "Number\tName\tTitle\tType\tDate\nWFK230101006\tAsha Roy\tDesign\tOFR\t2023-11-14",
+      types
+    );
+    expect(tab).toMatchObject({
+      errors: [],
+      rows: [{ number: "WFK230101006", status: "valid" }],
+    });
     const csv = parseImport('WFK1/2,"Roy, Asha",,ofr,2023-11-14', types);
-    expect(csv.rows[0]).toMatchObject({ holder_name: "Roy, Asha", title: "Offer letter", type_code: "OFR" });
+    expect(csv.rows[0]).toMatchObject({
+      holder_name: "Roy, Asha",
+      title: "Offer letter",
+      type_code: "OFR",
+    });
   });
   it("turns one number given to two people into a review", () => {
     const { rows } = parseImport(
@@ -138,8 +162,16 @@ describe("importing old documents", () => {
     expect(rows[0].status).toBe("review");
     expect(rows[0].note).toMatch(/Aryan K.*Aman M/);
   });
+  it("keeps old numbers out of the new series", () => {
+    expect(
+      parseImport("WFK-OFR-26-00001,Asha,Design,OFR,2023-11-14", types)
+    ).toMatchObject({ rows: [], errors: [expect.stringMatching(/new style/)] });
+  });
   it("explains bad lines", () => {
-    const { errors } = parseImport("WFK230101006,Asha,Design,XXX,2023-11-14\nWFK230101007,Asha,Design,OFR,14/11/23", types);
+    const { errors } = parseImport(
+      "WFK230101006,Asha,Design,XXX,2023-11-14\nWFK230101007,Asha,Design,OFR,14/11/23",
+      types
+    );
     expect(errors).toHaveLength(2);
     expect(errors[1]).toMatch(/^Line 2/);
   });

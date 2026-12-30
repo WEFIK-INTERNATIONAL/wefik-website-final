@@ -42,11 +42,12 @@ export const PERMISSIONS = {
   CAREERS_MANAGE: "careers.manage",
   PROSPECTS_VIEW: "prospects.view",
   PROSPECTS_EDIT: "prospects.edit",
+  DOCUMENTS: "documents.use",
 };
 
 // Permissions an admin may grant to (or take from) one person, on top of
 // their role. Stored in public.user_permissions.
-export const GRANTABLE = [PERMISSIONS.PROSPECTS_EDIT];
+export const GRANTABLE = [PERMISSIONS.PROSPECTS_EDIT, PERMISSIONS.DOCUMENTS];
 
 export const ROLE_PERMISSIONS = {
   [ROLES.SUPER_ADMIN]: [
@@ -63,6 +64,7 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.CAREERS_MANAGE,
     PERMISSIONS.PROSPECTS_VIEW,
     PERMISSIONS.PROSPECTS_EDIT,
+    PERMISSIONS.DOCUMENTS,
   ],
   [ROLES.ADMIN]: [
     PERMISSIONS.USERS_READ,
@@ -77,6 +79,7 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.CAREERS_MANAGE,
     PERMISSIONS.PROSPECTS_VIEW,
     PERMISSIONS.PROSPECTS_EDIT,
+    PERMISSIONS.DOCUMENTS,
   ],
   [ROLES.MANAGER]: [
     PERMISSIONS.USERS_READ,
@@ -87,11 +90,13 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.PROSPECTS_VIEW,
   ],
   // HR reviews applicants: sees them, opens resumes, shortlists, adds notes.
+  // Its document access covers people documents only (lib/documents/model.js).
   [ROLES.HR]: [
     PERMISSIONS.USERS_READ,
     PERMISSIONS.CAREERS_READ,
     PERMISSIONS.CAREERS_MANAGE,
     PERMISSIONS.PROSPECTS_VIEW,
+    PERMISSIONS.DOCUMENTS,
   ],
   // Everyone else views the Lead Sheet; editing is granted per person.
   [ROLES.EMPLOYEE]: [

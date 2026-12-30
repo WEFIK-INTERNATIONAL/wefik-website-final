@@ -37,6 +37,11 @@ export default async function AuthenticatedPortalLayout({ children }) {
       href: "/portal/careers",
       label: "Careers",
     },
+    can(PERMISSIONS.DOCUMENTS) && {
+      id: "documents",
+      href: "/portal/documents",
+      label: "Documents",
+    },
     { id: "activity", href: "/portal/activity", label: "Activity" },
     can(PERMISSIONS.USERS_ROLES) && {
       id: "people",

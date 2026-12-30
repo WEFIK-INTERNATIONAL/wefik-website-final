@@ -48,6 +48,7 @@ const COLUMNS = [
       ["Data Protection", "/legal/data-protection"],
       ["Imprint", "/legal/imprint"],
       ["Brand & Asset Library", "/legal/brand-assets"],
+      ["Verify a Document", "/verify"],
     ],
   },
 ];

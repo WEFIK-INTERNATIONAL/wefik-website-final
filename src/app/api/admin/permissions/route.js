@@ -6,6 +6,10 @@ import { logActivity, cleanReason } from "@/lib/activity/log";
 
 export const dynamic = "force-dynamic";
 const fail = (status, error) => NextResponse.json({ error }, { status });
+const GRANT_NAMES = {
+  [PERMISSIONS.PROSPECTS_EDIT]: "Lead Sheet editing",
+  [PERMISSIONS.DOCUMENTS]: "access to Documents",
+};
 
 // GET: every person's per-person grants. PUT { userId, permission, state }:
 // state "grant", "revoke" or "default" (back to what their role gives).
@@ -83,7 +87,7 @@ export async function PUT(request) {
 
     category: "permissions",
 
-    summary: `${state === "grant" ? "Gave" : state === "revoke" ? "Removed" : "Reset to role default"} Lead Sheet editing for ${target.full_name}`,
+    summary: `${state === "grant" ? "Gave" : state === "revoke" ? "Removed" : "Reset to role default"} ${GRANT_NAMES[permission]} for ${target.full_name}`,
 
     target: { type: "account", id: userId, label: target.full_name },
 

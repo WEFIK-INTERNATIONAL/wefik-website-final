@@ -16,6 +16,7 @@ import {
   ArrowRight,
   ClockCounterClockwise,
   ShieldCheck,
+  SealCheck,
 } from "@phosphor-icons/react";
 import { ROLE_LABELS } from "@/lib/auth/rbac";
 import {
@@ -195,6 +196,17 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
               title="Careers"
               text="Applicants for every open role: resumes, shortlist, status and notes."
               cta="Review applicants"
+            />
+          )}
+
+          {access.documents && (
+            <Tile
+              href="/portal/documents"
+              icon={SealCheck}
+              tone="teal"
+              title="Documents"
+              text="Numbers for offer letters, certificates, quotations and invoices, with a QR code to verify them."
+              cta="Open documents"
             />
           )}
 

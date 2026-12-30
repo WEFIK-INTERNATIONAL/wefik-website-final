@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-30 — Document register and public verification
+
+- **Portal → Documents**: creates one unique number (`WFK-INT-26-00042`), a
+  security code and a QR code for every offer letter, certificate, quotation,
+  invoice and so on. Search, export, cancel with a reason, import old numbers,
+  add document types. Saved documents can't be edited, deleted or reused.
+- **wefik.in/verify**: anyone can check a document. The name shows only with
+  the right code; checks are limited to 10 a minute per visitor.
+- **People page**: access given to one person is now kept per permission, so
+  Lead Sheet and Documents access don't affect each other.
+- Needs the migration `supabase/migrations/20261230200000_documents.sql`.
+
 ## 2026-12-23 — Name rules reworded
 
 The "Using the WEFIK name" note said Wefik was correct and then appeared to

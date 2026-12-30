@@ -35,14 +35,15 @@ export default async function AdminAccessPage({ searchParams }) {
     apps = appRes.data || [];
   }
 
-  // Per-person Lead Sheet edit grants: { userId: true (granted) | false (removed) }.
+  // Per-person grants: { permission: { userId: true (granted) | false (removed) } }.
   let overrides = {};
   try {
     const { data } = await getSupabaseAdmin()
       .from("user_permissions")
       .select("user_id, permission_id, is_granted")
       .in("permission_id", GRANTABLE);
-    for (const r of data || []) overrides[r.user_id] = r.is_granted;
+    for (const r of data || [])
+      (overrides[r.permission_id] ??= {})[r.user_id] = r.is_granted;
   } catch {
     overrides = {};
   }

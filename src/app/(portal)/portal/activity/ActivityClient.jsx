@@ -11,6 +11,7 @@ import {
   Target,
   Tray,
   Compass,
+  SealCheck,
   MagnifyingGlass,
   CaretDown,
   CircleNotch,
@@ -42,6 +43,7 @@ const CATEGORY = {
   careers: { label: "Careers", icon: Briefcase, tone: "violet" },
   prospects: { label: "Prospects", icon: Target, tone: "orange" },
   leads: { label: "Leads", icon: Tray, tone: "blue" },
+  documents: { label: "Documents", icon: SealCheck, tone: "teal" },
   navigation: { label: "Pages opened", icon: Compass, tone: "slate" },
 };
 const OUTCOME = {

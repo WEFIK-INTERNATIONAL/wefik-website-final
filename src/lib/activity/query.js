@@ -19,6 +19,7 @@ export const CATEGORIES = [
   "careers",
   "prospects",
   "leads",
+  "documents",
   "navigation",
 ];
 

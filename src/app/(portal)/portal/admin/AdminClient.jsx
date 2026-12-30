@@ -27,6 +27,7 @@ import {
   hasPermission,
   PERMISSIONS,
 } from "@/lib/auth/rbac";
+import { categoriesFor } from "@/lib/documents/model";
 import {
   card,
   label,
@@ -62,6 +63,56 @@ const ACTION_LABELS = {
   app_updated: "Edited an app",
   app_removed: "Removed an app",
 };
+
+// Access that can be given to or taken from one person, on top of their role.
+const ACCESS = {
+  [PERMISSIONS.PROSPECTS_EDIT]: {
+    name: "Lead Sheet",
+    yes: () => "Can edit",
+    no: "View only",
+  },
+  [PERMISSIONS.DOCUMENTS]: {
+    name: "Documents",
+    yes: (role, granted) =>
+      categoriesFor(role, granted).length > 1
+        ? "All documents"
+        : "People documents",
+    no: "No access",
+  },
+};
+
+function AccessCell({
+  person: u,
+  permission,
+  override,
+  editable,
+  disabled,
+  onChange,
+}) {
+  const { name, yes, no } = ACCESS[permission];
+  const byRole = hasPermission(u.role, permission);
+  const roleText = byRole ? yes(u.role, false) : no;
+  const grantText = yes(u.role, true);
+  if (!editable) {
+    const now = override === undefined ? roleText : override ? grantText : no;
+    return <span className="font-semibold">{now}</span>;
+  }
+  return (
+    <select
+      aria-label={`${name} access for ${u.full_name}`}
+      value={override === undefined ? "default" : override ? "grant" : "revoke"}
+      disabled={disabled}
+      onChange={(e) => onChange(e.target.value)}
+      className={select}
+    >
+      <option value="default">{roleText} (role)</option>
+      {(grantText !== roleText || override === true) && (
+        <option value="grant">{grantText}</option>
+      )}
+      {(byRole || override === false) && <option value="revoke">{no}</option>}
+    </select>
+  );
+}
 
 /** Shown once after an account is created or a password is reset. */
 function TempPasswordNotice({ notice, onClose }) {
@@ -166,30 +217,31 @@ function PeopleTab({
     flash(`${u.full_name} is now ${ROLE_LABELS[newRole]}.`);
   };
 
-  // Lead Sheet editing: role default, granted, or removed for this person.
-  const setLeadAccess = async (u, state) => {
+  // Per-person access: role default, granted, or removed for this person.
+  const setAccess = async (u, permission, state) => {
+    const { name } = ACCESS[permission];
     const reason = await askReason({
-      title: `${state === "grant" ? "Let" : state === "revoke" ? "Stop" : "Reset"} ${u.full_name} ${state === "grant" ? "edit" : state === "revoke" ? "editing" : "to their role's access for"} the Lead Sheet?`,
+      title: `Change ${u.full_name}'s ${name} access?`,
       confirm: "Save",
     });
     if (!reason) return;
     setBusy(u.id);
     const { ok, data } = await sendJson("/api/admin/permissions", "PUT", {
       userId: u.id,
-      permission: PERMISSIONS.PROSPECTS_EDIT,
+      permission,
       state,
       reason,
     });
     setBusy("");
     if (!ok)
-      return flash(data.error || "Could not change Lead Sheet access.", true);
+      return flash(data.error || `Could not change ${name} access.`, true);
     setOverrides((prev) => {
-      const next = { ...prev };
-      if (state === "default") delete next[u.id];
-      else next[u.id] = state === "grant";
-      return next;
+      const people = { ...prev[permission] };
+      if (state === "default") delete people[u.id];
+      else people[u.id] = state === "grant";
+      return { ...prev, [permission]: people };
     });
-    flash(`${u.full_name}: Lead Sheet access updated.`);
+    flash(`${u.full_name}: ${name} access updated.`);
   };
 
   const act = async (u, action) => {
@@ -317,6 +369,7 @@ function PeopleTab({
                   <th className="p-4 font-semibold">Role</th>
                   <th className="p-4 font-semibold">Status</th>
                   <th className="p-4 font-semibold">Lead Sheet</th>
+                  <th className="p-4 font-semibold">Documents</th>
                   <th className="p-4 font-semibold">Actions</th>
                 </tr>
               </thead>
@@ -399,63 +452,26 @@ function PeopleTab({
                           </div>
                         )}
                       </td>
-                      <td className="p-4">
-                        {(() => {
-                          const o = overrides[u.id];
-                          const canEdit = hasPermission(
-                            u.role,
-                            PERMISSIONS.PROSPECTS_EDIT,
-                            o === true ? [PERMISSIONS.PROSPECTS_EDIT] : [],
-                            o === false ? [PERMISSIONS.PROSPECTS_EDIT] : []
-                          );
-                          const byRole = hasPermission(
-                            u.role,
-                            PERMISSIONS.PROSPECTS_EDIT
-                          );
-                          if (
-                            !canGrantPermission(
+                      {Object.keys(ACCESS).map((permission) => (
+                        <td key={permission} className="p-4">
+                          <AccessCell
+                            person={u}
+                            permission={permission}
+                            override={overrides[permission]?.[u.id]}
+                            editable={canGrantPermission(
                               currentUser.id,
                               currentUser.role,
                               u.id,
                               u.role,
-                              PERMISSIONS.PROSPECTS_EDIT
-                            )
-                          ) {
-                            return (
-                              <span className="font-semibold">
-                                {canEdit ? "Can edit" : "View only"}
-                              </span>
-                            );
-                          }
-                          return (
-                            <select
-                              aria-label={`Lead Sheet access for ${u.full_name}`}
-                              value={
-                                o === undefined
-                                  ? "default"
-                                  : o
-                                    ? "grant"
-                                    : "revoke"
-                              }
-                              disabled={busy === u.id}
-                              onChange={(e) => setLeadAccess(u, e.target.value)}
-                              className={select}
-                            >
-                              <option value="default">
-                                {byRole
-                                  ? "Can edit (role)"
-                                  : "View only (role)"}
-                              </option>
-                              {!byRole && (
-                                <option value="grant">Can edit</option>
-                              )}
-                              {byRole && (
-                                <option value="revoke">View only</option>
-                              )}
-                            </select>
-                          );
-                        })()}
-                      </td>
+                              permission
+                            )}
+                            disabled={busy === u.id}
+                            onChange={(state) =>
+                              setAccess(u, permission, state)
+                            }
+                          />
+                        </td>
+                      ))}
                       <td className="p-4">
                         <div className="flex flex-wrap gap-2">
                           {resettable && (

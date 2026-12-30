@@ -25,7 +25,9 @@ export const lookupKey = (v) =>
     .replace(/[^A-Z0-9]/g, "");
 
 /** A fresh random security code. `random` gives n random bytes. */
-export function newCode(random = (n) => crypto.getRandomValues(new Uint8Array(n))) {
+export function newCode(
+  random = (n) => crypto.getRandomValues(new Uint8Array(n))
+) {
   let code = "";
   // Bytes past the last full set of letters are skipped, so all are equally likely.
   const limit = 256 - (256 % ALPHABET.length);
@@ -88,7 +90,8 @@ export function publicView(doc, typedCode = "") {
     };
   }
   if (!lookupKey(typedCode)) return { result: "need_code", ...base };
-  if (!codeMatches(doc.code, typedCode)) return { result: "wrong_code", ...base };
+  if (!codeMatches(doc.code, typedCode))
+    return { result: "wrong_code", ...base };
   return {
     result: doc.status === "cancelled" ? "cancelled" : "genuine",
     ...base,
@@ -120,12 +123,18 @@ export function validateIssue(body, types, allowed, now = new Date()) {
   if (holder.length < 2 || holder.length > 160)
     return { error: "Enter the person's or client's full name." };
   if (title.length < 2 || title.length > 200)
-    return { error: "Say what the document is for, such as the role or project." };
-  if (note.length > 500) return { error: "Keep the note under 500 characters." };
-  if (!isDate(body.issuedOn)) return { error: "Enter the date on the document." };
+    return {
+      error: "Say what the document is for, such as the role or project.",
+    };
+  if (note.length > 500)
+    return { error: "Keep the note under 500 characters." };
+  if (!isDate(body.issuedOn))
+    return { error: "Enter the date on the document." };
   const days = (Date.parse(body.issuedOn) - now.getTime()) / DAY;
   if (days > 31 || days < -366)
-    return { error: "The date must be within the last year or the next month." };
+    return {
+      error: "The date must be within the last year or the next month.",
+    };
   if (!/^[0-9a-f-]{36}$/i.test(body.requestKey ?? ""))
     return { error: "Refresh the page and try again." };
   return {
@@ -147,10 +156,15 @@ export function validateType(body) {
     return { error: "The short code must be three letters, such as LOR." };
   if (name.length < 3 || name.length > 60)
     return { error: "Give the document type a name." };
-  if (!(body.category in CATEGORIES))
+  if (!Object.hasOwn(CATEGORIES, body.category ?? ""))
     return { error: "Choose who the document type is for." };
   return {
-    type: { code, name, category: body.category, financial_year: body.financialYear === true },
+    type: {
+      code,
+      name,
+      category: body.category,
+      financial_year: body.financialYear === true,
+    },
   };
 }
 
@@ -162,9 +176,9 @@ function cells(line) {
   let quoted = false;
   for (let i = 0; i < line.length; i++) {
     const c = line[i];
-    if (quoted && c === '"' && line[i + 1] === '"') (cur += '"'), i++;
+    if (quoted && c === '"' && line[i + 1] === '"') ((cur += '"'), i++);
     else if (c === '"') quoted = !quoted;
-    else if (c === "," && !quoted) out.push(text(cur)), (cur = "");
+    else if (c === "," && !quoted) (out.push(text(cur)), (cur = ""));
     else cur += c;
   }
   return [...out, text(cur)];
@@ -184,7 +198,12 @@ export function parseImport(input, types) {
     const say = (m) => errors.push(`Line ${i + 1}: ${m}`);
     const type = types.find((t) => t.code === typeCode?.toUpperCase());
     const key = lookupKey(number);
-    if (key.length < 5 || number.length > 60) return say("the number is missing or too short.");
+    if (key.length < 5 || number.length > 60)
+      return say("the number is missing or too short.");
+    if (/^WFK[A-Z]{3}\d{7}$/.test(key))
+      return say(
+        "that number uses the new style. Create it instead of importing it."
+      );
     if (!holder || holder.length > 160) return say("the name is missing.");
     if (!type) return say(`"${typeCode ?? ""}" is not a document type code.`);
     if (!isDate(date)) return say("write the date as YYYY-MM-DD.");
@@ -201,10 +220,15 @@ export function parseImport(input, types) {
         note: null,
       });
     } else if (seen.holder_name.toLowerCase() !== holder.toLowerCase()) {
-      seen.note = `${seen.note ?? `Number given to more than one person: ${seen.holder_name} (${seen.title})`}; ${holder} (${title || type.name})`.slice(0, 500);
+      seen.note =
+        `${seen.note ?? `Number given to more than one person: ${seen.holder_name} (${seen.title})`}; ${holder} (${title || type.name})`.slice(
+          0,
+          500
+        );
       seen.status = "review";
     }
   });
-  if (rows.size > 1000) errors.push("Import at most 1,000 documents at a time.");
+  if (rows.size > 1000)
+    errors.push("Import at most 1,000 documents at a time.");
   return { rows: [...rows.values()], errors };
 }
