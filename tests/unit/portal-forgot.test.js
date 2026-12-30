@@ -156,7 +156,7 @@ describe("POST /api/portal/forgot", () => {
     const url = new URL(m.text.match(/https:\S+/)[0]);
     // The code is after the #, so servers never see it.
     expect(url.origin + url.pathname + url.search).toBe(
-      "https://www.wefik.in/login/reset"
+      "https://portal.wefik.in/login/reset"
     );
     expect(Object.fromEntries(new URLSearchParams(url.hash.slice(1)))).toEqual({
       email: "ravi@wefik.in",

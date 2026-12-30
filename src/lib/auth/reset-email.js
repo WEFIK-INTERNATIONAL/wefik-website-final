@@ -1,10 +1,11 @@
 import "server-only";
 import { getResend } from "@/lib/resend";
+import { PORTAL_URL } from "@/lib/portal/url";
 
 // Portal emails go out as the main WEFIK address through Resend. wefik.in
 // must be a verified domain there.
 const FROM = "WEFIK <info@wefik.in>";
-const SITE = "https://www.wefik.in";
+const SITE = PORTAL_URL || "https://portal.wefik.in";
 
 const esc = (s) =>
   String(s).replace(

@@ -53,7 +53,7 @@ const nextConfig = {
       : [];
     return [
       ...portalHostHeaders,
-      ...["/login", "/portal", "/portal/:path*", "/api/portal/:path*", "/api/admin/:path*"].map(
+      ...["/login", "/login/reset", "/portal", "/portal/:path*", "/api/portal/:path*", "/api/admin/:path*"].map(
         (source) => ({ source, headers: [NOINDEX] })
       ),
       {
@@ -173,6 +173,12 @@ const nextConfig = {
             source: "/login",
             has: [{ type: "host", value: host }],
             destination: `https://${PORTAL_HOST}/login`,
+            permanent: false,
+          },
+          {
+            source: "/login/reset",
+            has: [{ type: "host", value: host }],
+            destination: `https://${PORTAL_HOST}/login/reset`,
             permanent: false,
           },
           {
