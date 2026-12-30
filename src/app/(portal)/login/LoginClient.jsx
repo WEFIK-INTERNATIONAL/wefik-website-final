@@ -1,13 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { supabase } from "@/lib/supabase";
-import { SUPER_ADMIN_EMAIL } from "@/lib/auth/rbac";
-import {
-  validatePassword,
-  PASSWORD_MIN,
-  PASSWORD_MAX,
-} from "@/lib/auth/password";
+import { sendJson } from "../ui";
 import { AuthLogo, AuthField, AlertIcon, Spinner, formatWait } from "./AuthKit";
 
 // After a successful sign-in, load the next page fresh rather than through
@@ -25,42 +19,10 @@ export default function LoginClient({ configured }) {
   const [message, setMessage] = useState("");
   const [shake, setShake] = useState(false);
   const [lock, setLock] = useState({ left: 0, total: 0 });
+  const [forgot, setForgot] = useState(false); // the "forgot password" view
   const [resetSent, setResetSent] = useState(false);
-  const [isRecovery, setIsRecovery] = useState(false);
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const passwordRef = useRef(null);
   const emailRef = useRef(null);
-
-  const isSuperAdminEmail = email.trim().toLowerCase() === SUPER_ADMIN_EMAIL;
-
-  // Email recovery exists only for the super admin, the one address with an
-  // inbox. The link from that email lands here with ?reset=true.
-  useEffect(() => {
-    if (!configured) return;
-    const params = new URLSearchParams(window.location.search);
-    const linkError = params.get("error_description");
-    const timer = linkError
-      ? setTimeout(() => {
-          setStatus("error");
-          setMessage("This reset link is invalid or has expired.");
-        }, 0)
-      : null;
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") setIsRecovery(true);
-    });
-    if (params.get("reset") === "true" && !linkError) {
-      supabase.auth.getSession().then(({ data }) => {
-        if (data.session) setIsRecovery(true);
-      });
-    }
-    return () => {
-      if (timer) clearTimeout(timer);
-      subscription.unsubscribe();
-    };
-  }, [configured]);
 
   // Lockout countdown, one tick a second.
   useEffect(() => {
@@ -138,47 +100,39 @@ export default function LoginClient({ configured }) {
     }
   };
 
-  const handleSuperAdminReset = async () => {
-    try {
-      await supabase.auth.resetPasswordForEmail(SUPER_ADMIN_EMAIL, {
-        redirectTo: `${window.location.origin}/login?reset=true`,
-      });
-    } catch {
-      // Same message either way.
-    }
-    setResetSent(true);
+  const showForgot = (on) => {
+    setForgot(on);
+    setResetSent(false);
+    if (status === "error") setStatus("idle");
+    if (status !== "locked") setMessage("");
   };
 
-  const handleSetPassword = async (e) => {
+  const handleForgot = async (e) => {
     e.preventDefault();
-    const problem = validatePassword(newPassword, SUPER_ADMIN_EMAIL);
-    if (problem) return fail(problem);
-    if (newPassword !== confirmPassword)
-      return fail("The passwords don't match.");
+    if (status === "loading") return;
     setStatus("loading");
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
-    if (error) return fail("Could not save the password. Try again.");
-    setStatus("success");
-    go("/portal");
+    setMessage("");
+    const { ok, data } = await sendJson("/api/portal/forgot", "POST", {
+      email: email.trim(),
+    });
+    if (!ok) return fail(data.error || "Could not send the link. Try again.");
+    setStatus("idle");
+    setResetSent(true);
   };
 
   const busy = status === "loading" || status === "success";
   const cardClass = `wa-card${shake ? " is-shaking" : ""}`;
 
-  const button = (idleLabel, ready = true) => (
+  const button = (idleLabel, ready, busyLabel = "Checking") => (
     <button
       type="submit"
       className="wa-btn"
       data-busy={busy}
-      disabled={busy || status === "locked" || !ready}
+      disabled={busy || (status === "locked" && !forgot) || !ready}
     >
       {busy && <Spinner />}
       <span>
-        {status === "success"
-          ? "Signing you in"
-          : busy
-            ? "Checking"
-            : idleLabel}
+        {status === "success" ? "Signing you in" : busy ? busyLabel : idleLabel}
       </span>
     </button>
   );
@@ -194,11 +148,11 @@ export default function LoginClient({ configured }) {
         <AuthLogo />
         <div className="wa-head">
           <h1 className="wa-title">
-            {isRecovery ? "Set a new password" : "Sign in to WEFIK Workspace"}
+            {forgot ? "Reset your password" : "Sign in to WEFIK Workspace"}
           </h1>
           <p className="wa-sub">
-            {isRecovery
-              ? "Choose a new password for the admin account."
+            {forgot
+              ? "We'll email you a link to choose a new one."
               : "For the WEFIK team only."}
           </p>
         </div>
@@ -208,39 +162,51 @@ export default function LoginClient({ configured }) {
             <AlertIcon />
             <span>Sign-in is not set up yet. Contact the WEFIK admin.</span>
           </div>
-        ) : isRecovery ? (
-          <form onSubmit={handleSetPassword} noValidate>
-            <AuthField
-              id="new-password"
-              label="New password"
-              type="password"
-              value={newPassword}
-              onChange={edit(setNewPassword)}
-              shown={shown}
-              onToggleShown={() => setShown((v) => !v)}
-              autoComplete="new-password"
-              minLength={PASSWORD_MIN}
-              maxLength={PASSWORD_MAX}
-              required
-            />
-            <AuthField
-              id="confirm-password"
-              label="Confirm password"
-              type="password"
-              value={confirmPassword}
-              onChange={edit(setConfirmPassword)}
-              shown={shown}
-              autoComplete="new-password"
-              maxLength={PASSWORD_MAX}
-              required
-            />
-            {message && (
-              <div className="wa-msg bad" role="alert">
-                <AlertIcon />
-                <span>{message}</span>
+        ) : forgot ? (
+          <form onSubmit={handleForgot} noValidate>
+            {resetSent ? (
+              <div className="wa-msg ok" role="status">
+                <span>
+                  If {email.trim()} has an account, a reset link is on its way
+                  from info@wefik.in. It works for one hour. Check your spam
+                  folder too.
+                </span>
               </div>
+            ) : (
+              <>
+                <AuthField
+                  id="forgot-email"
+                  label="Work email"
+                  type="email"
+                  value={email}
+                  onChange={edit(setEmail)}
+                  placeholder="name@wefik.in"
+                  autoComplete="username"
+                  inputMode="email"
+                  maxLength={254}
+                  required
+                  disabled={busy}
+                />
+                {message && (
+                  <div className="wa-msg bad" role="alert">
+                    <AlertIcon />
+                    <span>{message}</span>
+                  </div>
+                )}
+                {button("Email me a link", Boolean(email.trim()), "Sending")}
+              </>
             )}
-            {button("Save password", Boolean(newPassword && confirmPassword))}
+            <p className="wa-foot">
+              <button
+                type="button"
+                className="wa-link"
+                onClick={() => showForgot(false)}
+              >
+                Back to sign in
+              </button>
+              <br />
+              No email? Ask the WEFIK admin to reset your password.
+            </p>
           </form>
         ) : (
           <form onSubmit={handleLogin} noValidate>
@@ -289,30 +255,18 @@ export default function LoginClient({ configured }) {
                 </span>
               </div>
             )}
-            {resetSent && (
-              <div className="wa-msg ok" role="status">
-                <span>A reset link is on its way to {SUPER_ADMIN_EMAIL}.</span>
-              </div>
-            )}
-
             {button("Sign in", Boolean(email.trim() && password))}
 
             <p className="wa-foot">
-              Forgot your password? Ask the WEFIK admin to reset it.
+              <button
+                type="button"
+                className="wa-link"
+                onClick={() => showForgot(true)}
+              >
+                Forgot your password?
+              </button>
               <br />
               Sign-ins and actions in the workspace are recorded for security.
-              {isSuperAdminEmail && !resetSent && (
-                <>
-                  <br />
-                  <button
-                    type="button"
-                    className="wa-link"
-                    onClick={handleSuperAdminReset}
-                  >
-                    Email me a reset link
-                  </button>
-                </>
-              )}
             </p>
           </form>
         )}

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-30 — Forgot password for everyone in the portal
+
+- **Sign-in → Forgot your password?** emails any active account a one-time
+  link, valid for an hour, from info@wefik.in through Resend. At most three
+  emails per account every 15 minutes. The page gives the same answer whether
+  or not the account exists.
+- Saving the new password signs the account out everywhere. Requests, failed
+  sends and resets are in the activity log.
+- Replaces the old link that worked only for info@wefik.in.
+- Needs `RESEND_API_KEY` (already used by the contact forms) and wefik.in as a
+  verified domain in Resend.
+
 ## 2026-12-30 — Document register and public verification
 
 - **Portal → Documents**: creates one unique number (`WFK-INT-26-00042`), a
