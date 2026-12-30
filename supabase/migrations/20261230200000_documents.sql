@@ -66,6 +66,7 @@ alter table public.document_types enable row level security;
 alter table public.document_counters enable row level security;
 alter table public.documents enable row level security;
 revoke all on public.document_types, public.document_counters, public.documents from anon, authenticated;
+grant select, insert, update on public.document_types, public.document_counters, public.documents to service_role;
 
 -- Takes the next serial and saves the document in one step, so two people
 -- never get the same number and a failure never uses one up. Sending the same
