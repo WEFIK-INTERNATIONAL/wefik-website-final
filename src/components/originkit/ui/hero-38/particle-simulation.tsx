@@ -1,10 +1,10 @@
 // Delivered by Originkit · stack: nextjs · styling: tailwind
 /* eslint-disable */
 // @ts-nocheck
-"use client"
+"use client";
 // Particle Simulation — Originkit component. Source kept verbatim (types stripped, JSX compiled to
 // React.createElement by the repo's TypeScript); mounted with the React 18 UMD build (window.React).
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useRef } from "react";
 
 const DPR_CAP = 2;
 
@@ -47,7 +47,8 @@ const DENSITY_MIN = 50000;
 
 const DENSITY_MAX = 2000000;
 
-const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=512&q=80";
+const DEFAULT_IMAGE =
+  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=512&q=80";
 
 const QUAD_VS = `
 precision highp float;
@@ -170,661 +171,752 @@ void main() {
 }`;
 
 const ENGINE = {
-    sim: SIM_ATOMIC,
-    vs: VS_ATOMIC,
-    fs: FS_ATOMIC,
-    simU: ["u_posTex", "u_homeTex", "u_mouse", "u_imageScale", "u_brushSize",
-        "u_strength", "u_returnSpeed", "u_damping", "u_isInit"],
-    drawU: ["u_posTex", "u_static", "u_imageScale", "u_time", "u_particleSize",
-        "u_baseJitter", "u_interJitter", "u_jitterAxis", "u_jitterSpeed",
-        "u_brushSize", "u_alphaComp", "u_aspect"],
+  sim: SIM_ATOMIC,
+  vs: VS_ATOMIC,
+  fs: FS_ATOMIC,
+  simU: [
+    "u_posTex",
+    "u_homeTex",
+    "u_mouse",
+    "u_imageScale",
+    "u_brushSize",
+    "u_strength",
+    "u_returnSpeed",
+    "u_damping",
+    "u_isInit",
+  ],
+  drawU: [
+    "u_posTex",
+    "u_static",
+    "u_imageScale",
+    "u_time",
+    "u_particleSize",
+    "u_baseJitter",
+    "u_interJitter",
+    "u_jitterAxis",
+    "u_jitterSpeed",
+    "u_brushSize",
+    "u_alphaComp",
+    "u_aspect",
+  ],
 };
 
 function compileShader(gl, type, src, tag) {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-        console.warn("SpectralParticles " + tag + ":", gl.getShaderInfoLog(sh));
-        return null;
-    }
-    return sh;
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    console.warn("SpectralParticles " + tag + ":", gl.getShaderInfoLog(sh));
+    return null;
+  }
+  return sh;
 }
 
 function linkProgram(gl, vsSrc, fsSrc, tag) {
-    const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc, tag + ".vert");
-    const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc, tag + ".frag");
-    if (!vs || !fs)
-        return null;
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    gl.deleteShader(vs);
-    gl.deleteShader(fs);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        console.warn("SpectralParticles " + tag + " link:", gl.getProgramInfoLog(prog));
-        return null;
-    }
-    return prog;
+  const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc, tag + ".vert");
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc, tag + ".frag");
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.warn(
+      "SpectralParticles " + tag + " link:",
+      gl.getProgramInfoLog(prog)
+    );
+    return null;
+  }
+  return prog;
 }
 
 function buildProgram(gl, vsSrc, fsSrc, names, tag) {
-    const prog = linkProgram(gl, vsSrc, fsSrc, tag);
-    if (!prog)
-        return null;
-    const u = {};
-    const nulls = new Array();
-    for (let i = 0; i < names.length; i++) {
-        const loc = gl.getUniformLocation(prog, names[i]);
-        if (loc === null)
-            nulls.push(names[i]);
-        u[names[i]] = loc;
-    }
-    return { prog, u, nulls };
+  const prog = linkProgram(gl, vsSrc, fsSrc, tag);
+  if (!prog) return null;
+  const u = {};
+  const nulls = new Array();
+  for (let i = 0; i < names.length; i++) {
+    const loc = gl.getUniformLocation(prog, names[i]);
+    if (loc === null) nulls.push(names[i]);
+    u[names[i]] = loc;
+  }
+  return { prog, u, nulls };
 }
 
 function makeContext(canvas) {
-    const opts = {
-        alpha: true,
-        antialias: false,
-        premultipliedAlpha: true,
-        depth: false,
-        stencil: false,
-        powerPreference: "high-performance",
-    };
-    let gl = canvas.getContext("webgl2", opts);
-    let webgl2 = !!gl;
-    let floatRT = false;
-    if (gl) {
-        floatRT = !!gl.getExtension("EXT_color_buffer_float");
-    }
-    else {
-        gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
-        if (!gl)
-            return null;
-        floatRT = !!(gl.getExtension("OES_texture_float") &&
-            gl.getExtension("WEBGL_color_buffer_float"));
-    }
-    if (gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 2)
-        floatRT = false;
-    return { gl, webgl2, floatRT };
+  const opts = {
+    alpha: true,
+    antialias: false,
+    premultipliedAlpha: true,
+    depth: false,
+    stencil: false,
+    powerPreference: "high-performance",
+  };
+  let gl = canvas.getContext("webgl2", opts);
+  let webgl2 = !!gl;
+  let floatRT = false;
+  if (gl) {
+    floatRT = !!gl.getExtension("EXT_color_buffer_float");
+  } else {
+    gl =
+      canvas.getContext("webgl", opts) ||
+      canvas.getContext("experimental-webgl", opts);
+    if (!gl) return null;
+    floatRT = !!(
+      gl.getExtension("OES_texture_float") &&
+      gl.getExtension("WEBGL_color_buffer_float")
+    );
+  }
+  if (gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 2) floatRT = false;
+  return { gl, webgl2, floatRT };
 }
 
 function floatFormat(gl, webgl2) {
-    return {
-        internal: webgl2 ? gl.RGBA32F : gl.RGBA,
-        format: gl.RGBA,
-        type: gl.FLOAT,
-    };
+  return {
+    internal: webgl2 ? gl.RGBA32F : gl.RGBA,
+    format: gl.RGBA,
+    type: gl.FLOAT,
+  };
 }
 
 function makeStateTexture(gl, fmt, size, pixels) {
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, fmt.internal, size, size, 0, fmt.format, fmt.type, pixels || null);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.bindTexture(gl.TEXTURE_2D, null);
-    return tex;
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    fmt.internal,
+    size,
+    size,
+    0,
+    fmt.format,
+    fmt.type,
+    pixels || null
+  );
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.bindTexture(gl.TEXTURE_2D, null);
+  return tex;
 }
 
 function makeRenderTarget(gl, fmt, size) {
-    const tex = makeStateTexture(gl, fmt, size, null);
-    const fbo = gl.createFramebuffer();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-    const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    return { tex, fbo, ok };
+  const tex = makeStateTexture(gl, fmt, size, null);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(
+    gl.FRAMEBUFFER,
+    gl.COLOR_ATTACHMENT0,
+    gl.TEXTURE_2D,
+    tex,
+    0
+  );
+  const ok =
+    gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  return { tex, fbo, ok };
 }
 
 const ALPHA_FLOOR = 8;
 
 function makeBuilder(data, w, h, aspect, target) {
-    const step = Math.max(1, Math.sqrt((w * h) / Math.max(1, target)));
-    const cols = Math.ceil(w / step) + 2;
-    const rows = Math.ceil(h / step) + 2;
-    const texSize = Math.max(2, Math.ceil(Math.sqrt(cols * rows)));
-    const capacity = texSize * texSize;
-    const home = new Float32Array(capacity * 4);
-    const color = new Float32Array(capacity * 4);
-    const uv = new Float32Array(capacity * 2);
-    const rand = new Float32Array(capacity * 3);
-    let count = 0;
-    let y = 0;
-    let finished = false;
-    return {
-        texSize,
-        capacity,
-        get count() { return count; },
-        get finished() { return finished; },
-        step(budgetMs) {
-            const t0 = (typeof performance !== "undefined" ? performance : Date).now();
-            while (y < h && count < capacity) {
-                const iy = Math.floor(y);
-                for (let x = 0; x < w; x += step) {
-                    if (count >= capacity)
-                        break;
-                    const ix = Math.floor(x);
-                    const idx = (iy * w + ix) * 4;
-                    const a = data[idx + 3];
-                    if (a < ALPHA_FLOOR)
-                        continue;
-                    const r = data[idx] / 255;
-                    const g = data[idx + 1] / 255;
-                    const b = data[idx + 2] / 255;
-                    const alpha = a / 255;
-                    const i4 = count * 4;
-                    const i3 = count * 3;
-                    const i2 = count * 2;
-                    home[i4] = ((x / w) * 2 - 1) * aspect;
-                    home[i4 + 1] = (1 - y / h) * 2 - 1;
-                    home[i4 + 2] = 0;
-                    home[i4 + 3] = 0;
-                    color[i4] = r;
-                    color[i4 + 1] = g;
-                    color[i4 + 2] = b;
-                    color[i4 + 3] = alpha;
-                    rand[i3] = Math.random();
-                    rand[i3 + 1] = Math.random();
-                    rand[i3 + 2] = Math.random();
-                    uv[i2] = ((count % texSize) + 0.5) / texSize;
-                    uv[i2 + 1] = (Math.floor(count / texSize) + 0.5) / texSize;
-                    count++;
-                }
-                y += step;
-                const now = (typeof performance !== "undefined" ? performance : Date).now();
-                if (budgetMs > 0 && now - t0 >= budgetMs)
-                    break;
-            }
-            if (y >= h || count >= capacity)
-                finished = true;
-            return finished;
-        },
-        result() {
-            return { home, color, uv, rand, count, texSize, gridStep: step, srcH: h };
-        },
-    };
+  const step = Math.max(1, Math.sqrt((w * h) / Math.max(1, target)));
+  const cols = Math.ceil(w / step) + 2;
+  const rows = Math.ceil(h / step) + 2;
+  const texSize = Math.max(2, Math.ceil(Math.sqrt(cols * rows)));
+  const capacity = texSize * texSize;
+  const home = new Float32Array(capacity * 4);
+  const color = new Float32Array(capacity * 4);
+  const uv = new Float32Array(capacity * 2);
+  const rand = new Float32Array(capacity * 3);
+  let count = 0;
+  let y = 0;
+  let finished = false;
+  return {
+    texSize,
+    capacity,
+    get count() {
+      return count;
+    },
+    get finished() {
+      return finished;
+    },
+    step(budgetMs) {
+      const t0 = (
+        typeof performance !== "undefined" ? performance : Date
+      ).now();
+      while (y < h && count < capacity) {
+        const iy = Math.floor(y);
+        for (let x = 0; x < w; x += step) {
+          if (count >= capacity) break;
+          const ix = Math.floor(x);
+          const idx = (iy * w + ix) * 4;
+          const a = data[idx + 3];
+          if (a < ALPHA_FLOOR) continue;
+          const r = data[idx] / 255;
+          const g = data[idx + 1] / 255;
+          const b = data[idx + 2] / 255;
+          const alpha = a / 255;
+          const i4 = count * 4;
+          const i3 = count * 3;
+          const i2 = count * 2;
+          home[i4] = ((x / w) * 2 - 1) * aspect;
+          home[i4 + 1] = (1 - y / h) * 2 - 1;
+          home[i4 + 2] = 0;
+          home[i4 + 3] = 0;
+          color[i4] = r;
+          color[i4 + 1] = g;
+          color[i4 + 2] = b;
+          color[i4 + 3] = alpha;
+          rand[i3] = Math.random();
+          rand[i3 + 1] = Math.random();
+          rand[i3 + 2] = Math.random();
+          uv[i2] = ((count % texSize) + 0.5) / texSize;
+          uv[i2 + 1] = (Math.floor(count / texSize) + 0.5) / texSize;
+          count++;
+        }
+        y += step;
+        const now = (
+          typeof performance !== "undefined" ? performance : Date
+        ).now();
+        if (budgetMs > 0 && now - t0 >= budgetMs) break;
+      }
+      if (y >= h || count >= capacity) finished = true;
+      return finished;
+    },
+    result() {
+      return { home, color, uv, rand, count, texSize, gridStep: step, srcH: h };
+    },
+  };
 }
 
 function overlapCount(gridStep, srcH, imageScale, canvasH, diameterPx) {
-    const spacing = (gridStep * imageScale * canvasH) / Math.max(1, srcH);
-    if (!(spacing > 0) || !(diameterPx > 0))
-        return 1;
-    return Math.max(1, ((Math.PI / 4) * diameterPx * diameterPx) / (spacing * spacing));
+  const spacing = (gridStep * imageScale * canvasH) / Math.max(1, srcH);
+  if (!(spacing > 0) || !(diameterPx > 0)) return 1;
+  return Math.max(
+    1,
+    ((Math.PI / 4) * diameterPx * diameterPx) / (spacing * spacing)
+  );
 }
 
 function worldToClip(wx, wy, aspect) {
-    return [wx / aspect, wy];
+  return [wx / aspect, wy];
 }
 
 function clipToWorld(cx, cy, aspect) {
-    return [cx * aspect, cy];
+  return [cx * aspect, cy];
 }
 
 const HOVER_DEFAULTS = {
-    reach: 20,
-    lift: 79,
-    damping: 34,
+  reach: 20,
+  lift: 79,
+  damping: 34,
 };
 
 function SpectralParticles(props) {
-    const { portraitImage = "https://images.unsplash.com/photo-1659787050050-d5aa2b1ec0dc?q=80&w=1309&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", background = "#000000", density = 50, dotSize = 50, style, } = props;
-    const { reach, lift, damping } = {
-        ...HOVER_DEFAULTS,
-        ...(props.hover ?? {}),
+  const {
+    portraitImage = "https://images.unsplash.com/photo-1659787050050-d5aa2b1ec0dc?q=80&w=1309&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    background = "#000000",
+    density = 50,
+    dotSize = 50,
+    style,
+  } = props;
+  const { reach, lift, damping } = {
+    ...HOVER_DEFAULTS,
+    ...(props.hover ?? {}),
+  };
+  const rawSrc = portraitImage;
+  const imageSrc =
+    (typeof rawSrc === "string" ? rawSrc : rawSrc?.src) || DEFAULT_IMAGE;
+  const isCanvas = false;
+  const effectiveDensity = React.useMemo(() => {
+    const pct = Math.max(0, Math.min(100, density)) / 100;
+    let base = Math.round(DENSITY_MIN + pct * (DENSITY_MAX - DENSITY_MIN));
+    if (isCanvas) return Math.min(base, CANVAS_DENSITY_CAP);
+    const dpr =
+      typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+    if (dpr > 2) base = Math.floor(base * 0.75);
+    return base;
+  }, [density, isCanvas]);
+  const hostRef = useRef(null);
+  const canvasRef = useRef(null);
+  const live = useRef({});
+  live.current = {
+    brush: reach / 100,
+    strength: SHIPPED_STRENGTH,
+    returnSpeed: SHIPPED_RETURN_SPEED,
+    damping: Math.max(1, Math.min(100, damping)) / 100,
+    jitterSpeed: SHIPPED_JITTER_SPEED,
+    baseJitter: BASE_JITTER,
+    interJitter: lift,
+    jitterX: JITTER_X,
+    jitterY: JITTER_Y,
+    particleSize: (Math.max(0, Math.min(100, dotSize)) / 100) * DOT_PX_AT_100,
+    imageScale: IMAGE_SCALE,
+    // patched: tells the hero when the first particles are on screen
+    onReady: props.onReady,
+    density: effectiveDensity,
+    isCanvas,
+  };
+  const imageRef = useRef(null);
+  const imageVer = useRef(0);
+  useEffect(() => {
+    let dead = false;
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => {
+      if (dead) return;
+      const w = im.naturalWidth || im.width;
+      const h = im.naturalHeight || im.height;
+      if (!w || !h) return;
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return;
+      ctx.drawImage(im, 0, 0, w, h);
+      let data;
+      try {
+        data = ctx.getImageData(0, 0, w, h).data;
+      } catch (err) {
+        console.warn(
+          "SpectralParticles: image is cross-origin tainted",
+          imageSrc
+        );
+        return;
+      }
+      imageRef.current = { data, w, h, aspect: w / h };
+      imageVer.current++;
     };
-    const rawSrc = portraitImage;
-    const imageSrc = (typeof rawSrc === "string" ? rawSrc : rawSrc?.src) || DEFAULT_IMAGE;
-    const isCanvas = false;
-    const effectiveDensity = React.useMemo(() => {
-        const pct = Math.max(0, Math.min(100, density)) / 100;
-        let base = Math.round(DENSITY_MIN + pct * (DENSITY_MAX - DENSITY_MIN));
-        if (isCanvas)
-            return Math.min(base, CANVAS_DENSITY_CAP);
-        const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
-        if (dpr > 2)
-            base = Math.floor(base * 0.75);
-        return base;
-    }, [density, isCanvas]);
-    const hostRef = useRef(null);
-    const canvasRef = useRef(null);
-    const live = useRef({});
-    live.current = {
-        brush: reach / 100,
-        strength: SHIPPED_STRENGTH,
-        returnSpeed: SHIPPED_RETURN_SPEED,
-        damping: Math.max(1, Math.min(100, damping)) / 100,
-        jitterSpeed: SHIPPED_JITTER_SPEED,
-        baseJitter: BASE_JITTER,
-        interJitter: lift,
-        jitterX: JITTER_X,
-        jitterY: JITTER_Y,
-        particleSize: (Math.max(0, Math.min(100, dotSize)) / 100) * DOT_PX_AT_100,
-        imageScale: IMAGE_SCALE,
-        // patched: tells the hero when the first particles are on screen
-        onReady: props.onReady,
-        density: effectiveDensity,
-        isCanvas,
+    im.onerror = () =>
+      console.warn("SpectralParticles: image failed to load", imageSrc);
+    im.src = imageSrc;
+    return () => {
+      dead = true;
     };
-    const imageRef = useRef(null);
-    const imageVer = useRef(0);
-    useEffect(() => {
-        let dead = false;
-        const im = new Image();
-        im.crossOrigin = "anonymous";
-        im.onload = () => {
-            if (dead)
-                return;
-            const w = im.naturalWidth || im.width;
-            const h = im.naturalHeight || im.height;
-            if (!w || !h)
-                return;
-            const c = document.createElement("canvas");
-            c.width = w;
-            c.height = h;
-            const ctx = c.getContext("2d", { willReadFrequently: true });
-            if (!ctx)
-                return;
-            ctx.drawImage(im, 0, 0, w, h);
-            let data;
-            try {
-                data = ctx.getImageData(0, 0, w, h).data;
-            }
-            catch (err) {
-                console.warn("SpectralParticles: image is cross-origin tainted", imageSrc);
-                return;
-            }
-            imageRef.current = { data, w, h, aspect: w / h };
-            imageVer.current++;
-        };
-        im.onerror = () => console.warn("SpectralParticles: image failed to load", imageSrc);
-        im.src = imageSrc;
-        return () => {
-            dead = true;
-        };
-    }, [imageSrc]);
-    const pointer = useRef({
-        tx: OFF_FIELD, ty: OFF_FIELD,
-        sx: OFF_FIELD, sy: OFF_FIELD,
-    });
-    useEffect(() => {
-        const host = hostRef.current;
-        const canvas = canvasRef.current;
-        if (!host || !canvas)
-            return;
-        const ctx = makeContext(canvas);
-        if (!ctx) {
-            console.warn("SpectralParticles: no WebGL context");
-            return;
+  }, [imageSrc]);
+  const pointer = useRef({
+    tx: OFF_FIELD,
+    ty: OFF_FIELD,
+    sx: OFF_FIELD,
+    sy: OFF_FIELD,
+  });
+  useEffect(() => {
+    const host = hostRef.current;
+    const canvas = canvasRef.current;
+    if (!host || !canvas) return;
+    const ctx = makeContext(canvas);
+    if (!ctx) {
+      console.warn("SpectralParticles: no WebGL context");
+      return;
+    }
+    const { gl, webgl2, floatRT } = ctx;
+    if (!floatRT) {
+      console.warn(
+        "SpectralParticles: no float render target — rendering the portrait at rest, physics disabled"
+      );
+    }
+    const fmt = floatFormat(gl, webgl2);
+    const sim = floatRT
+      ? buildProgram(gl, QUAD_VS, ENGINE.sim, ENGINE.simU, "sim")
+      : { prog: null, u: {}, nulls: [] };
+    const draw = buildProgram(gl, ENGINE.vs, ENGINE.fs, ENGINE.drawU, "draw");
+    if (!draw || !sim) return;
+    if (sim.nulls.length || draw.nulls.length) {
+      console.warn(
+        "SpectralParticles: null uniform locations",
+        sim.nulls.concat(draw.nulls)
+      );
+    }
+    const PR = {
+      sim,
+      draw,
+      aColor: gl.getAttribLocation(draw.prog, "a_color"),
+      aUv: gl.getAttribLocation(draw.prog, "a_uv"),
+      aRandom: gl.getAttribLocation(draw.prog, "a_random"),
+      aHome: gl.getAttribLocation(draw.prog, "a_home"),
+      aQuad: sim.prog ? gl.getAttribLocation(sim.prog, "a_quad") : -1,
+    };
+    const quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+      gl.STATIC_DRAW
+    );
+    const dummyTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, dummyTex);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA,
+      1,
+      1,
+      0,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      new Uint8Array([0, 0, 0, 0])
+    );
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    const bufColor = gl.createBuffer();
+    const bufUv = gl.createBuffer();
+    const bufRandom = gl.createBuffer();
+    const bufHome = gl.createBuffer();
+    let builtKey = "";
+    let pendingKey = "";
+    let pendingSince = 0;
+    let builder = null;
+    let count = 0;
+    let texSize = 0;
+    let homeTex = null;
+    let rtA = null;
+    let rtB = null;
+    let ready = false;
+    let seeded = false;
+    let gridStep = 0;
+    let srcH = 0;
+    const disposeSet = () => {
+      if (homeTex) gl.deleteTexture(homeTex);
+      if (rtA) {
+        gl.deleteTexture(rtA.tex);
+        gl.deleteFramebuffer(rtA.fbo);
+      }
+      if (rtB) {
+        gl.deleteTexture(rtB.tex);
+        gl.deleteFramebuffer(rtB.fbo);
+      }
+      homeTex = null;
+      rtA = null;
+      rtB = null;
+      ready = false;
+    };
+    const upload = (r) => {
+      disposeSet();
+      count = r.count;
+      texSize = r.texSize;
+      if (!count) return;
+      homeTex = makeStateTexture(gl, fmt, texSize, r.home);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufColor);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        r.color.subarray(0, count * 4),
+        gl.STATIC_DRAW
+      );
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufUv);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        r.uv.subarray(0, count * 2),
+        gl.STATIC_DRAW
+      );
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufRandom);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        r.rand.subarray(0, count * 3),
+        gl.STATIC_DRAW
+      );
+      if (!floatRT) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, bufHome);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          r.home.subarray(0, count * 4),
+          gl.STATIC_DRAW
+        );
+      }
+      if (floatRT) {
+        rtA = makeRenderTarget(gl, fmt, texSize);
+        rtB = makeRenderTarget(gl, fmt, texSize);
+        if (!rtA.ok || !rtB.ok) {
+          console.warn("SpectralParticles: float framebuffer incomplete");
+          disposeSet();
+          return;
         }
-        const { gl, webgl2, floatRT } = ctx;
-        if (!floatRT) {
-            console.warn("SpectralParticles: no float render target — rendering the portrait at rest, physics disabled");
+      }
+      gridStep = r.gridStep;
+      srcH = r.srcH;
+      ready = true;
+      seeded = false;
+    };
+    const simUniforms = (P, L, isInit, srcTex) => {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, srcTex);
+      gl.uniform1i(P.u.u_posTex, 0);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, homeTex);
+      gl.uniform1i(P.u.u_homeTex, 1);
+      gl.uniform2f(P.u.u_mouse, pointer.current.sx, pointer.current.sy);
+      gl.uniform1f(P.u.u_imageScale, L.imageScale);
+      gl.uniform1f(P.u.u_brushSize, L.brush);
+      gl.uniform1f(P.u.u_strength, L.strength);
+      gl.uniform1f(P.u.u_returnSpeed, L.returnSpeed);
+      gl.uniform1f(P.u.u_damping, L.damping);
+      gl.uniform1f(P.u.u_isInit, isInit);
+    };
+    const simPass = (P, aQuad, L, isInit, dst, srcTex) => {
+      gl.useProgram(P.prog);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo);
+      gl.viewport(0, 0, texSize, texSize);
+      gl.disable(gl.BLEND);
+      simUniforms(P, L, isInit, srcTex);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(aQuad);
+      gl.vertexAttribPointer(aQuad, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    };
+    const seedState = (L) => {
+      if (!floatRT || !ready) return;
+      simPass(PR.sim, PR.aQuad, L, 1, rtA, homeTex);
+      simPass(PR.sim, PR.aQuad, L, 1, rtB, homeTex);
+    };
+    let cssW = 0;
+    let cssH = 0;
+    let aspect = 16 / 9;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+      cssW = canvas.clientWidth || host.clientWidth || 0;
+      cssH = canvas.clientHeight || host.clientHeight || 0;
+      const w = Math.max(1, Math.round(cssW * dpr));
+      const h = Math.max(1, Math.round(cssH * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      aspect = w / h;
+      bounds = null;
+    };
+    let bounds = null;
+    const clearPointer = () => {
+      const p = pointer.current;
+      p.tx = OFF_FIELD;
+      p.ty = OFF_FIELD;
+      p.sx = OFF_FIELD;
+      p.sy = OFF_FIELD;
+    };
+    const movePointer = (clientX, clientY) => {
+      if (!bounds) bounds = host.getBoundingClientRect();
+      const r = bounds;
+      if (!r.width || !r.height) return;
+      const mx = r.width * 0.01;
+      const my = r.height * 0.01;
+      if (
+        clientX <= r.left + mx ||
+        clientX >= r.right - mx ||
+        clientY <= r.top + my ||
+        clientY >= r.bottom - my
+      ) {
+        clearPointer();
+        return;
+      }
+      const nx = ((clientX - r.left) / r.width) * 2 - 1;
+      const ny = -(((clientY - r.top) / r.height) * 2 - 1);
+      pointer.current.tx = nx * (r.width / r.height);
+      pointer.current.ty = ny;
+    };
+    const isOutside = (e) => POINTER_LOCAL && e.target !== host;
+    const onMouseMove = (e) => {
+      if (isOutside(e)) {
+        clearPointer();
+        return;
+      }
+      movePointer(e.clientX, e.clientY);
+    };
+    const onTouchMove = (e) => {
+      if (isOutside(e)) {
+        clearPointer();
+        return;
+      }
+      if (e.touches[0]) movePointer(e.touches[0].clientX, e.touches[0].clientY);
+    };
+    const onTouchStart = (e) => {
+      if (isOutside(e)) return;
+      if (e.touches[0]) movePointer(e.touches[0].clientX, e.touches[0].clientY);
+    };
+    const onTouchEnd = () => clearPointer();
+    const onScroll = () => {
+      bounds = null;
+    };
+    const onLeave = () => clearPointer();
+    const onEnter = () => {
+      bounds = null;
+    };
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    host.addEventListener("mouseleave", onLeave);
+    host.addEventListener("mouseenter", onEnter);
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    let visible = true;
+    let io = null;
+    if (!live.current.isCanvas) {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          if (!visible) clearPointer();
+        },
+        { threshold: 0.01 }
+      );
+      io.observe(host);
+    }
+    gl.disable(gl.DEPTH_TEST);
+    let raf = 0;
+    let announced = false;
+    let lastFrame = -1e9;
+    let clock = 0;
+    let lastClock = performance.now();
+    const frame = (now) => {
+      raf = requestAnimationFrame(frame);
+      const L = live.current;
+      const interval = L.isCanvas ? 1000 / CANVAS_FPS : 0;
+      if (now - lastFrame < interval) return;
+      lastFrame = now;
+      const dt = Math.min((now - lastClock) / 1000, 0.05);
+      lastClock = now;
+      clock += dt;
+      const img = imageRef.current;
+      const key = img ? imageVer.current + "|" + Math.round(L.density) : "";
+      if (key && key !== builtKey && !builder) {
+        if (key !== pendingKey) {
+          pendingKey = key;
+          pendingSince = now;
+        } else if (now - pendingSince >= REBUILD_DEBOUNCE_MS) {
+          builder = makeBuilder(img.data, img.w, img.h, img.aspect, L.density);
         }
-        const fmt = floatFormat(gl, webgl2);
-        const sim = floatRT
-            ? buildProgram(gl, QUAD_VS, ENGINE.sim, ENGINE.simU, "sim")
-            : { prog: null, u: {}, nulls: [] };
-        const draw = buildProgram(gl, ENGINE.vs, ENGINE.fs, ENGINE.drawU, "draw");
-        if (!draw || !sim)
-            return;
-        if (sim.nulls.length || draw.nulls.length) {
-            console.warn("SpectralParticles: null uniform locations", sim.nulls.concat(draw.nulls));
+      }
+      if (builder) {
+        if (builder.step(BUILD_BUDGET_MS)) {
+          upload(builder.result());
+          builtKey = pendingKey;
+          builder = null;
         }
-        const PR = {
-            sim,
-            draw,
-            aColor: gl.getAttribLocation(draw.prog, "a_color"),
-            aUv: gl.getAttribLocation(draw.prog, "a_uv"),
-            aRandom: gl.getAttribLocation(draw.prog, "a_random"),
-            aHome: gl.getAttribLocation(draw.prog, "a_home"),
-            aQuad: sim.prog ? gl.getAttribLocation(sim.prog, "a_quad") : -1,
-        };
-        const quadBuf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-        const dummyTex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, dummyTex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-        gl.bindTexture(gl.TEXTURE_2D, null);
-        const bufColor = gl.createBuffer();
-        const bufUv = gl.createBuffer();
-        const bufRandom = gl.createBuffer();
-        const bufHome = gl.createBuffer();
-        let builtKey = "";
-        let pendingKey = "";
-        let pendingSince = 0;
-        let builder = null;
-        let count = 0;
-        let texSize = 0;
-        let homeTex = null;
-        let rtA = null;
-        let rtB = null;
-        let ready = false;
-        let seeded = false;
-        let gridStep = 0;
-        let srcH = 0;
-        const disposeSet = () => {
-            if (homeTex)
-                gl.deleteTexture(homeTex);
-            if (rtA) {
-                gl.deleteTexture(rtA.tex);
-                gl.deleteFramebuffer(rtA.fbo);
-            }
-            if (rtB) {
-                gl.deleteTexture(rtB.tex);
-                gl.deleteFramebuffer(rtB.fbo);
-            }
-            homeTex = null;
-            rtA = null;
-            rtB = null;
-            ready = false;
-        };
-        const upload = (r) => {
-            disposeSet();
-            count = r.count;
-            texSize = r.texSize;
-            if (!count)
-                return;
-            homeTex = makeStateTexture(gl, fmt, texSize, r.home);
-            gl.bindBuffer(gl.ARRAY_BUFFER, bufColor);
-            gl.bufferData(gl.ARRAY_BUFFER, r.color.subarray(0, count * 4), gl.STATIC_DRAW);
-            gl.bindBuffer(gl.ARRAY_BUFFER, bufUv);
-            gl.bufferData(gl.ARRAY_BUFFER, r.uv.subarray(0, count * 2), gl.STATIC_DRAW);
-            gl.bindBuffer(gl.ARRAY_BUFFER, bufRandom);
-            gl.bufferData(gl.ARRAY_BUFFER, r.rand.subarray(0, count * 3), gl.STATIC_DRAW);
-            if (!floatRT) {
-                gl.bindBuffer(gl.ARRAY_BUFFER, bufHome);
-                gl.bufferData(gl.ARRAY_BUFFER, r.home.subarray(0, count * 4), gl.STATIC_DRAW);
-            }
-            if (floatRT) {
-                rtA = makeRenderTarget(gl, fmt, texSize);
-                rtB = makeRenderTarget(gl, fmt, texSize);
-                if (!rtA.ok || !rtB.ok) {
-                    console.warn("SpectralParticles: float framebuffer incomplete");
-                    disposeSet();
-                    return;
-                }
-            }
-            gridStep = r.gridStep;
-            srcH = r.srcH;
-            ready = true;
-            seeded = false;
-        };
-        const simUniforms = (P, L, isInit, srcTex) => {
-            gl.activeTexture(gl.TEXTURE0);
-            gl.bindTexture(gl.TEXTURE_2D, srcTex);
-            gl.uniform1i(P.u.u_posTex, 0);
-            gl.activeTexture(gl.TEXTURE1);
-            gl.bindTexture(gl.TEXTURE_2D, homeTex);
-            gl.uniform1i(P.u.u_homeTex, 1);
-            gl.uniform2f(P.u.u_mouse, pointer.current.sx, pointer.current.sy);
-            gl.uniform1f(P.u.u_imageScale, L.imageScale);
-            gl.uniform1f(P.u.u_brushSize, L.brush);
-            gl.uniform1f(P.u.u_strength, L.strength);
-            gl.uniform1f(P.u.u_returnSpeed, L.returnSpeed);
-            gl.uniform1f(P.u.u_damping, L.damping);
-            gl.uniform1f(P.u.u_isInit, isInit);
-        };
-        const simPass = (P, aQuad, L, isInit, dst, srcTex) => {
-            gl.useProgram(P.prog);
-            gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo);
-            gl.viewport(0, 0, texSize, texSize);
-            gl.disable(gl.BLEND);
-            simUniforms(P, L, isInit, srcTex);
-            gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-            gl.enableVertexAttribArray(aQuad);
-            gl.vertexAttribPointer(aQuad, 2, gl.FLOAT, false, 0, 0);
-            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        };
-        const seedState = (L) => {
-            if (!floatRT || !ready)
-                return;
-            simPass(PR.sim, PR.aQuad, L, 1, rtA, homeTex);
-            simPass(PR.sim, PR.aQuad, L, 1, rtB, homeTex);
-        };
-        let cssW = 0;
-        let cssH = 0;
-        let aspect = 16 / 9;
-        const resize = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
-            cssW = canvas.clientWidth || host.clientWidth || 0;
-            cssH = canvas.clientHeight || host.clientHeight || 0;
-            const w = Math.max(1, Math.round(cssW * dpr));
-            const h = Math.max(1, Math.round(cssH * dpr));
-            if (canvas.width !== w || canvas.height !== h) {
-                canvas.width = w;
-                canvas.height = h;
-            }
-            aspect = w / h;
-            bounds = null;
-        };
-        let bounds = null;
-        const clearPointer = () => {
-            const p = pointer.current;
-            p.tx = OFF_FIELD;
-            p.ty = OFF_FIELD;
-            p.sx = OFF_FIELD;
-            p.sy = OFF_FIELD;
-        };
-        const movePointer = (clientX, clientY) => {
-            if (!bounds)
-                bounds = host.getBoundingClientRect();
-            const r = bounds;
-            if (!r.width || !r.height)
-                return;
-            const mx = r.width * 0.01;
-            const my = r.height * 0.01;
-            if (clientX <= r.left + mx || clientX >= r.right - mx ||
-                clientY <= r.top + my || clientY >= r.bottom - my) {
-                clearPointer();
-                return;
-            }
-            const nx = ((clientX - r.left) / r.width) * 2 - 1;
-            const ny = -(((clientY - r.top) / r.height) * 2 - 1);
-            pointer.current.tx = nx * (r.width / r.height);
-            pointer.current.ty = ny;
-        };
-        const isOutside = (e) => POINTER_LOCAL && e.target !== host;
-        const onMouseMove = (e) => {
-            if (isOutside(e)) {
-                clearPointer();
-                return;
-            }
-            movePointer(e.clientX, e.clientY);
-        };
-        const onTouchMove = (e) => {
-            if (isOutside(e)) {
-                clearPointer();
-                return;
-            }
-            if (e.touches[0])
-                movePointer(e.touches[0].clientX, e.touches[0].clientY);
-        };
-        const onTouchStart = (e) => {
-            if (isOutside(e))
-                return;
-            if (e.touches[0])
-                movePointer(e.touches[0].clientX, e.touches[0].clientY);
-        };
-        const onTouchEnd = () => clearPointer();
-        const onScroll = () => { bounds = null; };
-        const onLeave = () => clearPointer();
-        const onEnter = () => { bounds = null; };
-        window.addEventListener("mousemove", onMouseMove, { passive: true });
-        window.addEventListener("touchstart", onTouchStart, { passive: true });
-        window.addEventListener("touchmove", onTouchMove, { passive: true });
-        window.addEventListener("touchend", onTouchEnd, { passive: true });
-        window.addEventListener("scroll", onScroll, { passive: true });
-        host.addEventListener("mouseleave", onLeave);
-        host.addEventListener("mouseenter", onEnter);
-        resize();
-        const ro = new ResizeObserver(resize);
-        ro.observe(canvas);
-        let visible = true;
-        let io = null;
-        if (!live.current.isCanvas) {
-            io = new IntersectionObserver(([entry]) => {
-                visible = entry.isIntersecting;
-                if (!visible)
-                    clearPointer();
-            }, { threshold: 0.01 });
-            io.observe(host);
+      }
+      if (!visible || !ready || !count) return;
+      const p = pointer.current;
+      if (p.tx < -5) {
+        p.sx += (p.tx - p.sx) * 0.08;
+        p.sy += (p.ty - p.sy) * 0.08;
+      } else if (p.sx < -5) {
+        p.sx = p.tx;
+        p.sy = p.ty;
+      } else {
+        p.sx += (p.tx - p.sx) * 0.15;
+        p.sy += (p.ty - p.sy) * 0.15;
+      }
+      if (!seeded) {
+        seedState(L);
+        seeded = true;
+      }
+      if (floatRT) {
+        simPass(PR.sim, PR.aQuad, L, 0, rtB, rtA.tex);
+        const t = rtA;
+        rtA = rtB;
+        rtB = t;
+      }
+      gl.useProgram(PR.draw.prog);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, floatRT ? rtA.tex : dummyTex);
+      gl.uniform1i(PR.draw.u.u_posTex, 0);
+      gl.uniform1f(PR.draw.u.u_static, floatRT ? 0 : 1);
+      gl.uniform1f(PR.draw.u.u_imageScale, L.imageScale);
+      gl.uniform1f(PR.draw.u.u_time, clock);
+      gl.uniform1f(PR.draw.u.u_aspect, aspect);
+      gl.uniform1f(PR.draw.u.u_baseJitter, L.baseJitter);
+      gl.uniform1f(PR.draw.u.u_interJitter, L.interJitter);
+      gl.uniform2f(PR.draw.u.u_jitterAxis, L.jitterX, L.jitterY);
+      gl.uniform1f(PR.draw.u.u_jitterSpeed, L.jitterSpeed);
+      gl.uniform1f(PR.draw.u.u_brushSize, L.brush);
+      const dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+      const resScale = Math.max(1, cssW / 1200);
+      const pointPx = L.particleSize * dpr * resScale;
+      gl.uniform1f(PR.draw.u.u_particleSize, pointPx);
+      gl.uniform1f(
+        PR.draw.u.u_alphaComp,
+        1 / overlapCount(gridStep, srcH, L.imageScale, canvas.height, pointPx)
+      );
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufColor);
+      gl.enableVertexAttribArray(PR.aColor);
+      gl.vertexAttribPointer(PR.aColor, 4, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufUv);
+      gl.enableVertexAttribArray(PR.aUv);
+      gl.vertexAttribPointer(PR.aUv, 2, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufRandom);
+      gl.enableVertexAttribArray(PR.aRandom);
+      gl.vertexAttribPointer(PR.aRandom, 3, gl.FLOAT, false, 0, 0);
+      if (PR.aHome >= 0) {
+        if (floatRT) {
+          gl.disableVertexAttribArray(PR.aHome);
+          gl.vertexAttrib4f(PR.aHome, 0, 0, 0, 0);
+        } else {
+          gl.bindBuffer(gl.ARRAY_BUFFER, bufHome);
+          gl.enableVertexAttribArray(PR.aHome);
+          gl.vertexAttribPointer(PR.aHome, 4, gl.FLOAT, false, 0, 0);
         }
-        gl.disable(gl.DEPTH_TEST);
-        let raf = 0;
-        let announced = false;
-        let lastFrame = -1e9;
-        let clock = 0;
-        let lastClock = performance.now();
-        const frame = (now) => {
-            raf = requestAnimationFrame(frame);
-            const L = live.current;
-            const interval = L.isCanvas ? 1000 / CANVAS_FPS : 0;
-            if (now - lastFrame < interval)
-                return;
-            lastFrame = now;
-            const dt = Math.min((now - lastClock) / 1000, 0.05);
-            lastClock = now;
-            clock += dt;
-            const img = imageRef.current;
-            const key = img ? imageVer.current + "|" + Math.round(L.density) : "";
-            if (key && key !== builtKey && !builder) {
-                if (key !== pendingKey) {
-                    pendingKey = key;
-                    pendingSince = now;
-                }
-                else if (now - pendingSince >= REBUILD_DEBOUNCE_MS) {
-                    builder = makeBuilder(img.data, img.w, img.h, img.aspect, L.density);
-                }
-            }
-            if (builder) {
-                if (builder.step(BUILD_BUDGET_MS)) {
-                    upload(builder.result());
-                    builtKey = pendingKey;
-                    builder = null;
-                }
-            }
-            if (!visible || !ready || !count)
-                return;
-            const p = pointer.current;
-            if (p.tx < -5) {
-                p.sx += (p.tx - p.sx) * 0.08;
-                p.sy += (p.ty - p.sy) * 0.08;
-            }
-            else if (p.sx < -5) {
-                p.sx = p.tx;
-                p.sy = p.ty;
-            }
-            else {
-                p.sx += (p.tx - p.sx) * 0.15;
-                p.sy += (p.ty - p.sy) * 0.15;
-            }
-            if (!seeded) {
-                seedState(L);
-                seeded = true;
-            }
-            if (floatRT) {
-                simPass(PR.sim, PR.aQuad, L, 0, rtB, rtA.tex);
-                const t = rtA;
-                rtA = rtB;
-                rtB = t;
-            }
-            gl.useProgram(PR.draw.prog);
-            gl.viewport(0, 0, canvas.width, canvas.height);
-            gl.enable(gl.BLEND);
-            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-            gl.activeTexture(gl.TEXTURE0);
-            gl.bindTexture(gl.TEXTURE_2D, floatRT ? rtA.tex : dummyTex);
-            gl.uniform1i(PR.draw.u.u_posTex, 0);
-            gl.uniform1f(PR.draw.u.u_static, floatRT ? 0 : 1);
-            gl.uniform1f(PR.draw.u.u_imageScale, L.imageScale);
-            gl.uniform1f(PR.draw.u.u_time, clock);
-            gl.uniform1f(PR.draw.u.u_aspect, aspect);
-            gl.uniform1f(PR.draw.u.u_baseJitter, L.baseJitter);
-            gl.uniform1f(PR.draw.u.u_interJitter, L.interJitter);
-            gl.uniform2f(PR.draw.u.u_jitterAxis, L.jitterX, L.jitterY);
-            gl.uniform1f(PR.draw.u.u_jitterSpeed, L.jitterSpeed);
-            gl.uniform1f(PR.draw.u.u_brushSize, L.brush);
-            const dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
-            const resScale = Math.max(1, cssW / 1200);
-            const pointPx = L.particleSize * dpr * resScale;
-            gl.uniform1f(PR.draw.u.u_particleSize, pointPx);
-            gl.uniform1f(PR.draw.u.u_alphaComp, 1 / overlapCount(gridStep, srcH, L.imageScale, canvas.height, pointPx));
-            gl.bindBuffer(gl.ARRAY_BUFFER, bufColor);
-            gl.enableVertexAttribArray(PR.aColor);
-            gl.vertexAttribPointer(PR.aColor, 4, gl.FLOAT, false, 0, 0);
-            gl.bindBuffer(gl.ARRAY_BUFFER, bufUv);
-            gl.enableVertexAttribArray(PR.aUv);
-            gl.vertexAttribPointer(PR.aUv, 2, gl.FLOAT, false, 0, 0);
-            gl.bindBuffer(gl.ARRAY_BUFFER, bufRandom);
-            gl.enableVertexAttribArray(PR.aRandom);
-            gl.vertexAttribPointer(PR.aRandom, 3, gl.FLOAT, false, 0, 0);
-            if (PR.aHome >= 0) {
-                if (floatRT) {
-                    gl.disableVertexAttribArray(PR.aHome);
-                    gl.vertexAttrib4f(PR.aHome, 0, 0, 0, 0);
-                }
-                else {
-                    gl.bindBuffer(gl.ARRAY_BUFFER, bufHome);
-                    gl.enableVertexAttribArray(PR.aHome);
-                    gl.vertexAttribPointer(PR.aHome, 4, gl.FLOAT, false, 0, 0);
-                }
-            }
-            gl.clearColor(0, 0, 0, 0);
-            gl.clear(gl.COLOR_BUFFER_BIT);
-            if (pointPx > 0)
-                gl.drawArrays(gl.POINTS, 0, count);
-            if (!announced) {
-                announced = true;
-                L.onReady?.();
-            }
-        };
-        raf = requestAnimationFrame(frame);
-        return () => {
-            cancelAnimationFrame(raf);
-            ro.disconnect();
-            if (io)
-                io.disconnect();
-            window.removeEventListener("mousemove", onMouseMove);
-            window.removeEventListener("touchstart", onTouchStart);
-            window.removeEventListener("touchmove", onTouchMove);
-            window.removeEventListener("touchend", onTouchEnd);
-            window.removeEventListener("scroll", onScroll);
-            host.removeEventListener("mouseleave", onLeave);
-            host.removeEventListener("mouseenter", onEnter);
-            disposeSet();
-        };
-    }, []);
-    const autoHeight = !style?.height || style.height === "auto";
-    return (React.createElement("div", { ref: hostRef, style: {
-            minWidth: 1200,
-            minHeight: 800,
-            width: "100%",
-            height: autoHeight ? "auto" : style.height,
-            aspectRatio: autoHeight ? ASPECT_RATIO.replace(/\s+/g, "") : undefined,
-            position: "relative",
-            overflow: "hidden",
-            touchAction: "none",
-            ...style,
-            backgroundColor: background,
-            cursor: HIDE_CURSOR ? "none" : "auto",
-        } },
-        React.createElement("canvas", { ref: canvasRef, style: {
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                display: "block",
-                pointerEvents: "none",
-            } })));
+      }
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (pointPx > 0) gl.drawArrays(gl.POINTS, 0, count);
+      if (!announced) {
+        announced = true;
+        L.onReady?.();
+      }
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      if (io) io.disconnect();
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("scroll", onScroll);
+      host.removeEventListener("mouseleave", onLeave);
+      host.removeEventListener("mouseenter", onEnter);
+      disposeSet();
+    };
+  }, []);
+  const autoHeight = !style?.height || style.height === "auto";
+  return React.createElement(
+    "div",
+    {
+      ref: hostRef,
+      style: {
+        minWidth: 1200,
+        minHeight: 800,
+        width: "100%",
+        height: autoHeight ? "auto" : style.height,
+        aspectRatio: autoHeight ? ASPECT_RATIO.replace(/\s+/g, "") : undefined,
+        position: "relative",
+        overflow: "hidden",
+        touchAction: "none",
+        ...style,
+        backgroundColor: background,
+        cursor: HIDE_CURSOR ? "none" : "auto",
+      },
+    },
+    React.createElement("canvas", {
+      ref: canvasRef,
+      style: {
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        display: "block",
+        pointerEvents: "none",
+      },
+    })
+  );
 }
 
-export default SpectralParticles
+export default SpectralParticles;

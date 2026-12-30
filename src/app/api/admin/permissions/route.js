@@ -83,7 +83,7 @@ export async function PUT(request) {
 
     category: "permissions",
 
-    summary: `${state === "grant" ? "Gave" : state === "revoke" ? "Removed" : "Reset to role default"} Lead Sheet editing for ${target.full_name}`,
+    summary: `${state === "grant" ? "Gave" : state === "revoke" ? "Removed" : "Reset to role default"} ${permission === "careers.delete" ? "candidate deletion" : "Lead Sheet editing"} for ${target.full_name}`,
 
     target: { type: "account", id: userId, label: target.full_name },
 

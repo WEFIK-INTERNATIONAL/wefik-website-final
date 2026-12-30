@@ -7,7 +7,7 @@ import {
   readRanges,
   writeCells,
 } from "@/lib/prospects/sheets";
-import { loadLeadSheet, findLead } from "@/lib/prospects/data";
+import { loadLeadSheet, findLead, clearSheetCache } from "@/lib/prospects/data";
 import {
   outreachRow,
   dncRow,
@@ -65,6 +65,7 @@ export async function POST(request, { params }) {
       }
       doNotContact = true;
     }
+    await clearSheetCache();
     await logActivity({
       actor: check.profile,
       action: doNotContact ? "prospects.do_not_contact" : "prospects.outreach",

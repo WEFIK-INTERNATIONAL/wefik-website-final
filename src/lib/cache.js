@@ -40,3 +40,23 @@ export async function getOrSet(key, ttlSeconds, fn) {
 
   return result;
 }
+
+/** Removes cached keys after a write, so the next read is fresh. Never throws. */
+export async function invalidate(...keys) {
+  await Promise.all(
+    keys.map(async (key) => {
+      try {
+        await Promise.race([
+          redis.del(`${PREFIX}${key}`),
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error("Redis del timeout")), TIMEOUT_MS)
+          ),
+        ]);
+      } catch {
+        // Fail-open
+      }
+    })
+  );
+}
+
+export const cached = getOrSet;

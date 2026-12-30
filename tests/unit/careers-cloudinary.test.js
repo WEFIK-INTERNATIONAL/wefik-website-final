@@ -28,3 +28,31 @@ describe("Cloudinary signing", () => {
     expect(url.toString()).not.toContain("top-secret");
   });
 });
+
+describe("deleteResume", () => {
+  it("signs a destroy request and treats 'not found' as deleted", async () => {
+    process.env.CLOUDINARY_CLOUD_NAME = "demo";
+    process.env.CLOUDINARY_API_KEY = "k";
+    process.env.CLOUDINARY_API_SECRET = "s";
+    const calls = [];
+    const orig = globalThis.fetch;
+    globalThis.fetch = async (url, init) => {
+      calls.push({ url, body: Object.fromEntries(init.body) });
+      return new Response(JSON.stringify({ result: "not found" }), {
+        status: 200,
+      });
+    };
+    const { deleteResume } = await import("@/lib/careers/cloudinary");
+    expect(await deleteResume("wefik/careers/resumes/a.pdf")).toBe(true);
+    expect(calls[0].url).toBe(
+      "https://api.cloudinary.com/v1_1/demo/raw/destroy"
+    );
+    expect(calls[0].body).toMatchObject({
+      public_id: "wefik/careers/resumes/a.pdf",
+      type: "authenticated",
+      api_key: "k",
+    });
+    expect(calls[0].body.signature).toMatch(/^[0-9a-f]{40}$/);
+    globalThis.fetch = orig;
+  });
+});

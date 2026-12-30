@@ -41,7 +41,12 @@ const nextConfig = {
     // inlineCss was tried and left off: inlining the stylesheet made the HTML
     // parse task heavier and raised mobile TBT (~450 -> ~900 ms in lab runs).
     inlineCss: false,
+    // Import only the icons used, not whole icon packs.
+    optimizePackageImports: ["@phosphor-icons/react", "lucide-react"],
   },
+  // Gzip from Next itself where a host doesn't compress; Vercel's edge adds
+  // Brotli on top for browsers that support it.
+  compress: true,
   async headers() {
     const portalHostHeaders = PORTAL_HOST
       ? [{ source: "/:path*", has: [{ type: "host", value: PORTAL_HOST }], headers: [NOINDEX] }]

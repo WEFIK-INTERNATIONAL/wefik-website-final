@@ -9,6 +9,7 @@ import {
   muted,
   primaryButton,
   secondaryButton,
+  dangerButton,
 } from "../ui";
 
 /**
@@ -102,13 +103,7 @@ function ReasonDialog({
           <button
             type="submit"
             disabled={!ok}
-            className={
-              danger
-                ? primaryButton
-                    .replace(/bg-\[var\(--color-accent[^\]]*\]\)/, "bg-red-600")
-                    .replace(/hover:bg-\[[^\]]*\]/, "hover:bg-red-700")
-                : primaryButton
-            }
+            className={danger ? dangerButton : primaryButton}
           >
             {confirm}
           </button>

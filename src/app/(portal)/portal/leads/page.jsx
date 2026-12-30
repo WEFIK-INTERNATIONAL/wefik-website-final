@@ -1,6 +1,4 @@
 import { logView } from "@/lib/activity/log";
-import Link from "next/link";
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import {
   requirePortalPage,
   createServerSupabaseClient,
@@ -39,14 +37,7 @@ export default async function LeadsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link
-          href="/portal"
-          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#3b3f3c)] hover:text-[var(--color-text-primary,#1c1c1c)] dark:text-[var(--color-text-muted,#c8ccd4)]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Workspace</span>
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">Leads</h1>
+        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">Leads</h1>
         <p className={muted}>
           The latest {leads.length} enquiries from the website, newest first.
           Times are IST.

@@ -4,6 +4,10 @@
     {
       "path": "/api/health/supabase",
       "schedule": "17 5 * * *"
+    },
+    {
+      "path": "/api/cron/careers-retention",
+      "schedule": "41 21 * * *"
     }
   ]
 }

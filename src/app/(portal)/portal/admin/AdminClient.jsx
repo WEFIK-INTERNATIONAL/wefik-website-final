@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   UsersThree as Users,
   ClockCounterClockwise as History,
-  ArrowLeft,
   CheckCircle,
   WarningCircle as AlertCircle,
   UserPlus,
@@ -166,30 +165,86 @@ function PeopleTab({
     flash(`${u.full_name} is now ${ROLE_LABELS[newRole]}.`);
   };
 
-  // Lead Sheet editing: role default, granted, or removed for this person.
-  const setLeadAccess = async (u, state) => {
+  // Per-person access on top of the role: default, granted or removed.
+  const ACCESS = {
+    [PERMISSIONS.PROSPECTS_EDIT]: {
+      name: "Lead Sheet editing",
+      on: "Can edit",
+      off: "View only",
+    },
+    [PERMISSIONS.CAREERS_DELETE]: {
+      name: "deleting candidates",
+      on: "Can delete",
+      off: "Can't delete",
+    },
+  };
+  const setAccess = async (u, permission, state) => {
+    const meta = ACCESS[permission];
     const reason = await askReason({
-      title: `${state === "grant" ? "Let" : state === "revoke" ? "Stop" : "Reset"} ${u.full_name} ${state === "grant" ? "edit" : state === "revoke" ? "editing" : "to their role's access for"} the Lead Sheet?`,
+      title:
+        state === "grant"
+          ? `Allow ${meta.name} for ${u.full_name}?`
+          : state === "revoke"
+            ? `Remove ${meta.name} for ${u.full_name}?`
+            : `Reset ${u.full_name}'s ${meta.name} to their role's default?`,
       confirm: "Save",
     });
     if (!reason) return;
     setBusy(u.id);
     const { ok, data } = await sendJson("/api/admin/permissions", "PUT", {
       userId: u.id,
-      permission: PERMISSIONS.PROSPECTS_EDIT,
+      permission,
       state,
       reason,
     });
     setBusy("");
-    if (!ok)
-      return flash(data.error || "Could not change Lead Sheet access.", true);
+    if (!ok) return flash(data.error || "Could not change access.", true);
     setOverrides((prev) => {
       const next = { ...prev };
-      if (state === "default") delete next[u.id];
-      else next[u.id] = state === "grant";
+      const k = `${u.id}:${permission}`;
+      if (state === "default") delete next[k];
+      else next[k] = state === "grant";
       return next;
     });
-    flash(`${u.full_name}: Lead Sheet access updated.`);
+    flash(`${u.full_name}: ${meta.name} updated.`);
+  };
+
+  const accessControl = (u, permission) => {
+    const meta = ACCESS[permission];
+    const o = overrides[`${u.id}:${permission}`];
+    const has = hasPermission(
+      u.role,
+      permission,
+      o === true ? [permission] : [],
+      o === false ? [permission] : []
+    );
+    const byRole = hasPermission(u.role, permission);
+    if (
+      !canGrantPermission(
+        currentUser.id,
+        currentUser.role,
+        u.id,
+        u.role,
+        permission
+      )
+    ) {
+      return <span className="font-semibold">{has ? meta.on : meta.off}</span>;
+    }
+    return (
+      <select
+        aria-label={`${meta.name} for ${u.full_name}`}
+        value={o === undefined ? "default" : o ? "grant" : "revoke"}
+        disabled={busy === u.id}
+        onChange={(e) => setAccess(u, permission, e.target.value)}
+        className={select}
+      >
+        <option value="default">
+          {byRole ? `${meta.on} (role)` : `${meta.off} (role)`}
+        </option>
+        {!byRole && <option value="grant">{meta.on}</option>}
+        {byRole && <option value="revoke">{meta.off}</option>}
+      </select>
+    );
   };
 
   const act = async (u, action) => {
@@ -316,7 +371,7 @@ function PeopleTab({
                   <th className="p-4 font-semibold">Person</th>
                   <th className="p-4 font-semibold">Role</th>
                   <th className="p-4 font-semibold">Status</th>
-                  <th className="p-4 font-semibold">Lead Sheet</th>
+                  <th className="p-4 font-semibold">Extra access</th>
                   <th className="p-4 font-semibold">Actions</th>
                 </tr>
               </thead>
@@ -400,61 +455,20 @@ function PeopleTab({
                         )}
                       </td>
                       <td className="p-4">
-                        {(() => {
-                          const o = overrides[u.id];
-                          const canEdit = hasPermission(
-                            u.role,
-                            PERMISSIONS.PROSPECTS_EDIT,
-                            o === true ? [PERMISSIONS.PROSPECTS_EDIT] : [],
-                            o === false ? [PERMISSIONS.PROSPECTS_EDIT] : []
-                          );
-                          const byRole = hasPermission(
-                            u.role,
-                            PERMISSIONS.PROSPECTS_EDIT
-                          );
-                          if (
-                            !canGrantPermission(
-                              currentUser.id,
-                              currentUser.role,
-                              u.id,
-                              u.role,
-                              PERMISSIONS.PROSPECTS_EDIT
-                            )
-                          ) {
-                            return (
-                              <span className="font-semibold">
-                                {canEdit ? "Can edit" : "View only"}
-                              </span>
-                            );
-                          }
-                          return (
-                            <select
-                              aria-label={`Lead Sheet access for ${u.full_name}`}
-                              value={
-                                o === undefined
-                                  ? "default"
-                                  : o
-                                    ? "grant"
-                                    : "revoke"
-                              }
-                              disabled={busy === u.id}
-                              onChange={(e) => setLeadAccess(u, e.target.value)}
-                              className={select}
-                            >
-                              <option value="default">
-                                {byRole
-                                  ? "Can edit (role)"
-                                  : "View only (role)"}
-                              </option>
-                              {!byRole && (
-                                <option value="grant">Can edit</option>
-                              )}
-                              {byRole && (
-                                <option value="revoke">View only</option>
-                              )}
-                            </select>
-                          );
-                        })()}
+                        <div className="space-y-2">
+                          <div>
+                            <div className={`mb-1 ${muted}`}>Lead Sheet</div>
+                            {accessControl(u, PERMISSIONS.PROSPECTS_EDIT)}
+                          </div>
+                          {hasPermission(u.role, PERMISSIONS.CAREERS_READ) && (
+                            <div>
+                              <div className={`mb-1 ${muted}`}>
+                                Delete candidates
+                              </div>
+                              {accessControl(u, PERMISSIONS.CAREERS_DELETE)}
+                            </div>
+                          )}
+                        </div>
                       </td>
                       <td className="p-4">
                         <div className="flex flex-wrap gap-2">
@@ -798,14 +812,7 @@ export default function AdminClient({
   return (
     <div className="space-y-6">
       <div>
-        <Link
-          href="/portal"
-          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#3b3f3c)] hover:text-[var(--color-text-primary,#1c1c1c)] dark:text-[var(--color-text-muted,#c8ccd4)]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Workspace</span>
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">People and apps</h1>
+        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">People and apps</h1>
         <p className={muted}>Accounts, the app launcher and the audit log.</p>
       </div>
 

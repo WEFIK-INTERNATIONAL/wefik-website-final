@@ -42,7 +42,8 @@ export default async function AdminAccessPage({ searchParams }) {
       .from("user_permissions")
       .select("user_id, permission_id, is_granted")
       .in("permission_id", GRANTABLE);
-    for (const r of data || []) overrides[r.user_id] = r.is_granted;
+    for (const r of data || [])
+      overrides[`${r.user_id}:${r.permission_id}`] = r.is_granted;
   } catch {
     overrides = {};
   }

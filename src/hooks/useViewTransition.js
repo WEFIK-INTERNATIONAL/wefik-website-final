@@ -114,8 +114,7 @@ export const useViewTransition = () => {
         check();
       };
 
-      tl
-        .set(overlayPath, { attr: { d: PATHS.step1.unfilled } })
+      tl.set(overlayPath, { attr: { d: PATHS.step1.unfilled } })
 
         .call(() => {
           overlay.style.pointerEvents = "all";
