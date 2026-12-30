@@ -29,6 +29,7 @@ vi.mock("@/lib/prospects/data", async () => {
     ["L-1", "Das Brothers", "New"],
   ]);
   return {
+    clearSheetCache: async () => {},
     loadLeadSheet: async () => ({
       leads,
       headers,

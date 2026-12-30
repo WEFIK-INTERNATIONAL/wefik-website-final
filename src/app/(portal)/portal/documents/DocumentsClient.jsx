@@ -89,7 +89,6 @@ export default function DocumentsClient({
   const nameOf = (code) => types.find((t) => t.code === code)?.name ?? code;
   const set = (k) => (e) => setFilters((f) => ({ ...f, [k]: e.target.value }));
   const filtered = Boolean(filters.type || filters.status || filters.q);
-  const compact = input.replace("py-3", "py-2.5");
 
   return (
     <div className="space-y-5">
@@ -102,7 +101,7 @@ export default function DocumentsClient({
           <Plus size={14} weight="bold" aria-hidden="true" /> New document
         </button>
         <a
-          className={`${secondaryButton} py-3`}
+          className={`${secondaryButton} py-2.5`}
           href={`/api/portal/documents/export?${query()}`}
         >
           <DownloadSimple size={14} aria-hidden="true" /> Export
@@ -111,14 +110,14 @@ export default function DocumentsClient({
           <>
             <button
               type="button"
-              className={`${secondaryButton} py-3`}
+              className={`${secondaryButton} py-2.5`}
               onClick={() => setPanel("import")}
             >
               <UploadSimple size={14} aria-hidden="true" /> Import old numbers
             </button>
             <button
               type="button"
-              className={`${secondaryButton} py-3`}
+              className={`${secondaryButton} py-2.5`}
               onClick={() => setPanel("type")}
             >
               <Tag size={14} aria-hidden="true" /> Add a type
@@ -138,14 +137,14 @@ export default function DocumentsClient({
             type="search"
             aria-label="Search number, name or title"
             placeholder="Search number, name or title"
-            className={`${compact} pl-9`}
+            className={`${input} pl-9`}
             value={filters.q}
             onChange={set("q")}
           />
         </div>
         <select
           aria-label="Type"
-          className={compact}
+          className={input}
           value={filters.type}
           onChange={set("type")}
         >
@@ -158,7 +157,7 @@ export default function DocumentsClient({
         </select>
         <select
           aria-label="Status"
-          className={compact}
+          className={input}
           value={filters.status}
           onChange={set("status")}
         >

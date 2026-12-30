@@ -42,12 +42,17 @@ export const PERMISSIONS = {
   CAREERS_MANAGE: "careers.manage",
   PROSPECTS_VIEW: "prospects.view",
   PROSPECTS_EDIT: "prospects.edit",
+  CAREERS_DELETE: "careers.delete",
   DOCUMENTS: "documents.use",
 };
 
 // Permissions an admin may grant to (or take from) one person, on top of
 // their role. Stored in public.user_permissions.
-export const GRANTABLE = [PERMISSIONS.PROSPECTS_EDIT, PERMISSIONS.DOCUMENTS];
+export const GRANTABLE = [
+  PERMISSIONS.PROSPECTS_EDIT,
+  PERMISSIONS.CAREERS_DELETE,
+  PERMISSIONS.DOCUMENTS,
+];
 
 export const ROLE_PERMISSIONS = {
   [ROLES.SUPER_ADMIN]: [
@@ -64,6 +69,7 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.CAREERS_MANAGE,
     PERMISSIONS.PROSPECTS_VIEW,
     PERMISSIONS.PROSPECTS_EDIT,
+    PERMISSIONS.CAREERS_DELETE,
     PERMISSIONS.DOCUMENTS,
   ],
   [ROLES.ADMIN]: [
@@ -79,6 +85,7 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.CAREERS_MANAGE,
     PERMISSIONS.PROSPECTS_VIEW,
     PERMISSIONS.PROSPECTS_EDIT,
+    PERMISSIONS.CAREERS_DELETE,
     PERMISSIONS.DOCUMENTS,
   ],
   [ROLES.MANAGER]: [

@@ -6,7 +6,7 @@ import {
   readRanges,
   writeCells,
 } from "@/lib/prospects/sheets";
-import { loadLeadSheet, findLead } from "@/lib/prospects/data";
+import { loadLeadSheet, findLead, clearSheetCache } from "@/lib/prospects/data";
 import { validateChanges, cellWrites, LEADS_TAB } from "@/lib/prospects/model";
 import { logActivity, cleanReason } from "@/lib/activity/log";
 
@@ -50,6 +50,7 @@ export async function PATCH(request, { params }) {
       Object.keys(result.updates).map((k) => [k, lead[k] ?? ""])
     );
     const why = cleanReason(body.reason);
+    await clearSheetCache();
     await logActivity({
       actor: check.profile,
       action: "prospects.update",

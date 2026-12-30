@@ -29,7 +29,10 @@ describe("service account credentials", () => {
   });
   it("prefers the file's robot email over a wrong email setting", () => {
     process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL = "info.wefik@gmail.com";
-    process.env.GOOGLE_SERVICE_ACCOUNT_KEY = JSON.stringify({ client_email: "bot@p.iam.gserviceaccount.com", private_key: KEY });
+    process.env.GOOGLE_SERVICE_ACCOUNT_KEY = JSON.stringify({
+      client_email: "bot@p.iam.gserviceaccount.com",
+      private_key: KEY,
+    });
     expect(credentials().email).toBe("bot@p.iam.gserviceaccount.com");
   });
   it("is not configured without a real key", () => {

@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   UsersThree as Users,
   ClockCounterClockwise as History,
-  ArrowLeft,
   CheckCircle,
   WarningCircle as AlertCircle,
   UserPlus,
@@ -63,56 +62,6 @@ const ACTION_LABELS = {
   app_updated: "Edited an app",
   app_removed: "Removed an app",
 };
-
-// Access that can be given to or taken from one person, on top of their role.
-const ACCESS = {
-  [PERMISSIONS.PROSPECTS_EDIT]: {
-    name: "Lead Sheet",
-    yes: () => "Can edit",
-    no: "View only",
-  },
-  [PERMISSIONS.DOCUMENTS]: {
-    name: "Documents",
-    yes: (role, granted) =>
-      categoriesFor(role, granted).length > 1
-        ? "All documents"
-        : "People documents",
-    no: "No access",
-  },
-};
-
-function AccessCell({
-  person: u,
-  permission,
-  override,
-  editable,
-  disabled,
-  onChange,
-}) {
-  const { name, yes, no } = ACCESS[permission];
-  const byRole = hasPermission(u.role, permission);
-  const roleText = byRole ? yes(u.role, false) : no;
-  const grantText = yes(u.role, true);
-  if (!editable) {
-    const now = override === undefined ? roleText : override ? grantText : no;
-    return <span className="font-semibold">{now}</span>;
-  }
-  return (
-    <select
-      aria-label={`${name} access for ${u.full_name}`}
-      value={override === undefined ? "default" : override ? "grant" : "revoke"}
-      disabled={disabled}
-      onChange={(e) => onChange(e.target.value)}
-      className={select}
-    >
-      <option value="default">{roleText} (role)</option>
-      {(grantText !== roleText || override === true) && (
-        <option value="grant">{grantText}</option>
-      )}
-      {(byRole || override === false) && <option value="revoke">{no}</option>}
-    </select>
-  );
-}
 
 /** Shown once after an account is created or a password is reset. */
 function TempPasswordNotice({ notice, onClose }) {
@@ -217,11 +166,36 @@ function PeopleTab({
     flash(`${u.full_name} is now ${ROLE_LABELS[newRole]}.`);
   };
 
-  // Per-person access: role default, granted, or removed for this person.
+  // Per-person access on top of the role: default, granted or removed.
+  const ACCESS = {
+    [PERMISSIONS.PROSPECTS_EDIT]: {
+      name: "Lead Sheet editing",
+      on: "Can edit",
+      off: "View only",
+    },
+    [PERMISSIONS.CAREERS_DELETE]: {
+      name: "deleting candidates",
+      on: "Can delete",
+      off: "Can't delete",
+    },
+    [PERMISSIONS.DOCUMENTS]: {
+      name: "Documents access",
+      on: "All documents",
+      off: "No access",
+      // HR's role covers people documents only; a grant opens every kind.
+      onByRole: (role) =>
+        categoriesFor(role).length === 1 ? "People documents" : "All documents",
+    },
+  };
   const setAccess = async (u, permission, state) => {
-    const { name } = ACCESS[permission];
+    const meta = ACCESS[permission];
     const reason = await askReason({
-      title: `Change ${u.full_name}'s ${name} access?`,
+      title:
+        state === "grant"
+          ? `Allow ${meta.name} for ${u.full_name}?`
+          : state === "revoke"
+            ? `Remove ${meta.name} for ${u.full_name}?`
+            : `Reset ${u.full_name}'s ${meta.name} to their role's default?`,
       confirm: "Save",
     });
     if (!reason) return;
@@ -233,15 +207,60 @@ function PeopleTab({
       reason,
     });
     setBusy("");
-    if (!ok)
-      return flash(data.error || `Could not change ${name} access.`, true);
+    if (!ok) return flash(data.error || "Could not change access.", true);
     setOverrides((prev) => {
-      const people = { ...prev[permission] };
-      if (state === "default") delete people[u.id];
-      else people[u.id] = state === "grant";
-      return { ...prev, [permission]: people };
+      const next = { ...prev };
+      const k = `${u.id}:${permission}`;
+      if (state === "default") delete next[k];
+      else next[k] = state === "grant";
+      return next;
     });
-    flash(`${u.full_name}: ${name} access updated.`);
+    flash(`${u.full_name}: ${meta.name} updated.`);
+  };
+
+  const accessControl = (u, permission) => {
+    const meta = ACCESS[permission];
+    const o = overrides[`${u.id}:${permission}`];
+    const has = hasPermission(
+      u.role,
+      permission,
+      o === true ? [permission] : [],
+      o === false ? [permission] : []
+    );
+    const byRole = hasPermission(u.role, permission);
+    const roleOn = meta.onByRole?.(u.role) ?? meta.on;
+    if (
+      !canGrantPermission(
+        currentUser.id,
+        currentUser.role,
+        u.id,
+        u.role,
+        permission
+      )
+    ) {
+      return (
+        <span className="font-semibold">
+          {has ? (o === true ? meta.on : roleOn) : meta.off}
+        </span>
+      );
+    }
+    return (
+      <select
+        aria-label={`${meta.name} for ${u.full_name}`}
+        value={o === undefined ? "default" : o ? "grant" : "revoke"}
+        disabled={busy === u.id}
+        onChange={(e) => setAccess(u, permission, e.target.value)}
+        className={select}
+      >
+        <option value="default">
+          {byRole ? `${roleOn} (role)` : `${meta.off} (role)`}
+        </option>
+        {(!byRole || roleOn !== meta.on) && (
+          <option value="grant">{meta.on}</option>
+        )}
+        {byRole && <option value="revoke">{meta.off}</option>}
+      </select>
+    );
   };
 
   const act = async (u, action) => {
@@ -368,8 +387,7 @@ function PeopleTab({
                   <th className="p-4 font-semibold">Person</th>
                   <th className="p-4 font-semibold">Role</th>
                   <th className="p-4 font-semibold">Status</th>
-                  <th className="p-4 font-semibold">Lead Sheet</th>
-                  <th className="p-4 font-semibold">Documents</th>
+                  <th className="p-4 font-semibold">Extra access</th>
                   <th className="p-4 font-semibold">Actions</th>
                 </tr>
               </thead>
@@ -452,26 +470,26 @@ function PeopleTab({
                           </div>
                         )}
                       </td>
-                      {Object.keys(ACCESS).map((permission) => (
-                        <td key={permission} className="p-4">
-                          <AccessCell
-                            person={u}
-                            permission={permission}
-                            override={overrides[permission]?.[u.id]}
-                            editable={canGrantPermission(
-                              currentUser.id,
-                              currentUser.role,
-                              u.id,
-                              u.role,
-                              permission
-                            )}
-                            disabled={busy === u.id}
-                            onChange={(state) =>
-                              setAccess(u, permission, state)
-                            }
-                          />
-                        </td>
-                      ))}
+                      <td className="p-4">
+                        <div className="space-y-2">
+                          <div>
+                            <div className={`mb-1 ${muted}`}>Lead Sheet</div>
+                            {accessControl(u, PERMISSIONS.PROSPECTS_EDIT)}
+                          </div>
+                          <div>
+                            <div className={`mb-1 ${muted}`}>Documents</div>
+                            {accessControl(u, PERMISSIONS.DOCUMENTS)}
+                          </div>
+                          {hasPermission(u.role, PERMISSIONS.CAREERS_READ) && (
+                            <div>
+                              <div className={`mb-1 ${muted}`}>
+                                Delete candidates
+                              </div>
+                              {accessControl(u, PERMISSIONS.CAREERS_DELETE)}
+                            </div>
+                          )}
+                        </div>
+                      </td>
                       <td className="p-4">
                         <div className="flex flex-wrap gap-2">
                           {resettable && (
@@ -814,14 +832,9 @@ export default function AdminClient({
   return (
     <div className="space-y-6">
       <div>
-        <Link
-          href="/portal"
-          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#3b3f3c)] hover:text-[var(--color-text-primary,#1c1c1c)] dark:text-[var(--color-text-muted,#c8ccd4)]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Workspace</span>
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">People and apps</h1>
+        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">
+          People and apps
+        </h1>
         <p className={muted}>Accounts, the app launcher and the audit log.</p>
       </div>
 

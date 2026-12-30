@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 const fail = (status, error) => NextResponse.json({ error }, { status });
 const GRANT_NAMES = {
   [PERMISSIONS.PROSPECTS_EDIT]: "Lead Sheet editing",
+  [PERMISSIONS.CAREERS_DELETE]: "candidate deletion",
   [PERMISSIONS.DOCUMENTS]: "access to Documents",
 };
 

@@ -75,3 +75,37 @@ async function confirmToApplicant(job, fields) {
     return { channel: "applicant", status: "failed" };
   }
 }
+
+/**
+ * A short, polite rejection email to the candidate. Sent only when staff tick
+ * the box. Never says why (the reason stays internal). Returns true if sent.
+ */
+export async function sendRejectionEmail(app) {
+  if (!env("RESEND_API_KEY") || !env("SUPPORT_FROM_EMAIL") || !app?.email)
+    return false;
+  const first = safeFirstName(app.fullName) || "there";
+  const text = `Hi ${first},
+
+Thank you for applying for the ${app.jobTitle} role at WEFIK, and for the time you put into your application.
+
+After careful review, we've decided not to move forward with your application for this role. This was a difficult decision, and it isn't a judgement of your potential.
+
+We'd be glad to see you apply again for future roles at https://www.wefik.in/careers.
+
+Wishing you the very best,
+The WEFIK team
+${HR_EMAIL}`;
+  try {
+    const { error } = await getResend().emails.send({
+      from: env("SUPPORT_FROM_EMAIL"),
+      to: app.email,
+      replyTo: HR_EMAIL,
+      subject: `Your application for ${app.jobTitle} at WEFIK`,
+      text,
+    });
+    return !error;
+  } catch (err) {
+    console.error("[careers:reject-email]", err?.message || err);
+    return false;
+  }
+}

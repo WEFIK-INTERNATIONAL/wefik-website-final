@@ -42,6 +42,55 @@ const jobApplication = {
       description: "Private. Seen only by staff in Sanity and the portal.",
     },
     {
+      name: "rejectReason",
+      title: "Rejection reason",
+      type: "string",
+      hidden: ({ document }) => document?.status !== "rejected",
+    },
+    {
+      name: "rejectNote",
+      title: "Rejection note (private)",
+      type: "text",
+      rows: 2,
+      hidden: ({ document }) => document?.status !== "rejected",
+    },
+    {
+      name: "archived",
+      title: "Archived",
+      type: "boolean",
+      initialValue: false,
+    },
+    {
+      name: "archivedAt",
+      title: "Archived at",
+      type: "datetime",
+      readOnly: true,
+    },
+    {
+      name: "tags",
+      title: "Tags",
+      type: "array",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
+    },
+    {
+      name: "ratings",
+      title: "Ratings",
+      type: "array",
+      readOnly: true,
+      of: [
+        {
+          type: "object",
+          fields: [
+            { name: "byId", type: "string" },
+            { name: "by", type: "string" },
+            { name: "score", type: "number" },
+            { name: "at", type: "datetime" },
+          ],
+        },
+      ],
+    },
+    {
       name: "fullName",
       title: "Full Name",
       type: "string",

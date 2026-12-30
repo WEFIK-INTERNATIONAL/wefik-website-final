@@ -95,3 +95,30 @@ export async function checkStorage() {
     return false;
   }
 }
+
+/**
+ * Permanently deletes a stored resume. Returns true when it's gone
+ * (including when it was already gone), false when Cloudinary refused.
+ */
+export async function deleteResume(publicId) {
+  if (!publicId) return true;
+  const params = {
+    public_id: publicId,
+    timestamp: Math.floor(Date.now() / 1000),
+    type: "authenticated",
+    invalidate: "true",
+  };
+  const form = new FormData();
+  for (const [k, v] of Object.entries(signed(params)))
+    form.append(k, String(v));
+  const res = await fetch(
+    `https://api.cloudinary.com/v1_1/${cloud()}/raw/destroy`,
+    {
+      method: "POST",
+      body: form,
+      signal: AbortSignal.timeout(15000),
+    }
+  );
+  const data = await res.json().catch(() => ({}));
+  return res.ok && (data.result === "ok" || data.result === "not found");
+}

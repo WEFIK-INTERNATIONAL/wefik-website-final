@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { serverClient } from "@/sanity/lib/client";
 import { canonical } from "@/lib/seo";
 import { PORTAL_URL } from "@/lib/portal/url";
+import { cached, invalidate } from "@/lib/cache";
 
 // Applications live in Sanity under private IDs. Every read and write here
 // uses the server's token; nothing in this file is reachable from a browser.
@@ -14,7 +15,12 @@ export const isApplicationStoreConfigured = () =>
   Boolean(serverClient && process.env.SANITY_API_TOKEN);
 
 const FIELDS = `_id, _updatedAt, jobTitle, "jobSlug": job->slug.current, status, notes,
-  fullName, email, phone, portfolioUrl, resumeUrl, resume, message, source, appliedAt, history`;
+  fullName, email, phone, portfolioUrl, resumeUrl, resume, message, source, appliedAt, history,
+  rejectReason, rejectNote, archived, archivedAt, tags, ratings`;
+const SETTINGS_ID = "careers.settings";
+const LIST_KEY = "careers:list";
+const SUMMARY_KEY = "careers:summary";
+export const clearCareersCache = () => invalidate(LIST_KEY, SUMMARY_KEY);
 
 /** An open job by slug, or null (closed, past its closing date, or unknown). */
 export function getOpenJob(slug) {
@@ -38,10 +44,10 @@ export async function hasRecentApplication(jobId, email) {
 export const resumePortalLink = (id) =>
   `${PORTAL_URL || "https://portal.wefik.in"}/portal/careers/${encodeURIComponent(id)}/resume`;
 
-export function createApplication({ job, fields, resume }) {
+export async function createApplication({ job, fields, resume }) {
   const _id = `${PRIVATE_PREFIX}${randomUUID()}`;
   const now = new Date().toISOString();
-  return serverClient.create({
+  const created = await serverClient.create({
     _id,
     _type: "jobApplication",
     job: { _type: "reference", _ref: job._id, _weak: true },
@@ -66,31 +72,64 @@ export function createApplication({ job, fields, resume }) {
       },
     ],
   });
+  await clearCareersCache();
+  return created;
 }
 
-/** Applications for the portal, newest first, with optional filters. */
-export function listApplications({ job, status } = {}) {
-  const filters = ['_type == "jobApplication"'];
-  if (job) filters.push("job->slug.current == $job");
-  if (status) filters.push("status == $status");
-  return serverClient.fetch(
-    `*[${filters.join(" && ")}] | order(appliedAt desc)[0...500]{ ${FIELDS} }`,
-    { job: job ?? "", status: status ?? "" }
+/** Every application (archived included), newest first; filtered in the portal. */
+export function listApplications() {
+  return cached(LIST_KEY, 60, () =>
+    serverClient.fetch(
+      `*[_type == "jobApplication"] | order(appliedAt desc)[0...2000]{ ${FIELDS} }`
+    )
   );
 }
 
-/** Counts per job and status, for the portal summary. */
+/** Roles with counts, for the portal summary. */
 export function applicationSummary() {
-  return serverClient.fetch(`{
-    "jobs": *[_type == "jobOpening"] | order(postedAt desc){
-      title, "slug": slug.current, isOpen, closesAt, linkedinUrl,
-      "total": count(*[_type == "jobApplication" && job._ref == ^._id]),
-      "fresh": count(*[_type == "jobApplication" && job._ref == ^._id && status == "new"]),
-      "shortlisted": count(*[_type == "jobApplication" && job._ref == ^._id && status in ["shortlisted","interviewing","offered"]])
-    },
-    "total": count(*[_type == "jobApplication"]),
-    "byStatus": *[_type == "jobApplication"].status
-  }`);
+  return cached(SUMMARY_KEY, 60, () =>
+    serverClient.fetch(`{
+      "jobs": *[_type == "jobOpening"] | order(postedAt desc){
+        title, "slug": slug.current, isOpen, closesAt, linkedinUrl,
+        "total": count(*[_type == "jobApplication" && job._ref == ^._id && archived != true]),
+        "fresh": count(*[_type == "jobApplication" && job._ref == ^._id && archived != true && status == "new"]),
+        "shortlisted": count(*[_type == "jobApplication" && job._ref == ^._id && archived != true && status in ["shortlisted","interviewing","offered"]])
+      }
+    }`)
+  );
+}
+
+/** The tag list admins manage. */
+export async function getTagList() {
+  const doc = await serverClient.fetch(`*[_id == $id][0]{ tags }`, {
+    id: SETTINGS_ID,
+  });
+  return doc?.tags ?? [];
+}
+
+export async function setTagList(tags) {
+  await serverClient.createIfNotExists({
+    _id: SETTINGS_ID,
+    _type: "careersSettings",
+    tags: [],
+  });
+  await serverClient.patch(SETTINGS_ID).set({ tags }).commit();
+  await clearCareersCache();
+  return tags;
+}
+
+/** Permanently removes an application document. */
+export async function deleteApplication(id) {
+  await serverClient.delete(id);
+  await clearCareersCache();
+}
+
+/** Rejected or withdrawn applications not changed since `before` (ISO). */
+export function listStaleApplications(before) {
+  return serverClient.fetch(
+    `*[_type == "jobApplication" && status in ["rejected","withdrawn"] && _updatedAt < $before]{ ${FIELDS} }`,
+    { before }
+  );
 }
 
 export function getApplication(id) {
@@ -100,36 +139,46 @@ export function getApplication(id) {
   );
 }
 
-/** Sets status and/or notes, and records who changed what. */
-export async function updateApplication(id, { status, notes }, by) {
+/**
+ * Applies a change and records it in the application's own history.
+ * patch: { status?, notes?, rejectReason?, rejectNote?, archived?, tags?, ratings? }
+ * changes: plain-language lines for the history, e.g. "Status: new → shortlisted".
+ */
+export async function updateApplication(id, patch, by, changes) {
   const current = await getApplication(id);
   if (!current) return null;
   const set = {};
-  const changes = [];
-  if (status && status !== current.status) {
-    set.status = status;
-    changes.push(`Status: ${current.status ?? "new"} → ${status}`);
+  const unset = [];
+  const lines = changes ? [...changes] : [];
+  for (const [k, v] of Object.entries(patch)) {
+    if (v === undefined) continue;
+    if (v === null) unset.push(k);
+    else set[k] = v;
   }
-  if (typeof notes === "string" && notes !== (current.notes ?? "")) {
-    set.notes = notes;
-    changes.push("Notes updated");
+  if (!changes) {
+    if (set.status && set.status !== current.status)
+      lines.push(`Status: ${current.status ?? "new"} → ${set.status}`);
+    if (typeof set.notes === "string" && set.notes !== (current.notes ?? ""))
+      lines.push("Notes updated");
   }
-  if (!changes.length) return current;
+  if (!Object.keys(set).length && !unset.length) return current;
   const at = new Date().toISOString();
-  return serverClient
-    .patch(id)
-    .set(set)
-    .setIfMissing({ history: [] })
-    .append(
+  let tx = serverClient.patch(id).set(set);
+  if (unset.length) tx = tx.unset(unset);
+  if (lines.length) {
+    tx = tx.setIfMissing({ history: [] }).append(
       "history",
-      changes.map((change) => ({
+      lines.map((change) => ({
         _key: randomUUID().slice(0, 12),
         at,
         by,
         change,
       }))
-    )
-    .commit();
+    );
+  }
+  const saved = await tx.commit();
+  await clearCareersCache();
+  return saved;
 }
 
 export const careersPageUrl = (slug) => canonical(`/careers/${slug}`);

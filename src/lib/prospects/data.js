@@ -1,5 +1,9 @@
 import "server-only";
 import { readRanges } from "./sheets";
+import { cached, invalidate } from "@/lib/cache";
+
+const SHEET_KEY = "prospects:sheet";
+export const clearSheetCache = () => invalidate(SHEET_KEY);
 import {
   CONFIG_RANGE,
   LEADS_RANGE,
@@ -11,7 +15,11 @@ import {
 } from "./model";
 
 /** Everything the Prospects pages need, in one request to Google. */
-export async function loadLeadSheet() {
+export function loadLeadSheet() {
+  return cached(SHEET_KEY, 30, readLeadSheet);
+}
+
+async function readLeadSheet() {
   const [leadValues, configValues, outreachValues, dncValues] =
     await readRanges([LEADS_RANGE, CONFIG_RANGE, OUTREACH_RANGE, DNC_RANGE]);
   const { headers, groups, leads } = parseLeads(leadValues);
