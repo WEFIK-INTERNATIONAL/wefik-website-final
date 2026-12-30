@@ -1,5 +1,6 @@
+import { logView } from "@/lib/activity/log";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { requirePortalPage, getPermissionOverrides } from "@/lib/auth/server";
 import { PERMISSIONS, hasPermission, ROLES } from "@/lib/auth/rbac";
 import { isSheetConfigured, sheetId } from "@/lib/prospects/sheets";
@@ -13,6 +14,7 @@ export const metadata = { title: "Prospects" };
 
 export default async function ProspectsPage() {
   const { profile, user } = await requirePortalPage(PERMISSIONS.PROSPECTS_VIEW);
+  await logView(profile, "Prospects (Lead Sheet)", "/portal/prospects");
   const o = await getPermissionOverrides(user.id);
   const canEdit = hasPermission(
     profile.role,
@@ -39,7 +41,7 @@ export default async function ProspectsPage() {
       <div>
         <Link
           href="/portal"
-          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#5a6e3a)] hover:text-[var(--color-accent,#51731a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#3b3f3c)] hover:text-[var(--color-text-primary,#1c1c1c)] dark:text-[var(--color-text-muted,#c8ccd4)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Workspace</span>

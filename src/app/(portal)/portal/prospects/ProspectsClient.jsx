@@ -1,7 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, X, Loader2, ExternalLink, Phone, Mail } from "lucide-react";
+import {
+  MagnifyingGlass as Search,
+  X,
+  CircleNotch as Loader2,
+  ArrowSquareOut as ExternalLink,
+  Phone,
+  EnvelopeSimple as Mail,
+} from "@phosphor-icons/react";
 import {
   card,
   muted,
@@ -565,7 +572,7 @@ export default function ProspectsClient({
               role="tab"
               aria-selected={tab === id}
               onClick={() => setTab(id)}
-              className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${tab === id ? "border-transparent bg-[var(--color-accent,#51731a)] text-white" : "border-[var(--color-border,#dde8c0)] dark:border-[var(--color-border,#262626)]"}`}
+              className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${tab === id ? "border-transparent bg-[var(--color-text-primary,#1c1c1c)] text-white dark:bg-white dark:text-black" : "border-[var(--color-border,#e1e3e1)] dark:border-[var(--color-border,#262626)]"}`}
             >
               {text}
             </button>

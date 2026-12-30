@@ -42,7 +42,7 @@ function run(q) {
     if (q.filters.success === false) rows = rows.filter((r) => !r.success);
     return { data: [...rows].reverse(), error: null };
   }
-  if (q.table === "audit_logs") { db.audits.push(q.row); return { error: null }; }
+  if (q.table === "activity_log") { db.audits.push(q.row); return { error: null }; }
   if (q.table === "profiles") {
     if (q.op === "insert") { db.profiles[q.row.id] = q.row; return { error: null }; }
     if (q.op === "update") { db.updates.push({ id: q.filters.id, ...q.row }); Object.assign(db.profiles[q.filters.id] || {}, q.row); return { error: null }; }
@@ -104,7 +104,7 @@ describe("POST /api/portal/login", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, mustChangePassword: true });
     expect(db.attempts).toMatchObject([{ email: "ravi@wefik.in", ip: "1.2.3.4", success: true }]);
-    expect(db.audits[0].action).toBe("signed_in");
+    expect(db.audits.at(-1).action).toBe("auth.sign_in");
   });
 
   it("gives the same answer for a wrong password and a suspended account", async () => {
@@ -146,7 +146,7 @@ describe("/api/admin/accounts", () => {
     const body = await res.json();
     expect(body.tempPassword).toMatch(/^\w{4}-\w{4}-\w{4}-\w{4}$/);
     expect(body.user).toMatchObject({ email: "ravi@wefik.in", role: "employee", must_change_password: true, status: "active" });
-    expect(db.audits[0].action).toBe("account_created");
+    expect(db.audits[0].action).toBe("people.account_create");
   });
 
   it("refuses other email domains and a second super admin", async () => {
@@ -161,13 +161,13 @@ describe("/api/admin/accounts", () => {
     const create = await accounts.POST(req("/api/admin/accounts", "POST", { fullName: "Ravi", email: "ravi@wefik.in", role: "admin" }));
     expect(create.status).toBe(403);
     db.profiles.t1 = { id: "t1", email: "t@wefik.in", role: "employee", status: "active" };
-    const reset = await accounts.PATCH(req("/api/admin/accounts", "PATCH", { targetUserId: "t1", action: "reset_password" }));
+    const reset = await accounts.PATCH(req("/api/admin/accounts", "PATCH", { targetUserId: "t1", action: "reset_password", reason: "Forgot password" }));
     expect(reset.status).toBe(403);
   });
 
   it("lets the super admin reset a password and forces a change", async () => {
     db.profiles.t1 = { id: "t1", email: "t@wefik.in", role: "employee", status: "active" };
-    const res = await accounts.PATCH(req("/api/admin/accounts", "PATCH", { targetUserId: "t1", action: "reset_password" }));
+    const res = await accounts.PATCH(req("/api/admin/accounts", "PATCH", { targetUserId: "t1", action: "reset_password", reason: "Forgot password" }));
     expect(res.status).toBe(200);
     expect((await res.json()).tempPassword).toBeTruthy();
     expect(db.profiles.t1.must_change_password).toBe(true);
@@ -176,11 +176,11 @@ describe("/api/admin/accounts", () => {
   it("suspends with a ban, and never suspends the super admin account", async () => {
     db.profiles.t1 = { id: "t1", email: "t@wefik.in", role: "employee", status: "active" };
     db.profiles.sa = { id: "sa", email: "info@wefik.in", role: "super_admin", status: "active" };
-    const ok = await accounts.PATCH(req("/api/admin/accounts", "PATCH", { targetUserId: "t1", action: "suspend" }));
+    const ok = await accounts.PATCH(req("/api/admin/accounts", "PATCH", { targetUserId: "t1", action: "suspend", reason: "Left the company" }));
     expect(ok.status).toBe(200);
     expect(db.profiles.t1.status).toBe("suspended");
     expect(db.updates.some((u) => u.id === "t1" && u.auth?.ban_duration)).toBe(true);
-    const no = await accounts.PATCH(req("/api/admin/accounts", "PATCH", { targetUserId: "sa", action: "suspend" }));
+    const no = await accounts.PATCH(req("/api/admin/accounts", "PATCH", { targetUserId: "sa", action: "suspend", reason: "Test" }));
     expect(no.status).toBe(403);
   });
 });

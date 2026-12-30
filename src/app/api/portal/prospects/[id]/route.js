@@ -8,7 +8,7 @@ import {
 } from "@/lib/prospects/sheets";
 import { loadLeadSheet, findLead } from "@/lib/prospects/data";
 import { validateChanges, cellWrites, LEADS_TAB } from "@/lib/prospects/model";
-import { audit } from "@/lib/prospects/audit";
+import { logActivity, cleanReason } from "@/lib/activity/log";
 
 export const dynamic = "force-dynamic";
 const fail = (status, error) => NextResponse.json({ error }, { status });
@@ -49,13 +49,18 @@ export async function PATCH(request, { params }) {
     const before = Object.fromEntries(
       Object.keys(result.updates).map((k) => [k, lead[k] ?? ""])
     );
-    await audit(
-      check.user.id,
-      "prospects.update",
-      leadId,
-      { before, after: result.updates },
-      request.headers.get("x-forwarded-for")?.split(",")[0]
-    );
+    const why = cleanReason(body.reason);
+    await logActivity({
+      actor: check.profile,
+      action: "prospects.update",
+      category: "prospects",
+      summary: `Updated ${lead["Business Name"]} in the Lead Sheet (${Object.keys(result.updates).join(", ")})`,
+      target: { type: "lead", id: leadId, label: lead["Business Name"] },
+      reason: why ?? "Lead follow-up",
+      reasonSource: why ? "user" : "system",
+      details: { before, after: result.updates, sheet_row: lead._row },
+      request,
+    });
     return NextResponse.json({ ok: true, updates: result.updates });
   } catch (err) {
     console.error("[prospects:update]", err?.message || err);

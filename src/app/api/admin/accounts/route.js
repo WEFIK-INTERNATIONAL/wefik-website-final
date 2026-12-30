@@ -10,8 +10,14 @@ import {
   canManageAccount,
   canResetPassword,
 } from "@/lib/auth/rbac";
-import { clientIp, isSameOrigin, writeAudit } from "@/lib/auth/portal-security";
-import { generateTempPassword, normalizeEmail, isValidEmail } from "@/lib/auth/password";
+import { isSameOrigin } from "@/lib/auth/portal-security";
+import { logActivity, cleanReason } from "@/lib/activity/log";
+import { ROLE_LABELS } from "@/lib/auth/rbac";
+import {
+  generateTempPassword,
+  normalizeEmail,
+  isValidEmail,
+} from "@/lib/auth/password";
 
 export const dynamic = "force-dynamic";
 
@@ -22,10 +28,13 @@ const json = (body, status = 200) =>
 const BAN_FOREVER = "876000h";
 
 async function guard(request, permission) {
-  if (!isPortalEnabled()) return { response: json({ error: "Not found." }, 404) };
-  if (!isSameOrigin(request)) return { response: json({ error: "Forbidden." }, 403) };
+  if (!isPortalEnabled())
+    return { response: json({ error: "Not found." }, 404) };
+  if (!isSameOrigin(request))
+    return { response: json({ error: "Forbidden." }, 403) };
   const auth = await requireServerPermission(permission);
-  if (!auth.authorized) return { response: json({ error: auth.error }, auth.status) };
+  if (!auth.authorized)
+    return { response: json({ error: auth.error }, auth.status) };
   let admin;
   try {
     admin = getSupabaseAdmin();
@@ -49,7 +58,8 @@ export async function POST(request) {
   if (g.response) return g.response;
   const { auth, admin, body } = g;
 
-  const fullName = typeof body.fullName === "string" ? body.fullName.trim() : "";
+  const fullName =
+    typeof body.fullName === "string" ? body.fullName.trim() : "";
   const email = normalizeEmail(body.email);
   const role = body.role;
 
@@ -63,20 +73,30 @@ export async function POST(request) {
     return json({ error: "You can't give that role." }, 403);
   }
   if (role === ROLES.SUPER_ADMIN && email !== SUPER_ADMIN_EMAIL) {
-    return json({ error: `Only ${SUPER_ADMIN_EMAIL} can be the super admin.` }, 403);
+    return json(
+      { error: `Only ${SUPER_ADMIN_EMAIL} can be the super admin.` },
+      403
+    );
   }
 
   const tempPassword = generateTempPassword();
-  const { data: created, error: createError } = await admin.auth.admin.createUser({
-    email,
-    password: tempPassword,
-    email_confirm: true,
-    user_metadata: { full_name: fullName },
-  });
+  const { data: created, error: createError } =
+    await admin.auth.admin.createUser({
+      email,
+      password: tempPassword,
+      email_confirm: true,
+      user_metadata: { full_name: fullName },
+    });
   if (createError || !created?.user) {
-    const exists = /already|registered|exists/i.test(createError?.message || "");
+    const exists = /already|registered|exists/i.test(
+      createError?.message || ""
+    );
     return json(
-      { error: exists ? "An account with this email already exists." : "Could not create the account." },
+      {
+        error: exists
+          ? "An account with this email already exists."
+          : "Could not create the account.",
+      },
       exists ? 409 : 500
     );
   }
@@ -96,12 +116,21 @@ export async function POST(request) {
     return json({ error: "Could not create the account." }, 500);
   }
 
-  await writeAudit(admin, {
-    actor_id: auth.user.id,
-    action: "account_created",
-    target_id: created.user.id,
-    ip_address: clientIp(request),
+  const why = cleanReason(body.reason);
+  await logActivity({
+    actor: auth.profile,
+    action: "people.account_create",
+    category: "people",
+    summary: `Created an account for ${fullName} (${ROLE_LABELS[role] || role})`,
+    target: {
+      type: "account",
+      id: created.user.id,
+      label: `${fullName} <${email}>`,
+    },
+    reason: why ?? "New team member account",
+    reasonSource: why ? "user" : "system",
     details: { email, role },
+    request,
   });
 
   return json({ user: profile, tempPassword }, 201);
@@ -124,49 +153,80 @@ export async function PATCH(request) {
     .maybeSingle();
   if (!target) return json({ error: "Account not found." }, 404);
 
-  const ip = clientIp(request);
+  // Resets, suspensions and reactivations need a reason, kept in the log.
+  const reason = cleanReason(body.reason);
+  const needReason = () =>
+    json({ error: "Give a short reason (at least 3 characters)." }, 400);
+  const who = { type: "account", id: target.id, label: target.email };
 
   if (action === "reset_password") {
     if (!canResetPassword(auth.user.id, auth.profile.role, target.id)) {
       return json({ error: "Only the super admin can reset passwords." }, 403);
     }
+    if (!reason) return needReason();
     const tempPassword = generateTempPassword();
     const { error } = await admin.auth.admin.updateUserById(target.id, {
       password: tempPassword,
     });
     if (error) return json({ error: "Could not reset the password." }, 500);
-    await admin.from("profiles").update({ must_change_password: true }).eq("id", target.id);
-    await writeAudit(admin, {
-      actor_id: auth.user.id,
-      action: "password_reset",
-      target_id: target.id,
-      ip_address: ip,
+    await admin
+      .from("profiles")
+      .update({ must_change_password: true })
+      .eq("id", target.id);
+    await logActivity({
+      actor: auth.profile,
+      action: "people.password_reset",
+      category: "people",
+      summary: `Reset the password for ${target.email}`,
+      target: who,
+      reason,
+      reasonSource: "user",
       details: { email: target.email },
+      request,
     });
     return json({ ok: true, tempPassword });
   }
 
   if (action === "suspend" || action === "activate") {
-    if (!canManageAccount(auth.user.id, auth.profile.role, target.id, target.role)) {
+    if (
+      !canManageAccount(auth.user.id, auth.profile.role, target.id, target.role)
+    ) {
       return json({ error: "You can't change this account." }, 403);
     }
     if (action === "suspend" && target.email === SUPER_ADMIN_EMAIL) {
-      return json({ error: "The super admin account can't be suspended." }, 403);
+      return json(
+        { error: "The super admin account can't be suspended." },
+        403
+      );
     }
+    if (!reason) return needReason();
     const status = action === "suspend" ? "suspended" : "active";
     // The ban also stops their current session from being refreshed.
-    const { error: banError } = await admin.auth.admin.updateUserById(target.id, {
-      ban_duration: action === "suspend" ? BAN_FOREVER : "none",
-    });
+    const { error: banError } = await admin.auth.admin.updateUserById(
+      target.id,
+      {
+        ban_duration: action === "suspend" ? BAN_FOREVER : "none",
+      }
+    );
     if (banError) return json({ error: "Could not update the account." }, 500);
-    const { error } = await admin.from("profiles").update({ status }).eq("id", target.id);
+    const { error } = await admin
+      .from("profiles")
+      .update({ status })
+      .eq("id", target.id);
     if (error) return json({ error: "Could not update the account." }, 500);
-    await writeAudit(admin, {
-      actor_id: auth.user.id,
-      action: action === "suspend" ? "account_suspended" : "account_activated",
-      target_id: target.id,
-      ip_address: ip,
-      details: { email: target.email },
+    await logActivity({
+      actor: auth.profile,
+      action:
+        action === "suspend"
+          ? "people.account_suspend"
+          : "people.account_activate",
+      category: "people",
+      summary: `${action === "suspend" ? "Suspended" : "Reactivated"} the account of ${target.email}`,
+      target: who,
+      reason,
+      reasonSource: "user",
+      details: { email: target.email, before: target.status, after: status },
+      request,
     });
     return json({ ok: true, status });
   }

@@ -22,16 +22,32 @@ export default function PortalLayout({ children }) {
 
   return (
     <ThemeProvider>
-      <div className="flex min-h-screen flex-col bg-[var(--color-bg-primary,#f5f8ee)] font-sans text-[var(--color-text-primary,#0f1a05)] transition-colors duration-200 dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white">
+      <div className="flex min-h-screen flex-col bg-[var(--color-bg-primary,#f9f9f9)] font-sans text-[var(--color-text-primary,#1c1c1c)] transition-colors duration-200 dark:bg-[var(--color-bg-primary,#0a0a0a)] dark:text-white">
         {/* Top Portal Navigation */}
-        <header className="sticky top-0 z-30 border-b border-[var(--color-border,#dde8c0)] bg-[var(--color-bg-card,#ffffff)] px-6 py-3.5 dark:border-[var(--color-border,#1e1e1e)] dark:bg-[var(--color-bg-card,#141414)]">
+        <header className="sticky top-0 z-30 border-b border-[var(--color-border,#e1e3e1)] bg-[var(--color-bg-card,#ffffff)] px-6 py-3.5 dark:border-[var(--color-border,#1e1e1e)] dark:bg-[var(--color-bg-card,#141414)]">
           <div className="mx-auto flex max-w-7xl items-center justify-between">
-            <Link href="/portal" className="flex items-center gap-3" aria-label="WEFIK Workspace home">
+            <Link
+              href="/portal"
+              className="flex items-center gap-3"
+              aria-label="WEFIK Workspace home"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
-              <img src="/brand/wefik-logo-horizontal-dark.svg" alt="WEFIK" width="72" height="26" className="h-[26px] w-auto dark:hidden" />
+              <img
+                src="/brand/wefik-logo-horizontal-dark.svg"
+                alt="WEFIK"
+                width="72"
+                height="26"
+                className="h-[26px] w-auto dark:hidden"
+              />
               {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
-              <img src="/brand/wefik-logo-horizontal-light.svg" alt="WEFIK" width="72" height="26" className="hidden h-[26px] w-auto dark:block" />
-              <span className="border-l border-[var(--color-border,#dde8c0)] pl-3 text-sm font-semibold text-[var(--color-text-muted,#5a6e3a)] dark:border-[#2a2a2a] dark:text-[var(--color-text-muted,#c8ccd4)]">
+              <img
+                src="/brand/wefik-logo-horizontal-light.svg"
+                alt="WEFIK"
+                width="72"
+                height="26"
+                className="hidden h-[26px] w-auto dark:block"
+              />
+              <span className="border-l border-[var(--color-border,#e1e3e1)] pl-3 text-sm font-semibold text-[var(--color-text-muted,#3b3f3c)] dark:border-[#2a2a2a] dark:text-[var(--color-text-muted,#c8ccd4)]">
                 Workspace
               </span>
             </Link>
@@ -43,14 +59,14 @@ export default function PortalLayout({ children }) {
         </header>
 
         {/* Main Portal Viewport */}
-        <main id="main" className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 md:p-8">
+        <main id="main" className="w-full flex-1">
           {children}
         </main>
 
         {/* Portal Footer */}
-        <footer className="border-t border-[var(--color-border,#dde8c0)] px-6 py-4 text-center text-xs text-[var(--color-text-subtle,#8fa060)] dark:border-[var(--color-border,#1e1e1e)] dark:text-[var(--color-text-subtle,#666666)]">
-          WEFIK Workspace &copy; {new Date().getFullYear()} &bull; For the
-          WEFIK team only &bull; Every sign-in is recorded
+        <footer className="border-t border-[var(--color-border,#e1e3e1)] px-6 py-4 text-center text-xs text-[var(--color-text-muted,#3b3f3c)] dark:border-[var(--color-border,#1e1e1e)] dark:text-[var(--color-text-subtle,#666666)]">
+          WEFIK Workspace &copy; {new Date().getFullYear()} &bull; For the WEFIK
+          team only &bull; Activity in the workspace is recorded
         </footer>
       </div>
     </ThemeProvider>

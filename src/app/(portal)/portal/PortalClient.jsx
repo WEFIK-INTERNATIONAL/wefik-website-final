@@ -3,17 +3,20 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
-  Users,
-  Inbox,
-  MessageSquare,
-  FileEdit,
-  ExternalLink,
-  LogOut,
-  KeyRound,
+  UsersThree as Users,
+  Tray as Inbox,
+  ChatsCircle as MessageSquare,
+  PencilSimpleLine as FileEdit,
+  ArrowSquareOut as ExternalLink,
+  SignOut as LogOut,
+  Key as KeyRound,
   AppWindow,
   Briefcase,
   Target,
-} from "lucide-react";
+  ArrowRight,
+  ClockCounterClockwise,
+  ShieldCheck,
+} from "@phosphor-icons/react";
 import { ROLE_LABELS } from "@/lib/auth/rbac";
 import {
   card,
@@ -24,26 +27,62 @@ import {
   tileIcon,
   tileFoot,
   sendJson,
+  TONES,
+  toneFor,
 } from "../ui";
+import { PRODUCTS } from "@/lib/products";
 
-function Tile({ href, external, icon: Icon, title, text, cta }) {
+// Matches a launcher app to a WEFIK product so it shows the product's logo.
+const productFor = (name = "") => {
+  const n = name.toLowerCase();
+  return PRODUCTS.find(
+    (p) =>
+      n.includes(p.name.toLowerCase()) || n.includes(p.slug.replace(/-/g, " "))
+  );
+};
+
+function Tile({
+  href,
+  external,
+  icon: Icon,
+  tone = "slate",
+  logo,
+  title,
+  text,
+  cta,
+}) {
   const body = (
     <>
       <div>
-        <div className={tileIcon}>
-          <Icon className="h-5 w-5" />
-        </div>
-        <h2 className="mb-1 text-base font-bold">{title}</h2>
+        {logo ? (
+          <div className="mb-4 flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/10 ring-inset">
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static product logo */}
+            <img
+              src={logo}
+              alt=""
+              width="28"
+              height="28"
+              className="h-7 w-7 object-contain"
+            />
+          </div>
+        ) : (
+          <div className={`${tileIcon} ${TONES[tone]}`}>
+            <Icon size={22} weight="duotone" aria-hidden="true" />
+          </div>
+        )}
+        <h2 className="mb-1 text-base font-bold tracking-tight">{title}</h2>
         {text && <p className={`leading-relaxed ${muted}`}>{text}</p>}
       </div>
       <div className={tileFoot}>
         <span>{cta}</span>
         {external ? (
-          <ExternalLink className="h-3.5 w-3.5" />
+          <ExternalLink size={14} aria-hidden="true" />
         ) : (
-          <span className="transition-transform group-hover:translate-x-1">
-            &rarr;
-          </span>
+          <ArrowRight
+            size={14}
+            className="transition-transform group-hover:translate-x-1"
+            aria-hidden="true"
+          />
         )}
       </div>
     </>
@@ -118,6 +157,8 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
               href={app.url}
               external
               icon={AppWindow}
+              tone={toneFor(app.name)}
+              logo={productFor(app.name)?.logo}
               title={app.name}
               text={app.description}
               cta={`Open ${app.name}`}
@@ -128,6 +169,7 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
             <Tile
               href="/portal/leads"
               icon={Inbox}
+              tone="blue"
               title="Leads"
               text="Enquiries from the website contact forms and WeFu chat."
               cta="View leads"
@@ -138,6 +180,7 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
             <Tile
               href="/portal/prospects"
               icon={Target}
+              tone="orange"
               title="Prospects"
               text="The WEFIK Lead Sheet: leads to review, follow-ups due and the outreach log."
               cta="Open prospects"
@@ -148,6 +191,7 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
             <Tile
               href="/portal/careers"
               icon={Briefcase}
+              tone="violet"
               title="Careers"
               text="Applicants for every open role: resumes, shortlist, status and notes."
               cta="Review applicants"
@@ -158,11 +202,25 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
             <Tile
               href="/portal/admin"
               icon={Users}
+              tone="indigo"
               title="People and apps"
-              text="Create accounts, reset passwords, manage the app list and read the audit log."
+              text="Create accounts, manage roles and access, and the app list."
               cta="Open admin"
             />
           )}
+
+          <Tile
+            href="/portal/activity"
+            icon={ClockCounterClockwise}
+            tone="slate"
+            title="Activity"
+            text={
+              access.activityOthers
+                ? "Your own activity, and the team activity you're allowed to see."
+                : "Everything you've done in the workspace, with when and why."
+            }
+            cta="View activity"
+          />
 
           <Tile
             href={
@@ -170,6 +228,7 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
             }
             external
             icon={MessageSquare}
+            tone="teal"
             title="Team chat"
             text="Open internal team channels and engineering chat."
             cta="Launch chat"
@@ -179,12 +238,31 @@ export default function PortalClient({ profile, apps = [], access = {} }) {
             <Tile
               href="/studio"
               icon={FileEdit}
+              tone="rose"
               title="Content studio"
               text="Write and edit case studies and articles in Sanity."
               cta="Open studio"
             />
           )}
         </div>
+
+        <p className={`flex items-start gap-2 ${muted}`}>
+          <ShieldCheck
+            size={16}
+            weight="duotone"
+            className="mt-px shrink-0"
+            aria-hidden="true"
+          />
+          <span>
+            Actions in the WEFIK Workspace are recorded for security and
+            accountability: what was done, when, by whom and why. You can always
+            see your own{" "}
+            <Link href="/portal/activity" className="font-semibold underline">
+              activity
+            </Link>
+            .
+          </span>
+        </p>
 
         {apps.length === 0 && access.admin && (
           <p className={muted}>

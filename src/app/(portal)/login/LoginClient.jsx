@@ -3,7 +3,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { SUPER_ADMIN_EMAIL } from "@/lib/auth/rbac";
-import { validatePassword, PASSWORD_MIN, PASSWORD_MAX } from "@/lib/auth/password";
+import {
+  validatePassword,
+  PASSWORD_MIN,
+  PASSWORD_MAX,
+} from "@/lib/auth/password";
 import { AuthLogo, AuthField, AlertIcon, Spinner, formatWait } from "./AuthKit";
 
 // After a successful sign-in, load the next page fresh rather than through
@@ -93,7 +97,13 @@ export default function LoginClient({ configured }) {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    if (!configured || status === "loading" || status === "locked" || status === "success") return;
+    if (
+      !configured ||
+      status === "loading" ||
+      status === "locked" ||
+      status === "success"
+    )
+      return;
     setStatus("loading");
     setMessage("");
     setShown(false);
@@ -109,7 +119,9 @@ export default function LoginClient({ configured }) {
         setPassword("");
         setLock({ left: secs, total: secs });
         setStatus("locked");
-        setMessage("Too many wrong attempts. Sign-in is paused for this account.");
+        setMessage(
+          "Too many wrong attempts. Sign-in is paused for this account."
+        );
         return;
       }
       if (!res.ok) {
@@ -141,7 +153,8 @@ export default function LoginClient({ configured }) {
     e.preventDefault();
     const problem = validatePassword(newPassword, SUPER_ADMIN_EMAIL);
     if (problem) return fail(problem);
-    if (newPassword !== confirmPassword) return fail("The passwords don't match.");
+    if (newPassword !== confirmPassword)
+      return fail("The passwords don't match.");
     setStatus("loading");
     const { error } = await supabase.auth.updateUser({ password: newPassword });
     if (error) return fail("Could not save the password. Try again.");
@@ -160,7 +173,13 @@ export default function LoginClient({ configured }) {
       disabled={busy || status === "locked" || !ready}
     >
       {busy && <Spinner />}
-      <span>{status === "success" ? "Signing you in" : busy ? "Checking" : idleLabel}</span>
+      <span>
+        {status === "success"
+          ? "Signing you in"
+          : busy
+            ? "Checking"
+            : idleLabel}
+      </span>
     </button>
   );
 
@@ -174,9 +193,13 @@ export default function LoginClient({ configured }) {
       >
         <AuthLogo />
         <div className="wa-head">
-          <h1 className="wa-title">{isRecovery ? "Set a new password" : "Sign in to WEFIK Workspace"}</h1>
+          <h1 className="wa-title">
+            {isRecovery ? "Set a new password" : "Sign in to WEFIK Workspace"}
+          </h1>
           <p className="wa-sub">
-            {isRecovery ? "Choose a new password for the admin account." : "For the WEFIK team only."}
+            {isRecovery
+              ? "Choose a new password for the admin account."
+              : "For the WEFIK team only."}
           </p>
         </div>
 
@@ -258,7 +281,9 @@ export default function LoginClient({ configured }) {
                   {message}
                   {status === "locked" && (
                     <>
-                      {" "}You can try again in <b>{formatWait(lock.left)}</b>, or ask the WEFIK admin.
+                      {" "}
+                      You can try again in <b>{formatWait(lock.left)}</b>, or
+                      ask the WEFIK admin.
                     </>
                   )}
                 </span>
@@ -274,10 +299,16 @@ export default function LoginClient({ configured }) {
 
             <p className="wa-foot">
               Forgot your password? Ask the WEFIK admin to reset it.
+              <br />
+              Sign-ins and actions in the workspace are recorded for security.
               {isSuperAdminEmail && !resetSent && (
                 <>
                   <br />
-                  <button type="button" className="wa-link" onClick={handleSuperAdminReset}>
+                  <button
+                    type="button"
+                    className="wa-link"
+                    onClick={handleSuperAdminReset}
+                  >
                     Email me a reset link
                   </button>
                 </>

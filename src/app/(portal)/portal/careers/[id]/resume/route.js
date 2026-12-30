@@ -28,6 +28,21 @@ export async function GET(request, { params }) {
     "Cache-Control": "no-store",
     "Referrer-Policy": "no-referrer",
   };
+  if (app) {
+    await logActivity({
+      actor: check.profile,
+      action: "careers.resume_open",
+      category: "careers",
+      summary: `Opened the resume of ${app.fullName} (${app.jobTitle})`,
+      target: {
+        type: "application",
+        id: app._id,
+        label: `${app.fullName} (${app.jobTitle})`,
+      },
+      reason: "Reviewing the application",
+      request,
+    });
+  }
 
   if (app?.resume?.publicId && isStorageConfigured()) {
     return NextResponse.redirect(resumeDownloadUrl(app.resume.publicId), {

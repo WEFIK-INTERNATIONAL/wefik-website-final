@@ -47,8 +47,9 @@ vi.mock("@/lib/prospects/sheets", () => ({
   readRanges: async () => [[[state.rowId]]],
   writeCells: async (d) => state.writes.push(...d),
 }));
-vi.mock("@/lib/prospects/audit", () => ({
-  audit: async (...a) => state.audits.push(a),
+vi.mock("@/lib/activity/log", () => ({
+  logActivity: async (e) => (state.audits.push(e), true),
+  cleanReason: (v) => (typeof v === "string" && v.trim().length >= 3 ? v.trim() : null),
 }));
 
 const { PATCH } = await import("@/app/api/portal/prospects/[id]/route");
@@ -92,7 +93,7 @@ describe("PATCH /api/portal/prospects/[id]", () => {
       "Leads!F3",
     ]);
     expect(state.writes[2].values).toEqual([["Asha"]]);
-    expect(state.audits[0][1]).toBe("prospects.update");
+    expect(state.audits[0].action).toBe("prospects.update");
   });
 
   it("rejects values the sheet doesn't allow", async () => {

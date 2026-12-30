@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileText, Loader2 } from "lucide-react";
+import { FileText, CircleNotch as Loader2 } from "@phosphor-icons/react";
 import {
   card,
   muted,

@@ -18,7 +18,7 @@ import {
   DNC_OUTCOME,
   DNC_STATUS,
 } from "@/lib/prospects/model";
-import { audit } from "@/lib/prospects/audit";
+import { logActivity, cleanReason } from "@/lib/activity/log";
 
 export const dynamic = "force-dynamic";
 const fail = (status, error) => NextResponse.json({ error }, { status });
@@ -65,13 +65,29 @@ export async function POST(request, { params }) {
       }
       doNotContact = true;
     }
-    await audit(
-      check.user.id,
-      "prospects.outreach",
-      leadId,
-      { channel: body.channel, outcome: body.outcome, doNotContact },
-      request.headers.get("x-forwarded-for")?.split(",")[0]
-    );
+    await logActivity({
+      actor: check.profile,
+      action: doNotContact ? "prospects.do_not_contact" : "prospects.outreach",
+      category: "prospects",
+      summary: doNotContact
+        ? `Logged that ${lead["Business Name"]} asked not to be contacted, and added them to Do Not Contact`
+        : `Logged a ${body.channel} with ${lead["Business Name"]}: ${body.outcome}`,
+      target: { type: "lead", id: leadId, label: lead["Business Name"] },
+      reason:
+        cleanReason(body.notes) ??
+        (doNotContact
+          ? "The business asked not to be contacted"
+          : "Outreach record"),
+      reasonSource: cleanReason(body.notes) ? "user" : "system",
+      details: {
+        channel: body.channel,
+        outcome: body.outcome,
+        agent: body.agent,
+        next_follow_up: body.nextFollowUp,
+        doNotContact,
+      },
+      request,
+    });
     return NextResponse.json({ ok: true, doNotContact });
   } catch (err) {
     console.error("[prospects:outreach]", err?.message || err);

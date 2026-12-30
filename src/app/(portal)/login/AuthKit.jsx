@@ -10,16 +10,36 @@ export function AuthLogo() {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
-      <img className="wa-logo for-light" src="/brand/wefik-logo-horizontal-dark.svg" alt="WEFIK" width="78" height="28" />
+      <img
+        className="wa-logo for-light"
+        src="/brand/wefik-logo-horizontal-dark.svg"
+        alt="WEFIK"
+        width="78"
+        height="28"
+      />
       {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
-      <img className="wa-logo for-dark" src="/brand/wefik-logo-horizontal-light.svg" alt="WEFIK" width="78" height="28" />
+      <img
+        className="wa-logo for-dark"
+        src="/brand/wefik-logo-horizontal-light.svg"
+        alt="WEFIK"
+        width="78"
+        height="28"
+      />
     </>
   );
 }
 
 export function AlertIcon(props) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+      {...props}
+    >
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7.5v5.5M12 16.5v.01" />
     </svg>
@@ -42,7 +62,14 @@ function EyeToggle({ shown, onToggle, controls }) {
       onClick={onToggle}
       onMouseDown={(e) => e.preventDefault()}
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
         <circle cx="12" cy="12" r="3" />
         {!shown && <path d="M4 4l16 16" />}
@@ -95,7 +122,9 @@ export function AuthField({
           autoCorrect="off"
           {...rest}
         />
-        {isPassword && onToggleShown && <EyeToggle shown={shown} onToggle={onToggleShown} controls={id} />}
+        {isPassword && onToggleShown && (
+          <EyeToggle shown={shown} onToggle={onToggleShown} controls={id} />
+        )}
       </div>
       {caps && (
         <p className="wa-caps" role="status">

@@ -1,5 +1,9 @@
+import { logView } from "@/lib/activity/log";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowSquareOut as ExternalLink,
+} from "@phosphor-icons/react/dist/ssr";
 import { requirePortalPage } from "@/lib/auth/server";
 import { PERMISSIONS, hasPermission } from "@/lib/auth/rbac";
 import {
@@ -17,11 +21,13 @@ export const metadata = { title: "Careers" };
 
 const STATUS_VALUES = APPLICATION_STATUSES.map((s) => s.value);
 const chip =
-  "rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors border-[var(--color-border,#dde8c0)] dark:border-[var(--color-border,#262626)]";
-const chipOn = "bg-[var(--color-accent,#51731a)] text-white border-transparent";
+  "rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors border-[var(--color-border,#e1e3e1)] dark:border-[var(--color-border,#262626)]";
+const chipOn =
+  "border-transparent bg-[var(--color-text-primary,#1c1c1c)] text-white dark:bg-white dark:text-black";
 
 export default async function CareersPortalPage({ searchParams }) {
   const { profile } = await requirePortalPage(PERMISSIONS.CAREERS_READ);
+  await logView(profile, "Careers applicants", "/portal/careers");
   const canManage = hasPermission(profile.role, PERMISSIONS.CAREERS_MANAGE);
   const sp = await searchParams;
   const job =
@@ -67,7 +73,7 @@ export default async function CareersPortalPage({ searchParams }) {
       <div>
         <Link
           href="/portal"
-          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#5a6e3a)] hover:text-[var(--color-accent,#51731a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#3b3f3c)] hover:text-[var(--color-text-primary,#1c1c1c)] dark:text-[var(--color-text-muted,#c8ccd4)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Workspace</span>
@@ -107,7 +113,7 @@ export default async function CareersPortalPage({ searchParams }) {
               <Link
                 key={j.slug}
                 href={href({ job: job === j.slug ? "" : j.slug })}
-                className={`${card} block p-4 transition-colors ${job === j.slug ? "ring-2 ring-[var(--color-accent,#51731a)]" : ""}`}
+                className={`${card} block p-4 transition-colors ${job === j.slug ? "ring-2 ring-black/30 dark:ring-white/40" : ""}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <h2 className="text-sm font-bold">{j.title}</h2>

@@ -4,5 +4,9 @@ import LoginClient from "./LoginClient";
 export const dynamic = "force-dynamic";
 
 export default function LoginPage() {
-  return <LoginClient configured={isSupabaseConfigured()} />;
+  return (
+    <div className="p-4 sm:p-6 md:p-8">
+      <LoginClient configured={isSupabaseConfigured()} />
+    </div>
+  );
 }

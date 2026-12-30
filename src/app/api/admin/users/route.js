@@ -9,7 +9,9 @@ import {
   ROLES,
   SUPER_ADMIN_EMAIL,
   canModifyRole,
+  ROLE_LABELS,
 } from "@/lib/auth/rbac";
+import { logActivity, cleanReason } from "@/lib/activity/log";
 
 export const dynamic = "force-dynamic";
 
@@ -135,43 +137,37 @@ export async function POST(req) {
       );
     }
 
-    // Write audit row before mutating profile if audit_logs exists; abort on failure.
-    const { error: auditProbeError } = await supabase
-      .from("audit_logs")
-      .select("id")
-      .limit(1);
-
-    const auditTableMissing =
-      auditProbeError &&
-      (auditProbeError.code === "42P01" ||
-        auditProbeError.code === "PGRST205" ||
-        /audit_logs.*does not exist|could not find the table/i.test(
-          auditProbeError.message || ""
-        ));
-
-    if (auditProbeError && !auditTableMissing) {
+    // A role change needs a reason, and is recorded before it happens: if
+    // it can't be recorded, it doesn't happen.
+    const reason = cleanReason(body.reason);
+    if (!reason) {
       return NextResponse.json(
-        { error: "Audit logging service unavailable." },
-        { status: 503 }
+        {
+          error:
+            "Give a short reason for the role change (at least 3 characters).",
+        },
+        { status: 400 }
       );
     }
-
-    if (!auditTableMissing) {
-      const { error: auditInsertError } = await supabase
-        .from("audit_logs")
-        .insert({
-          actor_id: authCheck.user.id,
-          action: "role_updated",
-          target_id: targetUserId,
-          details: { new_role: newRole },
-        });
-
-      if (auditInsertError) {
-        return NextResponse.json(
-          { error: "Audit log write failed; role change aborted." },
-          { status: 503 }
-        );
-      }
+    const recorded = await logActivity({
+      actor: authCheck.profile,
+      action: "people.role_change",
+      category: "people",
+      summary: `Changed the role of ${target.email} from ${ROLE_LABELS[target.role] || target.role} to ${ROLE_LABELS[newRole] || newRole}`,
+      target: { type: "account", id: targetUserId, label: target.email },
+      reason,
+      reasonSource: "user",
+      details: { before: target.role, after: newRole },
+      request: req,
+    });
+    if (!recorded) {
+      return NextResponse.json(
+        {
+          error:
+            "The change couldn't be recorded, so it wasn't made. Try again.",
+        },
+        { status: 503 }
+      );
     }
 
     // Row-level security blocks an update silently (no error, no rows), so

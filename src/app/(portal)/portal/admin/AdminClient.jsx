@@ -1,19 +1,20 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useReason } from "../ReasonDialog";
 import Link from "next/link";
 import {
-  Users,
-  History,
+  UsersThree as Users,
+  ClockCounterClockwise as History,
   ArrowLeft,
   CheckCircle,
-  AlertCircle,
+  WarningCircle as AlertCircle,
   UserPlus,
   AppWindow,
   Copy,
-  KeyRound,
+  Key as KeyRound,
   X,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import {
   ROLES,
   ROLE_LABELS,
@@ -76,7 +77,7 @@ function TempPasswordNotice({ notice, onClose }) {
   return (
     <div
       role="status"
-      className={`space-y-3 p-5 ${card} border-[var(--color-accent,#51731a)]`}
+      className={`space-y-3 p-5 ${card} border-amber-300 dark:border-amber-500/40`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -95,7 +96,7 @@ function TempPasswordNotice({ notice, onClose }) {
         </button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <code className="rounded-lg bg-[var(--color-bg-secondary,#eef4de)] px-3 py-2 font-mono text-sm tracking-wider dark:bg-[var(--color-bg-secondary,#161616)]">
+        <code className="rounded-lg bg-[var(--color-bg-secondary,#edefec)] px-3 py-2 font-mono text-sm tracking-wider dark:bg-[var(--color-bg-secondary,#161616)]">
           {notice.password}
         </code>
         <button type="button" onClick={copy} className={smallButton}>
@@ -120,6 +121,7 @@ function PeopleTab({
   overrides,
   setOverrides,
 }) {
+  const [reasonDialog, askReason] = useReason();
   const roles = assignableRoles(currentUser.role);
   const [form, setForm] = useState({
     fullName: "",
@@ -144,10 +146,17 @@ function PeopleTab({
   };
 
   const changeRole = async (u, newRole) => {
+    const reason = await askReason({
+      title: `Change ${u.full_name}'s role to ${ROLE_LABELS[newRole]}?`,
+      detail: "Their access changes as soon as you confirm.",
+      confirm: "Change role",
+    });
+    if (!reason) return;
     setBusy(u.id);
     const { ok, data } = await sendJson("/api/admin/users", "POST", {
       targetUserId: u.id,
       newRole,
+      reason,
     });
     setBusy("");
     if (!ok) return flash(data.error || "Could not change the role.", true);
@@ -159,11 +168,17 @@ function PeopleTab({
 
   // Lead Sheet editing: role default, granted, or removed for this person.
   const setLeadAccess = async (u, state) => {
+    const reason = await askReason({
+      title: `${state === "grant" ? "Let" : state === "revoke" ? "Stop" : "Reset"} ${u.full_name} ${state === "grant" ? "edit" : state === "revoke" ? "editing" : "to their role's access for"} the Lead Sheet?`,
+      confirm: "Save",
+    });
+    if (!reason) return;
     setBusy(u.id);
     const { ok, data } = await sendJson("/api/admin/permissions", "PUT", {
       userId: u.id,
       permission: PERMISSIONS.PROSPECTS_EDIT,
       state,
+      reason,
     });
     setBusy("");
     if (!ok)
@@ -183,11 +198,21 @@ function PeopleTab({
       suspend: `Suspend ${u.full_name}? They are signed out and can't sign in until reactivated.`,
       activate: `Reactivate ${u.full_name}?`,
     }[action];
-    if (!window.confirm(question)) return;
+    const reason = await askReason({
+      title: question,
+      confirm: {
+        reset_password: "Reset password",
+        suspend: "Suspend",
+        activate: "Reactivate",
+      }[action],
+      danger: action !== "activate",
+    });
+    if (!reason) return;
     setBusy(u.id);
     const { ok, data } = await sendJson("/api/admin/accounts", "PATCH", {
       targetUserId: u.id,
       action,
+      reason,
     });
     setBusy("");
     if (!ok) return flash(data.error || "Could not update the account.", true);
@@ -216,6 +241,7 @@ function PeopleTab({
 
   return (
     <div className="space-y-6">
+      {reasonDialog}
       <form
         onSubmit={create}
         className={`grid gap-4 p-5 sm:grid-cols-[1fr_1fr_12rem_auto] sm:items-end ${card}`}
@@ -494,6 +520,7 @@ const EMPTY_APP = {
 };
 
 function AppsTab({ apps, setApps, flash }) {
+  const [reasonDialog, askReason] = useReason();
   const [form, setForm] = useState(EMPTY_APP);
   const [busy, setBusy] = useState(false);
   const staffRoles = Object.values(ROLES);
@@ -520,9 +547,15 @@ function AppsTab({ apps, setApps, flash }) {
   };
 
   const remove = async (app) => {
-    if (!window.confirm(`Remove ${app.name} from everyone's launcher?`)) return;
+    const reason = await askReason({
+      title: `Remove ${app.name} from everyone's launcher?`,
+      confirm: "Remove",
+      danger: true,
+    });
+    if (!reason) return;
     const { ok, data } = await sendJson("/api/admin/apps", "DELETE", {
       id: app.id,
+      reason,
     });
     if (!ok) return flash(data.error || "Could not remove the app.", true);
     setApps((prev) => prev.filter((a) => a.id !== app.id));
@@ -539,6 +572,7 @@ function AppsTab({ apps, setApps, flash }) {
 
   return (
     <div className="space-y-6">
+      {reasonDialog}
       <form onSubmit={save} className={`space-y-4 p-5 ${card}`}>
         <h2 className="text-sm font-bold">
           {form.id ? `Edit ${form.name}` : "Add an app"}
@@ -715,53 +749,22 @@ function AppsTab({ apps, setApps, flash }) {
   );
 }
 
-function AuditTab({ auditLogs, users }) {
-  const names = useMemo(
-    () => Object.fromEntries(users.map((u) => [u.id, u.full_name || u.email])),
-    [users]
-  );
+function AuditTab() {
   return (
-    <div className={`overflow-hidden ${card}`}>
-      {auditLogs.length === 0 ? (
-        <p className={`p-8 text-center ${muted}`}>Nothing recorded yet.</p>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className={tableHead}>
-              <tr>
-                <th className="p-4 font-semibold">When (IST)</th>
-                <th className="p-4 font-semibold">Who</th>
-                <th className="p-4 font-semibold">What</th>
-              </tr>
-            </thead>
-            <tbody className={tableBody}>
-              {auditLogs.map((log) => {
-                const target =
-                  log.details?.email ||
-                  log.details?.name ||
-                  names[log.target_id];
-                return (
-                  <tr key={log.id}>
-                    <td className="p-4 whitespace-nowrap">
-                      {dateFmt.format(new Date(log.created_at))}
-                    </td>
-                    <td className="p-4">{names[log.actor_id] || "Unknown"}</td>
-                    <td className="p-4">
-                      {ACTION_LABELS[log.action] || log.action}
-                      {target && log.target_id !== log.actor_id
-                        ? `: ${target}`
-                        : ""}
-                      {log.details?.new_role
-                        ? ` → ${ROLE_LABELS[log.details.new_role] || log.details.new_role}`
-                        : ""}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
+    <div className={`flex flex-col items-start gap-3 p-6 ${card}`}>
+      <h2 className="text-sm font-bold">Activity moved to its own page</h2>
+      <p className={muted}>
+        Every action in the workspace, with who, when and why, is on the
+        Activity page. Admins also decide there who may see whose activity.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Link href="/portal/activity?tab=team" className={secondaryButton}>
+          Team activity
+        </Link>
+        <Link href="/portal/activity?tab=access" className={secondaryButton}>
+          Who can see what
+        </Link>
+      </div>
     </div>
   );
 }
@@ -769,7 +772,7 @@ function AuditTab({ auditLogs, users }) {
 const TABS = [
   { id: "people", label: "People", icon: Users },
   { id: "apps", label: "Apps", icon: AppWindow },
-  { id: "audit", label: "Audit log", icon: History },
+  { id: "audit", label: "Activity", icon: History },
 ];
 
 export default function AdminClient({
@@ -797,7 +800,7 @@ export default function AdminClient({
       <div>
         <Link
           href="/portal"
-          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#5a6e3a)] hover:text-[var(--color-accent,#51731a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#3b3f3c)] hover:text-[var(--color-text-primary,#1c1c1c)] dark:text-[var(--color-text-muted,#c8ccd4)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Workspace</span>
@@ -835,7 +838,7 @@ export default function AdminClient({
 
       <div
         role="tablist"
-        className="flex gap-2 border-b border-[var(--color-border,#dde8c0)] pb-1 dark:border-[var(--color-border,#1e1e1e)]"
+        className="flex gap-2 border-b border-[var(--color-border,#e1e3e1)] pb-1 dark:border-[var(--color-border,#1e1e1e)]"
       >
         {TABS.map(({ id, label: text, icon: Icon }) => (
           <button
@@ -845,8 +848,8 @@ export default function AdminClient({
             onClick={() => setTab(id)}
             className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               tab === id
-                ? "bg-[var(--color-bg-card,#ffffff)] text-[var(--color-accent,#51731a)] shadow-sm dark:bg-[var(--color-bg-card,#141414)] dark:text-[var(--color-accent,#a3e635)]"
-                : "text-[var(--color-text-muted,#5a6e3a)] hover:text-current dark:text-[var(--color-text-muted,#c8ccd4)]"
+                ? "bg-[var(--color-bg-card,#ffffff)] text-[var(--color-text-primary,#1c1c1c)] shadow-sm dark:bg-[var(--color-bg-card,#141414)] dark:text-white"
+                : "text-[var(--color-text-muted,#3b3f3c)] hover:text-current dark:text-[var(--color-text-muted,#c8ccd4)]"
             }`}
           >
             <Icon className="h-4 w-4" />
@@ -876,9 +879,7 @@ export default function AdminClient({
       {tab === "apps" && (
         <AppsTab apps={apps} setApps={setApps} flash={flash} />
       )}
-      {tab === "audit" && (
-        <AuditTab auditLogs={initialAuditLogs} users={users} />
-      )}
+      {tab === "audit" && <AuditTab />}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { isPortalEnabled, requireServerPermission } from "@/lib/auth/server";
 import { PERMISSIONS, GRANTABLE, canGrantPermission } from "@/lib/auth/rbac";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
-import { audit } from "@/lib/prospects/audit";
+import { logActivity, cleanReason } from "@/lib/activity/log";
 
 export const dynamic = "force-dynamic";
 const fail = (status, error) => NextResponse.json({ error }, { status });
@@ -26,7 +26,14 @@ export async function PUT(request) {
   const check = await requireServerPermission(PERMISSIONS.USERS_ROLES);
   if (!check.authorized) return fail(check.status, check.error);
 
-  const { userId, permission, state } = await request.json().catch(() => ({}));
+  const {
+    userId,
+    permission,
+    state,
+    reason: rawReason,
+  } = await request.json().catch(() => ({}));
+  const reason = cleanReason(rawReason);
+  if (!reason) return fail(400, "Give a short reason (at least 3 characters).");
   if (
     typeof userId !== "string" ||
     !["grant", "revoke", "default"].includes(state)
@@ -59,24 +66,34 @@ export async function PUT(request) {
           .delete()
           .eq("user_id", userId)
           .eq("permission_id", permission)
-      : await db
-          .from("user_permissions")
-          .upsert(
-            {
-              user_id: userId,
-              permission_id: permission,
-              is_granted: state === "grant",
-            },
-            { onConflict: "user_id,permission_id" }
-          );
+      : await db.from("user_permissions").upsert(
+          {
+            user_id: userId,
+            permission_id: permission,
+            is_granted: state === "grant",
+          },
+          { onConflict: "user_id,permission_id" }
+        );
   if (res.error) return fail(500, "Couldn't save the permission.");
 
-  await audit(
-    check.user.id,
-    "permissions.change",
-    userId,
-    { permission, state, name: target.full_name },
-    request.headers.get("x-forwarded-for")?.split(",")[0]
-  );
+  await logActivity({
+    actor: check.profile,
+
+    action: "permissions.change",
+
+    category: "permissions",
+
+    summary: `${state === "grant" ? "Gave" : state === "revoke" ? "Removed" : "Reset to role default"} Lead Sheet editing for ${target.full_name}`,
+
+    target: { type: "account", id: userId, label: target.full_name },
+
+    reason,
+
+    reasonSource: "user",
+
+    details: { permission, state },
+
+    request,
+  });
   return NextResponse.json({ ok: true });
 }

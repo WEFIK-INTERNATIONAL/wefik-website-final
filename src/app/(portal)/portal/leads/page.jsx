@@ -1,5 +1,6 @@
+import { logView } from "@/lib/activity/log";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import {
   requirePortalPage,
   createServerSupabaseClient,
@@ -17,7 +18,8 @@ const dateFmt = new Intl.DateTimeFormat("en-IN", {
 });
 
 export default async function LeadsPage() {
-  await requirePortalPage(PERMISSIONS.LEADS_READ);
+  const { profile: viewer } = await requirePortalPage(PERMISSIONS.LEADS_READ);
+  await logView(viewer, "Leads", "/portal/leads");
 
   let leads = [];
   let failed = false;
@@ -39,7 +41,7 @@ export default async function LeadsPage() {
       <div>
         <Link
           href="/portal"
-          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#5a6e3a)] hover:text-[var(--color-accent,#51731a)] dark:text-[var(--color-text-muted,#c8ccd4)]"
+          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted,#3b3f3c)] hover:text-[var(--color-text-primary,#1c1c1c)] dark:text-[var(--color-text-muted,#c8ccd4)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Workspace</span>
