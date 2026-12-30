@@ -28,9 +28,19 @@ const cell = (v) => {
   return `"${s.replace(/"/g, '""')}"`;
 };
 
-export function toCsv(rows) {
-  const head = CSV_COLUMNS.map(([, h]) => cell(h)).join(",");
-  const body = rows.map((r) => CSV_COLUMNS.map(([k]) => cell(r[k])).join(","));
+/** Any table as CSV text, with the same protection for every cell. */
+export function csv(head, rows) {
   // BOM so Excel reads UTF-8 names correctly.
-  return "\uFEFF" + [head, ...body].join("\r\n") + "\r\n";
+  return (
+    "\uFEFF" +
+    [head, ...rows].map((r) => r.map(cell).join(",")).join("\r\n") +
+    "\r\n"
+  );
+}
+
+export function toCsv(rows) {
+  return csv(
+    CSV_COLUMNS.map(([, h]) => h),
+    rows.map((r) => CSV_COLUMNS.map(([k]) => r[k]))
+  );
 }

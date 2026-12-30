@@ -43,6 +43,7 @@ export const PERMISSIONS = {
   PROSPECTS_VIEW: "prospects.view",
   PROSPECTS_EDIT: "prospects.edit",
   CAREERS_DELETE: "careers.delete",
+  DOCUMENTS: "documents.use",
 };
 
 // Permissions an admin may grant to (or take from) one person, on top of
@@ -50,6 +51,7 @@ export const PERMISSIONS = {
 export const GRANTABLE = [
   PERMISSIONS.PROSPECTS_EDIT,
   PERMISSIONS.CAREERS_DELETE,
+  PERMISSIONS.DOCUMENTS,
 ];
 
 export const ROLE_PERMISSIONS = {
@@ -68,6 +70,7 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.PROSPECTS_VIEW,
     PERMISSIONS.PROSPECTS_EDIT,
     PERMISSIONS.CAREERS_DELETE,
+    PERMISSIONS.DOCUMENTS,
   ],
   [ROLES.ADMIN]: [
     PERMISSIONS.USERS_READ,
@@ -83,6 +86,7 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.PROSPECTS_VIEW,
     PERMISSIONS.PROSPECTS_EDIT,
     PERMISSIONS.CAREERS_DELETE,
+    PERMISSIONS.DOCUMENTS,
   ],
   [ROLES.MANAGER]: [
     PERMISSIONS.USERS_READ,
@@ -93,11 +97,13 @@ export const ROLE_PERMISSIONS = {
     PERMISSIONS.PROSPECTS_VIEW,
   ],
   // HR reviews applicants: sees them, opens resumes, shortlists, adds notes.
+  // Its document access covers people documents only (lib/documents/model.js).
   [ROLES.HR]: [
     PERMISSIONS.USERS_READ,
     PERMISSIONS.CAREERS_READ,
     PERMISSIONS.CAREERS_MANAGE,
     PERMISSIONS.PROSPECTS_VIEW,
+    PERMISSIONS.DOCUMENTS,
   ],
   // Everyone else views the Lead Sheet; editing is granted per person.
   [ROLES.EMPLOYEE]: [

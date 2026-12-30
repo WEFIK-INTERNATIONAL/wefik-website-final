@@ -26,6 +26,7 @@ import {
   hasPermission,
   PERMISSIONS,
 } from "@/lib/auth/rbac";
+import { categoriesFor } from "@/lib/documents/model";
 import {
   card,
   label,
@@ -177,6 +178,14 @@ function PeopleTab({
       on: "Can delete",
       off: "Can't delete",
     },
+    [PERMISSIONS.DOCUMENTS]: {
+      name: "Documents access",
+      on: "All documents",
+      off: "No access",
+      // HR's role covers people documents only; a grant opens every kind.
+      onByRole: (role) =>
+        categoriesFor(role).length === 1 ? "People documents" : "All documents",
+    },
   };
   const setAccess = async (u, permission, state) => {
     const meta = ACCESS[permission];
@@ -219,6 +228,7 @@ function PeopleTab({
       o === false ? [permission] : []
     );
     const byRole = hasPermission(u.role, permission);
+    const roleOn = meta.onByRole?.(u.role) ?? meta.on;
     if (
       !canGrantPermission(
         currentUser.id,
@@ -228,7 +238,11 @@ function PeopleTab({
         permission
       )
     ) {
-      return <span className="font-semibold">{has ? meta.on : meta.off}</span>;
+      return (
+        <span className="font-semibold">
+          {has ? (o === true ? meta.on : roleOn) : meta.off}
+        </span>
+      );
     }
     return (
       <select
@@ -239,9 +253,11 @@ function PeopleTab({
         className={select}
       >
         <option value="default">
-          {byRole ? `${meta.on} (role)` : `${meta.off} (role)`}
+          {byRole ? `${roleOn} (role)` : `${meta.off} (role)`}
         </option>
-        {!byRole && <option value="grant">{meta.on}</option>}
+        {(!byRole || roleOn !== meta.on) && (
+          <option value="grant">{meta.on}</option>
+        )}
         {byRole && <option value="revoke">{meta.off}</option>}
       </select>
     );
@@ -459,6 +475,10 @@ function PeopleTab({
                           <div>
                             <div className={`mb-1 ${muted}`}>Lead Sheet</div>
                             {accessControl(u, PERMISSIONS.PROSPECTS_EDIT)}
+                          </div>
+                          <div>
+                            <div className={`mb-1 ${muted}`}>Documents</div>
+                            {accessControl(u, PERMISSIONS.DOCUMENTS)}
                           </div>
                           {hasPermission(u.role, PERMISSIONS.CAREERS_READ) && (
                             <div>

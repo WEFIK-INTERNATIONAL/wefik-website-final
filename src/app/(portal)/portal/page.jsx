@@ -1,6 +1,7 @@
 import {
   requirePortalPage,
   createServerSupabaseClient,
+  getPermissionOverrides,
 } from "@/lib/auth/server";
 import { PERMISSIONS, hasPermission } from "@/lib/auth/rbac";
 import PortalClient from "./PortalClient";
@@ -10,7 +11,7 @@ import { ROLES } from "@/lib/auth/rbac";
 export const dynamic = "force-dynamic";
 
 export default async function PortalDashboardPage() {
-  const { profile } = await requirePortalPage(PERMISSIONS.USERS_READ, {
+  const { profile, user } = await requirePortalPage(PERMISSIONS.USERS_READ, {
     deniedTo: "/login",
   });
 
@@ -26,7 +27,8 @@ export default async function PortalDashboardPage() {
     apps = data || [];
   }
 
-  const can = (p) => hasPermission(profile.role, p);
+  const o = await getPermissionOverrides(user.id);
+  const can = (p) => hasPermission(profile.role, p, o.granted, o.revoked);
   const activityOthers =
     [ROLES.SUPER_ADMIN, ROLES.ADMIN].includes(profile.role) ||
     (await viewerGrants(profile.id).catch(() => [])).length > 0;
@@ -40,6 +42,7 @@ export default async function PortalDashboardPage() {
         careers: can(PERMISSIONS.CAREERS_READ),
         activityOthers,
         prospects: can(PERMISSIONS.PROSPECTS_VIEW),
+        documents: can(PERMISSIONS.DOCUMENTS),
         studio: can(PERMISSIONS.CONTENT_PUBLISH),
       }}
     />
