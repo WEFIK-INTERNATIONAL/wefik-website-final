@@ -37,7 +37,9 @@ export default async function ActivityPage({ searchParams }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">Activity</h1>
+        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">
+          Activity
+        </h1>
         <p className={muted}>
           A permanent record of what happens in the WEFIK Workspace: what was
           done, when, by whom and why. Entries can&apos;t be edited or deleted.

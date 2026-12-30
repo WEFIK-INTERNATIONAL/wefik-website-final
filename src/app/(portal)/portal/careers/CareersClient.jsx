@@ -20,6 +20,7 @@ import {
   CheckSquare,
   UserCircleMinus,
   Gear,
+  UserPlus,
 } from "@phosphor-icons/react";
 import {
   card,
@@ -291,6 +292,160 @@ function TagManager({ tags, onDone }) {
           <button type="submit" className={primaryButton} disabled={busy}>
             {busy && <CircleNotch size={14} className="animate-spin" />} Save
             tags
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+function AddCandidate({ jobs, onDone }) {
+  const [f, setF] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    jobSlug: jobs[0]?.slug ?? "",
+    source: "LinkedIn",
+    portfolioUrl: "",
+    resumeUrl: "",
+    appliedAt: "",
+    notes: "",
+  });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
+  const save = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    const { ok, data } = await sendJson("/api/portal/careers", "POST", f);
+    setBusy(false);
+    if (!ok) return setError(data.error || "Couldn't add.");
+    onDone(data.app);
+  };
+  const field = (k, text, props = {}) => (
+    <div>
+      <label htmlFor={`ac-${k}`} className={label}>
+        {text}
+      </label>
+      <input
+        id={`ac-${k}`}
+        className={input}
+        value={f[k]}
+        onChange={set(k)}
+        {...props}
+      />
+    </div>
+  );
+  return (
+    <div
+      className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-black/40 p-4 backdrop-blur-[2px]"
+      onClick={() => onDone(null)}
+    >
+      <form
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ac-title"
+        className={`w-full max-w-lg space-y-4 p-6 ${card}`}
+        onClick={(e) => e.stopPropagation()}
+        onSubmit={save}
+      >
+        <div>
+          <h2 id="ac-title" className="text-base font-semibold">
+            Add a candidate
+          </h2>
+          <p className={muted}>
+            For people who applied on LinkedIn, by email or another way. Website
+            applications arrive here automatically.
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {field("fullName", "Full name", {
+            required: true,
+            minLength: 2,
+            maxLength: 100,
+            autoFocus: true,
+          })}
+          {field("email", "Email", {
+            required: true,
+            type: "email",
+            maxLength: 254,
+          })}
+          {field("phone", "Phone (optional)", { maxLength: 30 })}
+          <div>
+            <label htmlFor="ac-source" className={label}>
+              Applied via
+            </label>
+            <select
+              id="ac-source"
+              className={input}
+              value={f.source}
+              onChange={set("source")}
+            >
+              {CANDIDATE_SOURCES.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="ac-job" className={label}>
+              Role
+            </label>
+            <select
+              id="ac-job"
+              className={input}
+              value={f.jobSlug}
+              onChange={set("jobSlug")}
+            >
+              {jobs.map((j) => (
+                <option key={j.slug} value={j.slug}>
+                  {j.title}
+                  {j.isOpen ? "" : " (closed)"}
+                </option>
+              ))}
+              <option value="">General application</option>
+            </select>
+          </div>
+          {field("appliedAt", "Applied on (optional)", { type: "date" })}
+          {field("portfolioUrl", "LinkedIn / portfolio link (optional)", {
+            type: "url",
+            placeholder: "https://linkedin.com/in/…",
+          })}
+          {field("resumeUrl", "Resume link (optional)", {
+            type: "url",
+            placeholder: "https://…",
+          })}
+        </div>
+        <div>
+          <label htmlFor="ac-notes" className={label}>
+            Notes (optional)
+          </label>
+          <textarea
+            id="ac-notes"
+            rows={2}
+            maxLength={5000}
+            className={input}
+            value={f.notes}
+            onChange={set("notes")}
+          />
+        </div>
+        {error && (
+          <p className={errorBox} role="alert">
+            {error}
+          </p>
+        )}
+        <div className="flex justify-end gap-2">
+          <button
+            type="button"
+            className={secondaryButton}
+            onClick={() => onDone(null)}
+          >
+            Cancel
+          </button>
+          <button type="submit" className={primaryButton} disabled={busy}>
+            {busy && <CircleNotch size={14} className="animate-spin" />} Add
+            candidate
           </button>
         </div>
       </form>
@@ -679,6 +834,7 @@ export default function CareersClient({
   const [bulkBusy, setBulkBusy] = useState(false);
   const [notice, setNotice] = useState(null);
   const [editingTags, setEditingTags] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [rejectDialog, askReject] = useReject();
   const [reasonDialog, askReason] = useReason();
   const [dragId, setDragId] = useState(null);
@@ -782,6 +938,18 @@ export default function CareersClient({
     <div className="space-y-5">
       {rejectDialog}
       {reasonDialog}
+      {adding && (
+        <AddCandidate
+          jobs={jobs}
+          onDone={(app) => {
+            setAdding(false);
+            if (app) {
+              setApps((prev) => [app, ...prev]);
+              flash(`${app.fullName} added.`);
+            }
+          }}
+        />
+      )}
       {editingTags && (
         <TagManager
           tags={tags}
@@ -923,6 +1091,15 @@ export default function CareersClient({
             </button>
           ))}
         </div>
+        {canManage && (
+          <button
+            type="button"
+            className={primaryButton}
+            onClick={() => setAdding(true)}
+          >
+            <UserPlus size={16} /> Add candidate
+          </button>
+        )}
         {canManageTags && (
           <button
             type="button"

@@ -37,7 +37,9 @@ export default async function LeadsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">Leads</h1>
+        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">
+          Leads
+        </h1>
         <p className={muted}>
           The latest {leads.length} enquiries from the website, newest first.
           Times are IST.

@@ -812,7 +812,9 @@ export default function AdminClient({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">People and apps</h1>
+        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">
+          People and apps
+        </h1>
         <p className={muted}>Accounts, the app launcher and the audit log.</p>
       </div>
 

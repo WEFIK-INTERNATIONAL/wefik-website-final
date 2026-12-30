@@ -4,6 +4,7 @@ import { serverClient } from "@/sanity/lib/client";
 import { canonical } from "@/lib/seo";
 import { PORTAL_URL } from "@/lib/portal/url";
 import { cached, invalidate } from "@/lib/cache";
+import { normalizeApp } from "./model";
 
 // Applications live in Sanity under private IDs. Every read and write here
 // uses the server's token; nothing in this file is reachable from a browser.
@@ -18,7 +19,7 @@ const FIELDS = `_id, _updatedAt, jobTitle, "jobSlug": job->slug.current, status,
   fullName, email, phone, portfolioUrl, resumeUrl, resume, message, source, appliedAt, history,
   rejectReason, rejectNote, archived, archivedAt, tags, ratings`;
 const SETTINGS_ID = "careers.settings";
-const LIST_KEY = "careers:list";
+const LIST_KEY = "careers:list:v2";
 const SUMMARY_KEY = "careers:summary";
 export const clearCareersCache = () => invalidate(LIST_KEY, SUMMARY_KEY);
 
@@ -78,10 +79,12 @@ export async function createApplication({ job, fields, resume }) {
 
 /** Every application (archived included), newest first; filtered in the portal. */
 export function listApplications() {
-  return cached(LIST_KEY, 60, () =>
-    serverClient.fetch(
-      `*[_type == "jobApplication"] | order(appliedAt desc)[0...2000]{ ${FIELDS} }`
-    )
+  return cached(LIST_KEY, 60, async () =>
+    (
+      await serverClient.fetch(
+        `*[_type == "jobApplication"] | order(appliedAt desc)[0...2000]{ ${FIELDS} }`
+      )
+    ).map(normalizeApp)
   );
 }
 
@@ -132,11 +135,12 @@ export function listStaleApplications(before) {
   );
 }
 
-export function getApplication(id) {
-  return serverClient.fetch(
+export async function getApplication(id) {
+  const a = await serverClient.fetch(
     `*[_type == "jobApplication" && _id == $id][0]{ ${FIELDS} }`,
     { id }
   );
+  return a ? normalizeApp(a) : null;
 }
 
 /**
@@ -182,3 +186,54 @@ export async function updateApplication(id, patch, by, changes) {
 }
 
 export const careersPageUrl = (slug) => canonical(`/careers/${slug}`);
+
+/** A candidate HR enters by hand (LinkedIn, email, referral, walk-in). */
+export async function createManualApplication({ job, fields, source, by }) {
+  const _id = `${PRIVATE_PREFIX}${randomUUID()}`;
+  const now = new Date().toISOString();
+  const created = await serverClient.create({
+    _id,
+    _type: "jobApplication",
+    ...(job && { job: { _type: "reference", _ref: job._id, _weak: true } }),
+    jobTitle: job?.title ?? "General application",
+    status: "new",
+    fullName: fields.fullName,
+    email: fields.email.toLowerCase(),
+    phone: fields.phone || undefined,
+    portfolioUrl: fields.portfolioUrl || undefined,
+    resumeUrl: fields.resumeUrl || undefined,
+    resumeLink: fields.resumeUrl ? resumePortalLink(_id) : undefined,
+    message: fields.message || undefined,
+    notes: fields.notes || undefined,
+    source,
+    appliedAt: fields.appliedAt || now,
+    tags: [],
+    ratings: [],
+    history: [
+      {
+        _key: randomUUID().slice(0, 12),
+        at: now,
+        by,
+        change: `Added by ${by} (${source})`,
+      },
+    ],
+  });
+  await clearCareersCache();
+  return normalizeApp(created);
+}
+
+/** Any job by slug, open or closed (staff may add candidates to closed roles). */
+export function getJobBySlugForStaff(slug) {
+  return serverClient.fetch(
+    `*[_type == "jobOpening" && slug.current == $slug][0]{ _id, title }`,
+    { slug }
+  );
+}
+
+/** Whether this email is already a candidate for this role. */
+export async function findDuplicate(email, jobTitle) {
+  return serverClient.fetch(
+    `*[_type == "jobApplication" && lower(email) == $email && jobTitle == $jobTitle][0]{ _id, fullName }`,
+    { email: email.toLowerCase(), jobTitle }
+  );
+}

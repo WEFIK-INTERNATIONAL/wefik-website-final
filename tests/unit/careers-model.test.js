@@ -98,3 +98,30 @@ describe("careers rules", () => {
     expect(JSON.stringify(rec)).not.toMatch(/Asha|a@x\.in/);
   });
 });
+
+import { normalizeApp } from "@/lib/careers/model";
+describe("normalizeApp", () => {
+  it("turns Sanity nulls into safe values", () => {
+    const a = normalizeApp({
+      _id: "x",
+      fullName: null,
+      jobTitle: null,
+      tags: null,
+      ratings: null,
+      history: null,
+      status: null,
+      phone: null,
+    });
+    expect(a).toMatchObject({
+      fullName: "Unnamed applicant",
+      jobTitle: "Unknown role",
+      tags: [],
+      ratings: [],
+      history: [],
+      status: "new",
+      archived: false,
+    });
+    expect("phone" in a).toBe(false);
+    expect(averageRating(null)).toBeNull();
+  });
+});

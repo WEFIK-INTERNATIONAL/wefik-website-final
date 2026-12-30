@@ -51,7 +51,9 @@ export default async function ProspectsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">Prospects</h1>
+        <h1 className="text-[22px] font-semibold tracking-tight sm:text-2xl">
+          Prospects
+        </h1>
         <p className={muted}>
           The WEFIK Lead Sheet, live.{" "}
           {canEdit

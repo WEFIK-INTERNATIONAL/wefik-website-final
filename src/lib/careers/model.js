@@ -15,6 +15,16 @@ const REASON_VALUES = REJECT_REASONS.map((r) => r.value);
 export const reasonTitle = (v) =>
   REJECT_REASONS.find((r) => r.value === v)?.title ?? v;
 
+/** Where a hand-added candidate came from. */
+export const CANDIDATE_SOURCES = [
+  "LinkedIn",
+  "Email",
+  "Referral",
+  "Walk-in",
+  "Job board",
+  "Other",
+];
+
 export const RETENTION_MONTHS = 12;
 export const RETAINED_STATUSES = ["rejected", "withdrawn"];
 export const MAX_TAGS = 30;
@@ -81,8 +91,8 @@ export function applyRating(
   return score === 0 ? others : [...others, { byId, by: byName, score, at }];
 }
 
-export function averageRating(ratings = []) {
-  if (!ratings.length) return null;
+export function averageRating(ratings) {
+  if (!ratings?.length) return null;
   return (
     Math.round(
       (ratings.reduce((s, r) => s + r.score, 0) / ratings.length) * 10
@@ -130,3 +140,29 @@ export const deletionRecord = (app) => ({
   applied_at: app.appliedAt,
   had_resume: Boolean(app.resume?.publicId),
 });
+
+/**
+ * One application, with every list field a list and every missing value
+ * undefined, so screens never meet a null (Sanity returns null for fields a
+ * document doesn't have).
+ */
+export function normalizeApp(a) {
+  const out = Object.fromEntries(
+    Object.entries(a ?? {}).filter(([, v]) => v !== null)
+  );
+  out.tags = Array.isArray(a?.tags)
+    ? a.tags.filter((t) => typeof t === "string")
+    : [];
+  out.ratings = Array.isArray(a?.ratings)
+    ? a.ratings.filter((r) => r && Number.isFinite(r.score))
+    : [];
+  out.history = Array.isArray(a?.history) ? a.history.filter(Boolean) : [];
+  out.fullName =
+    typeof a?.fullName === "string" && a.fullName.trim()
+      ? a.fullName
+      : "Unnamed applicant";
+  out.jobTitle = typeof a?.jobTitle === "string" ? a.jobTitle : "Unknown role";
+  out.status = a?.status || "new";
+  out.archived = a?.archived === true;
+  return out;
+}
