@@ -2,7 +2,6 @@ import {
   siAngular,
   siFigma,
   siFramer,
-  siGithub,
   siNextdotjs,
   siNuxt,
   siPython,
@@ -30,7 +29,6 @@ const STACK = [
   { name: "Shopify", icon: siShopify, type: "heavy" },
   { name: "Figma", icon: siFigma, type: "tight" },
   { name: "FRAMER", icon: siFramer, type: "condensed" },
-  { name: "GitHub", icon: siGithub, type: "heavy" },
 ];
 
 // The same moving strip as higher up the page, with the full stack.

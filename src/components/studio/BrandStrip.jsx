@@ -1,7 +1,6 @@
 import {
   siFigma,
   siFramer,
-  siGithub,
   siNextdotjs,
   siReact,
   siShopify,
@@ -21,7 +20,6 @@ const BRANDS = [
   { name: "FRAMER", icon: siFramer, type: "condensed" },
   { name: "Next.js", icon: siNextdotjs, type: "tight" },
   { name: "React", icon: siReact, type: "round" },
-  { name: "GitHub", icon: siGithub, type: "heavy" },
   { name: "SUPABASE", icon: siSupabase, type: "condensed" },
 ];
 

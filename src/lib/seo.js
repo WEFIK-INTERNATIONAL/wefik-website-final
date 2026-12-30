@@ -5,7 +5,6 @@ export const SEO = {
   alternateNames: ["Wefik India", "Wefik International", "WEFIK Kolkata"],
   // Official profiles beyond the social links, for structured data sameAs.
   profiles: [
-    "https://github.com/WEFIK-INTERNATIONAL",
     "https://www.crunchbase.com/organization/wefik",
     "https://www.wefik.world/",
   ],
