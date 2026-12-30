@@ -63,7 +63,7 @@ export async function logActivity(e) {
 }
 
 /** Records that someone opened a sensitive area of the portal. */
-export function logView(profile, area, path) {
+export function logView(profile, area, path, details) {
   return logActivity({
     actor: profile,
     action: "navigation.view",
@@ -71,6 +71,7 @@ export function logView(profile, area, path) {
     summary: `Opened ${area}`,
     target: { type: "page", id: path, label: area },
     reason: "Page opened",
+    ...(details && { details }),
   });
 }
 

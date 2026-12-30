@@ -14,7 +14,6 @@ export const metadata = { title: "Prospects" };
 
 export default async function ProspectsPage() {
   const { profile, user } = await requirePortalPage(PERMISSIONS.PROSPECTS_VIEW);
-  await logView(profile, "Prospects (Lead Sheet)", "/portal/prospects");
   const o = await getPermissionOverrides(user.id);
   const canEdit = hasPermission(
     profile.role,
@@ -26,6 +25,7 @@ export default async function ProspectsPage() {
 
   let data = null;
   let problem = "";
+  let readError = "";
   if (!isSheetConfigured()) problem = "setup";
   else {
     try {
@@ -33,8 +33,22 @@ export default async function ProspectsPage() {
     } catch (err) {
       console.error("[prospects]", err?.message || err);
       problem = "read";
+      readError = String(err?.message || err).slice(0, 300);
     }
   }
+
+  // The visit is recorded with the sheet connection's state, so admins can
+  // see in Activity whether the Lead Sheet is reachable (and why not).
+  await logView(profile, "Prospects (Lead Sheet)", "/portal/prospects", {
+    sheet:
+      problem === "setup"
+        ? "not_configured"
+        : problem === "read"
+          ? "error"
+          : "connected",
+    ...(readError && { error: readError }),
+    ...(data && { leads: data.leads.length }),
+  });
 
   return (
     <div className="space-y-6">
