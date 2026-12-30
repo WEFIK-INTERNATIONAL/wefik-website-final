@@ -12,10 +12,38 @@ const API = "https://sheets.googleapis.com/v4/spreadsheets";
 const SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 
 export const sheetId = () => env("LEAD_SHEET_ID") || SHEET_ID_DEFAULT;
-export const isSheetConfigured = () =>
-  Boolean(
-    env("GOOGLE_SERVICE_ACCOUNT_EMAIL") && env("GOOGLE_SERVICE_ACCOUNT_KEY")
-  );
+/**
+ * The service account's email and private key. Accepts the key on its own
+ * (with real or "\\n" line breaks, with or without surrounding quotes) or
+ * the whole downloaded JSON file pasted into GOOGLE_SERVICE_ACCOUNT_KEY, in
+ * which case the email is read from it too.
+ */
+export function credentials() {
+  let raw = env("GOOGLE_SERVICE_ACCOUNT_KEY");
+  let email = env("GOOGLE_SERVICE_ACCOUNT_EMAIL");
+  if (raw.startsWith("{")) {
+    try {
+      const json = JSON.parse(raw);
+      raw = json.private_key ?? "";
+      email = email || json.client_email || "";
+    } catch {
+      raw = "";
+    }
+  }
+  const key = raw
+    .replace(/^["']|["']$/g, "")
+    .replace(/\\n/g, "\n")
+    .trim();
+  return { email: email.replace(/^["']|["']$/g, "").trim(), key };
+}
+
+export const isSheetConfigured = () => {
+  const c = credentials();
+  return Boolean(c.email && c.key.includes("PRIVATE KEY"));
+};
+
+/** The robot account's email, for sharing the sheet with (not a secret). */
+export const serviceAccountEmail = () => credentials().email;
 
 const b64url = (v) => Buffer.from(v).toString("base64url");
 
@@ -26,14 +54,14 @@ async function accessToken() {
   const head = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claims = b64url(
     JSON.stringify({
-      iss: env("GOOGLE_SERVICE_ACCOUNT_EMAIL"),
+      iss: credentials().email,
       scope: SCOPE,
       aud: "https://oauth2.googleapis.com/token",
       iat: now,
       exp: now + 3600,
     })
   );
-  const key = env("GOOGLE_SERVICE_ACCOUNT_KEY").replace(/\\n/g, "\n");
+  const { key } = credentials();
   const signature = createSign("RSA-SHA256")
     .update(`${head}.${claims}`)
     .sign(key, "base64url");

@@ -58,7 +58,7 @@ const sig = (o) =>
  * @param f { person, category, outcome, from, to, q, before, reason }
  * @returns { rows, nextBefore } or { error, status }
  */
-export async function readActivity(viewer, f, request) {
+export async function readActivity(viewer, f, request, { limit = PAGE } = {}) {
   const grants =
     viewer.role === ROLES.SUPER_ADMIN ? [] : await viewerGrants(viewer.id);
   const { people, roles } = await visiblePeople(viewer, grants);
@@ -129,7 +129,7 @@ export async function readActivity(viewer, f, request) {
     .from("activity_log")
     .select("*")
     .order("id", { ascending: false })
-    .limit(PAGE);
+    .limit(limit);
   if (f.person) query = query.eq("actor_id", f.person);
   else if (viewer.role !== ROLES.SUPER_ADMIN) {
     const ids = [...new Set([viewer.id, ...people.map((p) => p.id)])];
@@ -169,7 +169,7 @@ export async function readActivity(viewer, f, request) {
     .filter(Boolean);
   return {
     rows,
-    nextBefore: data?.length === PAGE ? data.at(-1).id : null,
+    nextBefore: data?.length === limit ? data.at(-1).id : null,
     people,
   };
 }

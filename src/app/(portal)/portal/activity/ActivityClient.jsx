@@ -17,6 +17,7 @@ import {
   Funnel,
   ShieldCheck,
   UserCircle,
+  DownloadSimple,
 } from "@phosphor-icons/react";
 import { ROLE_LABELS } from "@/lib/auth/rbac";
 import {
@@ -423,6 +424,26 @@ export default function ActivityClient({
                 aria-label="To date"
               />
             </label>
+          </div>
+
+          <div className="flex justify-end">
+            <a
+              className={secondaryButton}
+              href={`/api/portal/activity/export?${new URLSearchParams(
+                Object.fromEntries(
+                  Object.entries({
+                    scope: tab,
+                    ...filters,
+                    person: tab === "team" ? filters.person : "",
+                    reason: tab === "team" ? reason : "",
+                  }).filter(([, v]) => v)
+                )
+              )}`}
+              download
+            >
+              <DownloadSimple size={16} aria-hidden="true" />
+              Download CSV
+            </a>
           </div>
 
           {error && (

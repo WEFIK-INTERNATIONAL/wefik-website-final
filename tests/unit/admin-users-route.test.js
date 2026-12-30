@@ -15,7 +15,8 @@ vi.mock("@/lib/activity/log", () => ({
     state.audits.push(e);
     return true;
   },
-  cleanReason: (v) => (typeof v === "string" && v.trim().length >= 3 ? v.trim() : null),
+  cleanReason: (v) =>
+    typeof v === "string" && v.trim().length >= 3 ? v.trim() : null,
 }));
 
 function makeSupabase() {
@@ -101,11 +102,19 @@ describe("POST /api/admin/users", () => {
     expect(res.status).toBe(200);
     expect(state.updates).toEqual([{ id: "target-1", role: "manager" }]);
     expect(state.audits).toHaveLength(1);
-    expect(state.audits[0]).toMatchObject({ action: "people.role_change", reason: "Team change agreed", details: { before: "employee", after: "manager" } });
+    expect(state.audits[0]).toMatchObject({
+      action: "people.role_change",
+      reason: "Team change agreed",
+      details: { before: "employee", after: "manager" },
+    });
   });
 
   it("requires a reason", async () => {
-    const res = await post({ targetUserId: "target-1", newRole: "manager", reason: "" });
+    const res = await post({
+      targetUserId: "target-1",
+      newRole: "manager",
+      reason: "",
+    });
     expect(res.status).toBe(400);
     expect(state.updates).toHaveLength(0);
   });

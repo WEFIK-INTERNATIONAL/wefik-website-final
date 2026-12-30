@@ -14,7 +14,9 @@ describe("password rules", () => {
     expect(validatePassword("short")).toMatch(/at least 10/);
     expect(validatePassword("password123")).toMatch(/too easy/);
     expect(validatePassword("aaaaaaaaaaaa")).toMatch(/too easy/);
-    expect(validatePassword("ravi-loves-tea", "ravi@wefik.in")).toMatch(/email name/);
+    expect(validatePassword("ravi-loves-tea", "ravi@wefik.in")).toMatch(
+      /email name/
+    );
     expect(validatePassword("x".repeat(73))).toMatch(/at most 72/);
   });
 
@@ -53,13 +55,17 @@ describe("sign-in lockout", () => {
 
   it("forgives failures before the last successful sign-in", () => {
     const fails = [6, 7, 8, 9, 10].map((m) => now - m * min);
-    expect(lockoutSeconds(fails, LOCKOUT_RULES.account, now, now - 5 * min)).toBe(0);
+    expect(
+      lockoutSeconds(fails, LOCKOUT_RULES.account, now, now - 5 * min)
+    ).toBe(0);
   });
 
   it("locks for the day after many slow failures", () => {
     const slow = Array.from({ length: 15 }, (_, i) => now - (i + 1) * 60 * min);
     expect(lockoutSeconds(slow, LOCKOUT_RULES.account, now)).toBe(0);
-    expect(lockoutSeconds(slow, LOCKOUT_RULES.accountDaily, now)).toBeGreaterThan(0);
+    expect(
+      lockoutSeconds(slow, LOCKOUT_RULES.accountDaily, now)
+    ).toBeGreaterThan(0);
   });
 });
 
@@ -80,13 +86,24 @@ describe("launcher app validation", () => {
       allowedRoles: ["hr", "hr"],
     });
     expect(error).toBeUndefined();
-    expect(app).toMatchObject({ name: "WEFIK HRMS", allowed_roles: ["hr"], description: null });
+    expect(app).toMatchObject({
+      name: "WEFIK HRMS",
+      allowed_roles: ["hr"],
+      description: null,
+    });
   });
 
   it("rejects javascript:, http and unknown roles", () => {
-    expect(parseApp({ name: "x", url: "javascript:alert(1)" }).error).toBeTruthy();
-    expect(parseApp({ name: "x", url: "http://example.com" }).error).toBeTruthy();
-    expect(parseApp({ name: "x", url: "https://e.com", allowedRoles: ["owner"] }).error).toBe("Unknown role.");
+    expect(
+      parseApp({ name: "x", url: "javascript:alert(1)" }).error
+    ).toBeTruthy();
+    expect(
+      parseApp({ name: "x", url: "http://example.com" }).error
+    ).toBeTruthy();
+    expect(
+      parseApp({ name: "x", url: "https://e.com", allowedRoles: ["owner"] })
+        .error
+    ).toBe("Unknown role.");
     expect(parseApp({ name: "", url: "https://e.com" }).error).toBeTruthy();
   });
 });

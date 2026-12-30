@@ -49,7 +49,8 @@ vi.mock("@/lib/prospects/sheets", () => ({
 }));
 vi.mock("@/lib/activity/log", () => ({
   logActivity: async (e) => (state.audits.push(e), true),
-  cleanReason: (v) => (typeof v === "string" && v.trim().length >= 3 ? v.trim() : null),
+  cleanReason: (v) =>
+    typeof v === "string" && v.trim().length >= 3 ? v.trim() : null,
 }));
 
 const { PATCH } = await import("@/app/api/portal/prospects/[id]/route");
