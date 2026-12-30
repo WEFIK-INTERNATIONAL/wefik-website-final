@@ -42,6 +42,12 @@ export default function ResetClient() {
     }, 0);
   }, []);
 
+  // Typing again clears the message.
+  const edit = (setter) => (v) => {
+    setter(v);
+    setError("");
+  };
+
   const submit = async (e) => {
     e.preventDefault();
     if (status === "loading") return;
@@ -102,7 +108,7 @@ export default function ResetClient() {
               label="New password"
               type="password"
               value={password}
-              onChange={setPassword}
+              onChange={edit(setPassword)}
               shown={shown}
               onToggleShown={() => setShown((v) => !v)}
               autoComplete="new-password"
@@ -115,7 +121,7 @@ export default function ResetClient() {
               label="Confirm new password"
               type="password"
               value={confirm}
-              onChange={setConfirm}
+              onChange={edit(setConfirm)}
               shown={shown}
               autoComplete="new-password"
               maxLength={PASSWORD_MAX}
