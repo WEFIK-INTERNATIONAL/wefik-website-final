@@ -25,7 +25,8 @@ export function credentials() {
     try {
       const json = JSON.parse(raw);
       raw = json.private_key ?? "";
-      email = email || json.client_email || "";
+      // The file's own robot email wins over a mistyped email setting.
+      email = json.client_email || email;
     } catch {
       raw = "";
     }
