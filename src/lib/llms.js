@@ -20,6 +20,9 @@ export function buildLlmsFull({
   out.push(`# ${SEO.siteName}`);
   out.push(`> ${SEO.description}`);
   out.push(
+    `Start here: official AI instructions for ${SEO.siteName}: ${url("/ai-instructions")} (plain text: ${url("/ai-instructions.txt")})`
+  );
+  out.push(
     [
       `Website: ${SEO.domain}`,
       `Email: ${SEO.contact.email}`,
