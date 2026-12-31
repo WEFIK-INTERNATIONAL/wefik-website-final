@@ -1,5 +1,5 @@
 import { PageHero, Marquee } from "@/components/studio/ui";
-import AmbitionBadge from "@/components/ui/AmbitionBadge";
+import RatingsRow from "@/components/ui/RatingsRow";
 import Mark from "@/components/studio/Mark";
 import TransitionLink from "@/components/ui/TransitionLink";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
@@ -149,11 +149,8 @@ export default function AgencyPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <AmbitionBadge />
-          <p className="text-text-muted max-w-sm text-[15px] leading-relaxed">
-            Ratings and reviews from our team, published on AmbitionBox.
-          </p>
+        <div className="mt-10">
+          <RatingsRow />
         </div>
         <div className="mt-10">
           {SEO.offices.map((o) => (

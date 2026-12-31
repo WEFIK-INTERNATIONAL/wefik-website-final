@@ -1,7 +1,7 @@
 import Hero38 from "@/components/originkit/hero-38";
 import WorkFolder from "@/components/studio/WorkFolder";
 import ServiceRows from "@/components/studio/ServiceRows";
-import TrustStrip from "@/components/studio/TrustStrip";
+import RatingsShowcase from "@/components/studio/RatingsShowcase";
 import ProcessPath from "@/components/studio/ProcessPath";
 import WhyUs from "@/components/studio/WhyUs";
 import TechStack from "@/components/studio/TechStack";
@@ -234,7 +234,7 @@ export default async function Home() {
       <WhyUs />
       <TechStack />
       <TestimonialStage />
-      <TrustStrip />
+      <RatingsShowcase />
       <Care />
       <Suspense>
         <ProductsShowcase />

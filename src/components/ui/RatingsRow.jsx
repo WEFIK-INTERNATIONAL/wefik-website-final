@@ -1,0 +1,67 @@
+import { ArrowUpRight } from "lucide-react";
+import Stars from "@/components/ui/Stars";
+import { RATINGS } from "@/lib/ratings";
+
+const PILL =
+  "text-text-primary hover:border-text-subtle bg-bg-card inline-flex h-11 items-center gap-2.5 rounded-full border border-[var(--line)] px-4 text-[14px] transition-colors";
+
+// Compact ratings for Careers, About and Socials: Google stars, AmbitionBox
+// and Glassdoor, each with its logo.
+export default function RatingsRow({ className = "" }) {
+  const { google, ambitionbox, glassdoor } = RATINGS;
+  return (
+    <ul
+      className={`flex flex-wrap items-center gap-2.5 ${className}`}
+      aria-label="WEFIK ratings"
+    >
+      <li>
+        <a
+          href={google.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={PILL}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={google.logo}
+            alt=""
+            width={18}
+            height={18}
+            className="h-[18px] w-[18px]"
+          />
+          <span className="font-semibold">{google.rating}</span>
+          <Stars rating={google.rating} size={14} />
+          <span className="text-text-subtle">
+            {google.count} Google reviews
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          href={ambitionbox.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={PILL}
+        >
+          <span className="font-semibold">{ambitionbox.name}</span>
+          <span className="text-text-subtle">{ambitionbox.label}</span>
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </li>
+      <li>
+        <span className={`${PILL} hover:border-[var(--line)]`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={glassdoor.logo}
+            alt=""
+            width={16}
+            height={16}
+            className="h-4 w-4"
+          />
+          <span className="font-semibold">{glassdoor.name}</span>
+          <span className="text-text-subtle">Coming soon</span>
+        </span>
+      </li>
+    </ul>
+  );
+}

@@ -2,7 +2,7 @@ import React from "react";
 import { getOpenJobs } from "@/sanity/lib/queries";
 import { SEO, canonical } from "@/lib/seo";
 import JobList from "@/components/careers/JobList";
-import AmbitionBadge from "@/components/ui/AmbitionBadge";
+import RatingsRow from "@/components/ui/RatingsRow";
 import { SectionHead } from "@/components/studio/ui";
 import {
   ArrowDown,
@@ -195,9 +195,9 @@ export default async function CareersPage() {
           </ul>
           <div className="mt-8">
             <p className="text-text-subtle mb-3 text-sm">
-              What our team says about working here
+              Rated by our clients and our team
             </p>
-            <AmbitionBadge />
+            <RatingsRow />
           </div>
         </div>
 
