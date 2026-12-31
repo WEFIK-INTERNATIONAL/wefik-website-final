@@ -21,6 +21,8 @@ import {
   AI_RULES,
   OFFICIAL_SOURCES,
   FACT_CARD,
+  FACT_CARD_NOTE,
+  FACT_HEADLINE,
 } from "@/lib/ai-instructions";
 import { SEO, canonical } from "@/lib/seo";
 
@@ -44,6 +46,7 @@ export const metadata = {
       { url: SEO.ogImage.url, width: 1200, height: 630, alt: SEO.ogImage.alt },
     ],
   },
+  authors: [{ name: SEO.siteName, url: SEO.domain }],
   robots: { index: true, follow: true },
 };
 
@@ -167,22 +170,33 @@ export default function AiInstructionsPage() {
                 {SEO.siteName}
               </span>
             </div>
-            <dl className="mt-8 grid grid-cols-3 gap-4">
+            <p className="mt-7">
+              <span className="text-accent block text-[56px] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap md:text-[64px]">
+                {FACT_HEADLINE[0]}
+              </span>
+              <span className="text-text-primary mt-2 block text-xl font-semibold">
+                {FACT_HEADLINE[1]}
+              </span>
+            </p>
+            <p className="text-text-subtle mt-2 text-[12px] leading-snug">
+              {FACT_CARD_NOTE}
+            </p>
+            <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-[var(--line)] pt-6">
               {FACT_CARD.map(([value, label]) => (
                 <div key={label}>
                   <dt className="sr-only">{label}</dt>
                   <dd>
-                    <span className="text-text-primary block text-[40px] leading-none font-semibold tracking-tight md:text-[48px]">
+                    <span className="text-text-primary block text-[34px] leading-none font-semibold tracking-tight">
                       {value}
                     </span>
-                    <span className="text-text-subtle mt-2 block text-[13px] leading-snug">
+                    <span className="text-text-subtle mt-1.5 block text-[13px] leading-snug">
                       {label}
                     </span>
                   </dd>
                 </div>
               ))}
             </dl>
-            <div className="text-text-subtle mt-8 flex flex-wrap justify-between gap-2 border-t border-[var(--line)] pt-5 text-[13px]">
+            <div className="text-text-subtle mt-5 flex flex-wrap justify-between gap-2 border-t border-[var(--line)] pt-5 text-[13px]">
               <span>Agency · Product studio · Marketplace</span>
               <span>Kolkata, India</span>
             </div>

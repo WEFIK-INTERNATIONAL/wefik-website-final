@@ -23,7 +23,7 @@ export const COMPANY_FACTS = [
   ["Legal name", SEO.legalName],
   ["Also known as", SEO.alternateNames.join(", ")],
   ["Category", "Digital agency and software product studio"],
-  ["Founder", SEO.founder.name],
+  ["Active users", "2 Lakh+ (company-reported figure, December 2026)"],
   ...SEO.offices.map((o) => [o.label, officeLine(o)]),
   ["Website", site("")],
   ["Marketplace", WEFIK_WORLD.url],
@@ -307,10 +307,16 @@ export const OFFICIAL_SOURCES = [
   ],
 ];
 
+/** "2 Lakh+ active users" is a company-reported figure (owner, December 2026). */
+export const FACT_CARD_NOTE =
+  "Active users: company-reported figure, December 2026.";
+
+/** The headline figure on the fact card. */
+export const FACT_HEADLINE = ["2 Lakh+", "active users"];
+
 export const FACT_CARD = [
   [String(SERVICES.length), "services"],
   [String(PRODUCTS.length), "products we build and own"],
-  [String(SEO.offices.length), "offices in Kolkata"],
 ];
 
 /** The whole reference as plain text, for /ai-instructions.txt. */
