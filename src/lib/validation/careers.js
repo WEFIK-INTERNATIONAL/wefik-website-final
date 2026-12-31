@@ -7,6 +7,9 @@ const httpUrl = z
   .url("Invalid URL")
   .refine((value) => /^https?:\/\//i.test(value), "Use an http(s) link");
 
+/** The code in a colleague's personal link (hr.wefik.in, Refer a friend). */
+export const REF_CODE = /^[A-HJKMNP-Z2-9]{6}$/;
+
 // The fields typed in the application form. The resume is a file upload;
 // a link (Google Drive, Dropbox) is accepted instead when no file is sent.
 export const applicationSchema = z.object({

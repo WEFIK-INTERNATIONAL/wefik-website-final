@@ -16,6 +16,18 @@ function Field({ id, label, error: msg, children }) {
   );
 }
 
+// The code from a colleague's personal link. It is remembered for this visit
+// only, so looking at another job first does not lose it.
+const readRef = () => {
+  try {
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    if (ref) sessionStorage.setItem("wefik-ref", ref);
+    return ref || sessionStorage.getItem("wefik-ref") || "";
+  } catch {
+    return "";
+  }
+};
+
 const MAX_MB = 4;
 const ACCEPT =
   ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
@@ -64,6 +76,8 @@ export default function ApplicationForm({
       const body = new FormData();
       for (const [k, v] of Object.entries(data)) body.append(k, v ?? "");
       body.append("jobSlug", jobSlug);
+      const ref = readRef();
+      if (ref) body.append("ref", ref);
       body.append("company", data.company ?? "");
       if (file) body.append("resume", file);
       const res = await fetch("/api/careers/apply", { method: "POST", body });
@@ -84,6 +98,10 @@ export default function ApplicationForm({
       setIsSubmitting(false);
     }
   };
+
+  useEffect(() => {
+    readRef();
+  }, []);
 
   // Escape closes the dialog and the page behind it does not scroll.
   useEffect(() => {

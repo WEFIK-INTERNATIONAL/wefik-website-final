@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
-import { applicationSubmissionSchema } from "@/lib/validation/careers";
+import {
+  applicationSubmissionSchema,
+  REF_CODE,
+} from "@/lib/validation/careers";
 import { checkRateLimit } from "@/lib/ai/ratelimit";
 import {
   detectResumeType,
@@ -116,7 +119,9 @@ export async function POST(request) {
       };
     }
 
-    const doc = await createApplication({ job, fields, resume });
+    // Who recommended us; a code that is not right is simply left out.
+    const ref = REF_CODE.test(text("ref")) ? text("ref") : undefined;
+    const doc = await createApplication({ job, fields, resume, ref });
     const results = await notifyNewApplication({
       job,
       fields,
