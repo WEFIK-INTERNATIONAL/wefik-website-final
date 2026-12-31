@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
+import AmbitionBadge from "@/components/ui/AmbitionBadge";
 import SocialIcon from "@/components/ui/SocialIcon";
 import TransitionLink from "@/components/ui/TransitionLink";
 import { SOCIALS, LINKS_HUB } from "@/lib/socials";
@@ -133,6 +134,24 @@ export default function SocialsPage() {
             />
           ))}
         </ul>
+      </section>
+
+      <section className="wrap bl-sec" aria-labelledby="so-reviews-title">
+        <div className="bg-bg-secondary flex flex-col gap-6 rounded-[2rem] border border-[var(--line)] p-7 md:flex-row md:items-center md:justify-between md:p-10">
+          <div className="max-w-xl">
+            <p className="eyebrow">Reviews</p>
+            <h2
+              id="so-reviews-title"
+              className="text-text-primary mt-3 text-[26px] leading-tight font-semibold tracking-[-0.02em]"
+            >
+              WEFIK on AmbitionBox
+            </h2>
+            <p className="text-text-muted mt-2 text-[15px] leading-relaxed">
+              Company ratings and employee reviews.
+            </p>
+          </div>
+          <AmbitionBadge className="shrink-0 self-start md:self-center" />
+        </div>
       </section>
 
       <p className="sr-only" aria-live="polite">

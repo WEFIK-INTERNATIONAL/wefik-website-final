@@ -288,6 +288,10 @@ export const OFFICIAL_SOURCES = [
   ["/products", "All products"],
   ["/works", "Case studies and client work"],
   ["/contact", "Contact and quotes"],
+  [
+    "https://www.ambitionbox.com/overview/wefik-overview",
+    "Company ratings and employee reviews (AmbitionBox)",
+  ],
   [WEFIK_WORLD.url, `${WEFIK_WORLD.name} marketplace`],
   [
     `${WEFIK_WORLD.url}ai-instructions`,

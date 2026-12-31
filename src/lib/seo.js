@@ -7,6 +7,7 @@ export const SEO = {
   profiles: [
     "https://www.crunchbase.com/organization/wefik",
     "https://www.wefik.world/",
+    "https://www.ambitionbox.com/overview/wefik-overview",
   ],
   tagline: "Real Life Genie of Your Idea",
   domain: "https://www.wefik.in",

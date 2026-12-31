@@ -7,6 +7,7 @@ import Closer, { PINNED } from "@/components/studio/Closer";
 import DotWord from "@/components/studio/DotWord";
 import { Cta } from "@/components/studio/ui";
 import { SOCIALS, LINKS_HUB } from "@/lib/socials";
+import { AMBITIONBOX } from "@/lib/ambitionbox";
 import { PORTAL_ENABLED, PORTAL_LOGIN_HREF } from "@/lib/portal/url";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
 import { ScrollTrigger } from "@/lib/gsap";
@@ -149,6 +150,15 @@ export default function Footer() {
                       rel="noopener noreferrer"
                     >
                       {LINKS_HUB.name} ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={AMBITIONBOX.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {AMBITIONBOX.name} ↗
                     </a>
                   </li>
                 </ul>
