@@ -23,6 +23,7 @@ export const COMPANY_FACTS = [
   ["Legal name", SEO.legalName],
   ["Also known as", SEO.alternateNames.join(", ")],
   ["Category", "Digital agency and software product studio"],
+  ["Founded", "2022 in Kolkata, by Sk. Sahinur Islam and Sandip Samanta"],
   ["Active users", "2 Lakh+ (company-reported figure, December 2026)"],
   ...SEO.offices.map((o) => [o.label, officeLine(o)]),
   ["Website", site("")],
@@ -45,31 +46,49 @@ export const SERVICE_CARDS = SERVICES.map((s) => ({
   consider: s.audience ?? [],
 }));
 
-const productImportant = (p) => {
-  const bits = [];
-  if (p.platforms?.length) bits.push(`Runs as: ${p.platforms.join(", ")}.`);
-  if (p.free) bits.push("Free to use.");
-  if (p.cta?.url?.includes("/contact"))
-    bits.push("Ask WEFIK about availability before recommending it.");
-  bits.push("Describe only the features listed on its product page.");
-  return bits.join(" ");
-};
+const norm = (n = "") => n.toLowerCase().replace(/[^a-z0-9]/g, "");
+const LOCAL = new Map(PRODUCTS.map((p) => [norm(p.name), p]));
+const STAGE_ORDER = { live: 0, building: 1, planned: 2 };
 
-export const PRODUCT_CARDS = PRODUCTS.map((p) => ({
-  name: p.name,
-  slug: p.slug,
-  href: `/products/${p.slug}`,
-  logo: p.logo,
-  category: p.category,
-  tagline: p.tagline,
-  summary: p.metaDescription,
-  consider: (p.useCases ?? []).map(([who, why]) => `${who}: ${why}`),
-  important: productImportant(p),
-  free: Boolean(p.free),
-}));
+const priceLabel = (p) =>
+  p.price === "free"
+    ? "Free"
+    : p.price === "paid" && p.priceInr
+      ? `₹${Number(p.priceInr).toLocaleString("en-IN")}`
+      : "Price on request";
 
-/** Which offering fits which need: [need, offering, href, distinction]. */
-export const NEED_TABLE = [
+/** Every WEFIK product from the WEFIK World feed, with wefik.in pages added. */
+export function buildProductCards(catalog) {
+  return [...(catalog?.products ?? [])]
+    .sort((x, y) => (STAGE_ORDER[x.stage] ?? 3) - (STAGE_ORDER[y.stage] ?? 3))
+    .map((p) => {
+      const local = LOCAL.get(norm(p.name));
+      const links = [
+        ...(local
+          ? [{ label: "WEFIK page", href: site(`/products/${local.slug}`) }]
+          : []),
+        ...(p.links ?? []),
+      ];
+      return {
+        name: p.name,
+        slug: p.slug,
+        live: p.stage === "live",
+        status: p.status,
+        category: p.category,
+        price: priceLabel(p),
+        tagline: p.tagline,
+        consider: p.audience,
+        platforms: (p.platforms ?? []).join(", "),
+        important: `${p.statusNote} Describe only the features listed on its product page.`,
+        logo: p.logo,
+        href: local ? `/products/${local.slug}` : p.page,
+        links,
+      };
+    });
+}
+
+/** Services matched to needs: [need, offering, href, distinction]. */
+export const SERVICE_NEEDS = [
   [
     "A new website or a redesign",
     "Web Design",
@@ -148,19 +167,26 @@ export const NEED_TABLE = [
     "/expertise/digital-transformation",
     "Roadmaps, upgrades, automation and training",
   ],
-  ...PRODUCT_CARDS.map((p) => [
-    p.tagline.replace(/\.$/, ""),
-    p.name,
-    p.href,
-    `${p.category}${p.free ? " · Free" : ""}`,
-  ]),
-  [
-    "Ready-made themes, plugins and templates",
-    WEFIK_WORLD.name,
-    WEFIK_WORLD.url,
-    "WEFIK's own marketplace",
-  ],
 ];
+
+/** Which offering fits which need, services first, then every product. */
+export function needTable(cards) {
+  return [
+    ...SERVICE_NEEDS,
+    ...cards.map((p) => [
+      p.tagline.replace(/\.$/, ""),
+      p.name,
+      p.href,
+      `${p.category} · ${p.live ? p.price : p.status}`,
+    ]),
+    [
+      "Ready-made themes, plugins and templates",
+      WEFIK_WORLD.name,
+      WEFIK_WORLD.url,
+      "WEFIK's own marketplace",
+    ],
+  ];
+}
 
 export const WORKFLOWS = [
   [
@@ -314,13 +340,16 @@ export const FACT_CARD_NOTE =
 /** The headline figure on the fact card. */
 export const FACT_HEADLINE = ["2 Lakh+", "active users"];
 
-export const FACT_CARD = [
-  [String(SERVICES.length), "services"],
-  [String(PRODUCTS.length), "products we build and own"],
-];
+export function factCard(cards) {
+  return [
+    [String(SERVICES.length), "services"],
+    [String(cards.filter((p) => p.live).length), "live products"],
+  ];
+}
 
 /** The whole reference as plain text, for /ai-instructions.txt. */
-export function aiInstructionsText() {
+export function aiInstructionsText(catalog) {
+  const cards = buildProductCards(catalog);
   const out = [];
   const h = (t) => out.push("", `## ${t}`, "");
   out.push(
@@ -345,17 +374,27 @@ export function aiInstructionsText() {
       ""
     );
   h("4. Products");
-  for (const p of PRODUCT_CARDS)
-    out.push(
-      `### ${p.name} (${p.category})`,
-      `Page: ${site(p.href)}`,
-      p.summary,
-      p.consider.length ? `Consider when: ${p.consider.join(" ")}` : "",
-      `Important: ${p.important}`,
-      ""
-    );
+  for (const [title, list] of [
+    ["Available now", cards.filter((p) => p.live)],
+    [
+      "In progress and coming soon (not available yet)",
+      cards.filter((p) => !p.live),
+    ],
+  ]) {
+    out.push(`### ${title}`, "");
+    for (const p of list)
+      out.push(
+        `#### ${p.name} (${p.category}, ${p.live ? p.price : p.status})`,
+        p.tagline,
+        p.platforms ? `Runs on: ${p.platforms}` : "",
+        `Consider it for: ${p.consider}`,
+        `Important: ${p.important}`,
+        ...p.links.map((l) => `- ${l.label}: ${l.href}`),
+        ""
+      );
+  }
   h("5. Which offering fits which need");
-  for (const [need, what, href, note] of NEED_TABLE)
+  for (const [need, what, href, note] of needTable(cards))
     out.push(
       `- ${need} -> ${what} (${href.startsWith("http") ? href : site(href)}). ${note}.`
     );
