@@ -8,10 +8,10 @@ const TILE =
 const LINK =
   "text-accent hover:text-accent-bright mt-auto inline-flex items-center gap-1 pt-5 text-[14px] font-medium underline decoration-1 underline-offset-[3px]";
 
-// Home page: "Highly rated" — Google stars from clients, AmbitionBox's live
-// employee rating, and Glassdoor (no listing yet, so no rating shown).
+// Home and About: "Highly rated" — client ratings on Google and Trustindex,
+// employee ratings on Glassdoor and AmbitionBox (its live badge).
 export default function RatingsShowcase({ className = "wrap sec" }) {
-  const { google, ambitionbox, glassdoor } = RATINGS;
+  const { google, trustindex, ambitionbox, glassdoor } = RATINGS;
   return (
     <section className={className} aria-labelledby="ratings-title">
       <div className="max-w-2xl">
@@ -25,12 +25,12 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
           by the people we work with.
         </h2>
         <p className="text-text-muted mt-4 text-[16px] leading-relaxed">
-          Clients review us on Google, and our team rates working here on
-          Glassdoor and AmbitionBox.
+          Clients review us on Google and Trustindex, and our team rates working
+          here on Glassdoor and AmbitionBox.
         </p>
       </div>
 
-      <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <li>
           <div className={TILE}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -59,6 +59,43 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
               className={LINK}
             >
               Read our Google reviews{" "}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </li>
+        <li>
+          <div className={TILE}>
+            <span className="flex items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={trustindex.logo}
+                alt=""
+                width={32}
+                height={32}
+                className="h-8 w-8"
+              />
+              <span className="text-text-primary text-[22px] font-semibold tracking-tight">
+                {trustindex.name}
+              </span>
+            </span>
+            <div className="mt-5 flex items-end gap-3">
+              <span className="text-text-primary text-[56px] leading-none font-semibold tracking-tight">
+                {trustindex.rating}
+              </span>
+              <span className="pb-1.5">
+                <Stars rating={trustindex.rating} size={20} />
+              </span>
+            </div>
+            <p className="text-text-muted mt-3 text-[15px]">
+              From {trustindex.count} {trustindex.label}
+            </p>
+            <a
+              href={trustindex.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK}
+            >
+              Read our Trustindex reviews{" "}
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
@@ -117,8 +154,8 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
         </li>
       </ul>
       <p className="text-text-subtle mt-4 text-[12px]">
-        Google and Glassdoor ratings as of {google.checked}. The Google count
-        covers all WEFIK Google Business listings.
+        Google, Trustindex and Glassdoor ratings as of {google.checked}. The
+        Google count covers all WEFIK Google Business listings.
       </p>
     </section>
   );

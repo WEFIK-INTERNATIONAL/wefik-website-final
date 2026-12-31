@@ -8,7 +8,7 @@ const PILL =
 // Compact ratings for Careers, About and Socials: Google stars, AmbitionBox
 // and Glassdoor, each with its logo.
 export default function RatingsRow({ className = "" }) {
-  const { google, ambitionbox, glassdoor } = RATINGS;
+  const { google, trustindex, ambitionbox, glassdoor } = RATINGS;
   return (
     <ul
       className={`flex flex-wrap items-center gap-2.5 ${className}`}
@@ -34,6 +34,26 @@ export default function RatingsRow({ className = "" }) {
           <span className="text-text-subtle">
             {google.count} Google reviews
           </span>
+        </a>
+      </li>
+      <li>
+        <a
+          href={trustindex.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={PILL}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={trustindex.logo}
+            alt=""
+            width={16}
+            height={16}
+            className="h-4 w-4"
+          />
+          <span className="font-semibold">{trustindex.rating}</span>
+          <Stars rating={trustindex.rating} size={14} />
+          <span className="text-text-subtle">Trustindex</span>
         </a>
       </li>
       <li>

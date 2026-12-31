@@ -20,6 +20,15 @@ export const RATINGS = {
     url: googleSearch,
     checked: "December 2026",
   },
+  trustindex: {
+    name: "Trustindex",
+    logo: "/brand/ratings/trustindex.svg",
+    rating: 4.9,
+    count: 18,
+    label: "verified reviews",
+    url: "https://www.trustindex.io/reviews/wefik.in",
+    checked: "December 2026",
+  },
   ambitionbox: {
     name: "AmbitionBox",
     url: AMBITIONBOX.url,

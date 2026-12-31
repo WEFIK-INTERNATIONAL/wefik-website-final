@@ -8,6 +8,7 @@ export const SEO = {
     "https://www.crunchbase.com/organization/wefik",
     "https://www.wefik.world/",
     "https://www.ambitionbox.com/overview/wefik-overview",
+    "https://www.trustindex.io/reviews/wefik.in",
   ],
   tagline: "Real Life Genie of Your Idea",
   domain: "https://www.wefik.in",

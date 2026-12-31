@@ -28,6 +28,10 @@ export const COMPANY_FACTS = [
   ["Category", "Digital agency and software product studio"],
   ["Founded", "2022 in Kolkata, by Sk. Sahinur Islam and Sandip Samanta"],
   ["Active users", "2 Lakh+ (company-reported figure, December 2026)"],
+  [
+    "Trustindex rating",
+    "4.9 out of 5 from 18 verified reviews (December 2026)",
+  ],
   ["Glassdoor rating", "4.8 out of 5 (December 2026)"],
   [
     "Google rating",
@@ -299,6 +303,10 @@ export const OFFICIAL_SOURCES = [
   ["/products", "All products"],
   ["/works", "Case studies and client work"],
   ["/contact", "Contact and quotes"],
+  [
+    "https://www.trustindex.io/reviews/wefik.in",
+    "Verified client reviews (Trustindex)",
+  ],
   [
     "https://www.ambitionbox.com/overview/wefik-overview",
     "Company ratings and employee reviews (AmbitionBox)",
