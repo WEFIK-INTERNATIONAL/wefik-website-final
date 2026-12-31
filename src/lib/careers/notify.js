@@ -109,3 +109,30 @@ ${HR_EMAIL}`;
     return false;
   }
 }
+
+/** Tells somebody that a colleague gave us their details, and how to undo it. */
+export async function tellReferred({ job, fields, by }) {
+  if (!env("RESEND_API_KEY") || !env("SUPPORT_FROM_EMAIL")) return;
+  try {
+    const name = safeFirstName(fields.fullName);
+    await getResend().emails.send({
+      from: env("SUPPORT_FROM_EMAIL"),
+      to: fields.email,
+      replyTo: HR_EMAIL,
+      subject: `${job.title} at WEFIK: you were recommended`,
+      text: [
+        `Hi${name ? ` ${name}` : ""},`,
+        "",
+        `${by} from WEFIK recommended you for the ${job.title} role and gave us your name and contact details.`,
+        "Our hiring team will look at it and write to you if it could be a match.",
+        "",
+        "If you do not want this, reply to this email and we will delete your details.",
+        "",
+        "WEFIK",
+        "https://www.wefik.in/careers",
+      ].join("\n"),
+    });
+  } catch (err) {
+    console.error("[careers] referral email:", err?.message || err);
+  }
+}

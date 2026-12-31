@@ -137,6 +137,13 @@ const jobApplication = {
     { name: "message", title: "Cover Letter / Message", type: "text" },
     { name: "source", title: "Applied via", type: "string", readOnly: true },
     {
+      name: "ref",
+      title: "Referral code",
+      type: "string",
+      readOnly: true,
+      description: "The colleague who recommended us; see hr.wefik.in, Jobs.",
+    },
+    {
       name: "appliedAt",
       title: "Applied At",
       type: "datetime",

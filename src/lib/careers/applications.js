@@ -16,10 +16,10 @@ export const isApplicationStoreConfigured = () =>
   Boolean(serverClient && process.env.SANITY_API_TOKEN);
 
 const FIELDS = `_id, _updatedAt, jobTitle, "jobSlug": job->slug.current, status, notes,
-  fullName, email, phone, portfolioUrl, resumeUrl, resume, message, source, appliedAt, history,
+  fullName, email, phone, portfolioUrl, resumeUrl, resume, message, source, ref, appliedAt, history,
   rejectReason, rejectNote, archived, archivedAt, tags, ratings`;
 const SETTINGS_ID = "careers.settings";
-const LIST_KEY = "careers:list:v2";
+const LIST_KEY = "careers:list:v3";
 const SUMMARY_KEY = "careers:summary";
 export const clearCareersCache = () => invalidate(LIST_KEY, SUMMARY_KEY);
 
@@ -45,7 +45,7 @@ export async function hasRecentApplication(jobId, email) {
 export const resumePortalLink = (id) =>
   `${PORTAL_URL || "https://portal.wefik.in"}/portal/careers/${encodeURIComponent(id)}/resume`;
 
-export async function createApplication({ job, fields, resume }) {
+export async function createApplication({ job, fields, resume, ref }) {
   const _id = `${PRIVATE_PREFIX}${randomUUID()}`;
   const now = new Date().toISOString();
   const created = await serverClient.create({
@@ -62,7 +62,8 @@ export async function createApplication({ job, fields, resume }) {
     resume: resume || undefined,
     resumeLink: resume || fields.resumeUrl ? resumePortalLink(_id) : undefined,
     message: fields.message,
-    source: "Website form",
+    source: ref ? "Referral link" : "Website form",
+    ref: ref || undefined,
     appliedAt: now,
     history: [
       {
@@ -188,7 +189,13 @@ export async function updateApplication(id, patch, by, changes) {
 export const careersPageUrl = (slug) => canonical(`/careers/${slug}`);
 
 /** A candidate HR enters by hand (LinkedIn, email, referral, walk-in). */
-export async function createManualApplication({ job, fields, source, by }) {
+export async function createManualApplication({
+  job,
+  fields,
+  source,
+  by,
+  ref,
+}) {
   const _id = `${PRIVATE_PREFIX}${randomUUID()}`;
   const now = new Date().toISOString();
   const created = await serverClient.create({
@@ -206,6 +213,7 @@ export async function createManualApplication({ job, fields, source, by }) {
     message: fields.message || undefined,
     notes: fields.notes || undefined,
     source,
+    ref: ref || undefined,
     appliedAt: fields.appliedAt || now,
     tags: [],
     ratings: [],
