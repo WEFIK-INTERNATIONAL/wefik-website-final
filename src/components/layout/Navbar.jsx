@@ -9,7 +9,6 @@ import {
   ChevronDown,
   Home,
   Layers,
-  LogIn,
   Menu,
   User,
   Mail,
@@ -22,7 +21,6 @@ import TransitionLink from "@/components/ui/TransitionLink";
 import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 import Mark from "@/components/studio/Mark";
 import { Cta } from "@/components/studio/ui";
-import { PORTAL_ENABLED, PORTAL_LOGIN_HREF } from "@/lib/portal/url";
 
 const COMPANY = [
   {
@@ -44,19 +42,6 @@ const COMPANY = [
     icon: Mail,
     note: "Start a project or ask a question",
   },
-  // The team's sign-in, shown once the portal is switched on. A plain link,
-  // because it opens a separate app (portal.wefik.in).
-  ...(PORTAL_ENABLED
-    ? [
-        {
-          label: "Team login",
-          href: PORTAL_LOGIN_HREF,
-          icon: LogIn,
-          note: "WEFIK Workspace, for the WEFIK team",
-          external: true,
-        },
-      ]
-    : []),
 ];
 
 const LINKS = [

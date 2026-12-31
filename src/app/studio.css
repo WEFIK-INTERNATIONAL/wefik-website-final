@@ -2903,11 +2903,6 @@
   text-transform: uppercase;
   opacity: 0.75;
 }
-.ft-reg-sep {
-  width: 1px;
-  height: 14px;
-  background: rgb(249 249 249 / 0.3);
-}
 .ft-reg + .ft-bottom {
   margin-top: 16px;
 }
