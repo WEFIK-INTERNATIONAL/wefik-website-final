@@ -154,6 +154,9 @@ export function validateType(body) {
   const name = text(body?.name);
   if (!/^[A-Z]{3}$/.test(code))
     return { error: "The short code must be three letters, such as LOR." };
+  // The HR system gives these numbers itself: employees and equipment.
+  if (["EMP", "AST"].includes(code))
+    return { error: `${code} is used by the HR system. Choose other letters.` };
   if (name.length < 3 || name.length > 60)
     return { error: "Give the document type a name." };
   if (!Object.hasOwn(CATEGORIES, body.category ?? ""))
