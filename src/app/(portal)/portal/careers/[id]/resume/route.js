@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireServerPermission } from "@/lib/auth/server";
 import { PERMISSIONS } from "@/lib/auth/rbac";
 import { getApplication } from "@/lib/careers/applications";
+import { logActivity } from "@/lib/activity/log";
 import {
   resumeDownloadUrl,
   isStorageConfigured,

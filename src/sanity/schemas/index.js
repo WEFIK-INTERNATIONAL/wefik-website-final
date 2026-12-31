@@ -5,6 +5,7 @@ import work from "./work";
 import job from "./job";
 import homeFeaturedWork from "./homeFeaturedWork";
 import jobApplication from "./jobApplication";
+import securityReport from "./securityReport";
 
 export const schemaTypes = [
   author,
@@ -14,4 +15,5 @@ export const schemaTypes = [
   job,
   homeFeaturedWork,
   jobApplication,
+  securityReport,
 ];

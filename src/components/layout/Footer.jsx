@@ -49,6 +49,7 @@ const COLUMNS = [
       ["Imprint", "/legal/imprint"],
       ["Brand & Asset Library", "/legal/brand-assets"],
       ["Verify a Document", "/verify"],
+      ["Report a Security Issue", "/security"],
     ],
   },
 ];
