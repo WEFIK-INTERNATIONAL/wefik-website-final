@@ -11,6 +11,7 @@ const legalLinks = [
   { name: "Refund & Cancellation", href: "/legal/refund-cancellation-policy" },
   { name: "Data Protection", href: "/legal/data-protection" },
   { name: "Brand & Asset Library", href: "/legal/brand-assets" },
+  { name: "Report a Security Issue", href: "/security" },
 ];
 
 // `wide` drops the reading measure: the brand library needs the full column

@@ -31,9 +31,17 @@ const signed = (params) => ({
 });
 
 /** Uploads a resume. Returns { publicId, bytes, format }. */
-export async function uploadResume(buf, type) {
+export const uploadResume = (buf, type) =>
+  uploadPrivateFile(buf, type, RESUME_FOLDER, "resume");
+
+/**
+ * Uploads any file as a private ("authenticated") raw file under `folder`.
+ * `type` is { ext, mime } from a byte-sniffing check. Returns
+ * { publicId, bytes, format }.
+ */
+export async function uploadPrivateFile(buf, type, folder, baseName = "file") {
   const params = {
-    folder: RESUME_FOLDER,
+    folder,
     public_id: `${randomUUID()}.${type.ext}`,
     timestamp: Math.floor(Date.now() / 1000),
     type: "authenticated",
@@ -44,7 +52,7 @@ export async function uploadResume(buf, type) {
   form.append(
     "file",
     new Blob([buf], { type: type.mime }),
-    `resume.${type.ext}`
+    `${baseName}.${type.ext}`
   );
 
   const res = await fetch(

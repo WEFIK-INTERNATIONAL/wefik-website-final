@@ -6,7 +6,9 @@ import {
   Phone,
   MapPin,
   PenLine,
+  ShieldCheck,
 } from "lucide-react";
+import TransitionLink from "@/components/ui/TransitionLink";
 import LeadForm from "@/components/ui/LeadForm";
 import SocialIcon from "@/components/ui/SocialIcon";
 import Faq from "@/components/studio/Faq";
@@ -130,6 +132,15 @@ export default function ContactPage() {
                 </span>
               </a>
             ))}
+            <TransitionLink className="ct-line" href="/security">
+              <span aria-hidden="true">
+                <ShieldCheck size={16} />
+              </span>
+              <span>
+                <b>Found a vulnerability?</b>
+                Report a security issue
+              </span>
+            </TransitionLink>
             <div className="ct-social">
               {SOCIALS.map((s) => (
                 <a
