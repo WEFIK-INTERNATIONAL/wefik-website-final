@@ -5,11 +5,14 @@ import ProductLogo from "@/components/products/ProductLogo";
 import ProductCard from "@/components/products/ProductCard";
 import WefikWorldBanner from "@/components/products/WefikWorldBanner";
 import { More } from "@/components/studio/ui";
+import CatalogCard from "@/components/products/CatalogCard";
 import { PRODUCTS } from "@/lib/products";
+import { getWefikCatalog, buildProductCards } from "@/lib/wefik-catalog";
 import { SEO, canonical } from "@/lib/seo";
 
 const URL = canonical("/products");
-// six products are shown here; the full list lives on wefik.world
+// Six products get a featured card; every WEFIK product is listed below them,
+// read from the WEFIK World catalog.
 const SHOWN = ["weclip", "tillivo", "wefik-hrms", "zueat", "wefu", "kuracode"];
 const ALL_PRODUCTS_URL = "https://www.wefik.world/";
 const DESCRIPTION =
@@ -89,7 +92,33 @@ const schema = [
   },
 ];
 
-export default function ProductsPage() {
+export const revalidate = 86400;
+
+function Group({ title, count, note, items }) {
+  return (
+    <div className="mt-12 first:mt-0">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 className="text-text-primary text-2xl font-semibold tracking-tight">
+          {title}{" "}
+          <span className="text-text-subtle font-normal">({count})</span>
+        </h3>
+        {note && <p className="text-text-subtle text-sm">{note}</p>}
+      </div>
+      <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {items.map((p) => (
+          <li key={p.slug}>
+            <CatalogCard p={p} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default async function ProductsPage() {
+  const all = buildProductCards(await getWefikCatalog());
+  const live = all.filter((p) => p.live);
+  const upcoming = all.filter((p) => !p.live);
   const shown = SHOWN.map((slug) =>
     PRODUCTS.find((p) => p.slug === slug)
   ).filter(Boolean);
@@ -143,9 +172,46 @@ export default function ProductsPage() {
             ))}
           </ul>
           <div className="mt-12 flex justify-center">
-            <More href={ALL_PRODUCTS_URL} accent>
-              Explore all products
+            <More href="#all-products" accent>
+              See all {all.length} products
             </More>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="all-products"
+        className="scroll-mt-28 px-5 py-16 md:px-10 md:py-20 lg:px-16"
+      >
+        <div className="mx-auto max-w-7xl">
+          <span className="font-accent text-text-muted text-[9px] font-bold tracking-[0.38em] uppercase">
+            The full catalog
+          </span>
+          <h2
+            className="font-big text-text-primary mt-4 leading-none font-black tracking-tight uppercase"
+            style={{ fontSize: "clamp(2rem, 4.5vw, 3.75rem)" }}
+          >
+            All WEFIK products
+          </h2>
+          <p className="text-text-muted mt-5 max-w-2xl text-lg leading-relaxed">
+            Everything we build and own, from tools you can use today to what we
+            are working on next. Downloads, licences and checkout are on{" "}
+            <a
+              href={ALL_PRODUCTS_URL}
+              className="text-accent font-semibold underline underline-offset-4"
+            >
+              WEFIK World
+            </a>
+            .
+          </p>
+          <div className="mt-12">
+            <Group title="Available now" count={live.length} items={live} />
+            <Group
+              title="In progress and coming soon"
+              count={upcoming.length}
+              note="Not available yet. Ask us to hear when they launch."
+              items={upcoming}
+            />
           </div>
         </div>
       </section>

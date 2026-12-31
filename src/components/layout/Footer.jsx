@@ -7,6 +7,9 @@ import Closer, { PINNED } from "@/components/studio/Closer";
 import DotWord from "@/components/studio/DotWord";
 import { Cta } from "@/components/studio/ui";
 import { SOCIALS, LINKS_HUB } from "@/lib/socials";
+import { AMBITIONBOX } from "@/lib/ambitionbox";
+import { UDYAM, STARTUP_INDIA } from "@/lib/registrations";
+import MsmeMark from "@/components/ui/MsmeMark";
 import { PORTAL_ENABLED, PORTAL_LOGIN_HREF } from "@/lib/portal/url";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
 import { ScrollTrigger } from "@/lib/gsap";
@@ -23,6 +26,7 @@ const COLUMNS = [
       ["Careers", "/careers"],
       ["Contact", "/contact"],
       ["Socials", "/socials"],
+      ["AI Instructions", "/ai-instructions"],
     ],
   },
   {
@@ -32,6 +36,7 @@ const COLUMNS = [
       ["Web Development", "/expertise/web-development"],
       ["Site Maintenance", "/expertise/website-maintenance"],
       ["Digital Marketing", "/expertise/digital-marketing"],
+      ["WebMCP", "/expertise/webmcp-development"],
       ["SEO Services", "/seo"],
       ["Industries", "/industries"],
       ["Solutions", "/solutions"],
@@ -150,8 +155,39 @@ export default function Footer() {
                       {LINKS_HUB.name} ↗
                     </a>
                   </li>
+                  <li>
+                    <a
+                      href={AMBITIONBOX.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {AMBITIONBOX.name} ↗
+                    </a>
+                  </li>
                 </ul>
               </div>
+            </div>
+            <div className="ft-reg">
+              <MsmeMark height={16} />
+              <span>
+                {UDYAM.label} · Udyam {UDYAM.number}
+              </span>
+              <span className="ft-reg-sep" aria-hidden="true" />
+              <a
+                href={STARTUP_INDIA.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={STARTUP_INDIA.label}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={STARTUP_INDIA.logo}
+                  alt=""
+                  width={STARTUP_INDIA.logoSize[0]}
+                  height={STARTUP_INDIA.logoSize[1]}
+                  className="h-[18px] w-auto"
+                />
+              </a>
             </div>
             <div className="ft-bottom">
               <span>

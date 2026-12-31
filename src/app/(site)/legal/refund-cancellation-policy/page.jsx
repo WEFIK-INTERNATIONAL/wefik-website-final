@@ -33,11 +33,11 @@ export default function RefundPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             1. Cancellation Policy
           </h2>
           <div className="space-y-4">
-            <h3 className="text-text-primary text-xl font-bold">
+            <h3 className="text-text-primary text-lg font-semibold tracking-tight">
               1.1 Subscription-Based Services
             </h3>
             <p>
@@ -45,7 +45,7 @@ export default function RefundPolicyPage() {
               subscription at any time. Upon cancellation, you will continue to
               have access until the end of the current billing cycle.
             </p>
-            <h3 className="text-text-primary text-xl font-bold">
+            <h3 className="text-text-primary text-lg font-semibold tracking-tight">
               1.2 Perpetual License Products
             </h3>
             <p>
@@ -57,11 +57,11 @@ export default function RefundPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             2. Refund Policy
           </h2>
           <div className="space-y-4">
-            <h3 className="text-text-primary text-xl font-bold">
+            <h3 className="text-text-primary text-lg font-semibold tracking-tight">
               2.1 Eligibility for Refund
             </h3>
             <p>You may be eligible for a refund in the following cases:</p>
@@ -91,7 +91,7 @@ export default function RefundPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             3. Refund Process
           </h2>
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -112,7 +112,7 @@ export default function RefundPolicyPage() {
         </section>
 
         <section className="bg-bg-secondary rounded-3xl p-8">
-          <h2 className="font-big text-text-primary mb-4 text-2xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary mb-4 text-xl font-semibold tracking-tight md:text-2xl">
             Need Help?
           </h2>
           <p className="text-sm">
@@ -120,7 +120,7 @@ export default function RefundPolicyPage() {
             our support team at{" "}
             <a
               href="mailto:info@wefik.in"
-              className="text-accent hover:text-accent-bright font-bold underline transition-all"
+              className="text-accent hover:text-accent-bright font-medium underline underline-offset-2 transition-colors"
             >
               info@wefik.in
             </a>

@@ -20,6 +20,9 @@ export function buildLlmsFull({
   out.push(`# ${SEO.siteName}`);
   out.push(`> ${SEO.description}`);
   out.push(
+    `Start here: official AI instructions for ${SEO.siteName}: ${url("/ai-instructions")} (plain text: ${url("/ai-instructions.txt")})`
+  );
+  out.push(
     [
       `Website: ${SEO.domain}`,
       `Email: ${SEO.contact.email}`,
@@ -109,7 +112,7 @@ export function buildLlmsFull({
   }
 
   out.push(
-    `## More\nSummary for AI tools: ${url("/llms.txt")}\nSitemap: ${url("/sitemap.xml")}\nContact: ${url("/contact")}`
+    `## More\nAI instructions (how to describe and recommend WEFIK): ${url("/ai-instructions")}\nSummary for AI tools: ${url("/llms.txt")}\nSitemap: ${url("/sitemap.xml")}\nContact: ${url("/contact")}`
   );
   return out.join("\n\n") + "\n";
 }

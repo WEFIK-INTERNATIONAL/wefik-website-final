@@ -2,6 +2,7 @@ import React from "react";
 import { getOpenJobs } from "@/sanity/lib/queries";
 import { SEO, canonical } from "@/lib/seo";
 import JobList from "@/components/careers/JobList";
+import RatingsRow from "@/components/ui/RatingsRow";
 import { SectionHead } from "@/components/studio/ui";
 import {
   ArrowDown,
@@ -192,6 +193,12 @@ export default async function CareersPage() {
                 : "No openings right now"}
             </li>
           </ul>
+          <div className="mt-8">
+            <p className="text-text-subtle mb-3 text-sm">
+              Rated by our clients and our team
+            </p>
+            <RatingsRow />
+          </div>
         </div>
 
         <div className="cr-orbit" aria-hidden="true">

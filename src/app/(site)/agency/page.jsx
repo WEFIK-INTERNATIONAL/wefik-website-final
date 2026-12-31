@@ -1,4 +1,7 @@
 import { PageHero, Marquee } from "@/components/studio/ui";
+import RatingsShowcase from "@/components/studio/RatingsShowcase";
+import MsmeBadge from "@/components/ui/MsmeBadge";
+import StartupIndiaBadge from "@/components/ui/StartupIndiaBadge";
 import Mark from "@/components/studio/Mark";
 import TransitionLink from "@/components/ui/TransitionLink";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
@@ -165,7 +168,11 @@ export default function AgencyPage() {
             Join the team →
           </TransitionLink>
         </div>
+        <MsmeBadge className="mt-10" />
+        <StartupIndiaBadge className="mt-4" />
       </section>
+
+      <RatingsShowcase />
 
       <Partners />
 

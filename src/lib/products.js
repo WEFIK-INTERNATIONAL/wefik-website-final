@@ -201,6 +201,14 @@ export const PRODUCTS = [
     name: "Tillivo",
     icon: "receipt",
     logo: "/products/tillivo/logo.svg",
+    screenshots: [
+      {
+        src: "/products/tillivo/screenshot-1.webp",
+        width: 1360,
+        height: 853,
+        alt: "Tillivo welcome screen: billing in seconds, bills on WhatsApp, works without internet and loyalty coins, with Create my shop",
+      },
+    ],
     color: ["#0891b2", "#22d3ee"],
     category: "Inventory & Billing",
     schemaCategory: "BusinessApplication",
@@ -270,6 +278,14 @@ export const PRODUCTS = [
     name: "WEFIK HRMS",
     icon: "users",
     logo: "/products/wefik-hrms/logo.svg",
+    screenshots: [
+      {
+        src: "/products/wefik-hrms/screenshot-1.webp",
+        width: 1440,
+        height: 900,
+        alt: "WEFIK HRMS sign-in page: attendance, payroll, leave and learning in one people platform",
+      },
+    ],
     logoFit: "full",
     color: ["#4d7c0f", "#a3e635"],
     category: "HR Management",

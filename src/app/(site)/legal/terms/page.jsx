@@ -38,7 +38,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             1. Use License
           </h2>
           <p>
@@ -61,7 +61,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             2. Disclaimer
           </h2>
           <p>
@@ -73,7 +73,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             3. Limitations
           </h2>
           <p>
@@ -85,7 +85,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             4. Revisions and Errata
           </h2>
           <p>
@@ -97,7 +97,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             5. Links
           </h2>
           <p>
@@ -109,7 +109,7 @@ export default function TermsPage() {
         </section>
 
         <section className="bg-bg-secondary rounded-3xl p-8">
-          <h2 className="font-big text-text-primary mb-4 text-2xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary mb-4 text-xl font-semibold tracking-tight md:text-2xl">
             Governing Law
           </h2>
           <p className="text-sm">

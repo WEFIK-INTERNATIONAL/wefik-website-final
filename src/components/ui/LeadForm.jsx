@@ -5,12 +5,13 @@ import { ArrowRight, Check } from "lucide-react";
 import { SERVICES } from "@/lib/services";
 import { trackEvent } from "@/lib/analytics/track";
 import SelectField from "@/components/ui/SelectField";
+import { FIELD, LABEL, SUBMIT } from "@/components/ui/form";
 
-const FIELD =
-  "border-border bg-bg-primary text-text-primary placeholder:text-text-subtle focus:border-accent w-full rounded-2xl border px-4 py-3.5 text-base transition-colors outline-none md:text-[15px]";
-
-const LABEL =
-  "font-accent text-text-muted mb-2 block text-[9px] font-bold tracking-[0.38em] uppercase";
+const Req = () => (
+  <span className="text-accent ml-0.5" aria-hidden="true">
+    *
+  </span>
+);
 
 // Project enquiry form. Posts to /api/support, which emails the team.
 export default function LeadForm({
@@ -95,11 +96,12 @@ export default function LeadForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="border-border bg-bg-card grid grid-cols-1 gap-5 rounded-3xl border p-6 md:grid-cols-2 md:p-8"
+      className="bg-bg-card grid grid-cols-1 gap-x-5 gap-y-6 rounded-[28px] border border-[var(--line)] p-6 md:grid-cols-2 md:p-8"
     >
       <div>
         <label htmlFor="lead-name" className={LABEL}>
-          Name *
+          Name
+          <Req />
         </label>
         <input
           id="lead-name"
@@ -114,7 +116,8 @@ export default function LeadForm({
       </div>
       <div>
         <label htmlFor="lead-email" className={LABEL}>
-          Email *
+          Email
+          <Req />
         </label>
         <input
           id="lead-email"
@@ -143,7 +146,8 @@ export default function LeadForm({
       </div>
       <div>
         <label htmlFor="lead-website" className={LABEL}>
-          {requireWebsite ? "Your website *" : "Current website"}
+          {requireWebsite ? "Your website" : "Current website"}
+          {requireWebsite && <Req />}
         </label>
         <input
           id="lead-website"
@@ -176,9 +180,8 @@ export default function LeadForm({
       </div>
       <div className="md:col-span-2">
         <label htmlFor="lead-message" className={LABEL}>
-          {requireWebsite
-            ? "What should we focus on? *"
-            : "About your project *"}
+          {requireWebsite ? "What should we focus on?" : "About your project"}
+          <Req />
         </label>
         <textarea
           id="lead-message"
@@ -187,7 +190,7 @@ export default function LeadForm({
           minLength={5}
           maxLength={1800}
           rows={4}
-          className={FIELD}
+          className={`${FIELD} resize-y`}
           placeholder={messagePlaceholder}
         />
       </div>
@@ -217,7 +220,7 @@ export default function LeadForm({
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group bg-accent text-bg-primary inline-flex h-13 items-center justify-center gap-3 rounded-full px-7 text-[15px] font-bold transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60"
+          className={SUBMIT}
         >
           {status === "sending" ? "Sending…" : submitLabel}
           <ArrowRight

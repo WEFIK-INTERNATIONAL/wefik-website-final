@@ -33,18 +33,18 @@ export default function DataProtectionPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             1. What Data We Collect
           </h2>
           <div className="space-y-4">
-            <h3 className="text-text-primary text-xl font-bold">
+            <h3 className="text-text-primary text-lg font-semibold tracking-tight">
               Personal Data
             </h3>
             <p>
               We collect information you voluntarily provide, such as your email
               address for newsletter subscriptions or inquiries.
             </p>
-            <h3 className="text-text-primary text-xl font-bold">
+            <h3 className="text-text-primary text-lg font-semibold tracking-tight">
               Automatically Collected Data
             </h3>
             <p>Technical information collected during your visit includes:</p>
@@ -58,7 +58,7 @@ export default function DataProtectionPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             2. How We Use Your Data
           </h2>
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -80,7 +80,7 @@ export default function DataProtectionPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             3. Third-Party Services
           </h2>
           <p>
@@ -91,7 +91,7 @@ export default function DataProtectionPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             4. Your Rights
           </h2>
           <p>
@@ -102,7 +102,7 @@ export default function DataProtectionPage() {
             To exercise your rights, contact us at{" "}
             <a
               href="mailto:info@wefik.in"
-              className="text-accent hover:text-accent-bright font-bold underline transition-all"
+              className="text-accent hover:text-accent-bright font-medium underline underline-offset-2 transition-colors"
             >
               info@wefik.in
             </a>
@@ -111,7 +111,7 @@ export default function DataProtectionPage() {
         </section>
 
         <section className="bg-bg-secondary rounded-3xl p-8">
-          <h2 className="font-big text-text-primary mb-4 text-2xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary mb-4 text-xl font-semibold tracking-tight md:text-2xl">
             Data Security
           </h2>
           <p className="text-sm">

@@ -1,6 +1,7 @@
 import Hero38 from "@/components/originkit/hero-38";
 import WorkFolder from "@/components/studio/WorkFolder";
 import ServiceRows from "@/components/studio/ServiceRows";
+import RatingsShowcase from "@/components/studio/RatingsShowcase";
 import ProcessPath from "@/components/studio/ProcessPath";
 import WhyUs from "@/components/studio/WhyUs";
 import TechStack from "@/components/studio/TechStack";
@@ -166,7 +167,11 @@ export default async function Home() {
     getAllWorks(),
   ]);
   const folders = toFolders(projects, works);
-  const services = SERVICES.slice(0, 8).map((s) => ({
+  // The core eight, plus WebMCP, the newest service.
+  const services = [
+    ...SERVICES.slice(0, 8),
+    SERVICES.find((s) => s.slug === "webmcp-development"),
+  ].map((s) => ({
     href: `/expertise/${s.slug}`,
     title: s.name,
     sub: s.h1,
@@ -233,6 +238,7 @@ export default async function Home() {
       <WhyUs />
       <TechStack />
       <TestimonialStage />
+      <RatingsShowcase />
       <Care />
       <Suspense>
         <ProductsShowcase />

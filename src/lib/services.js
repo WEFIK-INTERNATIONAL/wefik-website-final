@@ -617,6 +617,74 @@ export const SERVICES = [
     related: ["web-app-development", "crm-solutions", "cloud-server-solutions"],
   },
   {
+    slug: "webmcp-development",
+    summary:
+      "WebMCP-ready websites: let AI agents in Chrome and Edge search, book and buy on your site, safely.",
+    name: "WebMCP Development",
+    h1: "WebMCP Development: AI-Agent Ready Websites",
+    metaTitle: "WebMCP Development Agency in India | AI-Agent Ready Websites",
+    metaDescription:
+      "WEFIK builds WebMCP-ready websites for Shopify, WordPress, Laravel and custom Next.js sites, so AI agents in the browser can use your site's actions safely. Kolkata, India.",
+    intro: [
+      "WebMCP is a new web standard, developed in the W3C Web Machine Learning Community Group and being trialled in Chrome and Edge, that lets a website tell AI agents in the browser exactly what it can do: search products, check availability, book a call, place an order.",
+      "WEFIK adds WebMCP to new and existing websites. We decide which actions your site should offer, build them as clear, permission-checked tools, and test them with real browser agents, so your business is ready as AI assistants start doing tasks for customers.",
+    ],
+    includes: [
+      [
+        "WebMCP readiness audit",
+        "Review how well AI agents can use your site today and what to expose first.",
+      ],
+      [
+        "WebMCP for Shopify",
+        "Product search, cart and order-status actions for your Shopify store.",
+      ],
+      [
+        "WebMCP for WordPress",
+        "Booking, enquiry and content actions for WordPress and WooCommerce sites.",
+      ],
+      [
+        "WebMCP for Laravel",
+        "Agent tools on top of your Laravel app's existing routes and permissions.",
+      ],
+      [
+        "WebMCP for custom and Next.js sites",
+        "Hand-built tools with clear descriptions and input schemas.",
+      ],
+      [
+        "Chrome and Edge readiness",
+        "Built to the current draft, tested in the browsers trialling it, and kept up to date as the standard changes.",
+      ],
+    ],
+    audience: [
+      "Online stores that want AI shopping assistants to find and sell their products",
+      "Service businesses that take bookings or enquiries online",
+      "Product teams preparing their web app for AI agents",
+    ],
+    faqs: [
+      [
+        "What is WebMCP?",
+        "A proposed browser standard that lets a web page describe its actions as tools AI agents can call, instead of the agent guessing by clicking around the page. It borrows ideas from the Model Context Protocol (MCP) but runs inside the browser.",
+      ],
+      [
+        "Does it work in every browser today?",
+        "Not yet. WebMCP is an emerging standard, currently on trial in Chrome and Edge. We build to the current draft so your site keeps working normally for everyone, and the agent tools switch on where browsers support them.",
+      ],
+      [
+        "Is it safe to let AI agents use my site?",
+        "You choose which actions to expose. Each tool runs with the visitor's own session and your existing permission checks, and anything sensitive, such as payment, still asks the person to confirm.",
+      ],
+      [
+        "Which platforms do you support?",
+        "Shopify, WordPress and WooCommerce, Laravel, and custom sites built with Next.js or React.",
+      ],
+      [
+        "How do I start?",
+        "Book a 30-minute call or send your site through the contact form. We start with a readiness audit and a short list of the actions worth exposing first.",
+      ],
+    ],
+    related: ["web-development", "custom-software", "shopify-development"],
+  },
+  {
     slug: "cloud-server-solutions",
     summary:
       "Cloud hosting, server setup, migration, security and monitoring on AWS, Google Cloud and Azure.",

@@ -25,7 +25,7 @@ export default function ImprintPage() {
     <LegalBase title="Imprint" lastUpdated="1 September 2025">
       <div className="space-y-12">
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             Contact Information
           </h2>
           <div className="bg-bg-secondary rounded-3xl p-8">
@@ -50,7 +50,7 @@ export default function ImprintPage() {
                   <span className="text-text-primary font-bold">Email:</span>{" "}
                   <a
                     href="mailto:info@wefik.in"
-                    className="text-accent hover:text-accent-bright font-bold underline transition-all"
+                    className="text-accent hover:text-accent-bright font-medium underline underline-offset-2 transition-colors"
                   >
                     info@wefik.in
                   </a>
@@ -61,14 +61,14 @@ export default function ImprintPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             Represented By
           </h2>
           <p>Wefik International Ltd.</p>
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             Press and Brand Assets
           </h2>
           <p>
@@ -76,7 +76,7 @@ export default function ImprintPage() {
             banners are free to download from our{" "}
             <a
               href="/legal/brand-assets"
-              className="text-accent hover:text-accent-bright font-bold underline transition-all"
+              className="text-accent hover:text-accent-bright font-medium underline underline-offset-2 transition-colors"
             >
               Brand &amp; Asset Library
             </a>
@@ -84,7 +84,7 @@ export default function ImprintPage() {
             to{" "}
             <a
               href="mailto:info@wefik.in"
-              className="text-accent hover:text-accent-bright font-bold underline transition-all"
+              className="text-accent hover:text-accent-bright font-medium underline underline-offset-2 transition-colors"
             >
               info@wefik.in
             </a>
@@ -93,7 +93,7 @@ export default function ImprintPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             Disclaimer
           </h2>
           <p>

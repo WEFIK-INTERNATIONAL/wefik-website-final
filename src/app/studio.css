@@ -2892,6 +2892,25 @@
   font-style: normal;
   opacity: 0.8;
 }
+.ft-reg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 40px;
+  font: 400 12px var(--font-monolith);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.ft-reg-sep {
+  width: 1px;
+  height: 14px;
+  background: rgb(249 249 249 / 0.3);
+}
+.ft-reg + .ft-bottom {
+  margin-top: 16px;
+}
 .ft-bottom {
   display: flex;
   flex-wrap: wrap;

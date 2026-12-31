@@ -13,7 +13,7 @@ import ContactCTA from "@/components/ui/ContactCTA";
 import AuditBanner from "@/components/ui/AuditBanner";
 import MaintenanceHighlight from "@/components/ui/MaintenanceHighlight";
 import SeoDirectory from "@/components/seo/SeoDirectory";
-import { Users, Code2, Cloud, Rocket } from "lucide-react";
+import { Users, Code2, Cloud, Rocket, Bot } from "lucide-react";
 import { SERVICE_ART } from "@/components/expertise/ServiceArt";
 import { SERVICES as SERVICE_PAGES } from "@/lib/services";
 
@@ -122,6 +122,7 @@ const SERVICES = [
 const SOLUTIONS = [
   ["crm-solutions", Users],
   ["custom-software", Code2],
+  ["webmcp-development", Bot],
   ["cloud-server-solutions", Cloud],
   ["digital-transformation", Rocket],
 ];
