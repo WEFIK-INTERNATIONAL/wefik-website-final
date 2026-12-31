@@ -167,7 +167,11 @@ export default async function Home() {
     getAllWorks(),
   ]);
   const folders = toFolders(projects, works);
-  const services = SERVICES.slice(0, 8).map((s) => ({
+  // The core eight, plus WebMCP, the newest service.
+  const services = [
+    ...SERVICES.slice(0, 8),
+    SERVICES.find((s) => s.slug === "webmcp-development"),
+  ].map((s) => ({
     href: `/expertise/${s.slug}`,
     title: s.name,
     sub: s.h1,

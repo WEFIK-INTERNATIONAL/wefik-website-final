@@ -123,6 +123,12 @@ export const SERVICE_NEEDS = [
     "Bespoke software around a business process",
   ],
   [
+    "Getting a website ready for AI agents (WebMCP)",
+    "WebMCP Development",
+    "/expertise/webmcp-development",
+    "Agent-ready actions for Shopify, WordPress, Laravel and custom sites",
+  ],
+  [
     "Hosting, servers, email or migration",
     "Cloud & Server Solutions",
     "/expertise/cloud-server-solutions",

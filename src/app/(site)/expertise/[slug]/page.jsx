@@ -32,6 +32,7 @@ const SEO_LINKS = {
   ],
   "crm-solutions": ["local-seo", "paid-seo-management"],
   "custom-software": ["technical-seo", "nextjs-seo"],
+  "webmcp-development": ["ai-rankings", "technical-seo"],
   "cloud-server-solutions": ["technical-seo", "enterprise-seo"],
   "digital-transformation": ["enterprise-seo", "ai-rankings"],
 };
