@@ -1,5 +1,5 @@
 import { PageHero, Marquee } from "@/components/studio/ui";
-import RatingsRow from "@/components/ui/RatingsRow";
+import RatingsShowcase from "@/components/studio/RatingsShowcase";
 import Mark from "@/components/studio/Mark";
 import TransitionLink from "@/components/ui/TransitionLink";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
@@ -150,9 +150,6 @@ export default function AgencyPage() {
           ))}
         </ul>
         <div className="mt-10">
-          <RatingsRow />
-        </div>
-        <div className="mt-10">
           {SEO.offices.map((o) => (
             <a
               key={o.label}
@@ -170,6 +167,8 @@ export default function AgencyPage() {
           </TransitionLink>
         </div>
       </section>
+
+      <RatingsShowcase />
 
       <Partners />
 

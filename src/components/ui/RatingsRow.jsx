@@ -58,8 +58,9 @@ export default function RatingsRow({ className = "" }) {
             height={16}
             className="h-4 w-4"
           />
-          <span className="font-semibold">{glassdoor.name}</span>
-          <span className="text-text-subtle">Coming soon</span>
+          <span className="font-semibold">{glassdoor.rating}</span>
+          <Stars rating={glassdoor.rating} size={14} />
+          <span className="text-text-subtle">Glassdoor</span>
         </span>
       </li>
     </ul>

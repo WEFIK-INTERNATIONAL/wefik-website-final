@@ -4,7 +4,7 @@ import { SEO } from "./seo.js";
 // WEFIK's public ratings. Only figures the owner has confirmed go here, with
 // the month they were checked; update them when the numbers change.
 // AmbitionBox serves its own live badge, so no number is typed for it.
-// Glassdoor has no WEFIK listing yet, so it shows no rating.
+// Google's count covers all of WEFIK's Google Business listings combined.
 
 const googleSearch = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `WEFIK ${SEO.address.street}, ${SEO.address.city}`
@@ -15,7 +15,7 @@ export const RATINGS = {
     name: "Google",
     logo: "/brand/ratings/google.svg",
     rating: 4.9,
-    count: 37,
+    count: "1K+",
     label: "Google reviews",
     url: googleSearch,
     checked: "December 2026",
@@ -29,7 +29,8 @@ export const RATINGS = {
   glassdoor: {
     name: "Glassdoor",
     logo: "/brand/ratings/glassdoor.svg",
-    label: "Employee reviews",
-    status: "Profile coming soon",
+    rating: 4.8,
+    label: "Employee rating",
+    checked: "December 2026",
   },
 };

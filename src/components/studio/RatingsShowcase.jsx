@@ -10,10 +10,10 @@ const LINK =
 
 // Home page: "Highly rated" — Google stars from clients, AmbitionBox's live
 // employee rating, and Glassdoor (no listing yet, so no rating shown).
-export default function RatingsShowcase() {
+export default function RatingsShowcase({ className = "wrap sec" }) {
   const { google, ambitionbox, glassdoor } = RATINGS;
   return (
-    <section className="wrap sec" aria-labelledby="ratings-title">
+    <section className={className} aria-labelledby="ratings-title">
       <div className="max-w-2xl">
         <p className="eyebrow">Highly rated</p>
         <h2
@@ -26,7 +26,7 @@ export default function RatingsShowcase() {
         </h2>
         <p className="text-text-muted mt-4 text-[16px] leading-relaxed">
           Clients review us on Google, and our team rates working here on
-          AmbitionBox.
+          Glassdoor and AmbitionBox.
         </p>
       </div>
 
@@ -102,17 +102,23 @@ export default function RatingsShowcase() {
                 {glassdoor.name}
               </span>
             </span>
-            <p className="text-text-primary mt-5 text-[20px] font-medium">
-              {glassdoor.status}
-            </p>
-            <p className="text-text-muted mt-2 text-[15px]">
-              {glassdoor.label} from our team will appear here.
+            <div className="mt-5 flex items-end gap-3">
+              <span className="text-text-primary text-[56px] leading-none font-semibold tracking-tight">
+                {glassdoor.rating}
+              </span>
+              <span className="pb-1.5">
+                <Stars rating={glassdoor.rating} size={20} />
+              </span>
+            </div>
+            <p className="text-text-muted mt-3 text-[15px]">
+              {glassdoor.label}, out of 5
             </p>
           </div>
         </li>
       </ul>
       <p className="text-text-subtle mt-4 text-[12px]">
-        Google rating as of {google.checked}.
+        Google and Glassdoor ratings as of {google.checked}. The Google count
+        covers all WEFIK Google Business listings.
       </p>
     </section>
   );

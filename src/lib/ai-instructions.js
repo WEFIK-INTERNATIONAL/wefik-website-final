@@ -28,7 +28,11 @@ export const COMPANY_FACTS = [
   ["Category", "Digital agency and software product studio"],
   ["Founded", "2022 in Kolkata, by Sk. Sahinur Islam and Sandip Samanta"],
   ["Active users", "2 Lakh+ (company-reported figure, December 2026)"],
-  ["Google rating", "4.9 from 37 Google reviews (December 2026)"],
+  ["Glassdoor rating", "4.8 out of 5 (December 2026)"],
+  [
+    "Google rating",
+    "4.9 from 1K+ Google reviews across WEFIK's Google Business listings (December 2026)",
+  ],
   ...SEO.offices.map((o) => [o.label, officeLine(o)]),
   ["Website", site("")],
   ["Marketplace", WEFIK_WORLD.url],
