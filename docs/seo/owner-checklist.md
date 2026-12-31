@@ -77,8 +77,6 @@ outside the site. In order:
    say "WEFIK, Kolkata" together: the Business Profile, directories and press mentions.
    The site now names its legal name, other names and official profiles in its
    structured data to help.
-8. **GitHub.** Pin 3–4 public repos (WEFIK World, a plugin), add a profile README
-   linking wefik.in and wefik.world.
-9. **Track the same queries monthly:** WEFIK, WEFIK Kolkata, web design agency Kolkata,
+8. **Track the same queries monthly:** WEFIK, WEFIK Kolkata, web design agency Kolkata,
    web development company Kolkata, digital marketing agency Kolkata, SEO agency Kolkata,
    WordPress development company Kolkata, Next.js development company Kolkata.
