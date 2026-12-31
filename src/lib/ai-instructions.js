@@ -32,6 +32,10 @@ export const COMPANY_FACTS = [
     "Trustindex rating",
     "4.9 out of 5 from 18 verified reviews (December 2026)",
   ],
+  [
+    "Registrations",
+    "Registered MSME (Udyam UDYAM-WB-14-0097802); registered with Startup India",
+  ],
   ["Glassdoor rating", "4.8 out of 5 (December 2026)"],
   [
     "Google rating",

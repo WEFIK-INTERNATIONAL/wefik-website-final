@@ -9,16 +9,19 @@ export default function MsmeBadge({ className = "" }) {
     <div
       className={`bg-bg-card flex flex-col gap-5 rounded-3xl border border-[var(--line)] p-6 sm:flex-row sm:items-center sm:justify-between md:p-7 ${className}`}
     >
-      <div className="flex items-center gap-5">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
         <MsmeMark height={30} className="text-text-primary" />
-        <span className="h-10 w-px bg-[var(--line)]" aria-hidden="true" />
+        <span
+          className="hidden h-10 w-px bg-[var(--line)] sm:block"
+          aria-hidden="true"
+        />
         <div>
           <p className="text-text-primary text-[17px] font-semibold">
             {UDYAM.label}
           </p>
           <p className="text-text-muted mt-0.5 text-[14px]">
             Udyam registration{" "}
-            <span className="text-text-primary font-mono text-[13px] tracking-wide">
+            <span className="text-text-primary font-mono text-[13px] tracking-wide whitespace-nowrap">
               {UDYAM.number}
             </span>
           </p>

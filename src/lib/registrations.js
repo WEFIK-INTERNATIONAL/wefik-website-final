@@ -8,3 +8,13 @@ export const UDYAM = {
   logo: "/brand/registrations/msme.svg",
   verifyUrl: "https://udyamregistration.gov.in/Udyam_Verify.aspx",
 };
+
+// Startup India (DPIIT). Only the public portal is linked; no certificate
+// details are published.
+export const STARTUP_INDIA = {
+  name: "Startup India",
+  label: "Registered with Startup India",
+  logo: "/brand/registrations/startup-india.png",
+  logoSize: [292, 64],
+  url: "https://www.startupindia.gov.in/",
+};
