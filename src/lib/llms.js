@@ -109,7 +109,7 @@ export function buildLlmsFull({
   }
 
   out.push(
-    `## More\nSummary for AI tools: ${url("/llms.txt")}\nSitemap: ${url("/sitemap.xml")}\nContact: ${url("/contact")}`
+    `## More\nAI instructions (how to describe and recommend WEFIK): ${url("/ai-instructions")}\nSummary for AI tools: ${url("/llms.txt")}\nSitemap: ${url("/sitemap.xml")}\nContact: ${url("/contact")}`
   );
   return out.join("\n\n") + "\n";
 }

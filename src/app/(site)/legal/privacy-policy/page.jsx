@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             1. Consent
           </h2>
           <p>
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
             its terms. For our Terms and Conditions, please visit our{" "}
             <a
               href="/legal/terms"
-              className="text-accent hover:text-accent-bright font-bold underline transition-colors"
+              className="text-accent hover:text-accent-bright font-medium underline underline-offset-2 transition-colors"
             >
               Terms & Conditions
             </a>{" "}
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             2. Information We Collect
           </h2>
           <p>
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             3. How We Use Your Information
           </h2>
           <p>
@@ -113,7 +113,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             4. Log Files
           </h2>
           <p>
@@ -126,7 +126,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             5. Cookies and Web Beacons
           </h2>
           <p>
@@ -135,7 +135,7 @@ export default function PrivacyPolicyPage() {
             customizing content based on browser type. For more details, see our{" "}
             <a
               href="/legal/cookiepolicy"
-              className="text-accent hover:text-accent-bright font-bold underline transition-colors"
+              className="text-accent hover:text-accent-bright font-medium underline underline-offset-2 transition-colors"
             >
               Cookie Policy
             </a>
@@ -144,7 +144,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             6. Advertising Partners
           </h2>
           <p>
@@ -156,7 +156,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="font-big text-text-primary text-3xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">
             7. GDPR & CCPA Rights
           </h2>
           <p>
@@ -171,7 +171,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="bg-bg-secondary rounded-3xl p-8">
-          <h2 className="font-big text-text-primary mb-4 text-2xl font-black tracking-tight uppercase">
+          <h2 className="text-text-primary mb-4 text-xl font-semibold tracking-tight md:text-2xl">
             Contact Information
           </h2>
           <p className="text-sm">

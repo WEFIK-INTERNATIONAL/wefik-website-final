@@ -62,7 +62,15 @@ export default function LegalBase({
             ))}
           </ul>
         </nav>
-        <article className={wide ? undefined : "max-w-3xl"}>{children}</article>
+        <article
+          className={
+            wide
+              ? undefined
+              : "text-text-muted max-w-3xl text-[16px] leading-[1.75]"
+          }
+        >
+          {children}
+        </article>
       </div>
     </main>
   );

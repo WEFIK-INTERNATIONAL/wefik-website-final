@@ -172,6 +172,12 @@ export default async function sitemap() {
       priority: 0.2,
     },
     {
+      url: `${baseUrl}/ai-instructions`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
       url: `${baseUrl}/security`,
       lastModified: now,
       changeFrequency: "yearly",

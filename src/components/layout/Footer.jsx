@@ -23,6 +23,7 @@ const COLUMNS = [
       ["Careers", "/careers"],
       ["Contact", "/contact"],
       ["Socials", "/socials"],
+      ["AI Instructions", "/ai-instructions"],
     ],
   },
   {
