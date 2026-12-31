@@ -32,9 +32,9 @@ export const metadata = {
 };
 
 const H2 =
-  "font-big text-text-primary scroll-mt-28 text-3xl font-black tracking-tight uppercase";
-const H3 = "text-text-primary text-xl font-bold";
-const LIST = "border-border/40 space-y-2 border-l-2 pl-6";
+  "text-text-primary scroll-mt-28 text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]";
+const H3 = "text-text-primary text-lg font-semibold tracking-tight";
+const LIST = "space-y-2.5 pl-5 marker:text-text-subtle list-disc [&>li]:pl-1";
 
 const SECTIONS = [
   ["commitment", "Our commitment"],
@@ -158,11 +158,12 @@ export default function SecurityPage() {
           </ul>
         </nav>
 
-        <article className="min-w-0 space-y-14">
-          <div className="max-w-3xl space-y-14">
+        <article className="text-text-muted min-w-0 space-y-16 text-[16px] leading-[1.75]">
+          <div className="max-w-3xl space-y-16">
             <section className="space-y-5">
               <h2 id="commitment" className={H2}>
-                1. Our commitment
+                <span className="text-text-subtle mr-3 font-normal">01</span>
+                Our commitment
               </h2>
               <p>
                 {SEO.legalName} (&ldquo;WEFIK&rdquo;, &ldquo;we&rdquo;) builds
@@ -181,7 +182,8 @@ export default function SecurityPage() {
 
             <section className="space-y-5">
               <h2 id="scope" className={H2}>
-                2. Scope
+                <span className="text-text-subtle mr-3 font-normal">02</span>
+                Scope
               </h2>
               <p>
                 You may test and report issues in the following systems that
@@ -212,7 +214,7 @@ export default function SecurityPage() {
                   Other subdomains of <strong>wefik.in</strong> that we operate.
                 </li>
               </ul>
-              <div className="bg-bg-secondary space-y-2 rounded-2xl p-5 text-sm">
+              <div className="bg-bg-secondary space-y-2 rounded-2xl p-5 text-[15px]">
                 <p className="text-text-primary font-bold">
                   Websites we built for clients
                 </p>
@@ -228,7 +230,8 @@ export default function SecurityPage() {
 
             <section className="space-y-5">
               <h2 id="out-of-scope" className={H2}>
-                3. Out of scope
+                <span className="text-text-subtle mr-3 font-normal">03</span>
+                Out of scope
               </h2>
               <p>
                 The following are not covered by this policy and will usually be
@@ -243,7 +246,8 @@ export default function SecurityPage() {
 
             <section className="space-y-5">
               <h2 id="rules" className={H2}>
-                4. Rules of engagement
+                <span className="text-text-subtle mr-3 font-normal">04</span>
+                Rules of engagement
               </h2>
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="space-y-3">
@@ -256,7 +260,7 @@ export default function SecurityPage() {
                 </div>
                 <div className="space-y-3">
                   <h3 className={H3}>Please don&apos;t</h3>
-                  <ul className="space-y-2 border-l-2 border-red-500/40 pl-6">
+                  <ul className="list-disc space-y-2.5 pl-5 marker:text-red-500/70 [&>li]:pl-1">
                     {DONT.map((t) => (
                       <li key={t}>{t}</li>
                     ))}
@@ -271,7 +275,8 @@ export default function SecurityPage() {
 
             <section className="space-y-5">
               <h2 id="safe-harbour" className={H2}>
-                5. Safe harbour
+                <span className="text-text-subtle mr-3 font-normal">05</span>
+                Safe harbour
               </h2>
               <p>
                 If you make a good-faith effort to follow this policy, we will
@@ -310,7 +315,8 @@ export default function SecurityPage() {
 
             <section className="space-y-5">
               <h2 id="good-report" className={H2}>
-                6. Writing a good report
+                <span className="text-text-subtle mr-3 font-normal">06</span>
+                Writing a good report
               </h2>
               <p>
                 A clear report helps us confirm and fix the issue faster. The
@@ -339,7 +345,8 @@ export default function SecurityPage() {
 
             <section className="space-y-5">
               <h2 id="process" className={H2}>
-                7. What happens next
+                <span className="text-text-subtle mr-3 font-normal">07</span>
+                What happens next
               </h2>
               <p>
                 Every report gets a reference number. These are the times we aim
@@ -381,7 +388,8 @@ export default function SecurityPage() {
 
             <section className="space-y-5">
               <h2 id="disclosure" className={H2}>
-                8. Disclosure and credit
+                <span className="text-text-subtle mr-3 font-normal">08</span>
+                Disclosure and credit
               </h2>
               <p>
                 We follow coordinated disclosure. Please keep the details
@@ -400,7 +408,8 @@ export default function SecurityPage() {
 
             <section className="space-y-5">
               <h2 id="data" className={H2}>
-                9. How we handle your report
+                <span className="text-text-subtle mr-3 font-normal">09</span>
+                How we handle your report
               </h2>
               <p>
                 Reports and attachments are stored privately and seen only by
@@ -426,7 +435,8 @@ export default function SecurityPage() {
           <section className="space-y-6">
             <div className="max-w-3xl space-y-3">
               <h2 id="report" className={H2}>
-                10. Submit a report
+                <span className="text-text-subtle mr-3 font-normal">10</span>
+                Submit a report
               </h2>
               <p>
                 Fields marked * are required. Do not include real personal data
