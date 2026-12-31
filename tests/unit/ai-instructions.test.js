@@ -17,10 +17,15 @@ describe("AI instructions product list", () => {
     expect(cards.slice(firstUpcoming).every((p) => !p.live)).toBe(true);
   });
 
-  it("adds the wefik.in page for products that have one", () => {
+  it("gives each product one clear visit link and the WEFIK pages", () => {
     const kura = cards.find((p) => p.name === "KuraCode");
-    expect(kura.links[0].href).toBe("https://www.wefik.in/products/kuracode");
+    expect(kura.primary.href).toBe("https://kuracode.wefik.world/download");
+    expect(kura.more.map((l) => l.href)).toContain(
+      "https://www.wefik.in/products/kuracode"
+    );
     expect(kura.href).toBe("/products/kuracode");
+    const forge = cards.find((p) => p.name === "Forge");
+    expect(forge.primary.label).toBe("View on WEFIK World");
   });
 
   it("gives upcoming products their status, not a price", () => {

@@ -30,8 +30,9 @@ export function Cta({ href, label = "Book a free call" }) {
 }
 
 export function More({ href, children, accent }) {
-  // other sites get a plain link: the page wipe is only for our own pages
-  const Link = href.startsWith("http") ? "a" : TransitionLink;
+  // other sites and same-page anchors get a plain link: the page wipe is
+  // only for moving between our own pages
+  const Link = /^(https?:|#)/.test(href) ? "a" : TransitionLink;
   return (
     <Link href={href} className={accent ? "more accent" : "more"}>
       <span>{children}</span>

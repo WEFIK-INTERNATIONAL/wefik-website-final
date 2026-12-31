@@ -2,6 +2,7 @@ import { ArrowUpRight, ArrowDown, FileText } from "lucide-react";
 import TransitionLink from "@/components/ui/TransitionLink";
 import Mark from "@/components/studio/Mark";
 import { getWefikCatalog } from "@/lib/wefik-catalog";
+import CatalogCard from "@/components/products/CatalogCard";
 import {
   AI_PATH,
   AI_REVIEWED,
@@ -121,77 +122,6 @@ const jsonLd = {
 };
 
 export const revalidate = 86400;
-
-function ProductCard({ p }) {
-  return (
-    <li className={`${CARD} flex flex-col p-6`}>
-      <div className="flex items-start gap-3.5">
-        <span className="bg-bg-secondary flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl">
-          {p.logo && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={p.logo}
-              alt=""
-              width={30}
-              height={30}
-              loading="lazy"
-              decoding="async"
-              className="h-[30px] w-[30px] object-contain"
-            />
-          )}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <SmartLink
-              to={p.href}
-              className="text-text-primary hover:text-accent text-lg font-semibold tracking-tight transition-colors"
-            >
-              {p.name}
-            </SmartLink>
-            <span
-              className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${p.live ? "bg-accent/10 text-accent" : "bg-bg-secondary text-text-subtle"}`}
-            >
-              {p.status}
-            </span>
-          </span>
-          <span className="text-text-subtle block text-[13px]">
-            {p.category}
-            {p.live ? ` · ${p.price}` : ""}
-          </span>
-        </span>
-      </div>
-      <p className="mt-4 text-[15px]">{p.tagline}</p>
-      {p.platforms && (
-        <p className="text-text-subtle mt-1 text-[13px]">
-          Runs on: {p.platforms}
-        </p>
-      )}
-      <div className="mt-auto space-y-2 border-t border-[var(--line)] pt-4 text-[14px] [&:not(:first-child)]:mt-4">
-        <p>
-          <strong className="text-text-primary">Consider {p.name} for: </strong>
-          {p.consider}
-        </p>
-        <p>
-          <strong className="text-text-primary">Important: </strong>
-          {p.important}
-        </p>
-        <ul className="flex flex-wrap gap-2 pt-1">
-          {p.links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="text-text-primary hover:border-text-subtle inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-3 py-1 text-[13px] transition-colors"
-              >
-                {l.label}
-                <ArrowUpRight size={12} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </li>
-  );
-}
 
 export default async function AiInstructionsPage() {
   const cards = buildProductCards(await getWefikCatalog());
@@ -336,21 +266,29 @@ export default async function AiInstructionsPage() {
             <ul className="grid gap-4 md:grid-cols-2">
               {SERVICE_CARDS.map((s) => (
                 <li key={s.href} className={`${CARD} flex flex-col p-6`}>
-                  <SmartLink
-                    to={s.href}
-                    className="text-text-primary hover:text-accent text-lg font-semibold tracking-tight transition-colors"
-                  >
+                  <h3 className="text-text-primary text-lg font-semibold tracking-tight">
                     {s.name}
-                  </SmartLink>
+                  </h3>
                   <p className="mt-2 text-[15px]">{s.summary}</p>
                   {s.consider.length > 0 && (
-                    <p className="mt-4 border-t border-[var(--line)] pt-4 text-[14px]">
-                      <strong className="text-text-primary">
-                        Consider it for:{" "}
-                      </strong>
+                    <p className="mt-3 text-[14px]">
+                      <span className="text-text-primary font-medium">
+                        For:{" "}
+                      </span>
                       {s.consider.join("; ")}.
                     </p>
                   )}
+                  <div className="mt-auto pt-5">
+                    <div className="border-t border-[var(--line)] pt-4">
+                      <SmartLink
+                        to={s.href}
+                        className="text-accent hover:text-accent-bright inline-flex items-center gap-1 text-[14px] font-medium underline decoration-1 underline-offset-[3px]"
+                      >
+                        View {s.name}
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </SmartLink>
+                    </div>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -370,7 +308,9 @@ export default async function AiInstructionsPage() {
             </h3>
             <ul className="grid gap-4 md:grid-cols-2">
               {live.map((p) => (
-                <ProductCard key={p.slug} p={p} />
+                <li key={p.slug}>
+                  <CatalogCard p={p} detailed />
+                </li>
               ))}
             </ul>
             <h3 className="text-text-primary pt-4 text-xl font-semibold tracking-tight">
@@ -385,7 +325,9 @@ export default async function AiInstructionsPage() {
             </p>
             <ul className="grid gap-4 md:grid-cols-2">
               {upcoming.map((p) => (
-                <ProductCard key={p.slug} p={p} />
+                <li key={p.slug}>
+                  <CatalogCard p={p} detailed />
+                </li>
               ))}
             </ul>
           </Section>
@@ -505,8 +447,13 @@ export default async function AiInstructionsPage() {
                     to={to}
                     className={`${CARD} hover:border-text-subtle block h-full px-5 py-4 transition-colors`}
                   >
-                    <span className="text-text-primary block font-semibold">
+                    <span className="text-text-primary flex items-center justify-between gap-2 font-semibold">
                       {t}
+                      <ArrowUpRight
+                        size={16}
+                        className="text-accent shrink-0"
+                        aria-hidden="true"
+                      />
                     </span>
                     <span className="text-[14px]">{d}</span>
                   </SmartLink>

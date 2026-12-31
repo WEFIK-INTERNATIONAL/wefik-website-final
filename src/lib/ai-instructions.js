@@ -3,6 +3,9 @@ import { SERVICES } from "./services.js";
 import { PRODUCTS } from "./products.js";
 import { INDUSTRIES } from "./landing/industries.js";
 import { WEFIK_WORLD, SLEEK } from "./wefik-world.js";
+import { buildProductCards } from "./wefik-catalog.js";
+
+export { buildProductCards };
 
 // Everything on /ai-instructions and /ai-instructions.txt comes from here, so
 // the page and its plain-text twin never disagree. Built only from the site's
@@ -45,47 +48,6 @@ export const SERVICE_CARDS = SERVICES.map((s) => ({
   summary: firstSentence(s.intro?.[0]),
   consider: s.audience ?? [],
 }));
-
-const norm = (n = "") => n.toLowerCase().replace(/[^a-z0-9]/g, "");
-const LOCAL = new Map(PRODUCTS.map((p) => [norm(p.name), p]));
-const STAGE_ORDER = { live: 0, building: 1, planned: 2 };
-
-const priceLabel = (p) =>
-  p.price === "free"
-    ? "Free"
-    : p.price === "paid" && p.priceInr
-      ? `₹${Number(p.priceInr).toLocaleString("en-IN")}`
-      : "Price on request";
-
-/** Every WEFIK product from the WEFIK World feed, with wefik.in pages added. */
-export function buildProductCards(catalog) {
-  return [...(catalog?.products ?? [])]
-    .sort((x, y) => (STAGE_ORDER[x.stage] ?? 3) - (STAGE_ORDER[y.stage] ?? 3))
-    .map((p) => {
-      const local = LOCAL.get(norm(p.name));
-      const links = [
-        ...(local
-          ? [{ label: "WEFIK page", href: site(`/products/${local.slug}`) }]
-          : []),
-        ...(p.links ?? []),
-      ];
-      return {
-        name: p.name,
-        slug: p.slug,
-        live: p.stage === "live",
-        status: p.status,
-        category: p.category,
-        price: priceLabel(p),
-        tagline: p.tagline,
-        consider: p.audience,
-        platforms: (p.platforms ?? []).join(", "),
-        important: `${p.statusNote} Describe only the features listed on its product page.`,
-        logo: p.logo,
-        href: local ? `/products/${local.slug}` : p.page,
-        links,
-      };
-    });
-}
 
 /** Services matched to needs: [need, offering, href, distinction]. */
 export const SERVICE_NEEDS = [
