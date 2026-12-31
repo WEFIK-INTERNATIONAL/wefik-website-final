@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-31 — Course certificates from WEFIK Learning
+
+- A course finished in the LMS gets a number such as `WFK-CRS-26-00001` in the
+  document register by itself, and can be checked at wefik.in/verify. When HR
+  withdraws a certificate, its number is cancelled here too.
+- No shared password: the site believes only what lms.wefik.in confirms.
+- `app_secrets` keeps the key to the LMS's encrypted course library. Needs the
+  migration `supabase/migrations/20261231090000_learning.sql`.
+
 ## 2026-12-30 — Forgot password for everyone in the portal
 
 - **Sign-in → Forgot your password?** emails any active account a one-time
