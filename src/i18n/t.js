@@ -10,3 +10,10 @@ export function makeT(dict) {
     );
   };
 }
+
+/**
+ * Marks a translatable string held in a module-level constant:
+ * const ITEMS = [m("home.builds.websites", "Websites")] and, when rendering,
+ * t(item.key, item.en). Lets the extractor find every string.
+ */
+export const m = (key, en) => ({ key, en });
