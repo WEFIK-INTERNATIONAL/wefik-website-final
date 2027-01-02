@@ -40,9 +40,12 @@ export default function WhyUs() {
           </p>
         </li>
         <li className="why-card rv">
-          <b aria-hidden="true">0</b>
-          <h3>No templates</h3>
-          <p>Every website is designed from scratch around your brand.</p>
+          <b aria-hidden="true">100%</b>
+          <h3>Made around your brand</h3>
+          <p>
+            Every website is designed from the first sketch for your business,
+            your customers and your goals.
+          </p>
         </li>
         <li className="why-card is-lime rv">
           <b aria-hidden="true">24h</b>
