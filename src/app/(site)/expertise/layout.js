@@ -1,4 +1,5 @@
 import { SEO, canonical } from "@/lib/seo";
+import { alternatesFor } from "@/i18n/metadata";
 
 export const metadata = {
   title: "Our Services — Web Design, Development & More",
@@ -18,7 +19,7 @@ export const metadata = {
     "custom software development India",
     "wefik services",
   ],
-  alternates: { canonical: canonical("/expertise") },
+  alternates: alternatesFor("/expertise"),
   openGraph: {
     type: "website",
     url: canonical("/expertise"),

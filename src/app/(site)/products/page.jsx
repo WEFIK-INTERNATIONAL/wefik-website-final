@@ -1,4 +1,5 @@
 import { Layers, Rocket, Wrench } from "lucide-react";
+import { alternatesFor } from "@/i18n/metadata";
 import TransitionLink from "@/components/ui/TransitionLink";
 import ContactCTA from "@/components/ui/ContactCTA";
 import ProductLogo from "@/components/products/ProductLogo";
@@ -28,7 +29,7 @@ export const metadata = {
     "software products India",
     "SaaS products Kolkata",
   ],
-  alternates: { canonical: URL },
+  alternates: alternatesFor("/products"),
   openGraph: {
     type: "website",
     url: URL,

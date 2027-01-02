@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { alternatesFor } from "@/i18n/metadata";
 import { ArrowRight, ArrowUpRight, Check, Download } from "lucide-react";
 import TransitionLink from "@/components/ui/TransitionLink";
 import { SectionHead } from "@/components/studio/ui";
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }) {
     title: { absolute: `${p.metaTitle} | ${SEO.siteName}` },
     description: p.metaDescription,
     keywords: p.keywords,
-    alternates: { canonical: url },
+    alternates: alternatesFor(`/products/${slug}`),
     openGraph: {
       type: "website",
       url,

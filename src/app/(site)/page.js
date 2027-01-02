@@ -1,4 +1,5 @@
 import Hero38 from "@/components/originkit/hero-38";
+import { alternatesFor } from "@/i18n/metadata";
 import WorkFolder from "@/components/studio/WorkFolder";
 import ServiceRows from "@/components/studio/ServiceRows";
 import RatingsShowcase from "@/components/studio/RatingsShowcase";
@@ -37,9 +38,7 @@ export const metadata = {
     "wefik",
     "real life genie",
   ],
-  alternates: {
-    canonical: SEO.domain,
-  },
+  alternates: alternatesFor("/"),
   openGraph: {
     type: "website",
     url: SEO.domain,

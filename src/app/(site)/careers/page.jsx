@@ -1,4 +1,5 @@
 import React from "react";
+import { alternatesFor } from "@/i18n/metadata";
 import { getOpenJobs } from "@/sanity/lib/queries";
 import { SEO, canonical } from "@/lib/seo";
 import JobList from "@/components/careers/JobList";
@@ -32,7 +33,7 @@ export const metadata = {
     "branding jobs India",
     "digital marketing jobs Kolkata",
   ],
-  alternates: { canonical: canonical("/careers") },
+  alternates: alternatesFor("/careers"),
   openGraph: {
     type: "website",
     url: canonical("/careers"),

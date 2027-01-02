@@ -5,8 +5,10 @@ import Image from "next/image";
 import { Cta, More } from "@/components/studio/ui";
 import { Typed } from "@/components/studio/Effects";
 import { ScrollTrigger } from "@/lib/gsap";
+import { useShell } from "@/i18n/shell";
 
 const WORDS = ["BUILD IT.", "DESIGN IT.", "LAUNCH IT."];
+const WORDS_EN = WORDS.join("|");
 
 // Keep in step with the matching media query in studio.css.
 export const PINNED =
@@ -20,6 +22,8 @@ const smooth = (t) => t * t * (3 - 2 * t);
 // Closing scene: the studio lock-up gives way to a call-to-action tile that
 // grows into a full card while the page is pinned.
 export default function Closer() {
+  const { t } = useShell();
+  const words = t("closer.words", WORDS_EN).split("|");
   const root = useRef(null);
 
   useEffect(() => {
@@ -103,7 +107,11 @@ export default function Closer() {
   }, []);
 
   return (
-    <section className="bc" ref={root} aria-label="Start a project">
+    <section
+      className="bc"
+      ref={root}
+      aria-label={t("closer.aria", "Start a project")}
+    >
       <div className="bc-track">
         <div className="bc-stage">
           <div className="bc-head wrap">
@@ -121,30 +129,36 @@ export default function Closer() {
               <span className="bc-word">Studio</span>
             </div>
             <div className="bc-rule">
-              <span>Digital agency · Kolkata</span>
+              <span>{t("closer.rule1", "Digital agency · Kolkata")}</span>
               <i />
-              <span>Real life genie of your idea</span>
+              <span>{t("closer.rule2", "Real life genie of your idea")}</span>
             </div>
           </div>
           <div className="bc-card on-dark">
             <div className="bc-content">
               <p className="bc-item bc-tag">
                 <span className="bc-dot" aria-hidden="true" />
-                Now booking new projects
+                {t("closer.tag", "Now booking new projects")}
               </p>
               <h2>
-                <span className="bc-item">Have an idea?</span>
                 <span className="bc-item">
-                  Let&apos;s <Typed words={WORDS} />
+                  {t("closer.h1", "Have an idea?")}
+                </span>
+                <span className="bc-item">
+                  {t("closer.lets", "Let's")} <Typed words={words} />
                 </span>
               </h2>
               <p className="bc-item bc-text">
-                Book a free 30-minute call. We reply to every enquiry within 24
-                hours.
+                {t(
+                  "closer.text",
+                  "Book a free 30-minute call. We reply to every enquiry within 24 hours."
+                )}
               </p>
               <div className="bc-item cta-row">
                 <Cta />
-                <More href="/contact#contact-form">Send a message</More>
+                <More href="/contact#contact-form">
+                  {t("cta.message", "Send a message")}
+                </More>
               </div>
             </div>
           </div>

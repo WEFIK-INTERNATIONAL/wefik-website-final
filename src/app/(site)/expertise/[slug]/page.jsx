@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { alternatesFor } from "@/i18n/metadata";
 import { Check } from "lucide-react";
 import Mark from "@/components/studio/Mark";
 import TransitionLink from "@/components/ui/TransitionLink";
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }) {
   return {
     title: { absolute: `${service.metaTitle} | ${SEO.siteName}` },
     description: service.metaDescription,
-    alternates: { canonical: url },
+    alternates: alternatesFor(`/expertise/${slug}`),
     openGraph: {
       type: "website",
       url,

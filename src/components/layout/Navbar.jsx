@@ -21,22 +21,34 @@ import TransitionLink from "@/components/ui/TransitionLink";
 import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 import Mark from "@/components/studio/Mark";
 import { Cta } from "@/components/studio/ui";
+import { useShell } from "@/i18n/shell";
+import LangSwitcher, { LangMenu } from "@/i18n/LangSwitcher";
+import { stripLang } from "@/i18n/config";
 
 const COMPANY = [
   {
+    key: "about",
     label: "About",
     href: "/agency",
     icon: User,
     note: "Who we are and how we got here",
   },
   {
+    key: "blogs",
     label: "Blogs",
     href: "/blogs",
     icon: Newspaper,
     note: "Ideas on design, web and growth",
   },
-  { label: "Careers", href: "/careers", icon: Users, note: "Work with us" },
   {
+    key: "careers",
+    label: "Careers",
+    href: "/careers",
+    icon: Users,
+    note: "Work with us",
+  },
+  {
+    key: "contact",
     label: "Contact",
     href: "/contact",
     icon: Mail,
@@ -45,11 +57,11 @@ const COMPANY = [
 ];
 
 const LINKS = [
-  { label: "Home", href: "/", icon: Home },
-  { label: "Work", href: "/works", icon: Briefcase },
-  { label: "Services", href: "/expertise", icon: Layers },
-  { label: "Products", href: "/products", icon: Package },
-  { label: "Company", icon: Building2, menu: "company" },
+  { key: "home", label: "Home", href: "/", icon: Home },
+  { key: "work", label: "Work", href: "/works", icon: Briefcase },
+  { key: "services", label: "Services", href: "/expertise", icon: Layers },
+  { key: "products", label: "Products", href: "/products", icon: Package },
+  { key: "company", label: "Company", icon: Building2, menu: "company" },
 ];
 
 const isActive = (href, path) =>
@@ -61,7 +73,9 @@ const holds = (link, path) =>
     : COMPANY.some((c) => isActive(c.href, path));
 
 export default function Navbar() {
-  const pathname = usePagePath();
+  const { t } = useShell();
+  // Active links compare the page without its language prefix.
+  const pathname = stripLang(usePagePath() || "/");
   const [drop, setDrop] = useState(null); // which dropdown is open
   const [sheet, setSheet] = useState(false);
   const [pill, setPill] = useState({ x: 0, w: 0, on: false });
@@ -166,8 +180,8 @@ export default function Navbar() {
           <>
             <c.icon size={20} aria-hidden="true" />
             <span>
-              {c.label}
-              <small>{c.note}</small>
+              {t(`nav.${c.key}`, c.label)}
+              <small>{t(`nav.${c.key}.note`, c.note)}</small>
             </span>
           </>
         );
@@ -193,7 +207,7 @@ export default function Navbar() {
     <TransitionLink
       href="/"
       className="nb-shape nb-logo"
-      aria-label="Wefik home"
+      aria-label={t("nav.home.aria", "Wefik home")}
     >
       <Mark size={36} />
     </TransitionLink>
@@ -219,7 +233,7 @@ export default function Navbar() {
               const inner = (
                 <>
                   {activeIndex === i && <l.icon size={16} aria-hidden="true" />}
-                  {l.label}
+                  {t(`nav.${l.key}`, l.label)}
                   {l.menu && (
                     <ChevronDown
                       className="nb-caret"
@@ -276,8 +290,12 @@ export default function Navbar() {
           <ThemeSwitcher />
         </div>
         <span className="nb-neck" aria-hidden="true" />
+        <div className="nb-shape nb-lang">
+          <LangSwitcher />
+        </div>
+        <span className="nb-neck" aria-hidden="true" />
         <div className="nb-shape nb-cta">
-          <Cta label="Book a call" />
+          <Cta label={t("nav.bookCall", "Book a call")} />
         </div>
       </nav>
 
@@ -292,7 +310,7 @@ export default function Navbar() {
             aria-controls="nav-sheet"
             onClick={() => setSheet((v) => !v)}
           >
-            Menu
+            {t("nav.menu", "Menu")}
             {sheet ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
@@ -322,14 +340,18 @@ export default function Navbar() {
               onClick={() => setSheet(false)}
             >
               <l.icon size={18} aria-hidden="true" />
-              {l.label}
+              {t(`nav.${l.key}`, l.label)}
             </TransitionLink>
           ) : (
             <p key="company" className="nb-group">
-              Company
+              {t("nav.company", "Company")}
             </p>
           )
         )}
+        <p className="nb-group">{t("lang.label", "Language")}</p>
+        <div style={{ padding: "6px 10px" }}>
+          <LangMenu className="ls-row" onPick={() => setSheet(false)} />
+        </div>
         <div style={{ padding: "12px 6px 4px", display: "flex" }}>
           <Cta />
         </div>

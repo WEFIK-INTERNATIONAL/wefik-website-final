@@ -1,4 +1,5 @@
 import { SEO, canonical } from "@/lib/seo";
+import { alternatesFor } from "@/i18n/metadata";
 import { ALL_PLATFORMS } from "@/lib/partners";
 
 export const metadata = {
@@ -16,7 +17,7 @@ export const metadata = {
     "wefik brand assets",
     "wefik logo",
   ],
-  alternates: { canonical: canonical("/agency") },
+  alternates: alternatesFor("/agency"),
   openGraph: {
     type: "website",
     url: canonical("/agency"),

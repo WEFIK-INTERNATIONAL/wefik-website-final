@@ -13,53 +13,59 @@ import MsmeMark from "@/components/ui/MsmeMark";
 import { PORTAL_ENABLED, PORTAL_LOGIN_HREF } from "@/lib/portal/url";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
 import { ScrollTrigger } from "@/lib/gsap";
+import { useShell } from "@/i18n/shell";
+import { LangMenu } from "@/i18n/LangSwitcher";
 
 const COLUMNS = [
   {
+    key: "studio",
     title: "Studio",
     links: [
-      ["Work", "/works"],
-      ["Services", "/expertise"],
-      ["About", "/agency"],
-      ["Products", "/products"],
-      ["Blogs", "/blogs"],
-      ["Careers", "/careers"],
-      ["Contact", "/contact"],
-      ["Socials", "/socials"],
-      ["AI Instructions", "/ai-instructions"],
+      ["Work", "/works", "work"],
+      ["Services", "/expertise", "services"],
+      ["About", "/agency", "about"],
+      ["Products", "/products", "products"],
+      ["Blogs", "/blogs", "blogs"],
+      ["Careers", "/careers", "careers"],
+      ["Contact", "/contact", "contact"],
+      ["Socials", "/socials", "socials"],
+      ["AI Instructions", "/ai-instructions", "ai"],
     ],
   },
   {
+    key: "services",
     title: "Services",
     links: [
-      ["Web Design", "/expertise/web-design"],
-      ["Web Development", "/expertise/web-development"],
-      ["Site Maintenance", "/expertise/website-maintenance"],
-      ["Digital Marketing", "/expertise/digital-marketing"],
-      ["WebMCP", "/expertise/webmcp-development"],
-      ["SEO Services", "/seo"],
-      ["Industries", "/industries"],
-      ["Solutions", "/solutions"],
-      ["Free Website Audit", "/free-website-audit"],
+      ["Web Design", "/expertise/web-design", "webDesign"],
+      ["Web Development", "/expertise/web-development", "webDev"],
+      ["Site Maintenance", "/expertise/website-maintenance", "maintenance"],
+      ["Digital Marketing", "/expertise/digital-marketing", "marketing"],
+      ["WebMCP", "/expertise/webmcp-development", "webmcp"],
+      ["SEO Services", "/seo", "seo"],
+      ["Industries", "/industries", "industries"],
+      ["Solutions", "/solutions", "solutions"],
+      ["Free Website Audit", "/free-website-audit", "audit"],
     ],
   },
   {
+    key: "legal",
     title: "Legal",
     links: [
-      ["Privacy Policy", "/legal/privacy-policy"],
-      ["Terms of Service", "/legal/terms"],
-      ["Refund Policy", "/legal/refund-cancellation-policy"],
-      ["Cookie Policy", "/legal/cookiepolicy"],
-      ["Data Protection", "/legal/data-protection"],
-      ["Imprint", "/legal/imprint"],
-      ["Brand & Asset Library", "/legal/brand-assets"],
-      ["Verify a Document", "/verify"],
-      ["Report a Security Issue", "/security"],
+      ["Privacy Policy", "/legal/privacy-policy", "privacy"],
+      ["Terms of Service", "/legal/terms", "terms"],
+      ["Refund Policy", "/legal/refund-cancellation-policy", "refund"],
+      ["Cookie Policy", "/legal/cookiepolicy", "cookie"],
+      ["Data Protection", "/legal/data-protection", "data"],
+      ["Imprint", "/legal/imprint", "imprint"],
+      ["Brand & Asset Library", "/legal/brand-assets", "brand"],
+      ["Verify a Document", "/verify", "verify"],
+      ["Report a Security Issue", "/security", "security"],
     ],
   },
 ];
 
 export default function Footer() {
+  const { t } = useShell();
   const lenis = useLenis();
   const toTop = () =>
     lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" });
@@ -109,8 +115,10 @@ export default function Footer() {
           <div className="wrap">
             <div className="ft-cols">
               <address>
-                <a href={`mailto:${SEO.contact.email}`}>{SEO.contact.email}</a>
-                <a href={`tel:${SEO.contact.phone}`}>
+                <a href={`mailto:${SEO.contact.email}`} dir="ltr">
+                  {SEO.contact.email}
+                </a>
+                <a href={`tel:${SEO.contact.phone}`} dir="ltr">
                   {SEO.contact.phoneDisplay}
                 </a>
                 <a
@@ -126,18 +134,20 @@ export default function Footer() {
               </address>
               {COLUMNS.map((c) => (
                 <div key={c.title}>
-                  <h3>{c.title}</h3>
+                  <h3>{t(`ft.${c.key}`, c.title)}</h3>
                   <ul>
-                    {c.links.map(([name, href]) => (
+                    {c.links.map(([name, href, key]) => (
                       <li key={href}>
-                        <TransitionLink href={href}>{name}</TransitionLink>
+                        <TransitionLink href={href}>
+                          {t(`ft.l.${key}`, name)}
+                        </TransitionLink>
                       </li>
                     ))}
                   </ul>
                 </div>
               ))}
               <div>
-                <h3>Connect</h3>
+                <h3>{t("ft.connect", "Connect")}</h3>
                 <ul>
                   {SOCIALS.map((s) => (
                     <li key={s.url}>
@@ -167,23 +177,28 @@ export default function Footer() {
                 </ul>
               </div>
             </div>
+            <nav className="ft-langs" aria-label={t("lang.label", "Language")}>
+              <LangMenu className="ls-row" />
+            </nav>
             <div className="ft-reg">
               <MsmeMark height={16} />
               <span>
-                {UDYAM.label} · Udyam {UDYAM.number}
+                {t("ft.reg", UDYAM.label)} ·{" "}
+                <bdi dir="ltr">Udyam {UDYAM.number}</bdi>
               </span>
             </div>
             <div className="ft-bottom">
               <span>
-                © {new Date().getFullYear()} Wefik. All rights reserved.
+                © {new Date().getFullYear()} Wefik.{" "}
+                {t("ft.rights", "All rights reserved.")}
               </span>
               {PORTAL_ENABLED && (
                 <a href={PORTAL_LOGIN_HREF} rel="nofollow">
-                  Team login
+                  {t("ft.login", "Team login")}
                 </a>
               )}
               <button type="button" onClick={toTop}>
-                Back to top ↑
+                {t("ft.top", "Back to top ↑")}
               </button>
             </div>
           </div>

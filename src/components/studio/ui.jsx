@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import TransitionLink from "@/components/ui/TransitionLink";
 import BookACall from "@/components/ui/BookACall";
+import { ShellText } from "@/i18n/shell";
 
 const CtaFace = ({ label }) => (
   <>
@@ -12,7 +13,10 @@ const CtaFace = ({ label }) => (
 );
 
 // Primary action: opens the booking modal, or navigates when given an href.
-export function Cta({ href, label = "Book a free call" }) {
+export function Cta({
+  href,
+  label = <ShellText k="cta.book" en="Book a free call" />,
+}) {
   if (href) {
     return (
       <TransitionLink href={href} className="cta">
@@ -69,7 +73,9 @@ export function PageHero({ eyebrow, title, text, children }) {
       <p className="lead">{text}</p>
       <div className="cta-row">
         <Cta />
-        <More href="/contact#contact-form">Send a message</More>
+        <More href="/contact#contact-form">
+          <ShellText k="cta.message" en="Send a message" />
+        </More>
       </div>
       {children}
     </header>

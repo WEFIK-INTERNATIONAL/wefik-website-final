@@ -2,13 +2,25 @@
 
 import React from "react";
 import { useViewTransition } from "@/hooks/useViewTransition";
+import { useShell } from "@/i18n/shell";
 
 const TransitionLink = React.forwardRef(
   (
-    { href, children, className, onClick, onPointerEnter, onFocus, ...props },
+    {
+      href: rawHref,
+      children,
+      className,
+      onClick,
+      onPointerEnter,
+      onFocus,
+      ...props
+    },
     ref
   ) => {
     const { navigateWithTransition, router } = useViewTransition();
+    // On a translated page, links to translated pages stay in that language.
+    const { href: localize } = useShell();
+    const href = localize(rawHref);
 
     // Fetch the next page while the pointer is still on the link, so it is
     // ready by the time the wipe covers the screen.
