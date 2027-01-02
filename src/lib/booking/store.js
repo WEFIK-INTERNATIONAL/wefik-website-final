@@ -88,3 +88,13 @@ export async function setSetting(key, value, client) {
     .upsert({ key, value, updated_at: new Date().toISOString() });
   if (error) throw new Error(error.message);
 }
+
+export async function findById(id, client) {
+  if (typeof id !== "string" || id.length < 30) return null;
+  const { data } = await db(client)
+    .from("bookings")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+  return data || null;
+}
