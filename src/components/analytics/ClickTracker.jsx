@@ -18,12 +18,12 @@ const PRODUCT_HOSTS = [
 export default function ClickTracker() {
   useEffect(() => {
     function onClick(e) {
-      const el = e.target.closest?.("a[href], [data-cal-link]");
+      const el = e.target.closest?.("a[href], [data-book-call]");
       if (!el) return;
       const hit = classifyClick(
         {
           href: el.getAttribute("href") || "",
-          calLink: el.getAttribute("data-cal-link") || "",
+          calLink: el.hasAttribute("data-book-call") ? "book" : "",
           text: el.textContent || el.getAttribute("aria-label") || "",
         },
         PRODUCT_HOSTS

@@ -13,7 +13,6 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@calcom/embed-react": "^1.5.3",
     "@google/genai": "3.6.1",
     "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^5.2.2",

@@ -200,7 +200,7 @@ export const autoReply = (lead) =>
         "",
         "Thanks for getting in touch with WEFIK. We've received your enquiry and a member of our team will reply within 24 hours.",
         "",
-        "In the meantime, you can see our recent work at https://www.wefik.in/works or book a call at https://cal.com/wefik/30min.",
+        "In the meantime, you can see our recent work at https://www.wefik.in/works or book a call at https://www.wefik.in/book.",
         "",
         "— Team WEFIK",
         "info@wefik.in · +91 9609653522",
@@ -215,7 +215,7 @@ export const autoReply = (lead) =>
 <p style="margin:0 0 16px;font-size:16px;line-height:1.6">Thanks for getting in touch with WEFIK. We've received your enquiry and a member of our team will reply <b>within 24 hours</b>.</p>
 <p style="margin:0 0 28px;font-size:16px;line-height:1.6">In the meantime, take a look at our recent work or book a call that suits you.</p>
 <a href="${site}/works" style="display:inline-block;background:#4a6b14;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;margin:0 8px 8px 0">See our work</a>
-<a href="https://cal.com/wefik/30min" style="display:inline-block;border:1px solid #4a6b14;color:#4a6b14;text-decoration:none;font-weight:700;padding:13px 25px;border-radius:999px">Book a call</a>
+<a href="https://www.wefik.in/book" style="display:inline-block;border:1px solid #4a6b14;color:#4a6b14;text-decoration:none;font-weight:700;padding:13px 25px;border-radius:999px">Book a call</a>
 <p style="margin:32px 0 0;font-size:14px;color:#5b6650;line-height:1.6">— Team WEFIK<br>info@wefik.in · +91 9609653522<br><a href="${site}" style="color:#4a6b14">wefik.in</a></p>
 </td></tr></table></td></tr></table></body></html>`;
       const { error } = await getResend().emails.send({

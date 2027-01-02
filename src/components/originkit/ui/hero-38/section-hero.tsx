@@ -42,7 +42,9 @@ const STATS = [
 
 export function SectionHero() {
   const { t } = useT();
-  const words = t("client.home.hero.words", "reality.|launch.|growth.").split("|");
+  const words = t("client.home.hero.words", "reality.|launch.|growth.").split(
+    "|"
+  );
   // The particle field needs a large canvas and a mouse, and never stops moving:
   // small or touch screens and reduced motion get the still image instead.
   const [live, setLive] = useState(false);

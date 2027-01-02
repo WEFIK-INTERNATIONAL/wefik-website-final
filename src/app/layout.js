@@ -201,7 +201,6 @@ export default function RootLayout({ children }) {
         </noscript>
         <link rel="preconnect" href="https://cdn.sanity.io" />
         {/* Booking embed origin, so the first "Book a call" opens faster. */}
-        <link rel="preconnect" href="https://app.cal.com" />
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
 
         <script

@@ -27,7 +27,7 @@ const SUGGESTIONS = [
   "Get a free website audit",
 ];
 
-const BOOK_CALL_URL = "https://cal.com/wefik/30min";
+const BOOK_CALL_URL = "https://www.wefik.in/book";
 
 const WELCOME = `Hey! I'm ${MASCOT_NAME}, WEFIK's resident AI sidekick. I know our services, products and process inside out (and I never take coffee breaks).\n\nWhat are you working on?`;
 

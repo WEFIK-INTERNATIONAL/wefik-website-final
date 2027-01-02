@@ -34,7 +34,11 @@ export function classifyClick(
     host === "whatsapp.com"
   )
     return { event: "whatsapp_click", link_text: label };
-  if (host === "cal.com" || host.endsWith(".cal.com"))
+  if (
+    host === "cal.com" ||
+    host.endsWith(".cal.com") ||
+    (host === "wefik.in" && url.pathname.startsWith("/book"))
+  )
     return { event: "book_call_click", link_text: label };
   if (productHosts.includes(host))
     return { event: "product_click", product_host: host, link_text: label };
