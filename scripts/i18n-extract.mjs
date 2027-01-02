@@ -151,6 +151,23 @@ console.log(
 if (clash.length)
   console.log("same key, different English:\n  " + clash.join("\n  "));
 
+// The booking window can open from the navigation (outside a page's
+// strings), so it carries its own small copy of its strings per language.
+fs.mkdirSync(path.join(SRC, "i18n", "booking"), { recursive: true });
+for (const l of LANGS) {
+  const file = path.join(SRC, "i18n", "messages", `${l}.json`);
+  const dict = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, "utf8"))
+    : {};
+  const part = Object.fromEntries(
+    Object.entries(dict).filter(([k]) => k.startsWith("client.booking."))
+  );
+  fs.writeFileSync(
+    path.join(SRC, "i18n", "booking", `${l}.json`),
+    JSON.stringify(part, null, 1) + "\n"
+  );
+}
+
 let bad = clash.length > 0;
 for (const l of LANGS) {
   const file = path.join(SRC, "i18n", "messages", `${l}.json`);

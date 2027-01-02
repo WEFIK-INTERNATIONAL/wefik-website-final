@@ -16,7 +16,15 @@ import {
 import Mark from "@/components/studio/Mark";
 import TransitionLink from "@/components/ui/TransitionLink";
 import { useT } from "@/i18n/client";
-import { m } from "@/i18n/t";
+import { m, makeT } from "@/i18n/t";
+import bn from "@/i18n/booking/bn.json";
+import zh from "@/i18n/booking/zh.json";
+import hi from "@/i18n/booking/hi.json";
+import ar from "@/i18n/booking/ar.json";
+import es from "@/i18n/booking/es.json";
+
+// Its own strings, so it reads right even when opened from the navigation.
+const STRINGS = { bn, zh, hi, ar, es };
 
 // WEFIK's own booking: how -> when -> details -> done. Also used, with
 // `manage`, to pick a new time or cancel an existing booking.
@@ -67,7 +75,8 @@ const uuid = () =>
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 export default function BookingFlow({ manage = null, onDone }) {
-  const { t, lang } = useT();
+  const { lang } = useT();
+  const t = useMemo(() => makeT(STRINGS[lang] || null), [lang]);
   const [tz] = useState(visitorTz);
   const locale = lang === "zh" ? "zh-CN" : lang === "en" ? "en-GB" : lang;
   const [data, setData] = useState(null); // { configured, types, slots }

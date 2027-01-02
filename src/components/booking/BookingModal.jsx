@@ -6,9 +6,18 @@ import { X } from "lucide-react";
 import { useLenis } from "lenis/react";
 import BookingFlow from "./BookingFlow";
 import { useT } from "@/i18n/client";
+import { makeT } from "@/i18n/t";
+import bn from "@/i18n/booking/bn.json";
+import zh from "@/i18n/booking/zh.json";
+import hi from "@/i18n/booking/hi.json";
+import ar from "@/i18n/booking/ar.json";
+import es from "@/i18n/booking/es.json";
+
+const STRINGS = { bn, zh, hi, ar, es };
 
 export default function BookingModal({ onClose }) {
-  const { t, lang } = useT();
+  const { lang } = useT();
+  const t = makeT(STRINGS[lang] || null);
   const lenis = useLenis();
   const box = useRef(null);
 
