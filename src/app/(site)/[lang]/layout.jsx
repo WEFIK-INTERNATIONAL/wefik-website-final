@@ -25,6 +25,8 @@ export default async function LangLayout({ children, params }) {
   const boot = `(function(d){d.lang=${JSON.stringify(lang)};d.dir=${JSON.stringify(dir)};var v=${JSON.stringify(vars)};for(var k in v)d.style.setProperty(k,v[k]);})(document.documentElement)`;
   return (
     <LangProvider lang={lang} dict={pickDict(lang, CLIENT_KEYS)}>
+      {/* Search engines that read the raw page (Bing) learn its language here. */}
+      <meta httpEquiv="content-language" content={lang} />
       <script dangerouslySetInnerHTML={{ __html: boot }} />
       <LangHtml lang={lang} dir={dir} vars={vars} />
       <div lang={lang} dir={dir} style={vars}>

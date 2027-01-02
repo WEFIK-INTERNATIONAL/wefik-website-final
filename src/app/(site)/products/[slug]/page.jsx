@@ -139,7 +139,8 @@ export default async function ProductPage({ params }) {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: en.faqs.map(([q, a]) => ({
+      // The questions as the visitor reads them on this page, in its language.
+      mainEntity: p.faqs.map(([q, a]) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },

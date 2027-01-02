@@ -116,7 +116,8 @@ export default async function ServicePage({ params }) {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: en.faqs.map(([q, a]) => ({
+      // The questions as the visitor reads them on this page, in its language.
+      mainEntity: service.faqs.map(([q, a]) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
