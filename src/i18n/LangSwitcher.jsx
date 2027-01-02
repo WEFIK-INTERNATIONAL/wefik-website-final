@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check, Globe } from "lucide-react";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { LANGS, langFromPath, switchLangPath } from "./config";
-import { shellT } from "./shell";
 
-// What the round button shows for each language.
-const SHORT = { en: "EN", bn: "বাং", zh: "中", hi: "हि", ar: "ع", es: "ES" };
 export const CHOICE_KEY = "wefik-lang";
 
 const remember = (code) => {
@@ -20,7 +16,7 @@ const remember = (code) => {
  * Language menu. Plain links (crawlable, and a full load swaps fonts and
  * direction cleanly); the same page opens in the chosen language.
  */
-export function LangMenu({ className = "ls-list", onPick }) {
+export function LangMenu({ className = "ls-row", onPick }) {
   const pathname = usePathname() || "/";
   const lang = langFromPath(pathname);
   return (
@@ -47,43 +43,64 @@ export function LangMenu({ className = "ls-list", onPick }) {
   );
 }
 
-/** Round nav button with a drop-down of languages. */
-export default function LangSwitcher() {
+/**
+ * Phone menu: one row with the phone's own picker, instead of a wall of
+ * buttons. Choosing a language opens the same page in it.
+ */
+export function LangSelect({ label }) {
   const pathname = usePathname() || "/";
   const lang = langFromPath(pathname);
-  const t = shellT(lang);
-  const [open, setOpen] = useState(false);
-  const box = useRef(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const away = (e) => !box.current?.contains(e.target) && setOpen(false);
-    const esc = (e) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("pointerdown", away);
-    document.addEventListener("keydown", esc);
-    return () => {
-      document.removeEventListener("pointerdown", away);
-      document.removeEventListener("keydown", esc);
-    };
-  }, [open]);
-
   return (
-    <div className="ls" ref={box}>
-      <button
-        type="button"
-        className="ls-btn"
-        aria-expanded={open}
-        aria-haspopup="true"
-        aria-label={`${t("lang.label", "Language")}: ${LANGS.find((l) => l.code === lang)?.native}`}
-        onClick={() => setOpen((v) => !v)}
-      >
-        <Globe size={15} aria-hidden="true" />
-        <span lang={lang}>{SHORT[lang]}</span>
-      </button>
-      <div className={open ? "ls-drop is-open" : "ls-drop"}>
-        <p className="ls-title">{t("lang.note", "Read in another language")}</p>
-        <LangMenu onPick={() => setOpen(false)} />
-      </div>
+    <label className="ls-select">
+      <Globe size={18} aria-hidden="true" />
+      <span>{label}</span>
+      <span className="ls-select-box">
+        <select
+          value={lang}
+          aria-label={label}
+          onChange={(e) => {
+            remember(e.target.value);
+            window.location.assign(switchLangPath(pathname, e.target.value));
+          }}
+        >
+          {LANGS.map((l) => (
+            <option key={l.code} value={l.code} lang={l.code}>
+              {l.native}
+            </option>
+          ))}
+        </select>
+        <ChevronDown size={16} aria-hidden="true" />
+      </span>
+    </label>
+  );
+}
+
+/** Desktop: a slim row of languages at the foot of the Company menu. */
+export function LangInline({ label }) {
+  const pathname = usePathname() || "/";
+  const lang = langFromPath(pathname);
+  return (
+    <div className="ls-inline">
+      <p>
+        <Globe size={14} aria-hidden="true" />
+        {label}
+      </p>
+      <ul>
+        {LANGS.map((l) => (
+          <li key={l.code}>
+            <a
+              href={switchLangPath(pathname, l.code)}
+              hrefLang={l.hreflang}
+              lang={l.code}
+              title={l.label}
+              aria-current={l.code === lang ? "true" : undefined}
+              onClick={() => remember(l.code)}
+            >
+              {l.native}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

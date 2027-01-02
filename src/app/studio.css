@@ -5986,98 +5986,90 @@
 }
 
 /* ── Language switcher ─────────────────────────────────────────── */
-.nb-lang {
-  justify-content: center;
-  width: 64px;
+/* Company menu (desktop): a slim row of languages at its foot */
+.ls-inline {
+  margin: 6px 4px 2px;
+  padding: 12px 8px 4px;
+  border-top: 1px solid rgb(249 249 249 / 0.12);
 }
-.ls {
-  position: relative;
-}
-.ls-btn {
+.ls-inline p {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1px;
-  width: 52px;
-  height: 52px;
-  border: 1px solid rgb(249 249 249 / 0.14);
-  border-radius: 999px;
-  font: 500 11px/1 var(--font-neue);
-  cursor: pointer;
-  transition: border-color 0.2s;
-}
-.ls-btn:hover,
-.ls-btn[aria-expanded="true"] {
-  border-color: var(--lime);
-}
-.ls-btn svg {
-  opacity: 0.7;
-}
-.ls-drop {
-  position: absolute;
-  top: calc(100% + 16px);
-  right: -6px;
-  z-index: 50;
-  width: 260px;
-  padding: 8px;
-  border-radius: 24px;
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.5);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-6px) scale(0.97);
-  transform-origin: top right;
-  transition:
-    opacity 0.2s var(--ease-out-soft),
-    transform 0.2s var(--ease-out-soft),
-    visibility 0.2s;
-}
-[dir="rtl"] .ls-drop {
-  right: auto;
-  left: -6px;
-  transform-origin: top left;
-}
-.ls-drop.is-open {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-.ls-title {
-  margin: 8px 12px 6px;
+  gap: 6px;
+  margin-bottom: 8px;
   font: 400 11px var(--font-monolith);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.55;
 }
-.ls-list {
-  display: grid;
-  gap: 2px;
-}
-.ls-list a,
-.ls-row a {
+.ls-inline ul {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 12px;
-  border-radius: 14px;
-  font-size: 15px;
-  transition: background 0.15s;
+  flex-wrap: wrap;
+  gap: 4px;
 }
-.ls-list a:hover {
+.nb-drop .ls-inline a {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  opacity: 0.75;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+}
+.nb-drop .ls-inline a:hover {
+  opacity: 1;
   background: rgb(249 249 249 / 0.08);
 }
-.ls-list a[aria-current] {
-  background: rgb(249 249 249 / 0.1);
+.nb-drop .ls-inline a[aria-current] {
+  opacity: 1;
+  color: var(--lime);
+  background: rgb(163 230 53 / 0.12);
 }
-.ls-list small,
-.ls-row small {
-  font-size: 12px;
-  opacity: 0.5;
+/* Phone menu: one row, the phone's own picker */
+.ls-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 6px 0;
+  padding: 10px 10px 10px 16px;
+  border-top: 1px solid rgb(249 249 249 / 0.14);
+  font-size: 15px;
 }
-.ls-list svg {
+.ls-select > svg {
+  flex: none;
+  opacity: 0.7;
+}
+.ls-select-box {
+  position: relative;
   margin-inline-start: auto;
+}
+.ls-select select {
+  appearance: none;
+  padding: 9px 38px 9px 16px;
+  border: 1px solid rgb(249 249 249 / 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[dir="rtl"] .ls-select select {
+  padding: 9px 16px 9px 38px;
+}
+.ls-select select:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.ls-select select option {
+  color: #111;
+}
+.ls-select-box svg {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
   color: var(--lime);
 }
 /* phone menu and footer: a compact wrap of languages */
@@ -6186,4 +6178,31 @@
 [lang="zh"] :is(h1, h2, h3) {
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+/* With WeFu on the page, the suggestion sits just above its button and
+   points to it, so the two read as one helpful corner. */
+body:has([data-wefik-chatbot]) .lsg {
+  bottom: calc(24px + 56px + 16px);
+  inset-inline-end: 24px;
+}
+body:has([data-wefik-chatbot]) .lsg::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  inset-inline-end: 21px;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--ink);
+  rotate: 45deg;
+}
+@media (max-width: 639px) {
+  body:has([data-wefik-chatbot]) .lsg {
+    bottom: calc(12px + 48px + 14px + env(safe-area-inset-bottom));
+    inset-inline-end: 12px;
+  }
+  body:has([data-wefik-chatbot]) .lsg::after {
+    inset-inline-end: 17px;
+  }
 }

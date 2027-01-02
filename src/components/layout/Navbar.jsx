@@ -22,7 +22,7 @@ import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 import Mark from "@/components/studio/Mark";
 import { Cta } from "@/components/studio/ui";
 import { useShell } from "@/i18n/shell";
-import LangSwitcher, { LangMenu } from "@/i18n/LangSwitcher";
+import { LangInline, LangSelect } from "@/i18n/LangSwitcher";
 import { stripLang } from "@/i18n/config";
 
 const COMPANY = [
@@ -200,6 +200,7 @@ export default function Navbar() {
           </TransitionLink>
         );
       })}
+      {name === "company" && <LangInline label={t("lang.label", "Language")} />}
     </div>
   );
 
@@ -290,10 +291,6 @@ export default function Navbar() {
           <ThemeSwitcher />
         </div>
         <span className="nb-neck" aria-hidden="true" />
-        <div className="nb-shape nb-lang">
-          <LangSwitcher />
-        </div>
-        <span className="nb-neck" aria-hidden="true" />
         <div className="nb-shape nb-cta">
           <Cta label={t("nav.bookCall", "Book a call")} />
         </div>
@@ -348,10 +345,7 @@ export default function Navbar() {
             </p>
           )
         )}
-        <p className="nb-group">{t("lang.label", "Language")}</p>
-        <div style={{ padding: "6px 10px" }}>
-          <LangMenu className="ls-row" onPick={() => setSheet(false)} />
-        </div>
+        <LangSelect label={t("lang.label", "Language")} />
         <div style={{ padding: "12px 6px 4px", display: "flex" }}>
           <Cta />
         </div>
