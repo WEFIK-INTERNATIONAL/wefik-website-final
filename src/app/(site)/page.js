@@ -15,8 +15,13 @@ import ProductsShowcase from "@/components/products/ProductsShowcase";
 import SeoDirectory from "@/components/seo/SeoDirectory";
 import React, { Suspense } from "react";
 import { urlFor } from "@/sanity/lib/image";
-import { SERVICES, getService } from "@/lib/services";
-import { PRODUCTS } from "@/lib/products";
+import {
+  localizedServices,
+  getLocalizedService,
+  localizedProducts,
+} from "@/i18n/content";
+import { getT } from "@/i18n/server";
+import { m } from "@/i18n/t";
 import { getAllWorks, getHomeFeaturedWorks } from "@/sanity/lib/queries";
 import { featuredWorkHref, featuredSwap } from "@/lib/featured-works";
 import { SEO, canonical, postalAddress } from "@/lib/seo";
@@ -121,14 +126,22 @@ const breadcrumbSchema = {
   ],
 };
 
-const BUILDS = ["Websites", "Web apps", "SaaS", "Dashboards", "E-commerce"];
+const BUILDS = [
+  m("home.builds.websites", "Websites"),
+  m("home.builds.web_apps", "Web apps"),
+  m("home.builds.saas", "SaaS"),
+  m("home.builds.dashboards", "Dashboards"),
+  m("home.builds.ecommerce", "E-commerce"),
+];
 const cover = (p) =>
   p.coverImage?.asset
     ? urlFor(p.coverImage).width(900).height(675).auto("format").url()
     : null;
 
 // CMS projects first; without any, show WEFIK's own products instead.
-function toFolders(projects, works) {
+function toFolders(projects, works, t) {
+  const alt = (title) =>
+    t("home.work.preview_alt", "{title}: project preview", { title });
   if (projects.length)
     return projects.slice(0, 4).map((p, i) => {
       // Some slots show a client case study in place of the CMS entry.
@@ -140,6 +153,7 @@ function toFolders(projects, works) {
           subtitle: w.tags?.slice(0, 4).join(" · ") || w.category?.title,
           badge: w.category?.title || `0${i + 1}`,
           image: cover(w) ?? w.cover?.src ?? null,
+          imageAlt: alt(w.title),
         };
       return {
         href: featuredWorkHref(p, works),
@@ -147,29 +161,35 @@ function toFolders(projects, works) {
         subtitle: p.tags?.join(" · ") || p.category,
         badge: p.category || `0${i + 1}`,
         image: cover(p),
+        imageAlt: alt(p.title),
       };
     });
-  return PRODUCTS.slice(0, 4).map((p) => ({
-    href: `/products/${p.slug}`,
-    title: p.name,
-    subtitle: p.tagline,
-    badge: "Wefik product",
-    // Real screenshot on the folder's files when the product has one.
-    image: p.screenshots?.[0]?.src ?? null,
-    product: p,
-  }));
+  return localizedProducts()
+    .slice(0, 4)
+    .map((p) => ({
+      href: `/products/${p.slug}`,
+      title: p.name,
+      subtitle: p.tagline,
+      badge: t("home.work.product_badge", "Wefik product"),
+      imageAlt: alt(p.name),
+      // Real screenshot on the folder's files when the product has one.
+      image: p.screenshots?.[0]?.src ?? null,
+      product: p,
+    }));
 }
 
 export default async function Home() {
+  const t = getT();
   const [projects, works] = await Promise.all([
     getHomeFeaturedWorks(),
     getAllWorks(),
   ]);
-  const folders = toFolders(projects, works);
+  const folders = toFolders(projects, works, t);
   // The core eight, plus WebMCP, the newest service.
+  const all = localizedServices();
   const services = [
-    ...SERVICES.slice(0, 8),
-    SERVICES.find((s) => s.slug === "webmcp-development"),
+    ...all.slice(0, 8),
+    all.find((s) => s.slug === "webmcp-development"),
   ].map((s) => ({
     href: `/expertise/${s.slug}`,
     title: s.name,
@@ -199,13 +219,19 @@ export default async function Home() {
 
       <BrandStrip />
 
-      <section className="wrap sec" aria-label="Selected work">
+      <section
+        className="wrap sec"
+        aria-label={t("home.work.aria", "Selected work")}
+      >
         <SectionHead
-          eyebrow="Selected work"
-          title="Real products for real clients."
-          text="Websites, apps and brands we have designed, built and shipped."
+          eyebrow={t("home.work.eyebrow", "Selected work")}
+          title={t("home.work.title", "Real products for real clients.")}
+          text={t(
+            "home.work.text",
+            "Websites, apps and brands we have designed, built and shipped."
+          )}
           href="/works"
-          link="View all projects"
+          link={t("home.work.link", "View all projects")}
         />
         <div className="fc-grid">
           {folders.map((f) => (
@@ -216,19 +242,28 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="wrap sec" aria-label="Services">
+      <section
+        className="wrap sec"
+        aria-label={t("home.services.aria", "Services")}
+      >
         <SectionHead
-          eyebrow="Services"
-          title="One studio. One process. From idea to launch."
-          text="Everything we build is designed to bring results, not just look good."
+          eyebrow={t("home.services.eyebrow", "Services")}
+          title={t(
+            "home.services.title",
+            "One studio. One process. From idea to launch."
+          )}
+          text={t(
+            "home.services.text",
+            "Everything we build is designed to bring results, not just look good."
+          )}
           href="/expertise"
-          link="Explore services"
+          link={t("home.services.link", "Explore services")}
         />
         <ServiceRows items={services} />
         <p className="build">
-          <span>What we build</span>
+          <span>{t("home.builds.label", "What we build")}</span>
           {BUILDS.map((b) => (
-            <span key={b}>{b}</span>
+            <span key={b.key}>{t(b.key, b.en)}</span>
           ))}
         </p>
       </section>
@@ -245,7 +280,7 @@ export default async function Home() {
       <Suspense>
         <SeoDirectory />
       </Suspense>
-      <Faq items={getService("web-design").faqs} />
+      <Faq items={getLocalizedService("web-design").faqs} />
     </main>
   );
 }

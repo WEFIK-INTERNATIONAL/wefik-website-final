@@ -1,11 +1,13 @@
 import Image from "next/image";
 import ProductLogo from "./ProductLogo";
 import { productHost } from "@/lib/products";
+import { getT } from "@/i18n/server";
 
 // The product's interface in a browser frame: its real screenshot when the
 // product has one (`screenshots`), otherwise a drawn preview built from its
 // own feature list.
 export default function ProductPreview({ product }) {
+  const t = getT();
   const [from, to] = product.color;
 
   if (product.screenshots?.length) {
@@ -35,7 +37,9 @@ export default function ProductPreview({ product }) {
           />
         </div>
         <figcaption className="text-text-subtle mt-3 text-center text-xs">
-          {product.name} screenshot
+          {t("products.preview.screenshot", "{name} screenshot", {
+            name: product.name,
+          })}
         </figcaption>
       </figure>
     );
@@ -60,7 +64,13 @@ export default function ProductPreview({ product }) {
         <div className="grid min-h-[300px] grid-cols-[112px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] md:min-h-[360px] md:grid-cols-[190px_minmax(0,1fr)]">
           <aside className="border-border bg-bg-primary/60 flex flex-col gap-1 border-r p-3 md:p-4">
             <div className="mb-3 flex items-center gap-2">
-              <ProductLogo product={product} size={26} />
+              <ProductLogo
+                product={product}
+                size={26}
+                label={t("products.logo.label", "{name} logo", {
+                  name: product.name,
+                })}
+              />
               <span className="text-text-primary truncate text-sm font-bold">
                 {product.name}
               </span>
@@ -88,7 +98,7 @@ export default function ProductPreview({ product }) {
                 className="shrink-0 rounded-full px-3 py-1 text-[10px] font-bold text-white"
                 style={{ background: from }}
               >
-                Live
+                {t("products.preview.live", "Live")}
               </span>
             </div>
             <div className="grid grid-cols-3 gap-3" aria-hidden>
@@ -126,7 +136,9 @@ export default function ProductPreview({ product }) {
         </div>
       </div>
       <figcaption className="text-text-subtle mt-3 text-center text-xs">
-        Illustrative preview of {product.name}
+        {t("products.preview.caption", "Illustrative preview of {name}", {
+          name: product.name,
+        })}
       </figcaption>
     </figure>
   );

@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Stars from "@/components/ui/Stars";
 import AmbitionBadge from "@/components/ui/AmbitionBadge";
 import { RATINGS } from "@/lib/ratings";
+import { getT } from "@/i18n/server";
 
 const TILE =
   "bg-bg-card flex h-full flex-col rounded-3xl border border-[var(--line)] p-6 md:p-7";
@@ -12,21 +13,26 @@ const LINK =
 // employee ratings on Glassdoor and AmbitionBox (its live badge).
 export default function RatingsShowcase({ className = "wrap sec" }) {
   const { google, trustindex, ambitionbox, glassdoor } = RATINGS;
+  const t = getT();
   return (
     <section className={className} aria-labelledby="ratings-title">
       <div className="max-w-2xl">
-        <p className="eyebrow">Highly rated</p>
+        <p className="eyebrow">{t("common.ratings.eyebrow", "Highly rated")}</p>
         <h2
           id="ratings-title"
           className="text-text-primary mt-4 text-[32px] leading-tight font-semibold tracking-[-0.025em] md:text-[44px]"
         >
-          Rated {google.rating}
+          {t("common.ratings.title_start", "Rated {rating}", {
+            rating: google.rating,
+          })}
           <span className="text-[#FBBC04]"> ★ </span>
-          by the people we work with.
+          {t("common.ratings.title_end", "by the people we work with.")}
         </h2>
         <p className="text-text-muted mt-4 text-[16px] leading-relaxed">
-          Clients review us on Google and Trustindex, and our team rates working
-          here on Glassdoor and AmbitionBox.
+          {t(
+            "common.ratings.text",
+            "Clients review us on Google and Trustindex, and our team rates working here on Glassdoor and AmbitionBox."
+          )}
         </p>
       </div>
 
@@ -50,7 +56,9 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
               </span>
             </div>
             <p className="text-text-muted mt-3 text-[15px]">
-              From {google.count} {google.label}
+              {t("common.ratings.google_from", "From {count} Google reviews", {
+                count: google.count,
+              })}
             </p>
             <a
               href={google.url}
@@ -58,7 +66,7 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
               rel="noopener noreferrer"
               className={LINK}
             >
-              Read our Google reviews{" "}
+              {t("common.ratings.google_link", "Read our Google reviews")}{" "}
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
@@ -87,7 +95,11 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
               </span>
             </div>
             <p className="text-text-muted mt-3 text-[15px]">
-              From {trustindex.count} {trustindex.label}
+              {t(
+                "common.ratings.trustindex_from",
+                "From {count} verified reviews",
+                { count: trustindex.count }
+              )}
             </p>
             <a
               href={trustindex.url}
@@ -95,7 +107,10 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
               rel="noopener noreferrer"
               className={LINK}
             >
-              Read our Trustindex reviews{" "}
+              {t(
+                "common.ratings.trustindex_link",
+                "Read our Trustindex reviews"
+              )}{" "}
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
@@ -110,7 +125,10 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
               <AmbitionBadge />
             </div>
             <p className="text-text-muted mt-3 text-[15px]">
-              {ambitionbox.label}, updated live by AmbitionBox
+              {t(
+                "common.ratings.ambitionbox_note",
+                "Employee ratings, updated live by AmbitionBox"
+              )}
             </p>
             <a
               href={ambitionbox.url}
@@ -118,7 +136,7 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
               rel="noopener noreferrer"
               className={LINK}
             >
-              Read employee reviews{" "}
+              {t("common.ratings.ambitionbox_link", "Read employee reviews")}{" "}
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
@@ -148,14 +166,17 @@ export default function RatingsShowcase({ className = "wrap sec" }) {
               </span>
             </div>
             <p className="text-text-muted mt-3 text-[15px]">
-              {glassdoor.label}, out of 5
+              {t("common.ratings.glassdoor_note", "Employee rating, out of 5")}
             </p>
           </div>
         </li>
       </ul>
       <p className="text-text-subtle mt-4 text-[12px]">
-        Google, Trustindex and Glassdoor ratings as of {google.checked}. The
-        Google count covers all WEFIK Google Business listings.
+        {t(
+          "common.ratings.footnote",
+          "Google, Trustindex and Glassdoor ratings as of {date}. The Google count covers all WEFIK Google Business listings.",
+          { date: google.checked }
+        )}
       </p>
     </section>
   );

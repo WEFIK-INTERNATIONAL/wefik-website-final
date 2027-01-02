@@ -5,6 +5,8 @@ import { SEO, canonical } from "@/lib/seo";
 import JobList from "@/components/careers/JobList";
 import RatingsRow from "@/components/ui/RatingsRow";
 import { SectionHead } from "@/components/studio/ui";
+import { getT } from "@/i18n/server";
+import { m } from "@/i18n/t";
 import {
   ArrowDown,
   BookOpen,
@@ -53,35 +55,45 @@ export const metadata = {
 
 // Role chips floating round the Wefik badge (positions are % of the card).
 const ROLES = [
-  { label: "Designer", x: 30, y: 14 },
-  { label: "Developer", x: 76, y: 28 },
-  { label: "Strategist", x: 70, y: 76 },
-  { label: "Motion Artist", x: 28, y: 82 },
-  { label: "Marketer", x: 20, y: 40 },
+  { label: m("careers.roles.designer", "Designer"), x: 30, y: 14 },
+  { label: m("careers.roles.developer", "Developer"), x: 76, y: 28 },
+  { label: m("careers.roles.strategist", "Strategist"), x: 70, y: 76 },
+  { label: m("careers.roles.motion", "Motion Artist"), x: 28, y: 82 },
+  { label: m("careers.roles.marketer", "Marketer"), x: 20, y: 40 },
 ];
 
 const CULTURE = [
   {
     tone: "is-lime",
     icon: Globe,
-    title: "Remote first",
-    body: "Work from anywhere. We believe in talent, not time zones. Rooted in Kolkata, we work with clients and teammates wherever they are.",
+    title: m("careers.culture.remote.title", "Remote first"),
+    body: m(
+      "careers.culture.remote.body",
+      "Work from anywhere. We believe in talent, not time zones. Rooted in Kolkata, we work with clients and teammates wherever they are."
+    ),
   },
   {
     tone: "is-cyan",
     icon: BookOpen,
-    title: "Growth mindset",
-    body: "Continuous learning with a dedicated budget for courses and workshops. We invest in the person, not just the professional.",
+    title: m("careers.culture.growth.title", "Growth mindset"),
+    body: m(
+      "careers.culture.growth.body",
+      "Continuous learning with a dedicated budget for courses and workshops. We invest in the person, not just the professional."
+    ),
   },
   {
     tone: "is-rose",
     icon: Zap,
-    title: "Bold ideas",
-    body: "No hierarchy when it comes to creativity. We value the best answer, wherever it comes from.",
+    title: m("careers.culture.bold.title", "Bold ideas"),
+    body: m(
+      "careers.culture.bold.body",
+      "No hierarchy when it comes to creativity. We value the best answer, wherever it comes from."
+    ),
   },
 ];
 
 export default async function CareersPage() {
+  const t = getT();
   const jobs = await getOpenJobs();
   const hasRoles = jobs.length > 0;
 
@@ -110,40 +122,58 @@ export default async function CareersPage() {
   // tone and width make a mixed grid instead of six identical tiles
   const perks = [
     {
-      title: "Health & wellness",
-      body: "Comprehensive premium health coverage for you and your family.",
+      title: t("careers.perks.health.title", "Health & wellness"),
+      body: t(
+        "careers.perks.health.body",
+        "Comprehensive premium health coverage for you and your family."
+      ),
       icon: Heart,
       tone: "is-deep",
       wide: true,
     },
     {
-      title: "Learning budget",
-      body: "Annual stipend for courses, conferences, and certifications.",
+      title: t("careers.perks.learning.title", "Learning budget"),
+      body: t(
+        "careers.perks.learning.body",
+        "Annual stipend for courses, conferences, and certifications."
+      ),
       icon: TrendingUp,
       tone: "is-cyan",
     },
     {
-      title: "Flexible hours",
-      body: "Results-driven culture. Work when you are most productive.",
+      title: t("careers.perks.flexible.title", "Flexible hours"),
+      body: t(
+        "careers.perks.flexible.body",
+        "Results-driven culture. Work when you are most productive."
+      ),
       icon: Coffee,
       tone: "is-rose",
     },
     {
-      title: "Tech setup",
-      body: "We provide $3k for your ideal home office and latest gear.",
+      title: t("careers.perks.tech.title", "Tech setup"),
+      body: t(
+        "careers.perks.tech.body",
+        "We provide $3k for your ideal home office and latest gear."
+      ),
       icon: Monitor,
       tone: "is-ink",
       big: "$3k",
     },
     {
-      title: "Success sharing",
-      body: "Quarterly bonuses tied to company milestones and growth.",
+      title: t("careers.perks.success.title", "Success sharing"),
+      body: t(
+        "careers.perks.success.body",
+        "Quarterly bonuses tied to company milestones and growth."
+      ),
       icon: Target,
       tone: "is-lime",
     },
     {
-      title: "Insurance",
-      body: "Full dental, vision, and life insurance coverage globally.",
+      title: t("careers.perks.insurance.title", "Insurance"),
+      body: t(
+        "careers.perks.insurance.body",
+        "Full dental, vision, and life insurance coverage globally."
+      ),
       icon: Shield,
       tone: "is-plain",
       wide: true,
@@ -159,44 +189,59 @@ export default async function CareersPage() {
 
       <header className="wrap page-hero cr-hero">
         <div>
-          <p className="eyebrow">Careers at Wefik</p>
+          <p className="eyebrow">
+            {t("careers.hero.eyebrow", "Careers at Wefik")}
+          </p>
           <h1>
-            Build the <span className="prod-accent">future</span> with us.
+            {t("careers.hero.titleStart", "Build the")}{" "}
+            <span className="prod-accent">
+              {t("careers.hero.titleAccent", "future")}
+            </span>{" "}
+            {t("careers.hero.titleEnd", "with us.")}
           </h1>
           <p className="lead">
-            We&apos;re looking for bold thinkers and creative problem solvers to
-            help shape what&apos;s next on the web, for brands and for each
-            other.
+            {t(
+              "careers.hero.lead",
+              "We're looking for bold thinkers and creative problem solvers to help shape what's next on the web, for brands and for each other."
+            )}
           </p>
           <div className="cr-actions">
             <a className="ct-btn is-dark" href="#open-roles">
-              See open roles
+              {t("careers.hero.seeRoles", "See open roles")}
               {hasRoles && <b>{jobs.length}</b>}
               <i aria-hidden="true">
                 <ArrowDown size={16} />
               </i>
             </a>
             <a className="more" href="#culture">
-              Life at Wefik
+              {t("careers.hero.life", "Life at Wefik")}
             </a>
           </div>
           <ul className="cr-facts">
             <li>
-              <Globe size={15} aria-hidden="true" /> Remote-first
+              <Globe size={15} aria-hidden="true" />{" "}
+              {t("careers.facts.remote", "Remote-first")}
             </li>
             <li>
-              <MapPin size={15} aria-hidden="true" /> Rooted in Kolkata
+              <MapPin size={15} aria-hidden="true" />{" "}
+              {t("careers.facts.kolkata", "Rooted in Kolkata")}
             </li>
             <li>
               <Briefcase size={15} aria-hidden="true" />
               {hasRoles
-                ? `${jobs.length} open ${jobs.length === 1 ? "role" : "roles"}`
-                : "No openings right now"}
+                ? jobs.length === 1
+                  ? t("careers.facts.openRole", "{n} open role", {
+                      n: jobs.length,
+                    })
+                  : t("careers.facts.openRoles", "{n} open roles", {
+                      n: jobs.length,
+                    })
+                : t("careers.facts.noOpenings", "No openings right now")}
             </li>
           </ul>
           <div className="mt-8">
             <p className="text-text-subtle mb-3 text-sm">
-              Rated by our clients and our team
+              {t("careers.hero.rated", "Rated by our clients and our team")}
             </p>
             <RatingsRow />
           </div>
@@ -208,11 +253,11 @@ export default async function CareersPage() {
           <span className="cr-ring cr-ring--b" />
           <span className="cr-core">
             <b>WEFIK</b>
-            <small>Team</small>
+            <small>{t("careers.orbit.team", "Team")}</small>
           </span>
           {ROLES.map((r, i) => (
             <span
-              key={r.label}
+              key={r.label.key}
               className="cr-chip"
               style={{
                 left: `${r.x}%`,
@@ -220,24 +265,31 @@ export default async function CareersPage() {
                 animationDelay: `${i * 0.5}s`,
               }}
             >
-              {r.label}
+              {t(r.label.key, r.label.en)}
             </span>
           ))}
           <span className="cr-chip is-seat" style={{ left: "78%", top: "54%" }}>
-            Your seat?
+            {t("careers.orbit.seat", "Your seat?")}
           </span>
         </div>
       </header>
 
-      <section className="wrap sec" id="culture" aria-label="Culture">
+      <section
+        className="wrap sec"
+        id="culture"
+        aria-label={t("careers.culture.aria", "Culture")}
+      >
         <SectionHead
-          eyebrow="How we work"
-          title="Culture at Wefik."
-          text="We're building a place where creativity thrives and everyone is empowered to do their best work."
+          eyebrow={t("careers.culture.eyebrow", "How we work")}
+          title={t("careers.culture.title", "Culture at Wefik.")}
+          text={t(
+            "careers.culture.text",
+            "We're building a place where creativity thrives and everyone is empowered to do their best work."
+          )}
         />
         <ul className="cr-culture">
           {CULTURE.map((c, i) => (
-            <li key={c.title} className={`ct-card ${c.tone} rv`}>
+            <li key={c.title.key} className={`ct-card ${c.tone} rv`}>
               <span className="ct-glow" aria-hidden="true" />
               <span className="ct-ico" aria-hidden="true">
                 <c.icon size={22} />
@@ -245,8 +297,8 @@ export default async function CareersPage() {
               <span className="cr-num" aria-hidden="true">
                 0{i + 1}
               </span>
-              <h3>{c.title}</h3>
-              <p>{c.body}</p>
+              <h3>{t(c.title.key, c.title.en)}</h3>
+              <p>{t(c.body.key, c.body.en)}</p>
             </li>
           ))}
         </ul>
@@ -255,21 +307,36 @@ export default async function CareersPage() {
       <section
         className="wrap sec scroll-mt-24"
         id="open-roles"
-        aria-label="Open roles"
+        aria-label={t("careers.roles.aria", "Open roles")}
       >
         <SectionHead
-          eyebrow="Open positions"
-          title={hasRoles ? `${jobs.length} ways to join us.` : "Join us."}
-          text="Every role is a small team, real clients and real products."
+          eyebrow={t("careers.roles.eyebrow", "Open positions")}
+          title={
+            hasRoles
+              ? t("careers.roles.titleCount", "{n} ways to join us.", {
+                  n: jobs.length,
+                })
+              : t("careers.roles.title", "Join us.")
+          }
+          text={t(
+            "careers.roles.text",
+            "Every role is a small team, real clients and real products."
+          )}
         />
         <JobList jobs={jobs} />
       </section>
 
-      <section className="wrap sec" aria-label="Perks">
+      <section
+        className="wrap sec"
+        aria-label={t("careers.perks.aria", "Perks")}
+      >
         <SectionHead
-          eyebrow="The benefits"
-          title="Perks of joining."
-          text="The things that let you do your best work and take care of yourself while you do it."
+          eyebrow={t("careers.perks.eyebrow", "The benefits")}
+          title={t("careers.perks.title", "Perks of joining.")}
+          text={t(
+            "careers.perks.text",
+            "The things that let you do your best work and take care of yourself while you do it."
+          )}
         />
         <ul className="cr-bento">
           {perks.map((perk) => (

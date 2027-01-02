@@ -15,36 +15,54 @@ import Faq from "@/components/studio/Faq";
 import BookACall from "@/components/ui/BookACall";
 import Mark from "@/components/studio/Mark";
 import { SOCIALS, LINKS_HUB } from "@/lib/socials";
-import { SERVICES } from "@/lib/services";
 import { SEO, officeLine, officeMapUrl } from "@/lib/seo";
-
-const FAQS = [
-  SERVICES[1].faqs[3],
-  SERVICES[0].faqs[3],
-  [
-    "When can you call?",
-    "Monday to Friday, 10am to 7pm IST. You can also pick a time with the booking button.",
-  ],
-];
+import { getT } from "@/i18n/server";
+import { localizedServices } from "@/i18n/content";
 
 export default function ContactPage() {
+  const t = getT();
+  const services = localizedServices();
+  const FAQS = [
+    services[1].faqs[3],
+    services[0].faqs[3],
+    [
+      t("contact.faq.call.q", "When can you call?"),
+      t(
+        "contact.faq.call.a",
+        "Monday to Friday, 10am to 7pm IST. You can also pick a time with the booking button."
+      ),
+    ],
+  ];
+  // Service names in the page's language for the form's list; the form
+  // still sends the English name.
+  const serviceLabels = Object.fromEntries(
+    localizedServices("en").map((s, i) => [s.name, services[i].name])
+  );
   return (
     <main id="main">
       <header className="wrap page-hero ct-hero">
-        <p className="eyebrow">Contact</p>
+        <p className="eyebrow">{t("contact.hero.eyebrow", "Contact")}</p>
         <h1>
-          Have an idea?{" "}
-          <span className="prod-accent">Let&apos;s build it.</span>
+          {t("contact.hero.title", "Have an idea?")}{" "}
+          <span className="prod-accent">
+            {t("contact.hero.titleAccent", "Let's build it.")}
+          </span>
         </h1>
         <p className="lead">
-          Book a free call, call or email us, or send your project. We reply
-          within 24 hours.
+          {t(
+            "contact.hero.lead",
+            "Book a free call, call or email us, or send your project. We reply within 24 hours."
+          )}
         </p>
         <p className="ct-reply">
-          <i aria-hidden="true" /> Replies within 24 hours, Mon – Fri
+          <i aria-hidden="true" />{" "}
+          {t("contact.hero.reply", "Replies within 24 hours, Mon – Fri")}
         </p>
         <p className="sr-only">
-          Contact WEFIK, a web design and development agency in Kolkata
+          {t(
+            "contact.hero.srOnly",
+            "Contact WEFIK, a web design and development agency in Kolkata"
+          )}
         </p>
       </header>
 
@@ -55,11 +73,16 @@ export default function ContactPage() {
             <span className="ct-ico" aria-hidden="true">
               <CalendarClock size={22} />
             </span>
-            <h3>Book a free call</h3>
-            <p>Pick a 30-minute slot that suits you.</p>
+            <h3>{t("contact.cards.book.title", "Book a free call")}</h3>
+            <p>
+              {t(
+                "contact.cards.book.text",
+                "Pick a 30-minute slot that suits you."
+              )}
+            </p>
             <BookACall>
               <span className="ct-btn">
-                Pick a time
+                {t("contact.cards.book.button", "Pick a time")}
                 <i aria-hidden="true">
                   <ArrowRight size={16} />
                 </i>
@@ -71,8 +94,8 @@ export default function ContactPage() {
             <span className="ct-ico" aria-hidden="true">
               <Phone size={22} />
             </span>
-            <h3>Call us</h3>
-            <p>Mon – Fri, 10am – 7pm IST</p>
+            <h3>{t("contact.cards.call.title", "Call us")}</h3>
+            <p>{t("contact.cards.call.text", "Mon – Fri, 10am – 7pm IST")}</p>
             <a className="ct-btn" href={`tel:${SEO.contact.phone}`}>
               {SEO.contact.phoneDisplay}
               <i aria-hidden="true">
@@ -85,10 +108,15 @@ export default function ContactPage() {
             <span className="ct-ico" aria-hidden="true">
               <PenLine size={22} />
             </span>
-            <h3>Send a message</h3>
-            <p>Tell us about your project in a few lines.</p>
+            <h3>{t("contact.cards.message.title", "Send a message")}</h3>
+            <p>
+              {t(
+                "contact.cards.message.text",
+                "Tell us about your project in a few lines."
+              )}
+            </p>
             <a className="ct-btn" href="#contact-form">
-              Write to us
+              {t("contact.cards.message.button", "Write to us")}
               <i aria-hidden="true">
                 <ArrowRight size={16} />
               </i>
@@ -98,17 +126,19 @@ export default function ContactPage() {
 
         <div className="ct-grid scroll-mt-28" id="contact-form">
           <div className="ct-form">
-            <h2>Tell us about your project</h2>
+            <h2>{t("contact.form.title", "Tell us about your project")}</h2>
             <p className="ct-form-lead">
-              A few lines are enough. We will come back with questions, ideas
-              and a clear next step.
+              {t(
+                "contact.form.lead",
+                "A few lines are enough. We will come back with questions, ideas and a clear next step."
+              )}
             </p>
-            <LeadForm source="contact" />
+            <LeadForm source="contact" serviceLabels={serviceLabels} />
           </div>
           <aside className="ct-details">
             <span className="ct-glow" aria-hidden="true" />
             <Mark size={40} />
-            <h3>Contact details</h3>
+            <h3>{t("contact.details.title", "Contact details")}</h3>
             <a className="ct-line" href={`mailto:${SEO.contact.email}`}>
               <span aria-hidden="true">
                 <Mail size={16} />
@@ -137,8 +167,13 @@ export default function ContactPage() {
                 <ShieldCheck size={16} />
               </span>
               <span>
-                <b>Found a vulnerability?</b>
-                Report a security issue
+                <b>
+                  {t(
+                    "contact.details.security.title",
+                    "Found a vulnerability?"
+                  )}
+                </b>
+                {t("contact.details.security.text", "Report a security issue")}
               </span>
             </TransitionLink>
             <div className="ct-social">
@@ -157,8 +192,8 @@ export default function ContactPage() {
                 href={LINKS_HUB.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="All WEFIK links"
-                title="All WEFIK links"
+                aria-label={t("contact.details.allLinks", "All WEFIK links")}
+                title={t("contact.details.allLinks", "All WEFIK links")}
               >
                 <Link2 size={15} aria-hidden="true" />
               </a>
@@ -167,7 +202,7 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <Faq items={FAQS} title="Before you write." />
+      <Faq items={FAQS} title={t("contact.faq.title", "Before you write.")} />
     </main>
   );
 }

@@ -8,10 +8,12 @@ import {
   siWordpress,
 } from "simple-icons";
 import { Marquee } from "@/components/studio/ui";
+import { getT } from "@/i18n/server";
+import { m } from "@/i18n/t";
 
 // Placeholders until real client logos arrive. These are tools, not clients, so
 // the label says so; change both together.
-const LABEL = "Tools and platforms we work with";
+const LABEL = m("home.brands.label", "Tools and platforms we work with");
 // `type` gives each wordmark its own look, as a row of real logos would.
 const BRANDS = [
   { name: "Figma", icon: siFigma, type: "tight" },
@@ -24,10 +26,12 @@ const BRANDS = [
 ];
 
 export default function BrandStrip({
-  label = LABEL,
+  label: given,
   brands = BRANDS,
   className = "",
 }) {
+  const t = getT();
+  const label = given ?? t(LABEL.key, LABEL.en);
   // One run of the loop must be wider than the screen, or a gap shows.
   const run = [...brands, ...brands];
   return (

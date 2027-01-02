@@ -1,8 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import { STARTUP_INDIA } from "@/lib/registrations";
+import { getT } from "@/i18n/server";
 
 // About page: Startup India, in the same card style as the MSME registration.
 export default function StartupIndiaBadge({ className = "" }) {
+  const t = getT();
   const [w, h] = STARTUP_INDIA.logoSize;
   return (
     <div
@@ -26,7 +28,10 @@ export default function StartupIndiaBadge({ className = "" }) {
             {STARTUP_INDIA.label}
           </p>
           <p className="text-text-muted mt-0.5 text-[14px]">
-            Government of India&apos;s startup programme (DPIIT)
+            {t(
+              "agency.startupIndia.programme",
+              "Government of India's startup programme (DPIIT)"
+            )}
           </p>
         </div>
       </div>
@@ -36,7 +41,8 @@ export default function StartupIndiaBadge({ className = "" }) {
         rel="noopener noreferrer"
         className="text-accent hover:text-accent-bright inline-flex items-center gap-1 text-[14px] font-medium underline decoration-1 underline-offset-[3px]"
       >
-        Verify us on Startup India <ArrowUpRight size={14} aria-hidden="true" />
+        {t("agency.startupIndia.verify", "Verify us on Startup India")}{" "}
+        <ArrowUpRight size={14} aria-hidden="true" />
       </a>
     </div>
   );

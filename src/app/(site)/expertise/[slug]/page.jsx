@@ -9,6 +9,8 @@ import { SERVICES, getService } from "@/lib/services";
 import { SEO, canonical } from "@/lib/seo";
 import { getSeoPage, seoPath } from "@/lib/seo-pages";
 import { INDUSTRIES } from "@/lib/landing/industries";
+import { getT } from "@/i18n/server";
+import { getLocalizedService } from "@/i18n/content";
 import { SOLUTIONS } from "@/lib/landing/solutions";
 
 // SEO pages most relevant to each service, linked from the service page.
@@ -67,11 +69,16 @@ export async function generateMetadata({ params }) {
 
 export default async function ServicePage({ params }) {
   const { slug } = await params;
-  const service = getService(slug);
-  if (!service) notFound();
+  // English data feeds the structured data; the page shows the localized copy.
+  const en = getService(slug);
+  if (!en) notFound();
+  const service = getLocalizedService(slug);
+  const t = getT();
 
   const url = canonical(`/expertise/${slug}`);
-  const related = service.related.map(getService).filter(Boolean);
+  const related = service.related
+    .map((r) => getLocalizedService(r))
+    .filter(Boolean);
   const seoLinks = (SEO_LINKS[slug] ?? []).map(getSeoPage).filter(Boolean);
   // A few industries and solutions built with this service (kept short).
   const usedBy = [
@@ -88,9 +95,9 @@ export default async function ServicePage({ params }) {
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": `${url}/#service`,
-      name: service.name,
-      serviceType: service.name,
-      description: service.metaDescription,
+      name: en.name,
+      serviceType: en.name,
+      description: en.metaDescription,
       url,
       provider: { "@id": `${SEO.domain}/#organization` },
       areaServed: [
@@ -99,8 +106,8 @@ export default async function ServicePage({ params }) {
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: service.name,
-        itemListElement: service.includes.map(([name, description]) => ({
+        name: en.name,
+        itemListElement: en.includes.map(([name, description]) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name, description },
         })),
@@ -109,7 +116,7 @@ export default async function ServicePage({ params }) {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: service.faqs.map(([q, a]) => ({
+      mainEntity: en.faqs.map(([q, a]) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
@@ -126,7 +133,7 @@ export default async function ServicePage({ params }) {
           name: "Expertise",
           item: canonical("/expertise"),
         },
-        { "@type": "ListItem", position: 3, name: service.name, item: url },
+        { "@type": "ListItem", position: 3, name: en.name, item: url },
       ],
     },
   ];
@@ -145,7 +152,7 @@ export default async function ServicePage({ params }) {
         <div className="ex-copy">
           <nav aria-label="Breadcrumb" className="mb-4">
             <TransitionLink href="/expertise" className="more">
-              ← All services
+              {t("services.page.back", "← All services")}
             </TransitionLink>
           </nav>
           <p className="eyebrow">{service.name}</p>
@@ -154,15 +161,22 @@ export default async function ServicePage({ params }) {
           <div className="cta-row">
             <Cta />
             <TransitionLink href="/contact" className="more">
-              Get a free consultation
+              {t("services.page.consult", "Get a free consultation")}
             </TransitionLink>
           </div>
         </div>
 
-        <aside className="ex-card" aria-label={`${service.name} at a glance`}>
+        <aside
+          className="ex-card"
+          aria-label={t("services.page.glance", "{name} at a glance", {
+            name: service.name,
+          })}
+        >
           <span className="ct-glow" aria-hidden="true" />
           <Mark size={44} className="ex-mark" />
-          <p className="ex-kicker">What you get</p>
+          <p className="ex-kicker">
+            {t("services.page.kicker", "What you get")}
+          </p>
           <ul className="ex-list">
             {service.includes.slice(0, 5).map(([title], i) => (
               <li key={title}>
@@ -173,21 +187,31 @@ export default async function ServicePage({ params }) {
           </ul>
           <p className="ex-foot">
             <span className="bc-dot" aria-hidden="true" />
-            We reply within 24 hours
+            {t("services.page.reply", "We reply within 24 hours")}
           </p>
         </aside>
       </header>
 
       <section className="wrap sec !pb-12">
-        <p className="eyebrow">Why it matters</p>
-        <h2 className="mt-4 mb-5">How we work on it.</h2>
+        <p className="eyebrow">
+          {t("services.page.why.eyebrow", "Why it matters")}
+        </p>
+        <h2 className="mt-4 mb-5">
+          {t("services.page.why.title", "How we work on it.")}
+        </h2>
         <p className="lead max-w-2xl">{service.intro.slice(1).join(" ")}</p>
       </section>
 
       <section className="panel on-dark">
         <div className="wrap">
-          <p className="eyebrow">What&apos;s included</p>
-          <h2>Our {service.name} services</h2>
+          <p className="eyebrow">
+            {t("services.page.included.eyebrow", "What's included")}
+          </p>
+          <h2>
+            {t("services.page.included.title", "Our {name} services", {
+              name: service.name,
+            })}
+          </h2>
           <ul className="tiles">
             {service.includes.map(([title, text], i) => (
               <li key={title} className="tile rv">
@@ -201,8 +225,12 @@ export default async function ServicePage({ params }) {
       </section>
 
       <section className="wrap sec !pt-16 !pb-0">
-        <p className="eyebrow">Who it&apos;s for</p>
-        <h2 className="mt-4 mb-8">Is this you?</h2>
+        <p className="eyebrow">
+          {t("services.page.audience.eyebrow", "Who it's for")}
+        </p>
+        <h2 className="mt-4 mb-8">
+          {t("services.page.audience.title", "Is this you?")}
+        </h2>
         <ul className="grid gap-3 md:grid-cols-3">
           {service.audience.map((a) => (
             <li key={a} className="tile flex gap-3">
@@ -213,12 +241,17 @@ export default async function ServicePage({ params }) {
         </ul>
       </section>
 
-      <Faq items={service.faqs} title="Questions about this service." />
+      <Faq
+        items={service.faqs}
+        title={t("services.page.faq.title", "Questions about this service.")}
+      />
 
       <section className="panel on-dark">
         <div className="wrap">
-          <p className="eyebrow">Related</p>
-          <h2>Explore more.</h2>
+          <p className="eyebrow">
+            {t("services.page.related.eyebrow", "Related")}
+          </p>
+          <h2>{t("services.page.related.title", "Explore more.")}</h2>
           <div className="chips">
             {related.map((r) => (
               <TransitionLink key={r.slug} href={`/expertise/${r.slug}`}>

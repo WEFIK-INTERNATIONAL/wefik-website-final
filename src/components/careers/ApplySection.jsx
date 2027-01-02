@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import ApplicationForm from "./ApplicationForm";
+import { useT } from "@/i18n/client";
 
 const HR_EMAIL = "info@wefik.in";
 const LINKEDIN_PAGE = "https://www.linkedin.com/company/wefik/";
@@ -15,6 +16,7 @@ export default function ApplySection({
   applyUrl,
   linkedinUrl,
 }) {
+  const { t } = useT();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const mail = `mailto:${HR_EMAIL}?subject=${encodeURIComponent(`Application: ${jobTitle}`)}`;
 
@@ -22,13 +24,18 @@ export default function ApplySection({
     <>
       <section className="cr-empty jb-apply">
         <span className="ct-glow" aria-hidden="true" />
-        <h2>Interested in this position?</h2>
+        <h2>
+          {t("client.careers.apply.title", "Interested in this position?")}
+        </h2>
         <p>
-          Apply here with your resume, email it to{" "}
+          {t(
+            "client.careers.apply.textStart",
+            "Apply here with your resume, email it to"
+          )}{" "}
           <a href={mail} style={{ color: "#fff", textDecoration: "underline" }}>
             {HR_EMAIL}
           </a>
-          , or apply through LinkedIn.
+          {t("client.careers.apply.textEnd", ", or apply through LinkedIn.")}
         </p>
         <div className="nf-actions">
           <button
@@ -36,13 +43,13 @@ export default function ApplySection({
             className="ct-btn"
             onClick={() => setIsFormOpen(true)}
           >
-            Apply for this role
+            {t("client.careers.apply.button", "Apply for this role")}
             <i aria-hidden="true">
               <ArrowRight size={16} />
             </i>
           </button>
           <a href={mail} className="more">
-            Email your resume
+            {t("client.careers.apply.email", "Email your resume")}
           </a>
           <a
             href={linkedinUrl || LINKEDIN_PAGE}
@@ -50,7 +57,12 @@ export default function ApplySection({
             rel="noopener noreferrer"
             className="more"
           >
-            {linkedinUrl ? "Apply on LinkedIn" : "Message us on LinkedIn"}
+            {linkedinUrl
+              ? t("client.careers.apply.linkedin", "Apply on LinkedIn")
+              : t(
+                  "client.careers.apply.linkedinMessage",
+                  "Message us on LinkedIn"
+                )}
           </a>
           {applyUrl && (
             <a
@@ -59,7 +71,7 @@ export default function ApplySection({
               rel="noopener noreferrer"
               className="more"
             >
-              Apply via job board
+              {t("client.careers.apply.jobBoard", "Apply via job board")}
             </a>
           )}
         </div>

@@ -5,6 +5,8 @@ import SeoDirectory from "@/components/seo/SeoDirectory";
 import { PageHero } from "@/components/studio/ui";
 import { SERVICES } from "@/lib/services";
 import { SEO, canonical } from "@/lib/seo";
+import { getT } from "@/i18n/server";
+import { localizedServices } from "@/i18n/content";
 
 const schema = {
   "@context": "https://schema.org",
@@ -39,7 +41,8 @@ const schema = {
 };
 
 export default function ExpertisePage() {
-  const items = SERVICES.map((s) => ({
+  const t = getT();
+  const items = localizedServices().map((s) => ({
     href: `/expertise/${s.slug}`,
     title: s.name,
     sub: s.h1,
@@ -54,9 +57,15 @@ export default function ExpertisePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <PageHero
-        eyebrow="Services"
-        title="One studio. One process. From idea to launch."
-        text="Web design and development, maintenance, cloud, CRM, custom software, branding and digital marketing from one team."
+        eyebrow={t("services.index.hero.eyebrow", "Services")}
+        title={t(
+          "services.index.hero.title",
+          "One studio. One process. From idea to launch."
+        )}
+        text={t(
+          "services.index.hero.text",
+          "Web design and development, maintenance, cloud, CRM, custom software, branding and digital marketing from one team."
+        )}
       />
       <section className="wrap" style={{ paddingBottom: 96 }}>
         <ServiceRows items={items} />

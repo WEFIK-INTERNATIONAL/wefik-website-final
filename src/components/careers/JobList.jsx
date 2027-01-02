@@ -2,17 +2,21 @@ import { ArrowRight, Briefcase, MapPin } from "lucide-react";
 import TransitionLink from "@/components/ui/TransitionLink";
 import { SEO } from "@/lib/seo";
 import { format } from "date-fns";
+import { getT } from "@/i18n/server";
 
 // Open roles from the CMS, as cards. With none open, an invitation to write.
 export default function JobList({ jobs }) {
+  const t = getT();
   if (!jobs || jobs.length === 0) {
     return (
       <div className="cr-empty">
         <span className="ct-glow" aria-hidden="true" />
-        <h3>No open positions right now.</h3>
+        <h3>{t("careers.jobs.emptyTitle", "No open positions right now.")}</h3>
         <p>
-          We are always happy to meet people who love the web. Send us your work
-          and a few lines about you, and we will keep it for the next opening.
+          {t(
+            "careers.jobs.emptyText",
+            "We are always happy to meet people who love the web. Send us your work and a few lines about you, and we will keep it for the next opening."
+          )}
         </p>
         <a className="ct-btn" href={`mailto:${SEO.contact.email}`}>
           {SEO.contact.email}
@@ -33,7 +37,9 @@ export default function JobList({ jobs }) {
             className="cr-job"
           >
             <span className="cr-job-date">
-              Posted {format(new Date(job.postedAt), "MMM dd, yyyy")}
+              {t("careers.jobs.posted", "Posted {date}", {
+                date: format(new Date(job.postedAt), "MMM dd, yyyy"),
+              })}
             </span>
             <span className="cr-job-title">{job.title}</span>
             <span className="cr-job-tags">

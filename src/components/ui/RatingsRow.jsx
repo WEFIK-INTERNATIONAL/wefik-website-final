@@ -1,18 +1,23 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
 import Stars from "@/components/ui/Stars";
 import { RATINGS } from "@/lib/ratings";
+import { useT } from "@/i18n/client";
 
 const PILL =
   "text-text-primary hover:border-text-subtle bg-bg-card inline-flex h-11 items-center gap-2.5 rounded-full border border-[var(--line)] px-4 text-[14px] transition-colors";
 
 // Compact ratings for Careers, About and Socials: Google stars, AmbitionBox
-// and Glassdoor, each with its logo.
+// and Glassdoor, each with its logo. A client component, because the Socials
+// page that shows it is one.
 export default function RatingsRow({ className = "" }) {
   const { google, trustindex, ambitionbox, glassdoor } = RATINGS;
+  const { t } = useT();
   return (
     <ul
       className={`flex flex-wrap items-center gap-2.5 ${className}`}
-      aria-label="WEFIK ratings"
+      aria-label={t("client.common.ratings.aria", "WEFIK ratings")}
     >
       <li>
         <a
@@ -32,7 +37,9 @@ export default function RatingsRow({ className = "" }) {
           <span className="font-semibold">{google.rating}</span>
           <Stars rating={google.rating} size={14} />
           <span className="text-text-subtle">
-            {google.count} Google reviews
+            {t("client.common.ratings.google_count", "{count} Google reviews", {
+              count: google.count,
+            })}
           </span>
         </a>
       </li>
@@ -64,7 +71,9 @@ export default function RatingsRow({ className = "" }) {
           className={PILL}
         >
           <span className="font-semibold">{ambitionbox.name}</span>
-          <span className="text-text-subtle">{ambitionbox.label}</span>
+          <span className="text-text-subtle">
+            {t("client.common.ratings.employee", "Employee ratings")}
+          </span>
           <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </li>

@@ -3,7 +3,9 @@
 // stays inline in the components, so the English site never changes.
 export function makeT(dict) {
   return function t(key, fallback, vars) {
-    const raw = (dict && dict[key]) || fallback || "";
+    // A language may set a piece to "" on purpose (word order differs).
+    const raw =
+      (dict && typeof dict[key] === "string" ? dict[key] : fallback) || "";
     if (!vars) return raw;
     return raw.replace(/\{(\w+)\}/g, (m, k) =>
       k in vars ? String(vars[k]) : m

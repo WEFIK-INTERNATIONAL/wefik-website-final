@@ -10,6 +10,9 @@ import CatalogCard from "@/components/products/CatalogCard";
 import { PRODUCTS } from "@/lib/products";
 import { getWefikCatalog, buildProductCards } from "@/lib/wefik-catalog";
 import { SEO, canonical } from "@/lib/seo";
+import { localizedProducts } from "@/i18n/content";
+import { getT } from "@/i18n/server";
+import { m } from "@/i18n/t";
 
 const URL = canonical("/products");
 // Six products get a featured card; every WEFIK product is listed below them,
@@ -49,18 +52,27 @@ export const metadata = {
 const WHY = [
   [
     Rocket,
-    "Built and owned by WEFIK",
-    "Every product is designed, developed and run by our own team.",
+    m("products.why.owned.title", "Built and owned by WEFIK"),
+    m(
+      "products.why.owned.text",
+      "Every product is designed, developed and run by our own team."
+    ),
   ],
   [
     Wrench,
-    "Solving real problems",
-    "Each one started from a real, everyday problem we wanted to fix.",
+    m("products.why.real.title", "Solving real problems"),
+    m(
+      "products.why.real.text",
+      "Each one started from a real, everyday problem we wanted to fix."
+    ),
   ],
   [
     Layers,
-    "One growing ecosystem",
-    "Productivity, AI, business and WordPress tools that keep growing.",
+    m("products.why.eco.title", "One growing ecosystem"),
+    m(
+      "products.why.eco.text",
+      "Productivity, AI, business and WordPress tools that keep growing."
+    ),
   ],
 ];
 
@@ -117,11 +129,13 @@ function Group({ title, count, note, items }) {
 }
 
 export default async function ProductsPage() {
+  const t = getT();
+  const products = localizedProducts();
   const all = buildProductCards(await getWefikCatalog());
   const live = all.filter((p) => p.live);
   const upcoming = all.filter((p) => !p.live);
   const shown = SHOWN.map((slug) =>
-    PRODUCTS.find((p) => p.slug === slug)
+    products.find((p) => p.slug === slug)
   ).filter(Boolean);
   return (
     <main
@@ -136,24 +150,31 @@ export default async function ProductsPage() {
       <section className="px-5 pt-32 pb-16 md:px-10 md:pt-40 lg:px-16 lg:pt-48">
         <div className="mx-auto max-w-7xl">
           <span className="bg-accent-bright font-accent inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[10px] font-bold tracking-[0.3em] text-black uppercase">
-            Built by WEFIK
+            {t("products.hero.eyebrow", "Built by WEFIK")}
           </span>
           <h1
             className="font-big text-text-primary mt-8 max-w-5xl leading-[0.95] font-black tracking-tight uppercase"
             style={{ fontSize: "clamp(2.8rem, 7.5vw, 7rem)" }}
           >
-            Products by WEFIK
+            {t("products.hero.title", "Products by WEFIK")}
           </h1>
           <p className="text-text-muted mt-8 max-w-2xl text-lg leading-relaxed md:text-xl">
-            WEFIK is a digital agency and a product company. Alongside client
-            work, we build and own an ecosystem of software: AI tools, business
-            platforms and WordPress plugins used by real businesses.
+            {t(
+              "products.hero.text",
+              "WEFIK is a digital agency and a product company. Alongside client work, we build and own an ecosystem of software: AI tools, business platforms and WordPress plugins used by real businesses."
+            )}
           </p>
           {/* Logo strip */}
           <ul className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5">
             {shown.map((p) => (
               <li key={p.slug} className="flex items-center gap-3">
-                <ProductLogo product={p} size={36} />
+                <ProductLogo
+                  product={p}
+                  size={36}
+                  label={t("products.logo.label", "{name} logo", {
+                    name: p.name,
+                  })}
+                />
                 <span className="font-big text-text-primary text-xl font-black tracking-wide">
                   {p.name}
                 </span>
@@ -174,7 +195,9 @@ export default async function ProductsPage() {
           </ul>
           <div className="mt-12 flex justify-center">
             <More href="#all-products" accent>
-              See all {all.length} products
+              {t("products.grid.seeAll", "See all {n} products", {
+                n: all.length,
+              })}
             </More>
           </div>
         </div>
@@ -186,17 +209,19 @@ export default async function ProductsPage() {
       >
         <div className="mx-auto max-w-7xl">
           <span className="font-accent text-text-muted text-[9px] font-bold tracking-[0.38em] uppercase">
-            The full catalog
+            {t("products.catalog.eyebrow", "The full catalog")}
           </span>
           <h2
             className="font-big text-text-primary mt-4 leading-none font-black tracking-tight uppercase"
             style={{ fontSize: "clamp(2rem, 4.5vw, 3.75rem)" }}
           >
-            All WEFIK products
+            {t("products.catalog.title", "All WEFIK products")}
           </h2>
           <p className="text-text-muted mt-5 max-w-2xl text-lg leading-relaxed">
-            Everything we build and own, from tools you can use today to what we
-            are working on next. Downloads, licences and checkout are on{" "}
+            {t(
+              "products.catalog.text",
+              "Everything we build and own, from tools you can use today to what we are working on next. Downloads, licences and checkout are on"
+            )}{" "}
             <a
               href={ALL_PRODUCTS_URL}
               className="text-accent font-semibold underline underline-offset-4"
@@ -206,11 +231,21 @@ export default async function ProductsPage() {
             .
           </p>
           <div className="mt-12">
-            <Group title="Available now" count={live.length} items={live} />
             <Group
-              title="In progress and coming soon"
+              title={t("products.catalog.live", "Available now")}
+              count={live.length}
+              items={live}
+            />
+            <Group
+              title={t(
+                "products.catalog.upcoming",
+                "In progress and coming soon"
+              )}
               count={upcoming.length}
-              note="Not available yet. Ask us to hear when they launch."
+              note={t(
+                "products.catalog.upcomingNote",
+                "Not available yet. Ask us to hear when they launch."
+              )}
               items={upcoming}
             />
           </div>
@@ -226,40 +261,45 @@ export default async function ProductsPage() {
       <section className="px-5 py-16 md:px-10 md:py-24 lg:px-16">
         <div className="mx-auto max-w-7xl">
           <span className="font-accent text-text-muted text-[9px] font-bold tracking-[0.38em] uppercase">
-            Why we build products
+            {t("products.why.eyebrow", "Why we build products")}
           </span>
           <h2
             className="font-big text-text-primary mt-4 mb-10 leading-none font-black tracking-tight uppercase"
             style={{ fontSize: "clamp(2rem, 4.5vw, 3.75rem)" }}
           >
-            An agency that ships its own software
+            {t("products.why.title", "An agency that ships its own software")}
           </h2>
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {WHY.map(([Icon, title, text]) => (
               <li
-                key={title}
+                key={title.key}
                 className="border-border flex flex-col gap-4 rounded-3xl border p-7"
               >
                 <span className="bg-accent text-bg-primary flex h-11 w-11 items-center justify-center rounded-full">
                   <Icon size={18} />
                 </span>
                 <h3 className="font-big text-text-primary text-2xl leading-tight font-black tracking-wide">
-                  {title}
+                  {t(title.key, title.en)}
                 </h3>
                 <p className="text-text-muted text-sm leading-relaxed">
-                  {text}
+                  {t(text.key, text.en)}
                 </p>
               </li>
             ))}
           </ul>
           <p className="text-text-muted mt-10 max-w-2xl leading-relaxed">
-            The same team builds software for clients. If you need a product of
-            your own,{" "}
+            {t(
+              "products.why.client",
+              "The same team builds software for clients. If you need a product of your own,"
+            )}{" "}
             <TransitionLink
               href="/expertise/web-app-development"
               className="text-accent font-semibold underline underline-offset-4"
             >
-              see our web app &amp; SaaS development service
+              {t(
+                "products.why.clientLink",
+                "see our web app & SaaS development service"
+              )}
             </TransitionLink>
             .
           </p>

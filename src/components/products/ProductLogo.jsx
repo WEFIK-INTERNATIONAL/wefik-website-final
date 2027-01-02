@@ -25,7 +25,14 @@ const ICONS = {
 // as the gradient tile, so it reads on every coloured card in both themes.
 // `logoFit: "full"` shows icons that are already a square tile edge to edge.
 // Without a logo: a gradient tile with the product's glyph.
-export default function ProductLogo({ product, size = 56, className = "" }) {
+// Also drawn inside client components (WorkFolder), so the translated
+// `label` comes from the server parent; English is the default.
+export default function ProductLogo({
+  product,
+  size = 56,
+  className = "",
+  label = `${product.name} logo`,
+}) {
   const Icon = ICONS[product.icon] ?? Puzzle;
   const [from, to] = product.color;
   if (product.logo) {
@@ -33,7 +40,7 @@ export default function ProductLogo({ product, size = 56, className = "" }) {
     return (
       <span
         role="img"
-        aria-label={`${product.name} logo`}
+        aria-label={label}
         className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${className}`}
         style={{
           width: size,
@@ -63,7 +70,7 @@ export default function ProductLogo({ product, size = 56, className = "" }) {
   return (
     <span
       role="img"
-      aria-label={`${product.name} logo`}
+      aria-label={label}
       className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden text-white shadow-lg ${className}`}
       style={{
         width: size,

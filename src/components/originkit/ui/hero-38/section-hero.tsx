@@ -8,6 +8,8 @@ import Magnetic from "@/components/studio/Magnetic";
 import { Cta, More } from "@/components/studio/ui";
 import { Typed } from "@/components/studio/Effects";
 import { PINNED } from "@/components/studio/Closer";
+import { useT } from "@/i18n/client";
+import { m } from "@/i18n/t";
 
 // Only wide screens with a mouse run the particles, so only they download that code.
 const ParticleSimulation = dynamic(
@@ -17,23 +19,31 @@ const ParticleSimulation = dynamic(
 
 const ART = "/originkit/hero-38/tree.webp";
 const ART_SMALL = "/originkit/hero-38/tree-m.webp";
-const WORDS = ["reality.", "launch.", "growth."];
+const WORDS = "reality.|launch.|growth.";
 const STATS = [
   {
     value: "50+",
-    text: "projects delivered across web, product and brand.",
+    text: m(
+      "client.home.hero.stat1",
+      "projects delivered across web, product and brand."
+    ),
     href: "/works",
-    label: "See our work",
+    label: m("client.home.hero.stat1.link", "See our work"),
   },
   {
     value: "30+",
-    text: "clients we have designed and built for.",
+    text: m(
+      "client.home.hero.stat2",
+      "clients we have designed and built for."
+    ),
     href: "/agency",
-    label: "About Wefik",
+    label: m("client.home.hero.stat2.link", "About Wefik"),
   },
 ];
 
 export function SectionHero() {
+  const { t } = useT();
+  const words = t("client.home.hero.words", WORDS).split("|");
   // The particle field needs a large canvas and a mouse, and never stops moving:
   // small or touch screens and reduced motion get the still image instead.
   const [live, setLive] = useState(false);
@@ -93,23 +103,30 @@ export function SectionHero() {
         <div>
           <h1>
             <span className="sr-only">
-              Wefik, web design and development agency in Kolkata:{" "}
+              {t(
+                "client.home.hero.sr",
+                "Wefik, web design and development agency in Kolkata:"
+              )}{" "}
             </span>
-            From idea
+            {t("client.home.hero.line1", "From idea")}
             <br />
-            to <Typed words={WORDS} />
+            {t("client.home.hero.line2", "to")} <Typed words={words} />
           </h1>
         </div>
         <div className="intro">
           <p>
-            We design and build websites, apps, brands and campaigns that turn
-            your ideas into reality.
+            {t(
+              "client.home.hero.intro",
+              "We design and build websites, apps, brands and campaigns that turn your ideas into reality."
+            )}
           </p>
           <div className="cta-row">
             <Magnetic>
               <Cta />
             </Magnetic>
-            <More href="/works">View our work</More>
+            <More href="/works">
+              {t("client.home.hero.viewWork", "View our work")}
+            </More>
           </div>
         </div>
         <div className="stat-grid">
@@ -117,11 +134,11 @@ export function SectionHero() {
             <article className="stat-card" key={s.value}>
               <strong>{s.value}</strong>
               <div className="stat-bottom">
-                <p>{s.text}</p>
+                <p>{t(s.text.key, s.text.en)}</p>
                 <TransitionLink
                   href={s.href}
                   className="round-link"
-                  aria-label={s.label}
+                  aria-label={t(s.label.key, s.label.en)}
                 >
                   ↗
                 </TransitionLink>

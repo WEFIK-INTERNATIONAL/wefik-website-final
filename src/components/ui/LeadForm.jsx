@@ -6,6 +6,7 @@ import { SERVICES } from "@/lib/services";
 import { trackEvent } from "@/lib/analytics/track";
 import SelectField from "@/components/ui/SelectField";
 import { FIELD, LABEL, SUBMIT } from "@/components/ui/form";
+import { useT } from "@/i18n/client";
 
 const Req = () => (
   <span className="text-accent ml-0.5" aria-hidden="true">
@@ -14,13 +15,26 @@ const Req = () => (
 );
 
 // Project enquiry form. Posts to /api/support, which emails the team.
+// serviceLabels: optional { [English service name]: shown name } from a
+// translated page; the value sent stays the English name.
 export default function LeadForm({
   defaultService = "",
   source = "website",
   requireWebsite = false,
-  submitLabel = "Send enquiry",
-  messagePlaceholder = "What are you building, and by when?",
+  submitLabel,
+  messagePlaceholder,
+  serviceLabels,
 }) {
+  const { t } = useT();
+  const submitText =
+    submitLabel ?? t("client.contact.form.submit", "Send enquiry");
+  const placeholderText =
+    messagePlaceholder ??
+    t(
+      "client.contact.form.messagePlaceholder",
+      "What are you building, and by when?"
+    );
+  const serviceLabel = (name) => serviceLabels?.[name] ?? name;
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [error, setError] = useState("");
 
@@ -62,7 +76,11 @@ export default function LeadForm({
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      if (!res.ok)
+        throw new Error(
+          data.error ||
+            t("client.contact.form.errorGeneric", "Something went wrong.")
+        );
       trackEvent("generate_lead", {
         form_source: source,
         service: service || "Not sure yet",
@@ -84,10 +102,13 @@ export default function LeadForm({
           <Check size={20} />
         </span>
         <p className="font-big text-text-primary text-2xl font-black">
-          Thanks, we&apos;ve got it.
+          {t("client.contact.form.sentTitle", "Thanks, we've got it.")}
         </p>
         <p className="text-text-muted">
-          We reply to every enquiry within 24 hours.
+          {t(
+            "client.contact.form.sentText",
+            "We reply to every enquiry within 24 hours."
+          )}
         </p>
       </div>
     );
@@ -100,7 +121,7 @@ export default function LeadForm({
     >
       <div>
         <label htmlFor="lead-name" className={LABEL}>
-          Name
+          {t("client.contact.form.name", "Name")}
           <Req />
         </label>
         <input
@@ -111,12 +132,12 @@ export default function LeadForm({
           maxLength={100}
           autoComplete="name"
           className={FIELD}
-          placeholder="Your name"
+          placeholder={t("client.contact.form.namePlaceholder", "Your name")}
         />
       </div>
       <div>
         <label htmlFor="lead-email" className={LABEL}>
-          Email
+          {t("client.contact.form.email", "Email")}
           <Req />
         </label>
         <input
@@ -132,7 +153,7 @@ export default function LeadForm({
       </div>
       <div>
         <label htmlFor="lead-phone" className={LABEL}>
-          Phone / WhatsApp
+          {t("client.contact.form.phone", "Phone / WhatsApp")}
         </label>
         <input
           id="lead-phone"
@@ -146,7 +167,9 @@ export default function LeadForm({
       </div>
       <div>
         <label htmlFor="lead-website" className={LABEL}>
-          {requireWebsite ? "Your website" : "Current website"}
+          {requireWebsite
+            ? t("client.contact.form.websiteRequired", "Your website")
+            : t("client.contact.form.website", "Current website")}
           {requireWebsite && <Req />}
         </label>
         <input
@@ -157,30 +180,50 @@ export default function LeadForm({
           required={requireWebsite}
           maxLength={200}
           pattern="^\S+\.\S+$"
-          title="Enter your website address, e.g. yourcompany.com"
+          title={t(
+            "client.contact.form.websiteTitle",
+            "Enter your website address, e.g. yourcompany.com"
+          )}
           className={FIELD}
           placeholder="yourcompany.com"
         />
       </div>
       <div className={requireWebsite ? "hidden" : "md:col-span-2"}>
         <label htmlFor="lead-service" className={LABEL}>
-          What do you need?
+          {t("client.contact.form.service", "What do you need?")}
         </label>
         <SelectField
           id="lead-service"
           name="service"
           defaultValue={defaultService}
           options={[
-            { value: "", label: "Not sure yet" },
-            { value: "Free Website Audit", label: "Free Website Audit" },
-            { value: "SEO Services", label: "SEO Services" },
-            ...SERVICES.map((s) => ({ value: s.name, label: s.name })),
+            {
+              value: "",
+              label: t("client.contact.form.serviceUnsure", "Not sure yet"),
+            },
+            {
+              value: "Free Website Audit",
+              label: t(
+                "client.contact.form.serviceAudit",
+                "Free Website Audit"
+              ),
+            },
+            {
+              value: "SEO Services",
+              label: t("client.contact.form.serviceSeo", "SEO Services"),
+            },
+            ...SERVICES.map((s) => ({
+              value: s.name,
+              label: serviceLabel(s.name),
+            })),
           ]}
         />
       </div>
       <div className="md:col-span-2">
         <label htmlFor="lead-message" className={LABEL}>
-          {requireWebsite ? "What should we focus on?" : "About your project"}
+          {requireWebsite
+            ? t("client.contact.form.focus", "What should we focus on?")
+            : t("client.contact.form.message", "About your project")}
           <Req />
         </label>
         <textarea
@@ -191,7 +234,7 @@ export default function LeadForm({
           maxLength={1800}
           rows={4}
           className={`${FIELD} resize-y`}
-          placeholder={messagePlaceholder}
+          placeholder={placeholderText}
         />
       </div>
       {/* Honeypot: hidden from people, filled by bots. */}
@@ -207,14 +250,15 @@ export default function LeadForm({
         <p className="text-text-muted text-sm" aria-live="polite">
           {status === "error" ? (
             <span className="text-red-600 dark:text-red-400">
-              {error} You can also email{" "}
+              {error}{" "}
+              {t("client.contact.form.errorEmail", "You can also email")}{" "}
               <a href="mailto:info@wefik.in" className="underline">
                 info@wefik.in
               </a>
               .
             </span>
           ) : (
-            "We reply within 24 hours."
+            t("client.contact.form.reply", "We reply within 24 hours.")
           )}
         </p>
         <button
@@ -222,7 +266,9 @@ export default function LeadForm({
           disabled={status === "sending"}
           className={SUBMIT}
         >
-          {status === "sending" ? "Sending…" : submitLabel}
+          {status === "sending"
+            ? t("client.contact.form.sending", "Sending…")
+            : submitText}
           <ArrowRight
             size={18}
             className="transition-transform group-hover:translate-x-1"

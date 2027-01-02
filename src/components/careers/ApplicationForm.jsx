@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, CheckCircle, AlertCircle, X } from "lucide-react";
 import { applicationSchema as formSchema } from "@/lib/validation/careers";
+import { useT } from "@/i18n/client";
+import { m } from "@/i18n/t";
 
 function Field({ id, label, error: msg, children }) {
   return (
@@ -28,6 +30,22 @@ const readRef = () => {
   }
 };
 
+// The shared validation rules speak English; show their messages in the
+// page's language.
+const VALIDATION = Object.fromEntries(
+  [
+    m("client.careers.v.urlLong", "URL is too long"),
+    m("client.careers.v.urlInvalid", "Invalid URL"),
+    m("client.careers.v.urlHttp", "Use an http(s) link"),
+    m("client.careers.v.nameShort", "Name is too short"),
+    m("client.careers.v.nameLong", "Name is too long"),
+    m("client.careers.v.email", "Invalid email address"),
+    m("client.careers.v.phoneLong", "Phone number is too long"),
+    m("client.careers.v.messageShort", "Message is too short"),
+    m("client.careers.v.messageLong", "Message is too long"),
+  ].map((x) => [x.en, x])
+);
+
 const MAX_MB = 4;
 const ACCEPT =
   ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
@@ -38,6 +56,9 @@ export default function ApplicationForm({
   isOpen,
   onClose,
 }) {
+  const { t } = useT();
+  const say = (msg) =>
+    msg && VALIDATION[msg] ? t(VALIDATION[msg].key, msg) : msg;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState(null);
@@ -57,7 +78,15 @@ export default function ApplicationForm({
     const f = e.target.files?.[0] ?? null;
     setFileError("");
     if (f && f.size > MAX_MB * 1024 * 1024) {
-      setFileError(`The file is larger than ${MAX_MB} MB.`);
+      setFileError(
+        t(
+          "client.careers.form.fileTooLarge",
+          "The file is larger than {mb} MB.",
+          {
+            mb: MAX_MB,
+          }
+        )
+      );
       e.target.value = "";
       setFile(null);
       return;
@@ -67,7 +96,12 @@ export default function ApplicationForm({
 
   const onSubmit = async (data) => {
     if (!file && !data.resumeUrl) {
-      setFileError("Attach your resume or paste a link to it.");
+      setFileError(
+        t(
+          "client.careers.form.resumeMissing",
+          "Attach your resume or paste a link to it."
+        )
+      );
       return;
     }
     setIsSubmitting(true);
@@ -89,7 +123,10 @@ export default function ApplicationForm({
       } else {
         throw new Error(
           result.error ||
-            "Your application could not be sent. Please email your resume to info@wefik.in."
+            t(
+              "client.careers.form.sendFailed",
+              "Your application could not be sent. Please email your resume to info@wefik.in."
+            )
         );
       }
     } catch (err) {
@@ -129,13 +166,19 @@ export default function ApplicationForm({
       >
         <div className="ap-top">
           <div>
-            <p className="eyebrow">Job application</p>
-            <h2 id="ap-title">Apply for {jobTitle}</h2>
+            <p className="eyebrow">
+              {t("client.careers.form.eyebrow", "Job application")}
+            </p>
+            <h2 id="ap-title">
+              {t("client.careers.form.title", "Apply for {job}", {
+                job: jobTitle,
+              })}
+            </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t("client.careers.form.close", "Close")}
             className="ap-close"
           >
             <X size={20} />
@@ -148,17 +191,19 @@ export default function ApplicationForm({
               <span className="ct-ico" aria-hidden="true">
                 <CheckCircle size={28} />
               </span>
-              <h2>Application sent!</h2>
+              <h2>{t("client.careers.form.sentTitle", "Application sent!")}</h2>
               <p>
-                Thank you for applying. Our team will review your application
-                and get back to you soon.
+                {t(
+                  "client.careers.form.sentText",
+                  "Thank you for applying. Our team will review your application and get back to you soon."
+                )}
               </p>
               <button
                 type="button"
                 className="ct-btn is-dark"
                 onClick={onClose}
               >
-                Close window
+                {t("client.careers.form.closeWindow", "Close window")}
               </button>
             </div>
           ) : (
@@ -166,19 +211,22 @@ export default function ApplicationForm({
               <div className="ap-row">
                 <Field
                   id="ap-name"
-                  label="Full name *"
-                  error={errors.fullName?.message}
+                  label={t("client.careers.form.name", "Full name *")}
+                  error={say(errors.fullName?.message)}
                 >
                   <input
                     id="ap-name"
                     {...register("fullName")}
-                    placeholder="John Doe"
+                    placeholder={t(
+                      "client.careers.form.namePlaceholder",
+                      "John Doe"
+                    )}
                   />
                 </Field>
                 <Field
                   id="ap-email"
-                  label="Email address *"
-                  error={errors.email?.message}
+                  label={t("client.careers.form.email", "Email address *")}
+                  error={say(errors.email?.message)}
                 >
                   <input
                     id="ap-email"
@@ -189,7 +237,10 @@ export default function ApplicationForm({
                 </Field>
               </div>
               <div className="ap-row">
-                <Field id="ap-phone" label="Phone number">
+                <Field
+                  id="ap-phone"
+                  label={t("client.careers.form.phone", "Phone number")}
+                >
                   <input
                     id="ap-phone"
                     {...register("phone")}
@@ -198,8 +249,11 @@ export default function ApplicationForm({
                 </Field>
                 <Field
                   id="ap-port"
-                  label="Portfolio / LinkedIn"
-                  error={errors.portfolioUrl?.message}
+                  label={t(
+                    "client.careers.form.portfolio",
+                    "Portfolio / LinkedIn"
+                  )}
+                  error={say(errors.portfolioUrl?.message)}
                 >
                   <input
                     id="ap-port"
@@ -210,7 +264,11 @@ export default function ApplicationForm({
               </div>
               <Field
                 id="ap-file"
-                label={`Resume (PDF or Word, up to ${MAX_MB} MB) *`}
+                label={t(
+                  "client.careers.form.resume",
+                  "Resume (PDF or Word, up to {mb} MB) *",
+                  { mb: MAX_MB }
+                )}
                 error={fileError}
               >
                 <input
@@ -222,8 +280,11 @@ export default function ApplicationForm({
               </Field>
               <Field
                 id="ap-resume"
-                label="Or a link to your resume (Google Drive / Dropbox)"
-                error={errors.resumeUrl?.message}
+                label={t(
+                  "client.careers.form.resumeLink",
+                  "Or a link to your resume (Google Drive / Dropbox)"
+                )}
+                error={say(errors.resumeUrl?.message)}
               >
                 <input
                   id="ap-resume"
@@ -252,14 +313,20 @@ export default function ApplicationForm({
               </div>
               <Field
                 id="ap-msg"
-                label="Cover letter / message *"
-                error={errors.message?.message}
+                label={t(
+                  "client.careers.form.message",
+                  "Cover letter / message *"
+                )}
+                error={say(errors.message?.message)}
               >
                 <textarea
                   id="ap-msg"
                   {...register("message")}
                   rows={4}
-                  placeholder="Tell us why you are a great fit..."
+                  placeholder={t(
+                    "client.careers.form.messagePlaceholder",
+                    "Tell us why you are a great fit..."
+                  )}
                 />
               </Field>
 
@@ -278,10 +345,10 @@ export default function ApplicationForm({
                 {isSubmitting ? (
                   <>
                     <Loader2 size={18} className="animate-spin" />
-                    Submitting...
+                    {t("client.careers.form.submitting", "Submitting...")}
                   </>
                 ) : (
-                  "Submit application"
+                  t("client.careers.form.submit", "Submit application")
                 )}
               </button>
             </form>

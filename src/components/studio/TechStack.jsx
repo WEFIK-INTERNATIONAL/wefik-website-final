@@ -14,6 +14,7 @@ import {
   siWordpress,
 } from "simple-icons";
 import BrandStrip from "@/components/studio/BrandStrip";
+import { getT } from "@/i18n/server";
 
 const STACK = [
   { name: "Next.js", icon: siNextdotjs, type: "tight" },
@@ -33,10 +34,11 @@ const STACK = [
 
 // The same moving strip as higher up the page, with the full stack.
 export default function TechStack() {
+  const t = getT();
   return (
     <BrandStrip
       className="tech"
-      label="Technology and tools we use"
+      label={t("home.tech.label", "Technology and tools we use")}
       brands={STACK}
     />
   );

@@ -8,6 +8,8 @@ import { SOLUTIONS } from "@/lib/landing/solutions";
 import { LOCATIONS } from "@/lib/landing/locations";
 import { ALL_ASSETS, absoluteAsset, imageAddress } from "@/lib/brand";
 import { urlFor } from "@/sanity/lib/image";
+import { LANG_CODES, isTranslatedPath } from "@/i18n/config";
+import { alternatesFor, langUrl } from "@/i18n/metadata";
 
 export const revalidate = 3600;
 
@@ -267,7 +269,7 @@ export default async function sitemap() {
     })),
   ]);
 
-  return [
+  const all = [
     ...staticRoutes,
     ...serviceRoutes,
     ...landingRoutes,
@@ -275,4 +277,16 @@ export default async function sitemap() {
     ...workRoutes,
     ...careerRoutes,
   ];
+  // Pages that exist in every language are listed once per language, each
+  // pointing to all its versions (hreflang), so search engines pair them.
+  return all.flatMap((entry) => {
+    const path = entry.url.slice(baseUrl.length).replace(/\/$/, "") || "/";
+    if (!isTranslatedPath(path)) return [entry];
+    const { languages } = alternatesFor(path);
+    return LANG_CODES.map((lang) => ({
+      ...entry,
+      url: langUrl(path, lang),
+      alternates: { languages },
+    }));
+  });
 }

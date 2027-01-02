@@ -10,6 +10,7 @@ export default function WorkFolder({
   subtitle,
   badge,
   image,
+  imageAlt,
   product,
 }) {
   const file = (side, position) => (
@@ -28,8 +29,8 @@ export default function WorkFolder({
         <Image
           src={image}
           // Named once (centre file) so image search can read it; the side
-          // files repeat the same picture.
-          alt={side === "c" ? `${title}: project preview` : ""}
+          // files repeat the same picture. Translated pages pass imageAlt.
+          alt={side === "c" ? (imageAlt ?? `${title}: project preview`) : ""}
           fill
           sizes="220px"
           unoptimized

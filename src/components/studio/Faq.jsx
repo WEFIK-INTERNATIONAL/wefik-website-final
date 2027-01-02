@@ -3,18 +3,25 @@
 import { useId, useState } from "react";
 import { Plus } from "lucide-react";
 import Mark from "@/components/studio/Mark";
+import { useT } from "@/i18n/client";
 
 // Accordion styled as a stack of folders. items: [question, answer][]
-export default function Faq({ items, title = "Questions founders ask." }) {
+export default function Faq({ items, title }) {
+  const { t } = useT();
   const [open, setOpen] = useState(0);
   const id = useId();
   return (
     <section className="wrap sec faq">
       <div className="faq-head rv">
-        <p className="eyebrow">FAQ</p>
-        <h2>{title}</h2>
+        <p className="eyebrow">{t("client.common.faq.eyebrow", "FAQ")}</p>
+        <h2>
+          {title ?? t("client.common.faq.title", "Questions founders ask.")}
+        </h2>
         <p className="lead">
-          Still have a question? Ask our assistant or message us.
+          {t(
+            "client.common.faq.lead",
+            "Still have a question? Ask our assistant or message us."
+          )}
         </p>
       </div>
       <ul className="rv">

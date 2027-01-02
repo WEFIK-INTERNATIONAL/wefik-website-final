@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import TransitionLink from "@/components/ui/TransitionLink";
+import { useT } from "@/i18n/client";
 
 // How quickly the dot closes on the pointer: it covers about 63% of the gap in
 // this many milliseconds.
@@ -11,6 +12,7 @@ const GLIDE_MS = 75;
 // Numbered service list. With a mouse, a lime "View" dot is centred on the
 // pointer: it pops in, glides after it and shrinks away on leave.
 export default function ServiceRows({ items }) {
+  const { t } = useT();
   const wrap = useRef(null);
   const dot = useRef(null);
   // Pointer in viewport coordinates, so the dot also stays put while scrolling.
@@ -91,7 +93,7 @@ export default function ServiceRows({ items }) {
         ))}
       </ul>
       <span ref={dot} className="svc-follow" aria-hidden="true">
-        <span>View</span>
+        <span>{t("client.common.services.view", "View")}</span>
       </span>
     </div>
   );

@@ -1,30 +1,41 @@
 import { SectionHead } from "@/components/studio/ui";
 import ProductCard from "./ProductCard";
 import WefikWorldBanner from "./WefikWorldBanner";
-import { PRODUCTS } from "@/lib/products";
+import { localizedProducts } from "@/i18n/content";
+import { getT } from "@/i18n/server";
 
 const FEATURED = ["weclip", "tillivo", "wefik-hrms"];
 const ALL_PRODUCTS_URL = "https://www.wefik.world/";
 
 // Homepage showcase of a few of WEFIK's own products.
 export default function ProductsShowcase() {
+  const t = getT();
+  const all = localizedProducts();
   const products = FEATURED.map((slug) =>
-    PRODUCTS.find((p) => p.slug === slug)
+    all.find((p) => p.slug === slug)
   ).filter(Boolean);
 
   return (
-    <section className="wrap sec" aria-label="WEFIK products">
+    <section
+      className="wrap sec"
+      aria-label={t("products.showcase.label", "WEFIK products")}
+    >
       <SectionHead
-        eyebrow="WEFIK Products"
+        eyebrow={t("products.showcase.eyebrow", "WEFIK Products")}
         title={
           <>
-            We don&apos;t just build for clients.{" "}
-            <span className="prod-accent">We build our own.</span>
+            {t("products.showcase.title", "We don't just build for clients.")}{" "}
+            <span className="prod-accent">
+              {t("products.showcase.titleAccent", "We build our own.")}
+            </span>
           </>
         }
-        text="From AI video editing to billing and HR, we design, build and run our own software too."
+        text={t(
+          "products.showcase.text",
+          "From AI video editing to billing and HR, we design, build and run our own software too."
+        )}
         href={ALL_PRODUCTS_URL}
-        link="Explore all products"
+        link={t("products.showcase.link", "Explore all products")}
       />
 
       <ul className="prod-grid">

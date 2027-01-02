@@ -4,37 +4,51 @@ import { useEffect, useRef } from "react";
 import { More } from "@/components/studio/ui";
 import ProcessIcon from "@/components/studio/ProcessIcon";
 import { ScrollTrigger } from "@/lib/gsap";
+import { useT } from "@/i18n/client";
+import { m } from "@/i18n/t";
 
 // Positions are in the drawing's own 1440 x 1460 units.
 const VIEW = { w: 1440, h: 1460 };
 const STEPS = [
   {
-    title: "Discovery",
-    text: "We learn your brand, goals and audience.",
+    title: m("client.common.process.discovery.title", "Discovery"),
+    text: m(
+      "client.common.process.discovery.text",
+      "We learn your brand, goals and audience."
+    ),
     at: [1120, 330],
     side: "right",
   },
   {
-    title: "Concept & Strategy",
-    text: "We plan a roadmap before we build.",
+    title: m("client.common.process.concept.title", "Concept & Strategy"),
+    text: m(
+      "client.common.process.concept.text",
+      "We plan a roadmap before we build."
+    ),
     at: [420, 610],
     side: "left",
   },
   {
-    title: "Design & Build",
-    text: "Sleek design and smooth development.",
+    title: m("client.common.process.build.title", "Design & Build"),
+    text: m(
+      "client.common.process.build.text",
+      "Sleek design and smooth development."
+    ),
     at: [1040, 900],
     side: "right",
   },
   {
-    title: "Launch & Amplify",
-    text: "We ship it and get it seen.",
+    title: m("client.common.process.launch.title", "Launch & Amplify"),
+    text: m("client.common.process.launch.text", "We ship it and get it seen."),
     at: [420, 1110],
     side: "left",
   },
   {
-    title: "Evolve & Grow",
-    text: "We track, refine and keep improving.",
+    title: m("client.common.process.grow.title", "Evolve & Grow"),
+    text: m(
+      "client.common.process.grow.text",
+      "We track, refine and keep improving."
+    ),
     at: [900, 1330],
     side: "right",
   },
@@ -68,6 +82,7 @@ function stepMarks(path, total) {
 
 // A lime route through the five steps, drawn as the visitor scrolls.
 export default function ProcessPath() {
+  const { t } = useT();
   const section = useRef(null);
   const route = useRef(null);
   const tip = useRef(null);
@@ -146,19 +161,26 @@ export default function ProcessPath() {
         </g>
       </svg>
       <div className="proc-head">
-        <p className="eyebrow">Process</p>
-        <h2 id="process-title">How we take your idea live.</h2>
+        <p className="eyebrow">
+          {t("client.common.process.eyebrow", "Process")}
+        </p>
+        <h2 id="process-title">
+          {t("client.common.process.title", "How we take your idea live.")}
+        </h2>
         <p className="lead">
-          Five stages and one team, so you always know what happens next.
+          {t(
+            "client.common.process.lead",
+            "Five stages and one team, so you always know what happens next."
+          )}
         </p>
         <More href="/agency" accent>
-          See how we work
+          {t("client.common.process.link", "See how we work")}
         </More>
       </div>
       <ol className="proc-list">
         {STEPS.map(({ title, text, at: [x, y], side }, i) => (
           <li
-            key={title}
+            key={title.key}
             className="proc-step"
             data-side={side}
             style={{
@@ -169,8 +191,8 @@ export default function ProcessPath() {
             <ProcessIcon step={i} />
             <div className="proc-txt">
               <span className="proc-num">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
+              <h3>{t(title.key, title.en)}</h3>
+              <p>{t(text.key, text.en)}</p>
             </div>
           </li>
         ))}

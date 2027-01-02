@@ -8,6 +8,8 @@ import ProductLogo from "@/components/products/ProductLogo";
 import ProductPreview from "@/components/products/ProductPreview";
 import { PRODUCTS, getProduct, productHost } from "@/lib/products";
 import { SEO, canonical } from "@/lib/seo";
+import { getLocalizedProduct, localizedProducts } from "@/i18n/content";
+import { getT } from "@/i18n/server";
 
 export const dynamicParams = false;
 
@@ -63,6 +65,7 @@ export async function generateMetadata({ params }) {
 }
 
 function PrimaryAction({ product }) {
+  const t = getT();
   const Icon = product.cta.download ? Download : ArrowUpRight;
   return (
     <a
@@ -77,7 +80,9 @@ function PrimaryAction({ product }) {
       </i>
       <span className="sr-only">
         {" "}
-        (opens {productHost(product)} in a new tab)
+        {t("products.detail.opensNewTab", "(opens {host} in a new tab)", {
+          host: productHost(product),
+        })}
       </span>
     </a>
   );
@@ -85,49 +90,56 @@ function PrimaryAction({ product }) {
 
 export default async function ProductPage({ params }) {
   const { slug } = await params;
-  const p = getProduct(slug);
-  if (!p) notFound();
+  // `en` feeds the structured data (kept in English); `p` is what the
+  // visitor reads, in the page's language.
+  const en = getProduct(slug);
+  if (!en) notFound();
+  const p = getLocalizedProduct(slug);
+  const t = getT();
+  const logoLabel = (name) => t("products.logo.label", "{name} logo", { name });
 
   const url = canonical(`/products/${slug}`);
-  const others = PRODUCTS.filter((o) => o.slug !== slug).slice(0, 4);
+  const others = localizedProducts()
+    .filter((o) => o.slug !== slug)
+    .slice(0, 4);
 
   const schema = [
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "@id": `${url}/#software`,
-      name: p.name,
-      description: p.metaDescription,
-      applicationCategory: p.schemaCategory,
-      operatingSystem: p.platforms.join(", "),
+      name: en.name,
+      description: en.metaDescription,
+      applicationCategory: en.schemaCategory,
+      operatingSystem: en.platforms.join(", "),
       url,
       // Products without a site of their own link to our contact page.
-      ...(p.cta.url.includes("/contact") ? {} : { sameAs: [p.cta.url] }),
-      ...(p.cta.download ? { downloadUrl: p.cta.url } : {}),
-      ...(p.logo ? { image: canonical(p.logo) } : {}),
-      ...(p.screenshots?.length
-        ? { screenshot: p.screenshots.map((s) => canonical(s.src)) }
+      ...(en.cta.url.includes("/contact") ? {} : { sameAs: [en.cta.url] }),
+      ...(en.cta.download ? { downloadUrl: en.cta.url } : {}),
+      ...(en.logo ? { image: canonical(en.logo) } : {}),
+      ...(en.screenshots?.length
+        ? { screenshot: en.screenshots.map((s) => canonical(s.src)) }
         : {}),
-      ...(p.free
+      ...(en.free
         ? {
             offers: {
               "@type": "Offer",
               price: "0",
               priceCurrency: "INR",
-              url: p.cta.url,
+              url: en.cta.url,
             },
             isAccessibleForFree: true,
           }
         : {}),
-      featureList: p.features.map(([t]) => t),
-      keywords: p.keywords.join(", "),
+      featureList: en.features.map(([f]) => f),
+      keywords: en.keywords.join(", "),
       creator: { "@id": `${SEO.domain}/#organization` },
       publisher: { "@id": `${SEO.domain}/#organization` },
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: p.faqs.map(([q, a]) => ({
+      mainEntity: en.faqs.map(([q, a]) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
@@ -144,16 +156,16 @@ export default async function ProductPage({ params }) {
           name: "Products",
           item: canonical("/products"),
         },
-        { "@type": "ListItem", position: 3, name: p.name, item: url },
+        { "@type": "ListItem", position: 3, name: en.name, item: url },
       ],
     },
   ];
 
   const facts = [
-    ["Category", p.category],
-    ["Platform", p.platforms.join(" · ")],
-    ["Official site", productHost(p)],
-    ["Built by", "WEFIK"],
+    [t("products.detail.factCategory", "Category"), p.category],
+    [t("products.detail.factPlatform", "Platform"), p.platforms.join(" · ")],
+    [t("products.detail.factSite", "Official site"), productHost(p)],
+    [t("products.detail.factBuiltBy", "Built by"), "WEFIK"],
   ];
 
   const tint = { "--pa": p.color[0], "--pb": p.color[1] };
@@ -167,13 +179,18 @@ export default async function ProductPage({ params }) {
 
       <header className="wrap page-hero pd-hero">
         <div className="pd-text">
-          <nav aria-label="Breadcrumb" className="pd-crumb">
-            <TransitionLink href="/products">Products</TransitionLink>
+          <nav
+            aria-label={t("products.detail.crumbLabel", "Breadcrumb")}
+            className="pd-crumb"
+          >
+            <TransitionLink href="/products">
+              {t("products.detail.crumb", "Products")}
+            </TransitionLink>
             <span aria-hidden="true">/</span>
             <span>{p.name}</span>
           </nav>
           <div className="pd-id">
-            <ProductLogo product={p} size={64} />
+            <ProductLogo product={p} size={64} label={logoLabel(p.name)} />
             <span className="cr-facts-pill">{p.category}</span>
           </div>
           <h1>{p.name}</h1>
@@ -182,14 +199,17 @@ export default async function ProductPage({ params }) {
           <div className="cr-actions">
             <PrimaryAction product={p} />
             <a className="more" href="#features">
-              See features
+              {t("products.detail.seeFeatures", "See features")}
             </a>
           </div>
         </div>
         <ProductPreview product={p} />
       </header>
 
-      <section className="wrap" aria-label="Facts">
+      <section
+        className="wrap"
+        aria-label={t("products.detail.factsLabel", "Facts")}
+      >
         <dl className="pd-facts">
           {facts.map(([k, v]) => (
             <div key={k}>
@@ -200,10 +220,15 @@ export default async function ProductPage({ params }) {
         </dl>
       </section>
 
-      <section className="wrap sec" aria-label="The story">
+      <section
+        className="wrap sec"
+        aria-label={t("products.detail.storyEyebrow", "The story")}
+      >
         <SectionHead
-          eyebrow="The story"
-          title={`Why we built ${p.name}`}
+          eyebrow={t("products.detail.storyEyebrow", "The story")}
+          title={t("products.detail.storyTitle", "Why we built {name}", {
+            name: p.name,
+          })}
           text={p.purpose}
         />
         <div className="pd-story">
@@ -215,8 +240,10 @@ export default async function ProductPage({ params }) {
 
       <section id="features" className="wrap sec scroll-mt-28">
         <SectionHead
-          eyebrow="Features"
-          title={`What ${p.name} does`}
+          eyebrow={t("products.detail.featuresEyebrow", "Features")}
+          title={t("products.detail.featuresTitle", "What {name} does", {
+            name: p.name,
+          })}
           text={p.tagline}
         />
         <ul className="cr-culture pd-features">
@@ -233,11 +260,19 @@ export default async function ProductPage({ params }) {
         </ul>
       </section>
 
-      <section className="wrap sec" aria-label="Capabilities and platforms">
+      <section
+        className="wrap sec"
+        aria-label={t(
+          "products.detail.capsLabel",
+          "Capabilities and platforms"
+        )}
+      >
         <div className="pd-two">
           <div>
-            <p className="eyebrow">Capabilities</p>
-            <h2>Built to handle</h2>
+            <p className="eyebrow">
+              {t("products.detail.capsEyebrow", "Capabilities")}
+            </p>
+            <h2>{t("products.detail.capsTitle", "Built to handle")}</h2>
             <ul className="jb-list">
               {p.capabilities.map((c) => (
                 <li key={c}>
@@ -248,26 +283,37 @@ export default async function ProductPage({ params }) {
             </ul>
           </div>
           <div>
-            <p className="eyebrow">Platform</p>
-            <h2>Where it runs</h2>
+            <p className="eyebrow">
+              {t("products.detail.platformEyebrow", "Platform")}
+            </p>
+            <h2>{t("products.detail.platformTitle", "Where it runs")}</h2>
             <ul className="cr-facts">
               {p.platforms.map((pl) => (
                 <li key={pl}>{pl}</li>
               ))}
             </ul>
             <p className="pd-note">
-              {p.name} is designed, developed and maintained in-house by WEFIK
-              in Kolkata, India.
+              {t(
+                "products.detail.madeBy",
+                "{name} is designed, developed and maintained in-house by WEFIK in Kolkata, India.",
+                { name: p.name }
+              )}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="wrap sec" aria-label="Use cases">
+      <section
+        className="wrap sec"
+        aria-label={t("products.detail.useCasesEyebrow", "Use cases")}
+      >
         <SectionHead
-          eyebrow="Use cases"
-          title="Who it's for."
-          text="The teams and people who get the most out of it."
+          eyebrow={t("products.detail.useCasesEyebrow", "Use cases")}
+          title={t("products.detail.useCasesTitle", "Who it's for.")}
+          text={t(
+            "products.detail.useCasesText",
+            "The teams and people who get the most out of it."
+          )}
         />
         <ol className="au-steps">
           {p.useCases.map(([who, text], i) => (
@@ -280,11 +326,19 @@ export default async function ProductPage({ params }) {
         </ol>
       </section>
 
-      <section className="wrap sec" aria-label={`Try ${p.name}`}>
+      <section
+        className="wrap sec"
+        aria-label={t("products.detail.try", "Try {name}", { name: p.name })}
+      >
         <div className="pd-cta">
           <span className="ct-glow" aria-hidden="true" />
-          <ProductLogo product={p} size={64} className="ring-2 ring-white/40" />
-          <h2>Try {p.name}</h2>
+          <ProductLogo
+            product={p}
+            size={64}
+            className="ring-2 ring-white/40"
+            label={logoLabel(p.name)}
+          />
+          <h2>{t("products.detail.try", "Try {name}", { name: p.name })}</h2>
           <p>{p.tagline}</p>
           <a
             href={p.cta.url}
@@ -304,16 +358,28 @@ export default async function ProductPage({ params }) {
         </div>
       </section>
 
-      <Faq title={`${p.name} questions.`} items={p.faqs} />
+      <Faq
+        title={t("products.detail.faqTitle", "{name} questions.", {
+          name: p.name,
+        })}
+        items={p.faqs}
+      />
 
-      <section className="wrap bl-sec" aria-label="More products">
-        <p className="eyebrow">More from WEFIK</p>
-        <h2 className="pd-more-h">Explore our other products</h2>
+      <section
+        className="wrap bl-sec"
+        aria-label={t("products.detail.moreLabel", "More products")}
+      >
+        <p className="eyebrow">
+          {t("products.detail.moreEyebrow", "More from WEFIK")}
+        </p>
+        <h2 className="pd-more-h">
+          {t("products.detail.moreTitle", "Explore our other products")}
+        </h2>
         <ul className="pd-others">
           {others.map((o) => (
             <li key={o.slug}>
               <TransitionLink href={`/products/${o.slug}`} className="bl-card">
-                <ProductLogo product={o} size={44} />
+                <ProductLogo product={o} size={44} label={logoLabel(o.name)} />
                 <span className="pd-o-name">{o.name}</span>
                 <span className="pd-o-tag">{o.tagline}</span>
               </TransitionLink>
@@ -321,7 +387,7 @@ export default async function ProductPage({ params }) {
           ))}
         </ul>
         <TransitionLink href="/products" className="more">
-          View all products
+          {t("products.detail.viewAll", "View all products")}
         </TransitionLink>
       </section>
     </main>

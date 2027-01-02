@@ -1,17 +1,25 @@
 import { ArrowUpRight, Store } from "lucide-react";
 import { WEFIK_WORLD } from "@/lib/wefik-world";
 import { getWefikCatalog, buildProductCards } from "@/lib/wefik-catalog";
+import { getT } from "@/i18n/server";
 
 // Banner for WEFIK World, WEFIK's marketplace, with its own logo and live
 // figures from the store's catalog. Static: no motion of its own, so it
 // can't affect scrolling smoothness.
 export default async function WefikWorldBanner({ className = "" }) {
+  const t = getT();
   const cards = buildProductCards(await getWefikCatalog());
   const live = cards.filter((p) => p.live);
   const facts = [
-    [live.length, "products available now"],
-    [live.filter((p) => p.price === "Free").length, "free to use"],
-    [cards.length - live.length, "in progress or coming soon"],
+    [live.length, t("products.world.factLive", "products available now")],
+    [
+      live.filter((p) => p.price === "Free").length,
+      t("products.world.factFree", "free to use"),
+    ],
+    [
+      cards.length - live.length,
+      t("products.world.factUpcoming", "in progress or coming soon"),
+    ],
   ];
   const strip = live.filter((p) => p.logo).slice(0, 5);
 
@@ -30,7 +38,7 @@ export default async function WefikWorldBanner({ className = "" }) {
         <div>
           <span className="bg-accent-bright font-accent inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[10px] font-bold tracking-[0.3em] text-black uppercase">
             <Store size={12} aria-hidden="true" />
-            The WEFIK marketplace
+            {t("products.world.eyebrow", "The WEFIK marketplace")}
           </span>
           <h2 id="wefik-world-title" className="mt-7">
             <span className="sr-only">{WEFIK_WORLD.name}</span>
@@ -52,9 +60,10 @@ export default async function WefikWorldBanner({ className = "" }) {
             />
           </h2>
           <p className="text-text-muted mt-6 max-w-xl text-base leading-relaxed md:text-lg">
-            WEFIK World is where WEFIK publishes its products: WordPress
-            plugins, browser extensions, apps, business tools and website
-            templates, with commercial licences and instant downloads.
+            {t(
+              "products.world.text",
+              "WEFIK World is where WEFIK publishes its products: WordPress plugins, browser extensions, apps, business tools and website templates, with commercial licences and instant downloads."
+            )}
           </p>
           <a
             href={WEFIK_WORLD.url}
@@ -62,7 +71,7 @@ export default async function WefikWorldBanner({ className = "" }) {
             rel="noopener"
             className="bg-accent-bright mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-85"
           >
-            Visit WEFIK World
+            {t("products.world.visit", "Visit WEFIK World")}
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
@@ -79,10 +88,10 @@ export default async function WefikWorldBanner({ className = "" }) {
             />
             <span>
               <span className="text-text-primary block font-semibold">
-                One team, every product
+                {t("products.world.cardTitle", "One team, every product")}
               </span>
               <span className="text-text-muted block text-sm">
-                Made and supported by WEFIK
+                {t("products.world.cardText", "Made and supported by WEFIK")}
               </span>
             </span>
           </div>
@@ -104,7 +113,10 @@ export default async function WefikWorldBanner({ className = "" }) {
           {strip.length > 0 && (
             <ul
               className="mt-6 flex flex-wrap gap-2 border-t border-[var(--line)] pt-6"
-              aria-label="Some WEFIK World products"
+              aria-label={t(
+                "products.world.stripLabel",
+                "Some WEFIK World products"
+              )}
             >
               {strip.map((p) => (
                 <li

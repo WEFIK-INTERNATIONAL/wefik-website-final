@@ -5,6 +5,7 @@ import Image from "next/image";
 import { More } from "@/components/studio/ui";
 import { ScrollTrigger } from "@/lib/gsap";
 import { TESTIMONIALS } from "@/lib/testimonials";
+import { useT } from "@/i18n/client";
 
 const GROW_PX = 530; // scroll distance over which the tile becomes the card
 const TILE = 120;
@@ -39,6 +40,7 @@ function Quote({ item }) {
 
 // A small quote tile that grows into the testimonial card as the page scrolls.
 export default function TestimonialStage() {
+  const { t } = useT();
   const section = useRef(null);
   const tabs = useRef(null);
   const pill = useRef(null);
@@ -150,7 +152,11 @@ export default function TestimonialStage() {
   };
 
   return (
-    <section className="tg" ref={section} aria-label="Testimonials">
+    <section
+      className="tg"
+      ref={section}
+      aria-label={t("client.home.testimonials.aria", "Testimonials")}
+    >
       <div className="tg-sticky">
         <div className="tg-card on-dark">
           <button
@@ -158,16 +164,18 @@ export default function TestimonialStage() {
             className="tg-enter sr-only"
             onClick={() => window.scrollTo({ top: grow.current?.end })}
           >
-            Show client testimonials
+            {t("client.home.testimonials.show", "Show client testimonials")}
           </button>
           <span className="tg-fly" aria-hidden="true">
             “
           </span>
-          <p className="eyebrow tg-part">Testimonials</p>
+          <p className="eyebrow tg-part">
+            {t("client.home.testimonials.eyebrow", "Testimonials")}
+          </p>
           <div className="tm-stage tg-part">
-            {TESTIMONIALS.map((t) => (
-              <div key={t.name} className="tm-ghost" aria-hidden="true">
-                <Quote item={t} />
+            {TESTIMONIALS.map((q) => (
+              <div key={q.name} className="tm-ghost" aria-hidden="true">
+                <Quote item={q} />
               </div>
             ))}
             <div
@@ -182,33 +190,33 @@ export default function TestimonialStage() {
           <div
             className="tm-tabs tg-part"
             role="tablist"
-            aria-label="Choose a client"
+            aria-label={t("client.home.testimonials.choose", "Choose a client")}
             ref={tabs}
             onKeyDown={onKey}
           >
             <span className="tm-pill" ref={pill} aria-hidden="true" />
-            {TESTIMONIALS.map((t, n) => (
+            {TESTIMONIALS.map((q, n) => (
               <button
-                key={t.name}
+                key={q.name}
                 type="button"
                 role="tab"
                 aria-selected={n === active}
                 aria-controls="tm-panel"
-                aria-label={t.name}
+                aria-label={q.name}
                 tabIndex={n === active ? 0 : -1}
                 className="tm-tab"
                 onClick={() => setActive(n)}
               >
-                <Image src={t.avatar} alt="" width={40} height={40} />
+                <Image src={q.avatar} alt="" width={40} height={40} />
                 <span className="tm-name" aria-hidden="true">
-                  <span>{t.name}</span>
+                  <span>{q.name}</span>
                 </span>
               </button>
             ))}
           </div>
           <div className="tg-part">
             <More href="/works" accent>
-              See our work
+              {t("client.home.testimonials.link", "See our work")}
             </More>
           </div>
         </div>

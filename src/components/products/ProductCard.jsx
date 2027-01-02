@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import TransitionLink from "@/components/ui/TransitionLink";
 import ProductLogo from "./ProductLogo";
+import { getT } from "@/i18n/server";
 
 // A small drawing of each product's screen. Shapes only: no invented numbers.
 const bars = (widths) =>
@@ -107,6 +108,7 @@ const MOCKS = {
 
 // One product as a card: a coloured stage with a drawing of its screen.
 export default function ProductCard({ product: p }) {
+  const t = getT();
   return (
     <TransitionLink
       href={`/products/${p.slug}`}
@@ -140,7 +142,11 @@ export default function ProductCard({ product: p }) {
           )}
         </span>
         <span className="pc-logo">
-          <ProductLogo product={p} size={52} />
+          <ProductLogo
+            product={p}
+            size={52}
+            label={t("products.logo.label", "{name} logo", { name: p.name })}
+          />
         </span>
       </span>
       <span className="pc-info">

@@ -5,50 +5,71 @@ import { Check, Clock } from "lucide-react";
 import { ScrollTrigger } from "@/lib/gsap";
 import { More } from "@/components/studio/ui";
 import Mark from "@/components/studio/Mark";
+import { useT } from "@/i18n/client";
+import { m } from "@/i18n/t";
 
-const LINE =
-  "Launching is just the beginning. We stay with you after launch, keep your site fast, safe and up to date, and help you grow it.";
-// Words painted in the accent colour.
-const ACCENT = ["after", "launch,"];
+// The manifesto in three parts; the middle one is painted in the accent colour.
+const LINE = [
+  m(
+    "client.common.care.line_start",
+    "Launching is just the beginning. We stay with you"
+  ),
+  m("client.common.care.line_accent", "after launch,"),
+  m(
+    "client.common.care.line_end",
+    "keep your site fast, safe and up to date, and help you grow it."
+  ),
+];
 const PENDING = [
-  "Hosting · Setting up",
-  "Updates · Pending",
-  "Security scan · Running",
-  "Backup · Scheduled",
-  "Support request · New",
+  m("client.common.care.pending.hosting", "Hosting · Setting up"),
+  m("client.common.care.pending.updates", "Updates · Pending"),
+  m("client.common.care.pending.security", "Security scan · Running"),
+  m("client.common.care.pending.backup", "Backup · Scheduled"),
+  m("client.common.care.pending.support", "Support request · New"),
 ];
 const DONE = [
-  "Hosting · Live",
-  "Updates · Installed",
-  "Security · Protected",
-  "Backup · Completed",
-  "Support · Answered",
+  m("client.common.care.done.hosting", "Hosting · Live"),
+  m("client.common.care.done.updates", "Updates · Installed"),
+  m("client.common.care.done.security", "Security · Protected"),
+  m("client.common.care.done.backup", "Backup · Completed"),
+  m("client.common.care.done.support", "Support · Answered"),
 ];
-const TAGS = ["Hosting", "Maintenance", "Updates", "Security", "Support"];
+const TAGS = [
+  m("client.common.care.tag.hosting", "Hosting"),
+  m("client.common.care.tag.maintenance", "Maintenance"),
+  m("client.common.care.tag.updates", "Updates"),
+  m("client.common.care.tag.security", "Security"),
+  m("client.common.care.tag.support", "Support"),
+];
 
 // What the audit looks at: centre of each chip in the 400x300 drawing.
 const CHECKS = [
-  ["Speed", 68, 58],
-  ["SEO", 134, 34],
-  ["Mobile", 200, 62],
-  ["Security", 268, 36],
-  ["Links", 332, 60],
+  [m("client.common.care.check.speed", "Speed"), 68, 58],
+  [m("client.common.care.check.seo", "SEO"), 134, 34],
+  [m("client.common.care.check.mobile", "Mobile"), 200, 62],
+  [m("client.common.care.check.security", "Security"), 268, 36],
+  [m("client.common.care.check.links", "Links"), 332, 60],
 ];
-const RESULTS = ["Speed report ready", "SEO notes ready", "Fix list sent"];
+const RESULTS = [
+  m("client.common.care.result.speed", "Speed report ready"),
+  m("client.common.care.result.seo", "SEO notes ready"),
+  m("client.common.care.result.fixes", "Fix list sent"),
+];
 
 // One conveyor of status rows; the list is doubled so the loop has no seam.
 function Panel({ side, rows, done }) {
+  const { t } = useT();
   const Icon = done ? Check : Clock;
   return (
     <div className={`care-panel is-${side}`}>
       <div className="care-stage">
         <ul className="care-track">
-          {[...rows, ...rows].map((text, i) => (
+          {[...rows, ...rows].map((row, i) => (
             <li key={i} className={done ? "care-row is-done" : "care-row"}>
               <i>
                 <Icon size={11} strokeWidth={3} />
               </i>
-              {text}
+              {t(row.key, row.en)}
             </li>
           ))}
         </ul>
@@ -59,6 +80,7 @@ function Panel({ side, rows, done }) {
 
 // Checks flow down a funnel into Wefik and come out as results.
 function AuditDrawing() {
+  const { t } = useT();
   return (
     <svg className="audit-vis" viewBox="0 0 400 300" aria-hidden="true">
       <defs>
@@ -73,7 +95,7 @@ function AuditDrawing() {
         d="M22 0 H378 C378 90 232 108 224 192 H176 C168 108 22 90 22 0 Z"
       />
       {CHECKS.map(([name, x, y], i) => (
-        <circle key={name} className="audit-dot" r="3" opacity="0">
+        <circle key={name.key} className="audit-dot" r="3" opacity="0">
           <animateMotion
             dur="6s"
             begin={`${i * 1.2}s`}
@@ -91,7 +113,7 @@ function AuditDrawing() {
         </circle>
       ))}
       {CHECKS.map(([name, x, y], i) => (
-        <g key={name} transform={`translate(${x} ${y})`}>
+        <g key={name.key} transform={`translate(${x} ${y})`}>
           <g className="audit-float" style={{ "--d": `${i * -1.1}s` }}>
             <rect
               className="audit-chip"
@@ -102,7 +124,7 @@ function AuditDrawing() {
               rx="13"
             />
             <text className="audit-text" y="4" textAnchor="middle">
-              {name}
+              {t(name.key, name.en)}
             </text>
           </g>
         </g>
@@ -115,7 +137,7 @@ function AuditDrawing() {
         </g>
       </g>
       {RESULTS.map((text, i) => (
-        <g key={text} transform="translate(200 240)">
+        <g key={text.key} transform="translate(200 240)">
           <g className="audit-toast" style={{ "--d": `${i * 1.4}s` }}>
             <rect
               className="audit-chip"
@@ -128,7 +150,7 @@ function AuditDrawing() {
             <circle cx="-58" r="7" fill="#a3e635" />
             <path d="M-61 0 l2.2 2.2 l4 -4.4" className="audit-tick" />
             <text className="audit-text" x="-44" y="4">
-              {text}
+              {t(text.key, text.en)}
             </text>
           </g>
         </g>
@@ -139,7 +161,15 @@ function AuditDrawing() {
 
 // Word-by-word manifesto followed by the two after-launch offers.
 export default function Care() {
+  const { t } = useT();
   const text = useRef(null);
+  // Every word is its own span; the accent part keeps its colour.
+  const words = LINE.flatMap((part, n) =>
+    t(part.key, part.en)
+      .split(" ")
+      .filter(Boolean)
+      .map((w) => [w, n === 1])
+  );
   useEffect(() => {
     const words = [...text.current.children];
     const paint = (self) =>
@@ -158,13 +188,13 @@ export default function Care() {
   }, []);
 
   return (
-    <section className="wrap sec" aria-label="After launch">
+    <section
+      className="wrap sec"
+      aria-label={t("client.common.care.aria", "After launch")}
+    >
       <p className="manifesto" ref={text}>
-        {LINE.split(" ").map((w, i) => (
-          <span
-            key={i}
-            className={ACCENT.includes(w) ? "is-accent" : undefined}
-          >
+        {words.map(([w, accent], i) => (
+          <span key={i} className={accent ? "is-accent" : undefined}>
             {w}{" "}
           </span>
         ))}
@@ -180,19 +210,28 @@ export default function Care() {
             <Panel side="bottom" rows={DONE} done />
           </div>
           <div className="care-copy">
-            <p className="eyebrow">Wefik care</p>
-            <h3>We don&apos;t disappear after launch.</h3>
+            <p className="eyebrow">
+              {t("client.common.care.eyebrow", "Wefik care")}
+            </p>
+            <h3>
+              {t(
+                "client.common.care.title",
+                "We don't disappear after launch."
+              )}
+            </h3>
             <p>
-              Affordable website maintenance handled by the same team that built
-              your product.
+              {t(
+                "client.common.care.text",
+                "Affordable website maintenance handled by the same team that built your product."
+              )}
             </p>
             <div className="tags">
-              {TAGS.map((t) => (
-                <span key={t}>{t}</span>
+              {TAGS.map((tag) => (
+                <span key={tag.key}>{t(tag.key, tag.en)}</span>
               ))}
             </div>
             <More href="/expertise/website-maintenance" accent>
-              See maintenance plans
+              {t("client.common.care.link", "See maintenance plans")}
             </More>
           </div>
         </article>
@@ -203,14 +242,18 @@ export default function Care() {
           </svg>
           <AuditDrawing />
           <div className="care-copy">
-            <p className="eyebrow">Free · No obligation</p>
-            <h3>Free website audit</h3>
+            <p className="eyebrow">
+              {t("client.common.audit.eyebrow", "Free · No obligation")}
+            </p>
+            <h3>{t("client.common.audit.title", "Free website audit")}</h3>
             <p>
-              Send us your address and we will tell you what is slowing your
-              site down.
+              {t(
+                "client.common.audit.text",
+                "Send us your address and we will tell you what is slowing your site down."
+              )}
             </p>
             <More href="/free-website-audit" accent>
-              Get my audit
+              {t("client.common.audit.link", "Get my audit")}
             </More>
           </div>
         </article>
