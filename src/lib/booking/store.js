@@ -98,3 +98,47 @@ export async function findById(id, client) {
     .maybeSingle();
   return data || null;
 }
+
+export async function findByIdem(key, client) {
+  if (typeof key !== "string" || key.length < 6) return null;
+  const { data } = await db(client)
+    .from("bookings")
+    .select("*")
+    .eq("idem_key", key)
+    .maybeSingle();
+  return data || null;
+}
+
+/** Only one request gets to create the calendar event for a booking. */
+export async function claimProcessing(id, client) {
+  const { data } = await db(client)
+    .from("bookings")
+    .update({ processing_at: new Date().toISOString() })
+    .eq("id", id)
+    .is("processing_at", null)
+    .select()
+    .maybeSingle();
+  return data || null;
+}
+
+export async function countUpcomingByEmail(email, client) {
+  const { count } = await db(client)
+    .from("bookings")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "confirmed")
+    .ilike("guest_email", email)
+    .gt("start_at", new Date().toISOString());
+  return count || 0;
+}
+
+/** Confirmed calls in a window that have no reminder queued yet. */
+export async function needingReminder(fromIso, toIso, client) {
+  const { data } = await db(client)
+    .from("bookings")
+    .select("*")
+    .eq("status", "confirmed")
+    .is("reminder_id", null)
+    .gte("start_at", fromIso)
+    .lt("start_at", toIso);
+  return data || [];
+}

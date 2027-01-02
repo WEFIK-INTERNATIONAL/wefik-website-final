@@ -1,5 +1,6 @@
 import "server-only";
 import { getSetting, setSetting } from "./store";
+import { alertTeam } from "./notify";
 
 // Google Calendar over plain REST (no SDK). The account's refresh token is
 // stored server-side in booking_settings after the one-time connect flow.
@@ -15,11 +16,12 @@ const hasApp = () =>
   Boolean(env("GOOGLE_CLIENT_ID") && env("GOOGLE_CLIENT_SECRET"));
 
 let cached = null; // { token, exp }
+export const _resetToken = () => (cached = null);
 
 async function accessToken() {
   if (cached && cached.exp > Date.now() + 60000) return cached.token;
   const saved = await getSetting("google");
-  if (!saved?.refresh_token || !hasApp())
+  if (!saved?.refresh_token || saved.broken || !hasApp())
     throw new Error("Google Calendar is not connected");
   const res = await fetch(TOKEN_URL, {
     method: "POST",
@@ -33,6 +35,19 @@ async function accessToken() {
     signal: AbortSignal.timeout(8000),
   });
   const data = await res.json();
+  if (data.error === "invalid_grant") {
+    // Google revoked or expired the connection: stop offering times and
+    // tell the team, instead of failing quietly.
+    await setSetting("google", {
+      ...saved,
+      broken: true,
+      broken_at: new Date().toISOString(),
+    });
+    await alertTeam(
+      "WEFIK booking: the Google Calendar connection has expired. Visitors see the contact form until you reconnect (docs/booking-setup.md, step 1.6)."
+    ).catch(() => {});
+    throw new Error("Google Calendar connection expired");
+  }
   if (!res.ok || !data.access_token)
     throw new Error("Google token refresh failed");
   cached = {
@@ -70,6 +85,7 @@ export async function googleStatus() {
   if (!hasApp()) return { connected: false, reason: "app" };
   try {
     const saved = await getSetting("google");
+    if (saved?.broken) return { connected: false, reason: "expired" };
     return saved?.refresh_token
       ? { connected: true, email: saved.email }
       : { connected: false, reason: "account" };
@@ -161,6 +177,7 @@ export async function saveConnection(code, redirectUri) {
   const res = await fetch(TOKEN_URL, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    signal: AbortSignal.timeout(10000),
     body: new URLSearchParams({
       code,
       client_id: env("GOOGLE_CLIENT_ID"),

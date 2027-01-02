@@ -39,3 +39,6 @@ alter table public.bookings enable row level security;
 alter table public.booking_settings enable row level security;
 revoke all on public.bookings from anon, authenticated;
 revoke all on public.booking_settings from anon, authenticated;
+
+-- Only one request may create the calendar event for a booking.
+alter table public.bookings add column if not exists processing_at timestamptz;

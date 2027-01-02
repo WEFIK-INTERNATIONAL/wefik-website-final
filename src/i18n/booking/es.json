@@ -14,6 +14,7 @@
  "client.booking.email": "Correo electrónico",
  "client.booking.error.generic": "Algo salió mal. Inténtalo de nuevo o escríbenos.",
  "client.booking.error.invalid": "Revisa tus datos e inténtalo de nuevo.",
+ "client.booking.error.limit": "Ya tienes dos llamadas próximas con nosotros. Cambia el horario de una de ellas o escríbenos.",
  "client.booking.error.taken": "Alguien acaba de reservar ese horario. Elige otro, por favor.",
  "client.booking.how": "¿Cómo prefieres que hablemos?",
  "client.booking.length": "{n} minutos · respondemos todas tus preguntas",

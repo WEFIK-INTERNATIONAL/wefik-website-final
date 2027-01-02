@@ -14,6 +14,7 @@
  "client.booking.email": "البريد الإلكتروني",
  "client.booking.error.generic": "حدث خطأ ما. حاول مرة أخرى، أو راسلنا مباشرة.",
  "client.booking.error.invalid": "يُرجى مراجعة بياناتك والمحاولة مرة أخرى.",
+ "client.booking.error.limit": "لديك بالفعل مكالمتان قادمتان معنا. غيّر موعد إحداهما، أو راسلنا.",
  "client.booking.error.taken": "حُجز هذا الموعد للتو. يُرجى اختيار وقت آخر.",
  "client.booking.how": "كيف تفضّل أن نتحدث؟",
  "client.booking.length": "{n} دقيقة · نجيب عن كل سؤال",

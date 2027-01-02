@@ -14,6 +14,7 @@
  "client.booking.email": "ईमेल",
  "client.booking.error.generic": "कुछ गड़बड़ हो गई। दोबारा कोशिश करें, या हमें मैसेज करें।",
  "client.booking.error.invalid": "अपनी जानकारी एक बार जाँच कर दोबारा कोशिश करें।",
+ "client.booking.error.limit": "आपकी हमारे साथ पहले से दो कॉल बुक हैं। उनमें से एक का समय बदलें, या हमें मैसेज करें।",
  "client.booking.error.taken": "यह समय अभी-अभी किसी और ने बुक कर लिया। कृपया दूसरा समय चुनें।",
  "client.booking.how": "आप कैसे बात करना चाहेंगे?",
  "client.booking.length": "{n} मिनट · हर सवाल का जवाब देते हैं",

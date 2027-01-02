@@ -144,6 +144,7 @@
  "client.booking.email": "Email",
  "client.booking.error.generic": "Something went wrong. Please try again, or message us instead.",
  "client.booking.error.invalid": "Please check your details and try again.",
+ "client.booking.error.limit": "You already have two upcoming calls with us. Reschedule one of them, or message us.",
  "client.booking.error.taken": "Someone just booked that time. Please pick another.",
  "client.booking.how": "How would you like to meet?",
  "client.booking.length": "{n} minutes · we reply to every question",

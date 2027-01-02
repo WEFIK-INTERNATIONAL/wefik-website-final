@@ -1,6 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 vi.mock("server-only", () => ({}));
-vi.mock("@upstash/qstash", () => ({ Client: class {}, Receiver: class {} }));
+vi.mock("@upstash/qstash", () => ({
+  Client: class {
+    publishJSON() {
+      return Promise.resolve({ messageId: "msg-1" });
+    }
+  },
+  Receiver: class {},
+}));
 const sent = [];
 vi.mock("@/lib/resend", () => ({
   getResend: () => ({
@@ -68,9 +75,11 @@ describe("booking notifications", () => {
     const r = await notifyBooking(booking, "confirmed");
     const guest = sent.find((m) => m.to === "asha@example.com");
     expect(guest.subject).toMatch(/confirmed/i);
-    expect(guest.html).toContain(`/book/manage?token=${booking.token}`);
+    expect(guest.html).toContain(`/book/manage#token=${booking.token}`);
+    expect(guest.html).not.toContain("?token=");
     expect(guest.html).toContain("GMT"); // London time shown to the guest
-    expect(guest.attachments[0].filename).toBe("wefik-call.ics");
+    // Google sends the calendar invite; a second .ics would duplicate it.
+    expect(guest.attachments).toBeUndefined();
     expect(sent.some((m) => m.to === "info@wefik.in")).toBe(true);
     expect(
       globalThis.fetch.mock.calls.some(([u]) =>
@@ -112,5 +121,16 @@ describe("reminders", () => {
       true
     );
     expect(isStale(null, { start: b.start_at })).toBe(true);
+  });
+});
+
+import { scheduleReminder } from "@/lib/booking/reminder";
+describe("reminder scheduling", () => {
+  it("only queues reminders within QStash's 7-day delay", async () => {
+    process.env.QSTASH_TOKEN = "q";
+    const soon = new Date(Date.now() + 2 * 864e5).toISOString();
+    const far = new Date(Date.now() + 20 * 864e5).toISOString();
+    expect(await scheduleReminder({ id: "b", start_at: far })).toBeNull();
+    expect(await scheduleReminder({ id: "b", start_at: soon })).toBe("msg-1");
   });
 });

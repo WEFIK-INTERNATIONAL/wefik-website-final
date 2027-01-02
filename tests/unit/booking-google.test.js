@@ -1,17 +1,28 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/booking/store", () => ({
-  getSetting: vi.fn(async () => ({
-    refresh_token: "r1",
-    email: "info.wefik@gmail.com",
-  })),
-  setSetting: vi.fn(),
+const { saved, alerts } = vi.hoisted(() => ({
+  saved: { value: { refresh_token: "r1", email: "info.wefik@gmail.com" } },
+  alerts: [],
 }));
-import { busyTimes, createEvent, googleStatus } from "@/lib/booking/google";
+vi.mock("@/lib/booking/store", () => ({
+  getSetting: vi.fn(async () => saved.value),
+  setSetting: vi.fn(async (k, v) => (saved.value = v)),
+}));
+vi.mock("@/lib/booking/notify", () => ({
+  alertTeam: async (m) => alerts.push(m),
+}));
+import {
+  busyTimes,
+  createEvent,
+  googleStatus,
+  _resetToken,
+} from "@/lib/booking/google";
 
 const calls = [];
 beforeEach(() => {
   calls.length = 0;
+  _resetToken();
+  saved.value = { refresh_token: "r1", email: "info.wefik@gmail.com" };
   process.env.GOOGLE_CLIENT_ID = "cid";
   process.env.GOOGLE_CLIENT_SECRET = "sec";
   globalThis.fetch = vi.fn(async (url, opts = {}) => {
@@ -95,5 +106,23 @@ describe("google calendar", () => {
     expect(body.conferenceData.createRequest.conferenceSolutionKey.type).toBe(
       "hangoutsMeet"
     );
+  });
+});
+
+describe("expired connection", () => {
+  it("marks Google disconnected and alerts the team when the token is revoked", async () => {
+    globalThis.fetch = vi.fn(async () => ({
+      ok: false,
+      status: 400,
+      json: async () => ({ error: "invalid_grant" }),
+    }));
+    await expect(
+      busyTimes("2027-01-05T00:00:00Z", "2027-01-06T00:00:00Z")
+    ).rejects.toThrow();
+    expect(await googleStatus()).toMatchObject({
+      connected: false,
+      reason: "expired",
+    });
+    expect(alerts).toHaveLength(1);
   });
 });

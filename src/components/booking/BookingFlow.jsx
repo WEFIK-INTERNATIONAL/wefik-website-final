@@ -174,6 +174,15 @@ export default function BookingFlow({ manage = null, onDone }) {
       load();
       return;
     }
+    if (out?.error === "limit") {
+      setError(
+        t(
+          "client.booking.error.limit",
+          "You already have two upcoming calls with us. Reschedule one of them, or message us."
+        )
+      );
+      return;
+    }
     if (out?.error === "invalid") {
       setError(
         t(
@@ -642,7 +651,7 @@ export default function BookingFlow({ manage = null, onDone }) {
             {!result.cancelled && result.token && (
               <p className="mt-4">
                 <a
-                  href={`/book/manage?token=${encodeURIComponent(result.token)}`}
+                  href={`/book/manage#token=${encodeURIComponent(result.token)}`}
                   className="text-accent text-sm underline underline-offset-2"
                 >
                   {t("client.booking.done.manage", "Reschedule or cancel")}

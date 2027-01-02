@@ -30,8 +30,10 @@ export const TELEGRAM_CHAT =
   env("BOOKING_TELEGRAM_URL") ||
   `https://t.me/${SEO.contact.phone.replace(/\s/g, "")}`;
 
+// The token rides in the #fragment: browsers never send it to servers,
+// logs or analytics.
 export const manageUrl = (b) =>
-  `${siteUrl()}/book/manage?token=${encodeURIComponent(b.token)}`;
+  `${siteUrl()}/book/manage#token=${encodeURIComponent(b.token)}`;
 
 /** How the call happens, in one line. */
 export function meetingLine(b) {
@@ -175,17 +177,6 @@ export async function notifyBooking(b, kind) {
       replyTo: team || SEO.contact.email,
       subject: SUBJECT[kind],
       html: guestHtml(b, kind),
-      attachments:
-        kind === "reminder"
-          ? undefined
-          : [
-              {
-                filename: "wefik-call.ics",
-                content: Buffer.from(
-                  icsFor(b, kind === "cancelled" ? "CANCEL" : "REQUEST")
-                ).toString("base64"),
-              },
-            ],
     });
     if (error) throw new Error(error.message);
   });
@@ -235,4 +226,37 @@ export async function notifyBooking(b, kind) {
         );
 
   return { guest, team: teamMail, telegram };
+}
+
+/** A plain alert to the team (email + Telegram), e.g. a lost connection. */
+export async function alertTeam(text) {
+  const team = env("SUPPORT_NOTIFICATION_EMAIL");
+  await channel(env("RESEND_API_KEY") && team, async () => {
+    const { error } = await getResend().emails.send({
+      from: env("SUPPORT_FROM_EMAIL") || "WEFIK <onboarding@resend.dev>",
+      to: team,
+      subject: "WEFIK booking needs attention",
+      text,
+    });
+    if (error) throw new Error(error.message);
+  });
+  await channel(
+    env("TELEGRAM_BOT_TOKEN") && env("TELEGRAM_CHAT_ID"),
+    async () => {
+      for (const chat of env("TELEGRAM_CHAT_ID")
+        .split(",")
+        .map((c) => c.trim())
+        .filter(Boolean)) {
+        await fetch(
+          `https://api.telegram.org/bot${env("TELEGRAM_BOT_TOKEN")}/sendMessage`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: chat, text: `⚠️ ${text}` }),
+            signal: AbortSignal.timeout(6000),
+          }
+        );
+      }
+    }
+  );
 }

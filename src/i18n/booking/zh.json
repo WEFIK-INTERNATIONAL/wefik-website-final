@@ -14,6 +14,7 @@
  "client.booking.email": "邮箱",
  "client.booking.error.generic": "出了点问题。请重试，或直接给我们留言。",
  "client.booking.error.invalid": "请检查您填写的信息后重试。",
+ "client.booking.error.limit": "您已预约了两次即将进行的通话。请改期其中一次，或直接给我们留言。",
  "client.booking.error.taken": "该时间刚刚被预约，请选择其他时间。",
  "client.booking.how": "您希望如何沟通？",
  "client.booking.length": "{n} 分钟 · 有问必答",

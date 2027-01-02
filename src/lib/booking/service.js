@@ -19,6 +19,9 @@ import {
   createBooking,
   updateBooking,
   findByToken,
+  findByIdem,
+  claimProcessing,
+  countUpcomingByEmail,
   bookedBusy,
   SlotTakenError,
 } from "./store";
@@ -28,11 +31,22 @@ import { scheduleReminder } from "./reminder";
 export class BookingError extends Error {
   constructor(code, message) {
     super(message || code);
-    this.code = code; // not_configured | invalid | slot_taken | not_found | failed
+    this.code = code; // not_configured | invalid | slot_taken | not_found | limit | failed
   }
 }
 
 const MIN = 60000;
+const MAX_UPCOMING_PER_EMAIL = 2;
+const LINKY = /https?:|www\.|:\/\/|[\u0000-\u001f\u007f]/i;
+
+const safeTz = (tz) => {
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: tz });
+    return tz;
+  } catch {
+    return BOOKING.timeZone;
+  }
+};
 const types = () =>
   MEETING_TYPES.filter((t) => t !== "zoom" || zoomConfigured());
 
@@ -69,11 +83,22 @@ const schema = z
   .object({
     type: z.enum(MEETING_TYPES),
     start: z.string().datetime(),
-    name: z.string().trim().min(2).max(100),
+    name: z
+      .string()
+      .trim()
+      .min(2)
+      .max(100)
+      .refine((v) => !LINKY.test(v), "name"),
     email: z.string().trim().email().max(254),
     phone: z.string().trim().max(32).optional().default(""),
     note: z.string().trim().max(1000).optional().default(""),
-    tz: z.string().trim().max(64).optional().default(BOOKING.timeZone),
+    tz: z
+      .string()
+      .trim()
+      .max(64)
+      .optional()
+      .default(BOOKING.timeZone)
+      .transform(safeTz),
     lang: z.string().trim().max(5).optional().default("en"),
     key: z.string().trim().min(6).max(80),
   })
@@ -90,7 +115,6 @@ const description = (b) =>
   [
     `${TYPE_LABEL[b.type]} with ${b.guest_name} (${b.guest_email}${b.guest_phone ? `, ${b.guest_phone}` : ""})`,
     meetingLine(b),
-    b.note ? `Note: ${b.note}` : "",
     `Reschedule or cancel: ${manageUrl(b)}`,
   ]
     .filter(Boolean)
@@ -130,6 +154,15 @@ export async function book(raw, { now = new Date() } = {}) {
   if (d.type === "zoom" && !zoomConfigured())
     throw new BookingError("invalid", "type");
 
+  // Same submit again (retry, lost response, double click): answer with the
+  // booking it already made. A failed earlier attempt frees its key.
+  const earlier = await findByIdem(d.key);
+  if (earlier?.status === "confirmed") return earlier;
+  if (earlier) await updateBooking(earlier.id, { idem_key: null });
+
+  if ((await countUpcomingByEmail(d.email)) >= MAX_UPCOMING_PER_EMAIL)
+    throw new BookingError("limit");
+
   const slot = await assertFree(d.start, now);
   let b;
   try {
@@ -149,25 +182,27 @@ export async function book(raw, { now = new Date() } = {}) {
     if (e instanceof SlotTakenError) throw new BookingError("slot_taken");
     throw new BookingError("failed", e.message);
   }
-  if (b.google_event_id) return b; // already processed (double submit)
 
+  // Only one request creates the calendar event and the emails.
+  const claimed = await claimProcessing(b.id);
+  if (!claimed) return b;
+
+  let zoomId = null;
+  let eventId = null;
   try {
     let meetingUrl = null;
-    let zoomId = null;
     if (b.type === "zoom") {
       const z1 = await createZoomMeeting({
         topic: `WEFIK call with ${b.guest_name}`,
         start: b.start_at,
         duration: BOOKING.duration,
-        agenda: b.note || undefined,
       });
       meetingUrl = z1.url;
       zoomId = z1.id;
     }
-    const withUrl = { ...b, meeting_url: meetingUrl };
     const ev = await createEvent({
       summary: `WEFIK call with ${b.guest_name} (${TYPE_LABEL[b.type]})`,
-      description: description(withUrl),
+      description: description({ ...b, meeting_url: meetingUrl }),
       start: b.start_at,
       end: b.end_at,
       guestEmail: b.guest_email,
@@ -176,18 +211,28 @@ export async function book(raw, { now = new Date() } = {}) {
       meet: b.type === "meet",
       requestId: b.id,
     });
+    eventId = ev.id;
     b = await updateBooking(b.id, {
       google_event_id: ev.id,
       zoom_meeting_id: zoomId,
       meeting_url: meetingUrl || ev.meetUrl,
     });
   } catch (e) {
-    await updateBooking(b.id, { status: "cancelled" }).catch(() => {});
+    // Undo whatever was created, free the slot and the key for a retry.
+    if (eventId) await deleteEvent(eventId).catch(() => {});
+    if (zoomId) await deleteZoomMeeting(zoomId).catch(() => {});
+    await updateBooking(b.id, { status: "cancelled", idem_key: null }).catch(
+      () => {}
+    );
     throw new BookingError("failed", e.message);
   }
 
-  const reminder = await scheduleReminder(b);
-  if (reminder) b = await updateBooking(b.id, { reminder_id: reminder });
+  try {
+    const reminder = await scheduleReminder(b);
+    if (reminder) b = await updateBooking(b.id, { reminder_id: reminder });
+  } catch (e) {
+    console.error("[booking:reminder]", e?.message || e);
+  }
   await notifyBooking(b, "confirmed");
   return b;
 }
@@ -199,35 +244,65 @@ async function confirmedByToken(token) {
 }
 
 export async function reschedule(token, start, { now = new Date() } = {}) {
+  if (
+    !z
+      .string()
+      .datetime()
+      .safeParse(String(start || "")).success
+  )
+    throw new BookingError("invalid", "start");
   const b = await confirmedByToken(token);
   if (b.status !== "confirmed") throw new BookingError("not_found");
   if (!(await googleStatus()).connected)
     throw new BookingError("not_configured");
   const slot = await assertFree(start, now, b);
+
+  // The calendar is the source of truth: move it first, then the record.
+  try {
+    if (b.google_event_id)
+      await moveEvent(b.google_event_id, {
+        start: slot.start,
+        end: slot.end,
+        description: description({ ...b, start_at: slot.start }),
+      });
+    if (b.zoom_meeting_id)
+      await moveZoomMeeting(b.zoom_meeting_id, {
+        start: slot.start,
+        duration: BOOKING.duration,
+      });
+  } catch (e) {
+    throw new BookingError("failed", e.message);
+  }
+
   let moved;
   try {
     moved = await updateBooking(b.id, {
       start_at: slot.start,
       end_at: slot.end,
+      reminder_id: null,
     });
   } catch (e) {
+    // Someone took the new time at the last moment: put the event back.
+    if (b.google_event_id)
+      await moveEvent(b.google_event_id, {
+        start: b.start_at,
+        end: b.end_at,
+      }).catch(() => {});
+    if (b.zoom_meeting_id)
+      await moveZoomMeeting(b.zoom_meeting_id, {
+        start: b.start_at,
+        duration: BOOKING.duration,
+      }).catch(() => {});
     if (e instanceof SlotTakenError) throw new BookingError("slot_taken");
     throw new BookingError("failed", e.message);
   }
-  if (moved.google_event_id)
-    await moveEvent(moved.google_event_id, {
-      start: slot.start,
-      end: slot.end,
-      description: description(moved),
-    }).catch((e) => console.error("[booking]", e.message));
-  if (moved.zoom_meeting_id)
-    await moveZoomMeeting(moved.zoom_meeting_id, {
-      start: slot.start,
-      duration: BOOKING.duration,
-    }).catch((e) => console.error("[booking]", e.message));
-  const reminder = await scheduleReminder(moved);
-  if (reminder)
-    moved = await updateBooking(moved.id, { reminder_id: reminder });
+  try {
+    const reminder = await scheduleReminder(moved);
+    if (reminder)
+      moved = await updateBooking(moved.id, { reminder_id: reminder });
+  } catch (e) {
+    console.error("[booking:reminder]", e?.message || e);
+  }
   await notifyBooking(moved, "rescheduled");
   return moved;
 }
