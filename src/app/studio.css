@@ -6206,3 +6206,9 @@ body:has([data-wefik-chatbot]) .lsg::after {
     inset-inline-end: 17px;
   }
 }
+
+/* Text arrows that should point the other way on right-to-left pages. */
+[dir="rtl"] .rtl-flip {
+  display: inline-block;
+  transform: scaleX(-1);
+}

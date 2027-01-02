@@ -1,6 +1,9 @@
 import "server-only";
 import { SERVICES } from "@/lib/services";
 import { PRODUCTS } from "@/lib/products";
+import { INDUSTRIES } from "@/lib/landing/industries";
+import { SOLUTIONS } from "@/lib/landing/solutions";
+import { LOCATIONS } from "@/lib/landing/locations";
 import { getLang } from "./server";
 import bn from "./content/bn.json";
 import zh from "./content/zh.json";
@@ -35,6 +38,10 @@ const TEXT_FIELDS = [
   "capabilities",
   "useCases",
   "ctaLabel",
+  // industries, solutions, locations
+  "challenges",
+  "builds",
+  "ownTool",
 ];
 
 function localize(item, override) {
@@ -64,4 +71,19 @@ export const localizedProducts = (lang = getLang()) =>
 export const getLocalizedProduct = (slug, lang = getLang()) => {
   const p = PRODUCTS.find((x) => x.slug === slug);
   return p ? localize(p, pick(lang, "products", slug)) : undefined;
+};
+
+// Industries, solutions and locations (wave 2).
+const LANDING = {
+  industries: INDUSTRIES,
+  solutions: SOLUTIONS,
+  locations: LOCATIONS,
+};
+
+export const localizedLanding = (kind, lang = getLang()) =>
+  LANDING[kind].map((x) => localize(x, pick(lang, kind, x.slug)));
+
+export const getLocalizedLanding = (kind, slug, lang = getLang()) => {
+  const x = LANDING[kind].find((y) => y.slug === slug);
+  return x ? localize(x, pick(lang, kind, slug)) : undefined;
 };

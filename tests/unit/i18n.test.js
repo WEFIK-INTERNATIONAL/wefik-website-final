@@ -32,8 +32,9 @@ describe("links", () => {
     );
     expect(localizeHref("/products", "ar")).toBe("/ar/products");
     expect(localizeHref("/industries/healthcare", "bn")).toBe(
-      "/industries/healthcare"
+      "/bn/industries/healthcare"
     );
+    expect(localizeHref("/blogs/some-post", "bn")).toBe("/blogs/some-post");
     expect(localizeHref("/contact#form", "hi")).toBe("/hi/contact#form");
   });
   it("leaves English, external, anchors and already-prefixed links", () => {
@@ -52,7 +53,10 @@ describe("links", () => {
   it("switches to the same page, or the language home when not translated", () => {
     expect(switchLangPath("/bn/agency", "ar")).toBe("/ar/agency");
     expect(switchLangPath("/bn/agency", "en")).toBe("/agency");
-    expect(switchLangPath("/industries/retail", "bn")).toBe("/bn");
+    expect(switchLangPath("/blogs/some-post", "bn")).toBe("/bn");
+    expect(switchLangPath("/industries/retail", "bn")).toBe(
+      "/bn/industries/retail"
+    );
     expect(switchLangPath("/", "es")).toBe("/es");
   });
   it("knows the wave-1 pages", () => {

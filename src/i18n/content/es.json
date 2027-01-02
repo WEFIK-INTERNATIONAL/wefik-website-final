@@ -1457,5 +1457,1447 @@
    ],
    "ctaLabel": "Empieza con WeFu"
   }
+ },
+ "industries": {
+  "restaurants-and-food": {
+   "name": "Restaurantes y alimentación",
+   "metaTitle": "Diseño web y sistemas de pedidos para restaurantes",
+   "metaDescription": "Webs para restaurantes con carta, reservas, catering y food trucks, más software de facturación y pedidos. WEFIK crea para restaurantes, cafeterías y cocinas virtuales.",
+   "h1": "Webs y sistemas de pedidos para restaurantes y negocios de comida",
+   "intro": [
+    "La web de un restaurante tiene una sola misión: convertir a alguien con hambre en una mesa reservada o un pedido. En WEFIK diseñamos webs de restaurante que dejan la carta, el botón de reserva y el teléfono a un toque de distancia, y creamos el software que trabaja detrás de la barra.",
+    "Casi todos los restaurantes son varios negocios bajo un mismo nombre: sala, comida para llevar, catering, eventos y, a veces, food trucks. La gente busca cada uno por separado, así que cada uno merece su propia página, y no un PDF de la carta que nadie encuentra en Google."
+   ],
+   "challenges": [
+    [
+     "Cartas que nadie encuentra",
+     "Una carta en PDF o en foto no la leen los buscadores y es incómoda de ver en el móvil."
+    ],
+    [
+     "Reservas solo por teléfono",
+     "En la hora punta se escapan llamadas, y cada llamada perdida es una mesa vacía."
+    ],
+    [
+     "Catering y eventos escondidos",
+     "Las consultas de catering y celebraciones, las más rentables, quedan enterradas bajo la carta."
+    ],
+    [
+     "Apps con comisiones altas",
+     "Las apps de delivery se quedan con el cliente y con buena parte de cada pedido."
+    ]
+   ],
+   "builds": [
+    [
+     "Cartas que posicionan",
+     "Cartas en HTML real, una página por carta: almuerzo, cena, bufé, bebidas, catering y eventos."
+    ],
+    [
+     "Reservas",
+     "Una página o integración de reservas para que tus clientes reserven sin llamar."
+    ],
+    [
+     "Consultas de catering y eventos",
+     "Páginas y formularios dedicados al catering, las bodas y los eventos privados."
+    ],
+    [
+     "Pedidos online directos",
+     "Pedidos desde tu web, para que la relación con el cliente siga siendo tuya."
+    ],
+    [
+     "Facturación y gestión de mesas",
+     "ZuEat, el sistema para restaurantes de WEFIK: facturación, reservas y pedidos de comida para oficinas."
+    ],
+    [
+     "SEO local",
+     "Los datos del restaurante marcados para Google y un Perfil de Empresa coherente con la web."
+    ]
+   ],
+   "audience": [
+    "Restaurantes y cafeterías",
+    "Cocinas virtuales",
+    "Empresas de catering y cocinas para eventos",
+    "Food trucks",
+    "Panaderías y pastelerías"
+   ],
+   "faqs": [
+    [
+     "¿Pueden rediseñar la web actual de nuestro restaurante?",
+     "Sí. Para Bollywood Bites, en Los Ángeles, rehicimos la web entera: páginas de carta por separado, catering, food trucks, reservas y una sección de prensa, en Next.js y con animaciones fluidas."
+    ],
+    [
+     "¿Los clientes pueden pedir directamente desde nuestra web?",
+     "Sí. Podemos añadir pedidos directos para que no dependas de las apps de delivery en cada pedido, o enlazar con las plataformas que ya usas."
+    ],
+    [
+     "¿Tienen software de facturación y reservas?",
+     "ZuEat, el producto propio de WEFIK, cubre la facturación del restaurante, las reservas de mesa y los pedidos de comida para oficinas. Escríbenos y te lo mostramos."
+    ],
+    [
+     "¿Nuestra carta aparecerá en Google?",
+     "Una carta creada como página web real, con los datos del restaurante bien marcados, la pueden leer e indexar los buscadores, algo que no pasa con un PDF o una foto."
+    ]
+   ]
+  },
+  "fashion-and-clothing": {
+   "name": "Moda y ropa",
+   "metaTitle": "Diseño web para marcas de ropa y mayoristas textiles",
+   "metaDescription": "Tiendas online para marcas de ropa y webs B2B para mayoristas textiles: catálogos con tallas y colores, pedidos al por mayor, consultas de minoristas y stock. Por WEFIK.",
+   "h1": "Tiendas online y webs B2B para marcas de ropa y mayoristas",
+   "intro": [
+    "La ropa se vende de dos maneras, y cada una necesita una web distinta. Una marca de moda necesita una tienda que despierte ganas de comprar. Un mayorista textil necesita un catálogo que los minoristas puedan recorrer, consultar y pedir al por mayor. En WEFIK creamos las dos.",
+    "Hemos creado tiendas de moda en WooCommerce para marcas de la India y del Reino Unido. Para mayoristas añadimos lo que una tienda minorista no tiene: cuentas para minoristas, precios mayoristas, cantidades mínimas de pedido y solicitudes de presupuesto."
+   ],
+   "challenges": [
+    [
+     "Tallas y colores multiplican el catálogo",
+     "Un diseño en seis tallas y cinco colores son treinta variantes que controlar en stock y en la web."
+    ],
+    [
+     "Los minoristas compran al por mayor",
+     "Los compradores profesionales necesitan sus propios precios, packs y una forma de pedir en volumen."
+    ],
+    [
+     "Los pedidos llegan por WhatsApp",
+     "Consultas repartidas entre chats y llamadas: difíciles de seguir y fáciles de perder."
+    ],
+    [
+     "El stock de la web se desactualiza",
+     "Vender algo que ya no tienes te cuesta un cliente."
+    ]
+   ],
+   "builds": [
+    [
+     "Tiendas online de moda",
+     "Tiendas en WooCommerce o Shopify con filtros por categoría, talla y color, pensadas primero para el móvil."
+    ],
+    [
+     "Catálogos mayoristas",
+     "Un catálogo B2B con imágenes, tejidos, tallas y cantidades por pack para que los minoristas lo recorran."
+    ],
+    [
+     "Cuentas de minorista y precios profesionales",
+     "Accesos que muestran precios mayoristas y pedidos mínimos a los compradores aprobados."
+    ],
+    [
+     "Pedidos al por mayor y presupuestos",
+     "Formularios de pedido con tallas y colores combinados, o solicitud de presupuesto para grandes pedidos."
+    ],
+    [
+     "Stock y facturación",
+     "Inventario y facturación con Tillivo, o conexión con el sistema que ya usas."
+    ],
+    [
+     "SEO para colecciones",
+     "Páginas de colección y datos de producto que entienden tanto los buscadores como tus clientes."
+    ]
+   ],
+   "audience": [
+    "Marcas de moda y ropa",
+    "Mayoristas de ropa y textil",
+    "Tiendas de saris y ropa étnica",
+    "Boutiques que dan el salto a internet",
+    "Fabricantes de ropa que venden a minoristas"
+   ],
+   "faqs": [
+    [
+     "¿Ya han creado tiendas de ropa?",
+     "Sí: Loop Stock Wear, una marca de ropa india, y TrentFash, una marca británica de moda afrocéntrica, ambas en WooCommerce. Los dos casos de éxito están en nuestra página de proyectos."
+    ],
+    [
+     "¿Los compradores mayoristas pueden ver precios distintos a los del público?",
+     "Sí. Las cuentas de minorista aprobadas ven precios profesionales, packs y cantidades mínimas, mientras el público ve precios de venta o ninguno."
+    ],
+    [
+     "¿Shopify o WooCommerce para un negocio de ropa?",
+     "Shopify se pone en marcha más rápido y requiere menos mantenimiento; WooCommerce da más control y no cobra comisión de plataforma por venta. Te recomendamos uno después de ver el tamaño de tu catálogo y cómo vendes."
+    ],
+    [
+     "¿Los pedidos pueden seguir llegando por WhatsApp?",
+     "Sí. Podemos añadir botones de consulta por WhatsApp en los productos, mientras pedidos y presupuestos quedan registrados en un solo lugar para que no se pierda ninguno."
+    ]
+   ]
+  },
+  "wholesale-and-distribution": {
+   "name": "Venta mayorista y distribución",
+   "metaTitle": "Web B2B y software para mayoristas y distribuidores",
+   "metaDescription": "Webs B2B, catálogos de productos online, sistemas de presupuestos y software de inventario para mayoristas, distribuidores y comerciantes en la India. Por WEFIK.",
+   "h1": "Webs B2B y software para mayoristas y distribuidores",
+   "intro": [
+    "Un mayorista o distribuidor casi nunca necesita un escaparate. Necesita un catálogo que inspire confianza, una forma rápida de responder a las peticiones de precio y cifras de stock fiables. Esa es la web y el software que WEFIK crea para empresas comerciales.",
+    "Usamos nuestro propio sistema de presupuestos y facturación y desarrollamos Tillivo, nuestro software de inventario y facturación, así que conocemos estos procesos desde dentro: listas de precios que cambian, GST en cada línea y presupuestos que deben convertirse en facturas sin volver a teclearlos."
+   ],
+   "challenges": [
+    [
+     "Listas de precios en hojas de cálculo",
+     "Los precios cambian a menudo, y el PDF del mes pasado ya no vale."
+    ],
+    [
+     "Presupuestos que llevan horas",
+     "Cada consulta obliga a preparar un presupuesto a mano, y responder tarde cuesta pedidos."
+    ],
+    [
+     "Los compradores no ven toda la gama",
+     "Sin catálogo online, el cliente solo conoce lo que el comercial recuerda mencionar."
+    ],
+    [
+     "El stock vive en la cabeza de una persona",
+     "Sin un sistema, nadie sabe qué hay disponible hasta que alguien revisa el almacén."
+    ]
+   ],
+   "builds": [
+    [
+     "Catálogos de productos online",
+     "Catálogos con buscador, categorías, especificaciones, marcas y fichas técnicas descargables."
+    ],
+    [
+     "Solicitud de presupuesto",
+     "El comprador añade productos a una lista y envía una sola petición en lugar de hacer diez llamadas."
+    ],
+    [
+     "Presupuestos y facturación",
+     "Presupuestos con GST que se convierten en facturas en un paso, sobre el mismo flujo que usamos nosotros."
+    ],
+    [
+     "Accesos para distribuidores",
+     "Páginas privadas con precios profesionales, historial y repetición de pedidos para compradores aprobados."
+    ],
+    [
+     "Inventario y facturación",
+     "Tillivo para stock y facturación, o integración con tu software contable."
+    ],
+    [
+     "SEO B2B",
+     "Páginas de categoría y producto que posicionan por lo que buscan los compradores profesionales."
+    ]
+   ],
+   "audience": [
+    "Mayoristas y comerciantes",
+    "Distribuidores y almacenistas",
+    "Distribuidores de gran consumo y alimentación",
+    "Proveedores de material eléctrico y ferretería",
+    "Proveedores de embalaje y papel"
+   ],
+   "faqs": [
+    [
+     "¿Necesitamos una tienda online con pago integrado?",
+     "A menudo no. A muchos vendedores B2B les va mejor con un catálogo y solicitud de presupuesto, porque el precio depende de la cantidad y del cliente. Solo añadimos pago online cuando encaja."
+    ],
+    [
+     "¿Los presupuestos pueden incluir GST?",
+     "Sí. Presupuestos y facturas pueden incluir GST por línea, códigos HSN y tus condiciones, y un presupuesto se convierte en factura sin volver a teclearlo."
+    ],
+    [
+     "¿Se puede conectar con Tally o nuestro software contable?",
+     "Normalmente sí, mediante exportaciones o una integración, según el software y la versión. Lo comprobamos al inicio del proyecto."
+    ],
+    [
+     "¿Han trabajado con empresas B2B?",
+     "Sí, entre ellas la web corporativa de Market Dojo, una empresa británica de software de compras, además de nuestras propias herramientas de facturación y presupuestos."
+    ]
+   ]
+  },
+  "industrial-and-safety-equipment": {
+   "name": "Equipos industriales y de seguridad",
+   "metaTitle": "Diseño web para proveedores industriales y contra incendios",
+   "metaDescription": "Catálogos con especificaciones, fichas técnicas, presupuestos y reserva de servicios para proveedores de equipos contra incendios, eléctricos e industriales. Por WEFIK.",
+   "h1": "Webs para proveedores de equipos contra incendios, eléctricos e industriales",
+   "intro": [
+    "Quien compra equipos juzga al proveedor por lo claro que muestra especificaciones, certificaciones y disponibilidad. Un vendedor de extintores, un instalador de alarmas contra incendios y un fabricante de maquinaria necesitan webs distintas, pero todos necesitan que el comprador encuentre el producto correcto y pida precio rápido.",
+    "En WEFIK creamos webs centradas en el catálogo para empresas de equipos: especificaciones estructuradas, fichas técnicas descargables, solicitudes de presupuesto para pedidos por volumen y por proyecto, y reservas de revisiones y contratos de mantenimiento anual."
+   ],
+   "challenges": [
+    [
+     "Especificaciones difíciles de mostrar",
+     "Capacidades, clasificaciones, normas y modelos no caben en una tienda convencional."
+    ],
+    [
+     "Cada pedido es un presupuesto",
+     "Los compradores por proyecto y volumen necesitan precios por cantidad, no un carrito."
+    ],
+    [
+     "Los servicios se reservan por teléfono",
+     "Recargas, inspecciones y visitas de mantenimiento se apuntan en libretas y se olvidan."
+    ],
+    [
+     "Varios tipos de comprador",
+     "Responsables de instalaciones, contratistas y distribuidores buscan cosas distintas en la misma web."
+    ]
+   ],
+   "builds": [
+    [
+     "Catálogos con especificaciones",
+     "Productos con especificaciones comparables, normas, certificaciones y fichas técnicas descargables."
+    ],
+    [
+     "Solicitudes de presupuesto",
+     "Peticiones de varios productos con cantidades y datos de la obra, directas a tu equipo comercial."
+    ],
+    [
+     "Reserva de servicios y mantenimiento",
+     "Reservas y recordatorios para recargas, inspecciones y visitas de mantenimiento."
+    ],
+    [
+     "Consultas de distribuidores",
+     "Un camino propio para distribuidores que quieren vender tus productos."
+    ],
+    [
+     "Seguimiento de contactos",
+     "Consultas reunidas en un CRM para que ningún presupuesto quede sin seguimiento."
+    ],
+    [
+     "SEO industrial",
+     "Páginas de producto y categoría que responden a lo que los compradores buscan de verdad."
+    ]
+   ],
+   "audience": [
+    "Proveedores de extintores y equipos contra incendios",
+    "Instaladores de alarmas y sistemas de protección contra incendios",
+    "Proveedores de material eléctrico",
+    "Distribuidores de maquinaria industrial y bombas",
+    "Distribuidores de CCTV y equipos de seguridad"
+   ],
+   "faqs": [
+    [
+     "¿Cada producto puede mostrar sus especificaciones técnicas?",
+     "Sí. Las especificaciones se guardan como campos estructurados, así los productos se pueden filtrar y comparar, y las fichas técnicas se adjuntan como descargas."
+    ],
+    [
+     "¿Los clientes pueden reservar revisiones y recargas online?",
+     "Sí. Podemos añadir reservas de revisiones, inspecciones y visitas de mantenimiento, con recordatorios antes de la siguiente."
+    ],
+    [
+     "¿Han trabajado para este tipo de negocio?",
+     "Creamos la web de Retrosan, una empresa de Viena que repara daños por agua, fuego y moho, y la de Nelson Park, un polígono industrial en el Reino Unido. Con proveedores de equipos empezaríamos por tu catálogo y tu proceso de venta."
+    ],
+    [
+     "¿Necesitamos pagos online?",
+     "Para ventas por proyecto y por volumen, normalmente no: un flujo de presupuestos encaja mejor. Los consumibles pequeños pueden tener carrito si lo quieres."
+    ]
+   ]
+  },
+  "retail-shops": {
+   "name": "Tiendas y comercios",
+   "metaTitle": "Software de facturación y tiendas online para comercios",
+   "metaDescription": "Software de facturación e inventario, tiendas online y SEO local para comercios y pequeñas tiendas en la India. Tillivo, el software de facturación de WEFIK, y desarrollos a medida.",
+   "h1": "Software de facturación y tiendas online para comercios",
+   "intro": [
+    "Un comercio necesita dos cosas de la tecnología: un mostrador que facture en segundos y una forma de que los clientes cercanos lo encuentren en internet. En WEFIK creamos las dos, empezando por Tillivo, nuestro propio software de inventario y facturación para comercios.",
+    "Si quieres vender online, tu tienda se conecta a los mismos productos y al mismo stock, así la web nunca vende lo que ya no está en la estantería."
+   ],
+   "challenges": [
+    [
+     "Facturación lenta en el mostrador",
+     "Tickets a mano y calculadoras forman colas justo en las horas de más trabajo."
+    ],
+    [
+     "Stock a ojo",
+     "Sin registros, los pedidos al proveedor llegan demasiado tarde o demasiado pronto."
+    ],
+    [
+     "Sin saber qué se vende",
+     "El dueño no ve qué productos y qué días dejan el dinero."
+    ],
+    [
+     "Invisible para los clientes cercanos",
+     "Quien busca cerca encuentra a la competencia que tiene web y ficha en Maps."
+    ]
+   ],
+   "builds": [
+    [
+     "Facturación e inventario",
+     "Tillivo: facturas en segundos, stock que se actualiza solo y ventas a la vista."
+    ],
+    [
+     "Catálogo de productos",
+     "Una sola lista de productos para el mostrador y la web."
+    ],
+    [
+     "Tienda online",
+     "Una tienda en Shopify o WooCommerce para pedidos a domicilio o recogida en tienda."
+    ],
+    [
+     "SEO local",
+     "Un Perfil de Empresa en Google coherente con tu web, para que te encuentren en las búsquedas cercanas."
+    ],
+    [
+     "Pedidos por WhatsApp",
+     "Botones de consulta por WhatsApp para comercios que venden por chat."
+    ],
+    [
+     "Informes",
+     "Informes de ventas diarios y mensuales que se leen cómodamente en el móvil."
+    ]
+   ],
+   "audience": [
+    "Tiendas de ropa y calzado",
+    "Tiendas de alimentación y ultramarinos",
+    "Tiendas de electrónica y móviles",
+    "Tiendas de regalos y decoración",
+    "Farmacias y perfumerías"
+   ],
+   "faqs": [
+    [
+     "¿Qué es Tillivo?",
+     "Tillivo es el software web de facturación e inventario de WEFIK para comercios: facturación rápida, stock, seguimiento de ventas y catálogo de productos."
+    ],
+    [
+     "¿Necesito una web si ya uso un software de facturación?",
+     "Si tus clientes buscan tiendas como la tuya cerca, sí: al menos una web clara y un Perfil de Empresa en Google. La tienda online es opcional."
+    ],
+    [
+     "¿La tienda online puede usar el mismo stock?",
+     "Sí. El objetivo es una sola lista de productos y una sola cifra de stock para el mostrador y la web."
+    ],
+    [
+     "¿Es difícil de aprender para el personal?",
+     "Tillivo está pensado para que cualquiera en el mostrador haga una factura en segundos. Además, enseñamos a tu equipo a usarlo."
+    ]
+   ]
+  },
+  "healthcare-and-wellness": {
+   "name": "Salud y bienestar",
+   "metaTitle": "Diseño web para clínicas y centros de salud",
+   "metaDescription": "Webs para clínicas, marcas de bienestar y eventos médicos: solicitud de citas, páginas de médicos y servicios, tiendas online y un diseño pensado para el paciente. Por WEFIK.",
+   "h1": "Webs para clínicas, marcas de bienestar y organizaciones sanitarias",
+   "intro": [
+    "Los pacientes juzgan una clínica en internet antes de llamar. Quieren saber quiénes son los médicos, qué se trata, dónde estás y cómo pedir cita. En WEFIK creamos webs sanitarias que responden a esas preguntas con calma y claridad.",
+    "Entre nuestros proyectos de salud están Niva Homoeo, una marca de sanación natural, y ADSOC, la plataforma del congreso internacional sobre salud inteligente impulsada por IA. La información médica tiene que ser exacta, por eso escribimos junto a tus profesionales, nunca en su lugar."
+   ],
+   "challenges": [
+    [
+     "Los pacientes no encuentran lo básico",
+     "Horarios, ubicación y teléfono de citas están escondidos o desactualizados."
+    ],
+    [
+     "Citas solo por teléfono",
+     "La recepción está saturada y el paciente se rinde."
+    ],
+    [
+     "La confianza lo es todo",
+     "Una web anticuada hace que una buena clínica parezca descuidada."
+    ],
+    [
+     "El contenido médico debe ser correcto",
+     "Las afirmaciones médicas vagas o erróneas perjudican al paciente y a la reputación de la clínica."
+    ]
+   ],
+   "builds": [
+    [
+     "Webs para clínicas",
+     "Perfiles de médicos, servicios, horarios y ubicación, pensados primero para el móvil."
+    ],
+    [
+     "Solicitud de citas",
+     "Solicitudes de cita online o integración con tu sistema de reservas."
+    ],
+    [
+     "Tiendas online de bienestar",
+     "Tiendas de productos de bienestar y homeopatía donde la venta online esté permitida."
+    ],
+    [
+     "Plataformas para congresos y eventos",
+     "Programa, ponentes, inscripciones y envío de trabajos para eventos médicos."
+    ],
+    [
+     "Formularios que cuidan la privacidad",
+     "Formularios que piden solo lo necesario y explican cómo se usa."
+    ],
+    [
+     "SEO sanitario",
+     "Páginas para cada tratamiento y ubicación, escritas junto a tus profesionales."
+    ]
+   ],
+   "audience": [
+    "Clínicas y hospitales",
+    "Clínicas dentales y oftalmológicas",
+    "Centros de fisioterapia y bienestar",
+    "Marcas de homeopatía y salud natural",
+    "Congresos y asociaciones médicas"
+   ],
+   "faqs": [
+    [
+     "¿Ustedes escriben el contenido médico?",
+     "Lo estructuramos y lo editamos, pero los datos médicos los aportan tus profesionales, que los revisan antes de publicar."
+    ],
+    [
+     "¿Los pacientes pueden pedir cita online?",
+     "Sí, con un formulario de solicitud de cita o mediante una integración con el sistema de reservas que ya usas."
+    ],
+    [
+     "¿Han creado webs del sector salud?",
+     "Sí: Niva Homoeo, una marca de homeopatía y sanación natural, y ADSOC 6.0, un congreso internacional sobre salud inteligente impulsada por IA."
+    ],
+    [
+     "¿Los datos de los pacientes están seguros en la web?",
+     "Mantenemos los formularios al mínimo, usamos HTTPS, limitamos quién ve los envíos y evitamos pedir datos médicos en formularios públicos salvo que tu proceso lo requiera."
+    ]
+   ]
+  },
+  "education": {
+   "name": "Educación",
+   "metaTitle": "Diseño web para colegios, universidades y EdTech",
+   "metaDescription": "Webs para universidades, colegios, academias y congresos, además de plataformas EdTech con paneles y seguimiento del progreso. WEFIK ha creado para la educación en la India.",
+   "h1": "Webs y plataformas para universidades, colegios y EdTech",
+   "intro": [
+    "Una web educativa atiende a muchos públicos a la vez: estudiantes que eligen curso, familias que verifican datos, profesorado y equipos de admisiones que necesitan recibir consultas. En WEFIK creamos webs que llevan a cada uno por el camino correcto.",
+    "Nuestro trabajo en educación va desde BrainDx, una plataforma de aprendizaje con IA que sigue el progreso de cada estudiante, hasta ADSOC, una plataforma para un congreso académico internacional."
+   ],
+   "challenges": [
+    [
+     "Mucha información, mal organizada",
+     "Cursos, avisos, admisiones y departamentos se pelean por la página de inicio."
+    ],
+    [
+     "Consultas de admisión que se pierden",
+     "Formularios que llegan a un solo buzón significan respuestas lentas en plena temporada de admisiones."
+    ],
+    [
+     "Avisos que caducan",
+     "Avisos y fechas desactualizados restan credibilidad."
+    ],
+    [
+     "Herramientas de aprendizaje dispersas",
+     "Los estudiantes saltan entre varias apps para materiales, exámenes y progreso."
+    ]
+   ],
+   "builds": [
+    [
+     "Webs institucionales",
+     "Páginas de cursos, departamentos, admisiones y avisos que el personal actualiza por su cuenta."
+    ],
+    [
+     "Consultas de admisión",
+     "Formularios que llegan al equipo adecuado, con seguimiento."
+    ],
+    [
+     "Plataformas de aprendizaje",
+     "Aplicaciones web para aprender, hacer exámenes y seguir el progreso, como BrainDx."
+    ],
+    [
+     "Webs para congresos",
+     "Programa, ponentes, envío de artículos e inscripciones."
+    ],
+    [
+     "Gestión de contenidos",
+     "Un CMS para publicar avisos y eventos sin depender de un desarrollador."
+    ],
+    [
+     "SEO educativo",
+     "Páginas de cursos que posicionan por lo que buscan estudiantes y familias."
+    ]
+   ],
+   "audience": [
+    "Universidades y facultades",
+    "Colegios",
+    "Academias y centros de formación",
+    "Startups EdTech",
+    "Congresos académicos"
+   ],
+   "faqs": [
+    [
+     "¿Nuestro personal puede actualizar los avisos?",
+     "Sí. Configuramos un gestor de contenidos para publicar avisos, eventos y resultados sin depender de un desarrollador."
+    ],
+    [
+     "¿Pueden crear una plataforma de aprendizaje, no solo una web?",
+     "Sí. BrainDx, una plataforma educativa con IA y seguimiento del progreso, es uno de nuestros casos de éxito."
+    ],
+    [
+     "¿Crean webs para congresos?",
+     "Sí, por ejemplo ADSOC 6.0, la plataforma de un congreso internacional con programa e inscripciones."
+    ],
+    [
+     "¿Las consultas de admisión pueden ir a distintos departamentos?",
+     "Sí. Los formularios pueden dirigirse según el curso o el departamento y guardan un registro para que no se escape nada."
+    ]
+   ]
+  },
+  "legal-and-professional-services": {
+   "name": "Servicios legales y profesionales",
+   "metaTitle": "Diseño web para despachos de abogados, contables y consultores",
+   "metaDescription": "Webs profesionales para despachos de abogados, contables y consultores: áreas de práctica, perfiles del equipo, formularios de consulta y confianza. Por WEFIK.",
+   "h1": "Webs para despachos de abogados, contables y consultores",
+   "intro": [
+    "La gente contrata al abogado, al contable o al consultor en quien confía, y muchas veces esa confianza empieza, o se pierde, en su web. En WEFIK creamos webs serenas y creíbles que explican con claridad las áreas de práctica y facilitan el contacto.",
+    "Creamos la web de R. Jayabalan, un despacho jurídico de Johor Bahru, en Malasia, que presenta sus áreas de práctica y simplifica las consultas."
+   ],
+   "challenges": [
+    [
+     "La experiencia es difícil de mostrar",
+     "Una lista de áreas en una línea no le dice al cliente que te ocupas de su problema."
+    ],
+    [
+     "Las consultas piden tacto",
+     "Los posibles clientes quieren discreción y un siguiente paso claro."
+    ],
+    [
+     "Faltan señales de credibilidad",
+     "Sin perfiles del equipo, credenciales ni artículos propios."
+    ],
+    [
+     "Competencia local",
+     "Los clientes buscan ayuda cerca, y ganan los despachos con webs claras."
+    ]
+   ],
+   "builds": [
+    [
+     "Páginas por área de práctica",
+     "Una página por área, escrita en lenguaje claro para el cliente."
+    ],
+    [
+     "Perfiles del equipo",
+     "Socios y colaboradores con su formación y sus especialidades."
+    ],
+    [
+     "Consultas confidenciales",
+     "Formularios sencillos y seguros que dejan claro cuándo llegará la respuesta."
+    ],
+    [
+     "Artículos y análisis",
+     "Una sección para publicar novedades y guías que construyen autoridad."
+    ],
+    [
+     "CRM de clientes",
+     "Consultas registradas y con seguimiento en un CRM."
+    ],
+    [
+     "SEO local",
+     "Páginas por área y ubicación que coinciden con cómo buscan los clientes."
+    ]
+   ],
+   "audience": [
+    "Despachos de abogados y letrados",
+    "Contables y asesores fiscales",
+    "Consultores de empresa y de gestión",
+    "Consultoras de selección y RR. HH.",
+    "Asesores financieros"
+   ],
+   "faqs": [
+    [
+     "¿Han creado la web de un despacho de abogados?",
+     "Sí: R. Jayabalan, un despacho jurídico de Johor Bahru, en Malasia. El caso de éxito está en nuestra página de proyectos."
+    ],
+    [
+     "¿Hay normas sobre cómo pueden anunciarse los abogados?",
+     "En muchos lugares, incluida la India, sí. Diseñamos webs informativas y tú confirmas que los textos cumplen las normas de tu colegio profesional."
+    ],
+    [
+     "¿Los clientes pueden reservar una consulta online?",
+     "Sí, con un formulario de solicitud de consulta o una integración con tu calendario de reservas."
+    ],
+    [
+     "¿Podemos publicar artículos nosotros mismos?",
+     "Sí. Configuramos una sección de publicación sencilla que puedes actualizar sin depender de un desarrollador."
+    ]
+   ]
+  },
+  "property-and-construction": {
+   "name": "Inmobiliaria y construcción",
+   "metaTitle": "Diseño web para constructoras e inmobiliarias",
+   "metaDescription": "Webs para constructoras, promotoras, polígonos industriales y contratistas: proyectos, disponibilidad, consultas y solicitudes de presupuesto. Por WEFIK.",
+   "h1": "Webs para constructoras, inmobiliarias y contratistas",
+   "intro": [
+    "En construcción e inmobiliaria, la web hace la primera visita a obra. Compradores y clientes quieren ver trabajos terminados, comprobar qué hay disponible y pedir presupuesto. En WEFIK creamos webs que lucen los proyectos y convierten el interés en consultas.",
+    "Creamos la web de Nelson Park, un polígono industrial en Cramlington (Reino Unido), con la disponibilidad de sus naves, y la de Retrosan, una empresa de restauración de Viena especializada en daños por agua, fuego y moho."
+   ],
+   "challenges": [
+    [
+     "Proyectos que no lucen",
+     "Un gran trabajo mostrado en cuatro fotos pequeñas pierde todo su valor."
+    ],
+    [
+     "Disponibilidad desactualizada",
+     "Naves o parcelas que aparecen libres sin estarlo hacen perder el tiempo a todos."
+    ],
+    [
+     "Solicitudes de presupuesto sin datos",
+     "Consultas vagas obligan a ir y venir con llamadas antes de presupuestar."
+    ],
+    [
+     "Competencia local",
+     "Los clientes buscan contratistas cerca y llaman al primer resultado creíble."
+    ]
+   ],
+   "builds": [
+    [
+     "Portfolios de proyectos",
+     "Páginas de proyecto con fotos, alcance y ubicación."
+    ],
+    [
+     "Listados de disponibilidad",
+     "Naves, parcelas o inmuebles con un estado que actualizas tú mismo."
+    ],
+    [
+     "Solicitudes de presupuesto estructuradas",
+     "Formularios que recogen los datos necesarios para presupuestar a la primera."
+    ],
+    [
+     "Páginas de servicios",
+     "Una página por servicio, como reformas, impermeabilización o restauración."
+    ],
+    [
+     "Seguimiento de contactos",
+     "Todas las consultas en un solo lugar, con seguimiento."
+    ],
+    [
+     "SEO local",
+     "Páginas de servicio y de zona para los lugares donde trabajas."
+    ]
+   ],
+   "audience": [
+    "Constructoras y contratistas",
+    "Promotoras inmobiliarias",
+    "Polígonos industriales y administradores de inmuebles",
+    "Interioristas y arquitectos",
+    "Empresas de restauración e impermeabilización"
+   ],
+   "faqs": [
+    [
+     "¿Podemos actualizar la disponibilidad nosotros mismos?",
+     "Sí. Los listados y su estado se gestionan desde un CMS, como hicimos con la disponibilidad de naves de Nelson Park."
+    ],
+    [
+     "¿La web puede recoger los datos del proyecto para presupuestar?",
+     "Sí. Los formularios pueden pedir tipo de proyecto, tamaño, ubicación y fotos para que presupuestes más rápido."
+    ],
+    [
+     "¿Han trabajado para este sector?",
+     "Sí: el polígono industrial Nelson Park, en el Reino Unido, y Retrosan, una empresa de restauración en Viena."
+    ],
+    [
+     "¿También hacen SEO para contratistas?",
+     "Sí. Consulta nuestros servicios de SEO para constructoras e inmobiliarias."
+    ]
+   ]
+  },
+  "home-and-local-services": {
+   "name": "Servicios locales y para el hogar",
+   "metaTitle": "Diseño web para empresas de reparaciones y servicios",
+   "metaDescription": "Webs para empresas de reparación, limpieza, fontanería, climatización y otros servicios locales: páginas de servicio, reservas, botón de llamada y SEO local. Por WEFIK.",
+   "h1": "Webs para empresas de reparaciones y servicios para el hogar",
+   "intro": [
+    "Cuando algo se estropea, la gente busca, compara dos o tres webs y llama. La web de un servicio para el hogar tiene que cargar rápido en el móvil, mostrar qué reparas y dónde, y hacer que llamar o reservar sea facilísimo. Eso es lo que crea WEFIK.",
+    "Creamos una web en WordPress para una empresa de reparación de electrodomésticos, con páginas de servicio, un formulario de solicitud rápida y registro de colaboradores, y la web de Retrosan para una empresa de restauración de daños."
+   ],
+   "challenges": [
+    [
+     "Se decide en segundos",
+     "Una web lenta o confusa en el móvil le regala el trabajo al siguiente resultado."
+    ],
+    [
+     "Solicitudes sin datos",
+     "Sin el aparato, la avería y la dirección, cada trabajo empieza con una llamada de vuelta."
+    ],
+    [
+     "Zonas de servicio poco claras",
+     "El cliente no sabe si llegas a su zona."
+    ],
+    [
+     "Reseñas que nadie ve",
+     "Un buen trabajo pasa desapercibido sin reseñas en Google y en la web."
+    ]
+   ],
+   "builds": [
+    [
+     "Webs móviles rápidas",
+     "Páginas que cargan rápido, con botones de llamada y WhatsApp siempre a mano."
+    ],
+    [
+     "Formularios de solicitud de servicio",
+     "Formularios para el aparato, la avería, la dirección y el horario preferido."
+    ],
+    [
+     "Páginas de servicio y de zona",
+     "Una página por servicio y por cada zona que cubres."
+    ],
+    [
+     "Registro de colaboradores y técnicos",
+     "Formularios para sumar técnicos o colaboradores."
+    ],
+    [
+     "Gestión de reservas",
+     "Solicitudes reunidas y con seguimiento para que no se escape ninguna."
+    ],
+    [
+     "SEO local",
+     "Perfil de Empresa, reseñas y páginas locales, todo coherente."
+    ]
+   ],
+   "audience": [
+    "Reparación de electrodomésticos y electrónica",
+    "Fontaneros y electricistas",
+    "Aire acondicionado y climatización",
+    "Limpieza y control de plagas",
+    "Restauración e impermeabilización"
+   ],
+   "faqs": [
+    [
+     "¿Los clientes pueden solicitar un servicio online?",
+     "Sí. Un formulario recoge el aparato, la avería, la dirección y el horario preferido, y te lo envía al instante."
+    ],
+    [
+     "¿Han creado la web de una empresa de reparaciones?",
+     "Sí, una web en WordPress para una empresa de reparación de electrodomésticos, con formularios de servicio, de solicitud y para colaboradores."
+    ],
+    [
+     "¿Funcionará bien en el móvil?",
+     "El móvil va primero: la mayoría de las búsquedas de servicios se hacen desde el teléfono, y muchas veces con prisa."
+    ],
+    [
+     "¿Nos pueden ayudar a conseguir reseñas?",
+     "Configuramos tu Perfil de Empresa en Google y una forma sencilla de pedir reseñas a tus clientes satisfechos. Nunca escribimos ni compramos reseñas."
+    ]
+   ]
+  },
+  "saas-and-technology": {
+   "name": "SaaS y tecnología",
+   "metaTitle": "Desarrollo web y de aplicaciones para empresas SaaS y tecnológicas",
+   "metaDescription": "Webs de marketing, webs de producto y aplicaciones web para empresas SaaS y tecnológicas, de un equipo que crea sus propios productos SaaS. WEFIK, Calcuta.",
+   "h1": "Webs y aplicaciones web para empresas SaaS y tecnológicas",
+   "intro": [
+    "Una empresa de software necesita una web que explique un producto complejo de forma sencilla y convierta visitas en pruebas y demos. En WEFIK creamos esas webs y, como desarrollamos nuestros propios productos SaaS, también creamos las aplicaciones que hay detrás.",
+    "Entre nuestros clientes tecnológicos están Market Dojo, una empresa británica de software de eSourcing y compras, y FrontRunner Professional, una empresa de tecnología para funerarias. Nuestros propios productos incluyen WeClip, Tillivo, WEFIK HRMS y WeFu."
+   ],
+   "challenges": [
+    [
+     "Productos complejos, páginas confusas",
+     "Una lista de funciones no le dice al comprador qué problema resuelve el producto."
+    ],
+    [
+     "Mucho tráfico, pocas demos",
+     "Las visitas se van sin un siguiente paso claro."
+    ],
+    [
+     "Marketing no puede tocar la web",
+     "Cada cambio espera a un desarrollador."
+    ],
+    [
+     "La app y la web se distancian",
+     "Las capturas y las promesas del producto se quedan desactualizadas."
+    ]
+   ],
+   "builds": [
+    [
+     "Webs de marketing para SaaS",
+     "Páginas de producto, precios, casos de uso y comparativas pensadas para convertir."
+    ],
+    [
+     "Flujos de demo y prueba",
+     "Llamadas a la acción claras, reserva de demos y registro para la prueba."
+    ],
+    [
+     "Aplicaciones web y paneles",
+     "Apps en Next.js y React, paneles de administración y portales de clientes."
+    ],
+    [
+     "CMS para marketing",
+     "Un CMS para que tu equipo publique páginas y artículos por su cuenta."
+    ],
+    [
+     "Integraciones",
+     "CRM, analítica e integraciones de producto bien conectadas."
+    ],
+    [
+     "SEO técnico",
+     "Webs rápidas y rastreables, incluso las que dependen mucho de JavaScript."
+    ]
+   ],
+   "audience": [
+    "Startups SaaS",
+    "Empresas de software y TI",
+    "Agencias y empresas de marketing",
+    "Equipos de producto que necesitan una web de marketing",
+    "Fundadores que crean su primer producto"
+   ],
+   "faqs": [
+    [
+     "¿Pueden crear nuestro producto, no solo la web?",
+     "Sí. Diseñamos y desarrollamos aplicaciones web y plataformas SaaS; nuestros propios productos, como WeClip y WEFIK HRMS, están hechos igual."
+    ],
+    [
+     "¿Qué tecnología usan?",
+     "Sobre todo Next.js y React para webs y aplicaciones, y WordPress cuando el equipo del cliente lo prefiere. Elegimos según el proyecto."
+    ],
+    [
+     "¿Han trabajado con empresas tecnológicas internacionales?",
+     "Sí, entre ellas Market Dojo, en el Reino Unido, y Funnel Pixels, en Canadá."
+    ],
+    [
+     "¿Nuestro equipo de marketing puede editar la web?",
+     "Sí. Configuramos un CMS para que publiquen sin depender de un desarrollador."
+    ]
+   ]
+  }
+ },
+ "solutions": {
+  "b2b-ordering-and-catalogues": {
+   "name": "Pedidos B2B y catálogos de productos",
+   "metaTitle": "Portal de pedidos B2B y catálogo de productos online",
+   "metaDescription": "Catálogos de productos online, accesos para distribuidores con precios profesionales, pedidos por volumen y presupuestos para mayoristas y fabricantes. Por WEFIK.",
+   "h1": "Portales de pedidos B2B y catálogos de productos online",
+   "intro": [
+    "El comprador profesional no compra como un consumidor. Sabe lo que quiere, compra en volumen y su precio depende de quién es. Un portal B2B le da un catálogo fiable, sus propios precios y una forma rápida de hacer un pedido o pedir presupuesto.",
+    "En WEFIK creamos catálogos y sistemas de pedidos B2B en WooCommerce, Shopify o una aplicación a medida en Next.js, según el tamaño de tu catálogo, tus reglas de precios y los sistemas con los que debe conectarse."
+   ],
+   "challenges": [
+    [
+     "Precios por cliente",
+     "Cada comprador tiene sus propios precios, descuentos y condiciones de crédito."
+    ],
+    [
+     "Catálogos grandes y técnicos",
+     "Miles de productos con variantes y especificaciones."
+    ],
+    [
+     "Pedidos por teléfono y chat",
+     "Los pedidos llegan por todas partes y hay que volver a teclearlos en el sistema."
+    ],
+    [
+     "Repetir pedidos es lento",
+     "Los clientes habituales piden lo mismo una y otra vez, a mano."
+    ]
+   ],
+   "builds": [
+    [
+     "Catálogo con buscador",
+     "Categorías, filtros, especificaciones y fichas técnicas descargables."
+    ],
+    [
+     "Cuentas de comprador",
+     "Los compradores aprobados ven precios profesionales, cantidades mínimas e historial de pedidos."
+    ],
+    [
+     "Pedidos rápidos y por volumen",
+     "Pedidos por referencia, variantes combinadas en una sola tabla y repetición con un clic."
+    ],
+    [
+     "Solicitud de presupuesto",
+     "Una lista de presupuesto para pedidos grandes o a medida, en lugar de un carrito."
+    ],
+    [
+     "Aprobaciones",
+     "Los nuevos compradores se aprueban antes de ver los precios."
+    ],
+    [
+     "Integraciones",
+     "Stock y pedidos sincronizados con tu software de inventario, facturación o ERP."
+    ]
+   ],
+   "audience": [
+    "Mayoristas y distribuidores",
+    "Fabricantes que venden a distribuidores",
+    "Marcas con socios minoristas",
+    "Proveedores con catálogos grandes"
+   ],
+   "faqs": [
+    [
+     "¿Un B2B es distinto de una tienda online normal?",
+     "Sí: precios por comprador, cantidades mínimas, pedidos por volumen y presupuestos, y casi siempre una aprobación antes de que nadie vea los precios."
+    ],
+    [
+     "¿Puede funcionar sin pago online?",
+     "Sí. Muchos portales B2B reciben pedidos o solicitudes de presupuesto y facturan después, según las condiciones de crédito acordadas."
+    ],
+    [
+     "¿Qué plataforma usan?",
+     "WooCommerce o Shopify para muchos catálogos, y una aplicación a medida en Next.js cuando las reglas de precios o las integraciones son complejas."
+    ]
+   ]
+  },
+  "inventory-and-billing": {
+   "name": "Software de inventario y facturación",
+   "metaTitle": "Software de inventario y facturación para tiendas y pymes",
+   "metaDescription": "Facturación rápida, control de stock y seguimiento de ventas con Tillivo, el software de inventario y facturación de WEFIK, o un sistema a medida para tu negocio.",
+   "h1": "Software de inventario y facturación que cualquiera puede usar en el mostrador",
+   "intro": [
+    "La facturación y el stock son el pulso de una tienda o de un negocio comercial. Cuando viven en papel y en hojas de cálculo, el dueño pierde de vista qué se vende y qué se está agotando. Para eso exactamente creamos Tillivo, nuestro propio software web de facturación e inventario.",
+    "Cuando un negocio necesita más de lo que ofrece Tillivo, creamos un sistema a medida en torno a sus productos, sucursales y contabilidad."
+   ],
+   "challenges": [
+    [
+     "Facturación lenta",
+     "Colas en el mostrador y errores en los tickets hechos a mano."
+    ],
+    [
+     "Stock desconocido",
+     "Nadie sabe seguro qué hay en stock hasta que alguien lo revisa."
+    ],
+    [
+     "Sin visión de las ventas",
+     "El dueño no ve qué productos y qué días generan más ingresos."
+    ],
+    [
+     "Varios sitios que actualizar",
+     "El mostrador, la web y la contabilidad manejan cifras distintas."
+    ]
+   ],
+   "builds": [
+    [
+     "Facturación rápida",
+     "Facturas en segundos, con búsqueda rápida de productos."
+    ],
+    [
+     "Control de stock",
+     "Stock que se actualiza con cada venta y cada compra."
+    ],
+    [
+     "Seguimiento de ventas",
+     "Informes por producto, día y periodo que se leen cómodamente en el móvil."
+    ],
+    [
+     "Catálogo de productos",
+     "Una sola lista de productos para el mostrador y la web."
+    ],
+    [
+     "En la web",
+     "Funciona en el navegador, no hay nada que instalar."
+    ],
+    [
+     "Versiones a medida",
+     "Sucursales, almacenes o procesos especiales cuando los necesites."
+    ]
+   ],
+   "audience": [
+    "Tiendas y comercios",
+    "Pequeñas empresas",
+    "Tiendas en crecimiento",
+    "Comerciantes y mayoristas"
+   ],
+   "faqs": [
+    [
+     "¿Qué es Tillivo?",
+     "Tillivo es el software de inventario y facturación de WEFIK para comercios: facturación rápida, inventario, seguimiento de ventas y catálogo de productos, en una aplicación web."
+    ],
+    [
+     "¿Tengo que instalar algo?",
+     "No. Tillivo funciona en la web, directamente en el navegador."
+    ],
+    [
+     "¿Pueden crear una versión a medida?",
+     "Sí, cuando necesitas sucursales, almacenes o procesos que Tillivo no cubre."
+    ]
+   ]
+  },
+  "quotation-and-invoicing": {
+   "name": "Sistemas de presupuestos y facturación",
+   "metaTitle": "Software de presupuestos y facturas a medida",
+   "metaDescription": "Sistemas de presupuestos con GST, listas de precios, presupuestos en PDF y conversión a factura en un paso. WEFIK usa su propio sistema de presupuestos y crea el tuyo.",
+   "h1": "Sistemas de presupuestos y facturación que convierten presupuestos en pedidos más rápido",
+   "intro": [
+    "En B2B, quien envía primero un presupuesto claro suele ganarse el pedido. Aun así, muchas empresas siguen preparando presupuestos copiando uno viejo en una hoja de cálculo. En WEFIK creamos sistemas que generan presupuestos correctos y con tu marca en minutos.",
+    "Creamos nuestro propio sistema de presupuestos y facturación y lo usamos cada día en WEFIK, así que diseñamos estas herramientas desde el uso real: listas de precios, impuestos, condiciones, versiones y el paso del presupuesto a la factura."
+   ],
+   "challenges": [
+    [
+     "Presupuestos copiados de otros",
+     "Se cuelan precios equivocados y condiciones antiguas."
+    ],
+    [
+     "Responder tarde cuesta pedidos",
+     "Preparar un presupuesto a mano lleva horas."
+    ],
+    [
+     "Versiones que se confunden",
+     "Nadie sabe seguro qué revisión aceptó el cliente."
+    ],
+    [
+     "Volver a teclear las facturas",
+     "Los presupuestos aceptados se escriben de nuevo como facturas."
+    ]
+   ],
+   "builds": [
+    [
+     "Listas de precios",
+     "Productos y servicios con precios actualizados en un solo lugar."
+    ],
+    [
+     "Presupuestos en PDF con tu marca",
+     "Tu logo, tus condiciones y tus datos bancarios en cada presupuesto."
+    ],
+    [
+     "Impuestos y descuentos",
+     "GST por línea, códigos HSN y descuentos calculados automáticamente."
+    ],
+    [
+     "Versiones y estados",
+     "Borrador, enviado, revisado, aceptado y perdido, con historial."
+    ],
+    [
+     "Del presupuesto a la factura",
+     "Los presupuestos aceptados se convierten en facturas en un paso."
+    ],
+    [
+     "Acceso por equipos",
+     "Roles para ventas, contabilidad y dirección."
+    ]
+   ],
+   "audience": [
+    "Proveedores y distribuidores",
+    "Agencias y empresas de servicios",
+    "Fabricantes y contratistas",
+    "Cualquier equipo que envíe muchos presupuestos"
+   ],
+   "faqs": [
+    [
+     "¿Ustedes usan este tipo de sistema?",
+     "Sí. WEFIK creó y usa su propio sistema de presupuestos y facturación para su trabajo con clientes."
+    ],
+    [
+     "¿Puede gestionar el GST?",
+     "Sí: GST por línea, códigos HSN o SAC y los totales que espera tu contable."
+    ],
+    [
+     "¿Se puede conectar con nuestro CRM o nuestra contabilidad?",
+     "Normalmente sí, mediante una integración o exportaciones. Confirmamos qué es posible al inicio."
+    ]
+   ],
+   "ownTool": "El sistema de presupuestos y facturación propio de WEFIK"
+  },
+  "hr-and-employee-portals": {
+   "name": "RR. HH. y portales del empleado",
+   "metaTitle": "Software HRMS y portal del empleado para empresas en crecimiento",
+   "metaDescription": "Fichas de empleados, asistencia, vacaciones y permisos y un portal de autoservicio con WEFIK HRMS, el software de RR. HH. de WEFIK, o un sistema de RR. HH. a medida.",
+   "h1": "Software de RR. HH. y portales del empleado para empresas en crecimiento",
+   "intro": [
+    "Cuando una empresa crece, RR. HH. pasa de una hoja de cálculo a un dolor de cabeza a tiempo completo: fichas, asistencia, permisos y solicitudes sin fin. WEFIK HRMS, nuestro propio software de gestión de RR. HH., lo reúne todo en un solo sistema con un portal donde cada empleado se gestiona lo suyo.",
+    "Para empresas con sus propias normas y cadenas de aprobación, creamos herramientas de RR. HH. a medida."
+   ],
+   "challenges": [
+    [
+     "Fichas por todas partes",
+     "Los datos de los empleados, repartidos entre archivos, correos y formularios."
+    ],
+    [
+     "Permisos por correo",
+     "Solicitudes y aprobaciones que se pierden, y saldos calculados a ojo."
+    ],
+    [
+     "Discusiones por la asistencia",
+     "No hay un registro único en el que todos confíen."
+    ],
+    [
+     "RR. HH. hace papeleo, no gestión de personas",
+     "Las solicitudes rutinarias se comen casi todo el día."
+    ]
+   ],
+   "builds": [
+    [
+     "Fichas de empleados",
+     "Un solo lugar para los datos y documentos de cada empleado."
+    ],
+    [
+     "Asistencia y permisos",
+     "Solicitudes, aprobaciones y saldos, todo registrado."
+    ],
+    [
+     "Portal del empleado",
+     "Autoservicio para que el personal consulte y solicite lo que necesita."
+    ],
+    [
+     "Acceso por roles",
+     "Empleados, responsables y RR. HH. ven cada uno lo que les corresponde."
+    ],
+    [
+     "En la web",
+     "Funciona en el navegador, en el ordenador y en el móvil."
+    ],
+    [
+     "Reglas a medida",
+     "Cadenas de aprobación y políticas creadas para tu empresa."
+    ]
+   ],
+   "audience": [
+    "Empresas en crecimiento",
+    "Equipos de RR. HH.",
+    "Negocios con varias sedes",
+    "Startups que formalizan sus RR. HH."
+   ],
+   "faqs": [
+    [
+     "¿Qué es WEFIK HRMS?",
+     "El software de gestión de RR. HH. de WEFIK: fichas de empleados, asistencia y permisos, operaciones de RR. HH. y un portal de autoservicio con acceso por roles."
+    ],
+    [
+     "¿Los empleados pueden usarlo en el móvil?",
+     "Sí, funciona en la web y se usa desde el navegador del teléfono."
+    ],
+    [
+     "¿Puede seguir nuestro proceso de aprobación?",
+     "Podemos configurar o crear cadenas de aprobación que se ajusten a tus políticas."
+    ]
+   ]
+  },
+  "restaurant-ordering-and-reservations": {
+   "name": "Pedidos y reservas para restaurantes",
+   "metaTitle": "Software de facturación, reservas y pedidos online para restaurantes",
+   "metaDescription": "Facturación, reservas de mesa, pedidos online y pedidos para oficinas con ZuEat, el sistema para restaurantes de WEFIK, más webs de restaurante que llenan mesas.",
+   "h1": "Facturación, reservas y pedidos online para restaurantes",
+   "intro": [
+    "Un restaurante vive de la rapidez: cuentas ágiles, reservas sin fricción y pedidos que nunca se pierden. ZuEat, el sistema de gestión para restaurantes de WEFIK, reúne en un solo lugar la facturación, las reservas y los pedidos de comida para oficinas.",
+    "Combínalo con una web de restaurante, como la que creamos para Bollywood Bites en Los Ángeles, y tus clientes podrán ver la carta, reservar mesa y pedir directamente."
+   ],
+   "challenges": [
+    [
+     "Reservas perdidas",
+     "Las reservas por teléfono se escapan en la hora punta."
+    ],
+    [
+     "Cobro lento",
+     "Las noches de mucho trabajo traen colas y errores en caja."
+    ],
+    [
+     "Comisiones de las apps",
+     "Las plataformas de delivery se quedan con buena parte de cada pedido."
+    ],
+    [
+     "Pedidos de oficina por teléfono",
+     "Los pedidos de almuerzo de empresas llegan en llamadas y mensajes caóticos."
+    ]
+   ],
+   "builds": [
+    [
+     "Facturación para restaurantes",
+     "Cuentas rápidas y exactas en pleno servicio."
+    ],
+    [
+     "Reservas de mesa",
+     "Todas las reservas registradas en un solo lugar."
+    ],
+    [
+     "Pedidos de comida para oficinas",
+     "Una forma sencilla de que las oficinas pidan sus comidas."
+    ],
+    [
+     "Gestión de pedidos",
+     "Cada pedido controlado desde que se hace hasta que se entrega."
+    ],
+    [
+     "Pedidos online directos",
+     "Pedidos desde tu propia web."
+    ],
+    [
+     "Web del restaurante",
+     "Páginas de carta, catering y reservas que posicionan."
+    ]
+   ],
+   "audience": [
+    "Restaurantes y cafeterías",
+    "Cocinas virtuales",
+    "Empresas de catering",
+    "Restaurantes que sirven a oficinas"
+   ],
+   "faqs": [
+    [
+     "¿Qué hace ZuEat?",
+     "ZuEat es el sistema de gestión para restaurantes de WEFIK: facturación, reservas de mesa, pedidos de comida para oficinas y gestión de pedidos."
+    ],
+    [
+     "¿ZuEat ya está disponible?",
+     "Escríbenos para ver una demo y hablar de lo que necesita tu restaurante."
+    ],
+    [
+     "¿También pueden crear nuestra web?",
+     "Sí. Mira el caso de éxito de Bollywood Bites: una web de restaurante completa que diseñamos y desarrollamos."
+    ]
+   ]
+  },
+  "ai-customer-support": {
+   "name": "Atención al cliente con IA y chatbots",
+   "metaTitle": "Desarrollo de chatbots con IA y sistemas de atención al cliente",
+   "metaDescription": "Chatbots con IA entrenados con tu propio contenido, con paso a una persona, que se integran en cualquier web. WeFu, el sistema de atención de WEFIK, responde a toda hora.",
+   "h1": "Chatbots con IA y atención al cliente que responden a cualquier hora",
+   "intro": [
+    "Los clientes esperan respuestas al instante, y la mayoría de las empresas no puede tener atención al cliente las 24 horas. WeFu, el sistema de atención al cliente con IA de WEFIK, responde a partir de tu propio contenido y pasa la conversación a una persona cuando corresponde.",
+    "WeFu funciona en la propia wefik.in, así que puedes probarlo aquí mismo: responde preguntas sobre los servicios y productos de WEFIK y pasa los contactos a nuestro equipo."
+   ],
+   "challenges": [
+    [
+     "Las mismas preguntas todo el día",
+     "El equipo responde una y otra vez sobre precios, horarios y políticas."
+    ],
+    [
+     "Nadie responde de noche",
+     "Las consultas fuera de horario esperan hasta la mañana, o se van a otro sitio."
+    ],
+    [
+     "Los bots genéricos frustran",
+     "Un bot que no conoce tu negocio molesta a tus clientes."
+    ],
+    [
+     "Se escapan oportunidades",
+     "Las visitas se van sin que nadie recoja sus datos."
+    ]
+   ],
+   "builds": [
+    [
+     "Entrenado con tu contenido",
+     "Las respuestas salen de tu web, tus documentos y tus preguntas frecuentes."
+    ],
+    [
+     "Paso a una persona",
+     "La conversación pasa a alguien de tu equipo cuando hace falta."
+    ],
+    [
+     "Captación de contactos",
+     "Las visitas interesadas dejan sus datos para tu equipo."
+    ],
+    [
+     "Compatible con cualquier tecnología",
+     "Se integra en cualquier web o se conecta mediante API."
+    ],
+    [
+     "Avisos",
+     "Los nuevos contactos y traspasos llegan a tu equipo al instante."
+    ],
+    [
+     "Mejora continua",
+     "Las respuestas mejoran a partir de conversaciones reales."
+    ]
+   ],
+   "audience": [
+    "Tiendas online",
+    "Empresas de servicios",
+    "SaaS y apps",
+    "Clínicas y centros educativos"
+   ],
+   "faqs": [
+    [
+     "¿Puedo probar WeFu?",
+     "Sí: es el asistente de wefik.in. Pregúntale por los servicios de WEFIK."
+    ],
+    [
+     "¿Se inventará cosas?",
+     "WeFu responde a partir de tu propio contenido y, cuando no está seguro, pasa la conversación a una persona en lugar de adivinar."
+    ],
+    [
+     "¿Funciona con la plataforma de nuestra web?",
+     "WeFu está hecho para integrarse en prácticamente cualquier web o conectarse mediante una API."
+    ]
+   ]
+  },
+  "online-booking-and-enquiries": {
+   "name": "Sistemas de reservas y consultas online",
+   "metaTitle": "Sistemas de reservas, citas y formularios de consulta online",
+   "metaDescription": "Solicitudes de servicio, reserva de citas, formularios de presupuesto y seguimiento de contactos para empresas de servicios, clínicas y contratistas. Por WEFIK.",
+   "h1": "Sistemas de reservas y consultas online para que no se te escape ningún cliente",
+   "intro": [
+    "Para una empresa de servicios, cada llamada perdida es un trabajo perdido. Un sistema de reservas o consultas online recoge la solicitud con todos los datos, a cualquier hora, y la pone delante de tu equipo.",
+    "Hemos creado formularios de solicitud de servicio y de colaboradores para una empresa de reparación de electrodomésticos, flujos de presupuesto y contacto para una empresa de restauración de Viena, y el sistema de contactos que mueve la propia web de WEFIK."
+   ],
+   "challenges": [
+    [
+     "Consultas sin datos",
+     "Cada trabajo empieza con una llamada para preguntar lo básico."
+    ],
+    [
+     "Solicitudes en muchos buzones",
+     "Correo, WhatsApp y llamadas, sin una lista única."
+    ],
+    [
+     "Seguimiento lento",
+     "La primera empresa en responder suele quedarse con el trabajo."
+    ],
+    [
+     "Sin registro de resultados",
+     "Nadie sabe qué consultas acabaron siendo clientes."
+    ]
+   ],
+   "builds": [
+    [
+     "Formularios inteligentes",
+     "Piden exactamente lo que necesitas para presupuestar o reservar."
+    ],
+    [
+     "Reserva de citas",
+     "Horarios disponibles, confirmaciones y recordatorios."
+    ],
+    [
+     "Avisos al instante",
+     "Las nuevas solicitudes llegan a tu equipo por correo o apps de mensajería."
+    ],
+    [
+     "Seguimiento de contactos",
+     "Cada consulta registrada con su estado."
+    ],
+    [
+     "Protección antispam",
+     "Formularios que frenan a los bots sin molestar a las personas."
+    ],
+    [
+     "Informes",
+     "Descubre qué páginas y canales traen consultas."
+    ]
+   ],
+   "audience": [
+    "Reparaciones y servicios para el hogar",
+    "Clínicas",
+    "Contratistas",
+    "Consultores y despachos"
+   ],
+   "faqs": [
+    [
+     "¿Las consultas pueden llegarnos al instante?",
+     "Sí, por correo y apps de mensajería, para que tu equipo responda mientras el cliente aún está decidiendo."
+    ],
+    [
+     "¿Los clientes pueden elegir la hora de su cita?",
+     "Sí, con horarios disponibles, confirmaciones y recordatorios."
+    ],
+    [
+     "¿Pueden conectarlo con nuestro CRM?",
+     "Sí, o podemos configurar un CRM sencillo si todavía no tienes uno."
+    ]
+   ]
+  }
+ },
+ "locations": {
+  "united-kingdom": {
+   "name": "Reino Unido",
+   "metaTitle": "Diseño y desarrollo web para empresas del Reino Unido",
+   "metaDescription": "WEFIK ha diseñado y desarrollado webs para empresas británicas como Market Dojo, Nelson Park y TrentFash. Diseño web, desarrollo y WordPress desde Calcuta.",
+   "h1": "Diseño y desarrollo web para empresas del Reino Unido",
+   "intro": [
+    "WEFIK ha creado webs para empresas británicas de software, inmobiliaria y moda: Market Dojo, una empresa de software de eSourcing y compras; Nelson Park, un polígono industrial en Cramlington gestionado por Northern Trust; y TrentFash, una marca de moda afrocéntrica.",
+    "Trabajamos desde Calcuta, en la India, que va entre cuatro horas y media y cinco horas y media por delante del Reino Unido. Tu mañana coincide con nuestra tarde: lo que preguntas antes de comer en Londres suele tener respuesta el mismo día, y el trabajo avanza mientras duermes."
+   ],
+   "faqs": [
+    [
+     "¿Tienen oficina en el Reino Unido?",
+     "No. Las oficinas de WEFIK están en Calcuta, en la India. Trabajamos con clientes británicos a distancia, por videollamada, correo y herramientas de proyecto compartidas."
+    ],
+    [
+     "¿Con qué empresas británicas han trabajado?",
+     "Market Dojo (software de compras), el polígono industrial Nelson Park en Cramlington y TrentFash (moda). Sus casos de éxito están en nuestra página de proyectos."
+    ],
+    [
+     "¿Cuándo podemos hablar?",
+     "Las mañanas y primeras horas de la tarde en el Reino Unido coinciden con nuestra jornada, ideal para llamadas periódicas."
+    ]
+   ]
+  },
+  "united-states": {
+   "name": "Estados Unidos",
+   "metaTitle": "Diseño y desarrollo web para empresas de Estados Unidos",
+   "metaDescription": "WEFIK ha diseñado y desarrollado webs para clientes de EE. UU. como Bollywood Bites en Los Ángeles y Yard Runners. Diseño y desarrollo web desde Calcuta.",
+   "h1": "Diseño y desarrollo web para empresas de Estados Unidos",
+   "intro": [
+    "Nuestro trabajo en Estados Unidos incluye el rediseño completo de Bollywood Bites, un restaurante indio en Westwood, Los Ángeles, con su catering y sus food trucks, y Yard Runners, la web de una campaña que celebra el legado de las universidades históricamente negras (HBCU).",
+    "Trabajamos desde Calcuta, en la India, entre nueve horas y media y doce horas y media por delante de los husos horarios de EE. UU. Tus mañanas coinciden con nuestra tarde para las llamadas, y gran parte del trabajo avanza mientras tú duermes."
+   ],
+   "faqs": [
+    [
+     "¿Tienen oficina en Estados Unidos?",
+     "No. WEFIK tiene su sede en Calcuta, en la India, y trabaja con clientes de EE. UU. a distancia."
+    ],
+    [
+     "¿Qué proyectos han hecho en Estados Unidos?",
+     "Bollywood Bites, un restaurante de Los Ángeles, y Yard Runners, una plataforma sobre la cultura de las HBCU. Los dos casos de éxito están en nuestra página de proyectos."
+    ],
+    [
+     "¿Cómo organizamos las llamadas?",
+     "Programamos las llamadas por la mañana en EE. UU., que para nosotros es la tarde-noche."
+    ]
+   ]
+  }
  }
 }

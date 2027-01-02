@@ -146,7 +146,8 @@ export default function LandingPage({ section, page, works = [] }) {
         <div className="ex-copy">
           <nav aria-label="Breadcrumb" className="mb-4">
             <TransitionLink href={`/${section}`} className="more">
-              ← {t(meta.back.key, meta.back.en)}
+              <span className="rtl-flip">←</span>{" "}
+              {t(meta.back.key, meta.back.en)}
             </TransitionLink>
           </nav>
           <p className="eyebrow">{page.name}</p>
