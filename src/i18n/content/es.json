@@ -1,1 +1,1461 @@
-{ "services": {}, "products": {} }
+{
+ "services": {
+  "web-design": {
+   "name": "Diseño web",
+   "h1": "Agencia de diseño web en Calcuta",
+   "metaTitle": "Agencia de diseño web en Calcuta",
+   "metaDescription": "WEFIK diseña webs rápidas, responsive y listas para SEO para startups y empresas en Calcuta y toda la India. Diseño a medida, sin plantillas.",
+   "intro": [
+    "WEFIK es una agencia de diseño web en Calcuta que diseña cada sitio para cumplir una misión: convertir visitantes en clientes. Cada diseño es a medida, pensado para tu marca, tu público y la acción que quieres que la gente realice.",
+    "Diseñamos para todas las pantallas desde el primer día, cuidamos que las páginas sean rápidas y fáciles de encontrar en buscadores, y creamos un prototipo antes de desarrollar nada. Así ves y apruebas cómo funciona tu web, no solo cómo se ve."
+   ],
+   "includes": [
+    [
+     "Diseño web a medida",
+     "Diseños creados para tu marca y tu público, nunca una plantilla revendida."
+    ],
+    [
+     "Diseño responsive",
+     "Páginas que funcionan en móviles, tablets y ordenadores desde el primer día."
+    ],
+    [
+     "Velocidad y bases de SEO",
+     "Estructura limpia, carga rápida y SEO on-page integrados en el diseño."
+    ],
+    [
+     "Prototipos interactivos",
+     "Recorre tu web con un clic antes de empezar el desarrollo."
+    ],
+    [
+     "Accesibilidad ante todo",
+     "Páginas legibles y navegables con teclado, que más personas pueden usar."
+    ],
+    [
+     "Páginas orientadas a la conversión",
+     "Llamadas a la acción claras que convierten visitas en consultas."
+    ]
+   ],
+   "audience": [
+    "Startups que lanzan su primera web",
+    "Empresas que quieren renovar una web anticuada",
+    "Marcas que necesitan una web a la altura de su nueva identidad"
+   ],
+   "faqs": [
+    [
+     "¿Usan plantillas?",
+     "No. Cada web de WEFIK se diseña desde cero en torno a tu marca y tus objetivos."
+    ],
+    [
+     "¿Mi web funcionará en el móvil?",
+     "Sí. Todos nuestros diseños son totalmente responsive y los probamos en móviles, tablets y ordenadores."
+    ],
+    [
+     "¿El diseño está pensado para SEO?",
+     "Sí. Diseñamos pensando en la velocidad, una estructura de página limpia y el SEO on-page, para que los buscadores puedan leer y posicionar tus páginas."
+    ],
+    [
+     "¿Trabajan con clientes fuera de Calcuta?",
+     "Sí. Estamos en Calcuta y trabajamos con startups y empresas de toda la India."
+    ]
+   ]
+  },
+  "web-development": {
+   "name": "Desarrollo web",
+   "h1": "Empresa de desarrollo web en Calcuta",
+   "metaTitle": "Empresa de desarrollo web en Calcuta",
+   "metaDescription": "WEFIK desarrolla webs y plataformas rápidas, seguras y escalables con Next.js, React y más. Empresa de desarrollo web en Calcuta para toda la India.",
+   "intro": [
+    "WEFIK es una empresa de desarrollo web en Calcuta que convierte diseños en sitios y plataformas rápidos, seguros y fáciles de mantener. Escribimos código limpio con tecnología moderna y probada, para que tu web siga rindiendo a medida que tu negocio crece.",
+    "Desde webs corporativas hasta e-commerce y plataformas a medida, nos encargamos del desarrollo, las integraciones y el lanzamiento."
+   ],
+   "includes": [
+    [
+     "Webs a medida",
+     "Creadas con Next.js, React, Vue, Nuxt o Angular, según lo que pida el proyecto."
+    ],
+    [
+     "E-commerce",
+     "Tiendas online en Shopify, WordPress o con tecnología a medida."
+    ],
+    [
+     "Integración con CMS",
+     "Edita tu propio contenido con Sanity, Strapi o WordPress."
+    ],
+    [
+     "Desarrollo de APIs",
+     "Back ends e integraciones con las herramientas que ya usas."
+    ],
+    [
+     "Rendimiento y seguridad",
+     "Páginas rápidas, código seguro y buenas prácticas de serie."
+    ],
+    [
+     "Lanzamiento y soporte",
+     "Despliegue, monitorización y mejoras continuas."
+    ]
+   ],
+   "audience": [
+    "Empresas que necesitan algo más que una web de plantilla",
+    "Equipos que quieren pasar a una tecnología moderna y más rápida",
+    "Marcas que venden online"
+   ],
+   "faqs": [
+    [
+     "¿Qué tecnologías usan?",
+     "Trabajamos con Next.js, React, Vue, Nuxt, Angular, Python, Strapi, Sanity, Shopify y WordPress, y elegimos lo que mejor encaja con tu proyecto."
+    ],
+    [
+     "¿Pueden rehacer mi web actual?",
+     "Sí. Podemos rediseñar y reconstruir tu web sobre una tecnología más rápida y fácil de mantener."
+    ],
+    [
+     "¿Podré actualizar el contenido yo mismo?",
+     "Sí. Conectamos un gestor de contenidos para que tu equipo edite las páginas sin tocar código."
+    ],
+    [
+     "¿Cómo empiezo un proyecto?",
+     "Envíanos un mensaje o agenda una llamada de 30 minutos. Respondemos a cada consulta en menos de 24 horas."
+    ]
+   ]
+  },
+  "web-app-development": {
+   "name": "Desarrollo de web apps y SaaS",
+   "h1": "Desarrollo de web apps y productos SaaS",
+   "metaTitle": "Empresa de desarrollo de web apps y SaaS en la India",
+   "metaDescription": "WEFIK diseña y desarrolla web apps, plataformas SaaS y dashboards, desde la investigación de usuarios hasta el lanzamiento. Desde Calcuta para toda la India.",
+   "intro": [
+    "WEFIK diseña y desarrolla productos digitales: web apps, plataformas SaaS y dashboards de datos que da gusto usar. Unimos investigación de usuarios y diseño de producto con una ingeniería sólida, para que tu producto funcione tan bien como se ve.",
+    "Mantenemos una experiencia coherente en todos los dispositivos y creamos un sistema de diseño que permite a tu producto crecer sin perder calidad."
+   ],
+   "includes": [
+    [
+     "Diseño de producto y UX",
+     "Investigación de usuarios, flujos e interfaces para web y apps móviles."
+    ],
+    [
+     "Desarrollo de web apps",
+     "Front ends y back ends modernos y escalables."
+    ],
+    [
+     "Dashboards y visualización de datos",
+     "Vistas claras de datos complejos."
+    ],
+    [
+     "Sistemas de diseño",
+     "Componentes reutilizables que mantienen tu producto coherente."
+    ],
+    [
+     "APIs e integraciones",
+     "Conecta pagos, autenticación, analítica y herramientas de terceros."
+    ],
+    [
+     "Pruebas con usuarios",
+     "Valida el producto con usuarios reales antes y después del lanzamiento."
+    ]
+   ],
+   "audience": [
+    "Fundadores que crean un producto SaaS",
+    "Empresas que digitalizan un proceso interno",
+    "Equipos que necesitan un dashboard o un portal"
+   ],
+   "faqs": [
+    [
+     "¿Diseñan y desarrollan, o solo una de las dos cosas?",
+     "Ambas. Podemos llevar un producto desde la investigación y el diseño hasta el desarrollo y el lanzamiento."
+    ],
+    [
+     "¿Pueden trabajar sobre un producto que ya existe?",
+     "Sí. Podemos auditar, rediseñar o ampliar un producto que ya esté en marcha."
+    ],
+    [
+     "¿Diseñan apps móviles?",
+     "Sí. Diseñamos interfaces para apps móviles y web con una experiencia coherente en todas las plataformas."
+    ],
+    [
+     "¿Cómo empiezo?",
+     "Cuéntanos tu producto a través del formulario de contacto o agenda una llamada de 30 minutos."
+    ]
+   ]
+  },
+  "ui-ux-design": {
+   "name": "Diseño UI/UX",
+   "h1": "Agencia de diseño UI/UX en Calcuta",
+   "metaTitle": "Agencia de diseño UI/UX en Calcuta",
+   "metaDescription": "Los diseñadores UI/UX de WEFIK mapean el recorrido del usuario, crean wireframes y prototipos y diseñan interfaces que convierten. Calcuta, India.",
+   "intro": [
+    "WEFIK es una agencia de diseño UI/UX en Calcuta. Diseñamos experiencias fáciles de usar y pensadas para convertir, combinando creatividad con investigación centrada en las personas.",
+    "Mapeamos cada punto de contacto, desde la primera visita hasta la acción final, para que tus usuarios disfruten de un recorrido fluido y tú obtengas resultados medibles."
+   ],
+   "includes": [
+    [
+     "Mapa del recorrido del usuario",
+     "Entiende cómo se mueven las personas por tu producto."
+    ],
+    [
+     "Arquitectura de la información",
+     "Organiza el contenido para que sea fácil de encontrar."
+    ],
+    [
+     "Wireframes y prototipos",
+     "Prueba ideas rápido antes de construirlas."
+    ],
+    [
+     "Diseño de interfaces",
+     "Pantallas pulidas y fieles a tu marca para web y móvil."
+    ],
+    [
+     "UX orientada a la conversión",
+     "Elimina fricciones en registros, compras y consultas."
+    ],
+    [
+     "Auditorías de usabilidad",
+     "Descubre y resuelve lo que frena a tus usuarios en tu web o app actual."
+    ]
+   ],
+   "audience": [
+    "Productos con pocas altas o compras",
+    "Apps nuevas que necesitan una experiencia de usuario clara",
+    "Equipos que preparan un rediseño"
+   ],
+   "faqs": [
+    [
+     "¿Qué diferencia hay entre UI y UX?",
+     "La UX es cómo funciona y fluye la experiencia; la UI es cómo se ve cada pantalla. Diseñamos ambas a la vez."
+    ],
+    [
+     "¿Pueden auditar mi web o app actual?",
+     "Sí. Nuestras auditorías de usabilidad detectan dónde se atascan tus usuarios y qué conviene resolver primero."
+    ],
+    [
+     "¿Entregan los archivos a los desarrolladores?",
+     "Sí, o nuestros propios desarrolladores pueden construir el diseño por ti."
+    ],
+    [
+     "¿Trabajan en remoto?",
+     "Sí. Trabajamos con clientes de toda la India desde nuestro estudio en Calcuta."
+    ]
+   ]
+  },
+  "branding": {
+   "name": "Branding",
+   "h1": "Agencia de branding e identidad de marca en Calcuta",
+   "metaTitle": "Agencia de branding en Calcuta",
+   "metaDescription": "WEFIK crea logotipos, manuales de marca e identidades visuales que hacen memorables a las empresas. Agencia de branding en Calcuta para toda la India.",
+   "intro": [
+    "Tu marca es mucho más que un logo: es la historia que la gente recuerda. WEFIK es una agencia de branding en Calcuta que define tu voz, tu lenguaje visual y tu personalidad en cada punto de contacto.",
+    "Creamos identidades de marca coherentes desde tu web hasta tus redes sociales, para que tus clientes te reconozcan en todas partes."
+   ],
+   "includes": [
+    [
+     "Estrategia de marca",
+     "Posicionamiento, público y voz que te hacen diferente."
+    ],
+    [
+     "Diseño de logotipo",
+     "Un símbolo con carácter que funciona en cualquier tamaño."
+    ],
+    [
+     "Manual de marca",
+     "Normas que mantienen tu marca coherente."
+    ],
+    [
+     "Tipografía y sistema de color",
+     "Un lenguaje visual que puedes aplicar en cualquier lugar."
+    ],
+    [
+     "Kits para redes sociales",
+     "Plantillas listas para usar en tus canales."
+    ],
+    [
+     "Implantación de marca",
+     "Aplica la nueva identidad a tu web y a tu marketing."
+    ]
+   ],
+   "audience": [
+    "Negocios nuevos que lanzan su marca",
+    "Empresas que renuevan una identidad anticuada",
+    "Startups que se preparan para captar inversión o escalar"
+   ],
+   "faqs": [
+    [
+     "¿Qué recibo al final?",
+     "Un logotipo, un manual de marca, tipografía y sistema de color, y recursos para tu web y tus redes sociales."
+    ],
+    [
+     "¿Pueden renovar mi marca actual?",
+     "Sí. Podemos hacer evolucionar tu identidad actual en lugar de empezar de cero."
+    ],
+    [
+     "¿También pueden crear la web?",
+     "Sí. Diseñamos y desarrollamos webs a juego con tu nueva marca."
+    ],
+    [
+     "¿Cómo empiezo?",
+     "Envíanos una consulta o agenda una llamada de 30 minutos para hablar de tu marca."
+    ]
+   ]
+  },
+  "digital-marketing": {
+   "name": "Marketing digital",
+   "h1": "Agencia de marketing digital en Calcuta",
+   "metaTitle": "Agencia de marketing digital en Calcuta",
+   "metaDescription": "WEFIK planifica y gestiona campañas en redes sociales, contenido y publicidad digital que dan visibilidad a tu marca. Agencia de marketing digital en Calcuta.",
+   "intro": [
+    "WEFIK es una agencia de marketing digital en Calcuta que crea contenidos y campañas de alto impacto para que tu marca se vea, se recuerde y se elija.",
+    "De la estrategia de contenidos a las campañas en redes, el video y la publicidad digital, conectamos tu marketing con una web pensada para convertir, para que la atención se transforme en consultas."
+   ],
+   "includes": [
+    [
+     "Marketing en redes sociales",
+     "Campañas y contenido para los canales que usan tus clientes."
+    ],
+    [
+     "Publicidad digital",
+     "Campañas segmentadas que llegan a las personas adecuadas."
+    ],
+    [
+     "Estrategia de contenidos",
+     "Un plan de qué publicar, dónde y por qué."
+    ],
+    [
+     "Video y motion graphics",
+     "Piezas visuales que detienen el scroll en anuncios y redes."
+    ],
+    [
+     "Creatividades de marketing",
+     "Diseños fieles a tu marca, listos para cada campaña."
+    ],
+    [
+     "Webs listas para SEO",
+     "Landing pages pensadas para buscadores y para convertir."
+    ]
+   ],
+   "audience": [
+    "Empresas que necesitan más clientes potenciales online",
+    "Marcas que lanzan un producto o una campaña",
+    "Empresas con poca presencia en redes"
+   ],
+   "faqs": [
+    [
+     "¿En qué canales trabajan?",
+     "Planificamos las campañas según dónde estén tus clientes, incluidas las redes sociales y la publicidad digital."
+    ],
+    [
+     "¿También crean el contenido?",
+     "Sí. Producimos las piezas visuales, los videos y los textos de tus campañas."
+    ],
+    [
+     "¿Pueden mejorar también mi web?",
+     "Sí. Creamos landing pages y webs diseñadas para convertir el tráfico de tus campañas en consultas."
+    ],
+    [
+     "¿Trabajan con empresas fuera de Calcuta?",
+     "Sí. Trabajamos con clientes de toda la India."
+    ]
+   ]
+  },
+  "shopify-development": {
+   "name": "Desarrollo en Shopify",
+   "h1": "Agencia de desarrollo Shopify en la India",
+   "metaTitle": "Agencia de desarrollo Shopify en Calcuta, India",
+   "metaDescription": "WEFIK diseña y crea tiendas Shopify que cargan rápido y venden más: temas a medida, configuración e integraciones. Desde Calcuta para toda la India.",
+   "intro": [
+    "WEFIK crea tiendas Shopify con aspecto premium y pensadas para vender. Diseñamos escaparates a medida, configuramos tus productos y pagos, y conectamos las apps que tu negocio necesita.",
+    "Cada tienda es responsive, rápida y está estructurada para buscadores, para que tus clientes te encuentren y compren fácilmente desde cualquier dispositivo."
+   ],
+   "includes": [
+    [
+     "Configuración de tienda Shopify",
+     "Productos, colecciones, pagos y envíos listos."
+    ],
+    [
+     "Diseño de tema a medida",
+     "Un escaparate diseñado en torno a tu marca."
+    ],
+    [
+     "Migración de tienda",
+     "Pásate a Shopify desde otra plataforma."
+    ],
+    [
+     "Integración de apps y herramientas",
+     "Conecta herramientas de marketing, inventario y atención al cliente."
+    ],
+    [
+     "Optimización de la conversión",
+     "Fichas de producto y checkout pensados para convertir."
+    ],
+    [
+     "Velocidad y SEO",
+     "Páginas de producto y colección rápidas y optimizadas para buscadores."
+    ]
+   ],
+   "audience": [
+    "Marcas que lanzan su tienda online",
+    "Vendedores que se pasan a Shopify",
+    "Tiendas que necesitan un rediseño para vender más"
+   ],
+   "faqs": [
+    [
+     "¿Pueden personalizar mi tema de Shopify?",
+     "Sí. Diseñamos y desarrollamos temas a medida en lugar de usar un aspecto genérico."
+    ],
+    [
+     "¿Pueden pasar mi tienda a Shopify?",
+     "Sí. Migramos tus productos y contenidos desde otra plataforma."
+    ],
+    [
+     "¿Mi tienda funcionará en el móvil?",
+     "Sí. Todas las tiendas que creamos son responsive y las probamos en dispositivos móviles."
+    ],
+    [
+     "¿Cómo empiezo?",
+     "Envíanos los datos de tu tienda a través del formulario de contacto o agenda una llamada de 30 minutos."
+    ]
+   ]
+  },
+  "wordpress-development": {
+   "name": "Desarrollo en WordPress",
+   "h1": "Empresa de desarrollo WordPress en Calcuta",
+   "metaTitle": "Empresa de desarrollo WordPress en Calcuta",
+   "metaDescription": "WEFIK crea webs en WordPress a medida, rápidas y seguras, que tu equipo puede actualizar con facilidad. Desarrollo WordPress en Calcuta para toda la India.",
+   "intro": [
+    "WEFIK crea webs en WordPress a medida, rápidas, seguras y fáciles de actualizar para tu equipo. Tendrás un sitio diseñado para tu marca, no un tema genérico y pesado.",
+    "Configuramos la experiencia de edición para que tu equipo publique páginas y artículos del blog sin necesidad de un desarrollador."
+   ],
+   "includes": [
+    [
+     "Temas de WordPress a medida",
+     "Diseñados para tu marca y construidos ligeros."
+    ],
+    [
+     "Tiendas WooCommerce",
+     "Vende online desde tu web en WordPress."
+    ],
+    [
+     "Edición de contenido sencilla",
+     "Publica páginas y artículos sin código."
+    ],
+    [
+     "Optimización de velocidad",
+     "Carga más rápida para tus visitantes y para los buscadores."
+    ],
+    [
+     "Seguridad y actualizaciones",
+     "Configuración reforzada y actualizaciones seguras."
+    ],
+    [
+     "Migración y rediseño",
+     "Traslada o reconstruye una web en WordPress que ya existe."
+    ]
+   ],
+   "audience": [
+    "Empresas que publican contenido con frecuencia",
+    "Equipos que quieren editar su propia web",
+    "Propietarios de webs en WordPress lentas o anticuadas"
+   ],
+   "faqs": [
+    [
+     "¿Mi equipo podrá actualizar la web?",
+     "Sí. Configuramos WordPress para que tu equipo edite páginas y publique artículos con facilidad."
+    ],
+    [
+     "¿Pueden acelerar mi web actual en WordPress?",
+     "Sí. Optimizamos o reconstruimos webs en WordPress que van lentas."
+    ],
+    [
+     "¿Crean tiendas online en WordPress?",
+     "Sí, con WooCommerce."
+    ],
+    [
+     "¿Cómo empiezo?",
+     "Envíanos una consulta o agenda una llamada de 30 minutos."
+    ]
+   ]
+  },
+  "website-maintenance": {
+   "name": "Mantenimiento web",
+   "h1": "Servicios de mantenimiento web asequibles",
+   "metaTitle": "Mantenimiento web asequible en Calcuta",
+   "metaDescription": "Mantenimiento web de WEFIK: actualizaciones, copias de seguridad, seguridad y velocidad para WordPress, Shopify y webs a medida, con cuota mensual asequible.",
+   "summary": "Actualizaciones, copias de seguridad, seguridad, velocidad y cambios de contenido asequibles para cualquier web.",
+   "intro": [
+    "El mantenimiento web es donde WEFIK brilla. Mantenemos las webs de empresa rápidas, seguras y al día, a un precio que tiene sentido tanto para startups y pequeños negocios como para marcas en crecimiento. Tendrás a un equipo con experiencia cuidando tu web, sin pagar tarifas de gran agencia.",
+    "Nos ocupamos de las actualizaciones, las copias de seguridad, las revisiones de seguridad, la corrección de errores, la velocidad y los cambios de contenido, para que tu web siga funcionando mientras tú te centras en tu negocio. Mantenemos webs en WordPress, Shopify, Next.js y a medida, incluso las que no hemos creado nosotros."
+   ],
+   "includes": [
+    [
+     "Actualizaciones y parches",
+     "Actualizaciones del núcleo, temas, plugins y frameworks, aplicadas y probadas con seguridad."
+    ],
+    [
+     "Copias de seguridad y recuperación",
+     "Copias automáticas y periódicas para restaurar tu web en poco tiempo."
+    ],
+    [
+     "Monitorización de seguridad",
+     "Análisis de malware, refuerzo y soluciones rápidas cuando algo no va bien."
+    ],
+    [
+     "Optimización de velocidad",
+     "Revisiones y ajustes continuos para que tus páginas carguen rápido."
+    ],
+    [
+     "Cambios de contenido y diseño",
+     "Textos, imágenes, páginas y pequeños ajustes de diseño siempre que los necesites."
+    ],
+    [
+     "Monitorización de disponibilidad",
+     "Vigilamos tu web las 24 horas y actuamos rápido si se cae."
+    ]
+   ],
+   "audience": [
+    "Empresas que quieren una web fiable sin tener un desarrollador en plantilla",
+    "Propietarios de webs en WordPress, Shopify o a medida creadas por otros",
+    "Equipos que necesitan soporte continuo y asequible, no arreglos puntuales"
+   ],
+   "faqs": [
+    [
+     "¿Por qué elegir WEFIK para el mantenimiento web?",
+     "Combinamos un equipo con experiencia y muy implicado con algunos de los planes de mantenimiento más asequibles del mercado, para que tu web reciba cuidado experto a un precio justo."
+    ],
+    [
+     "¿Pueden mantener una web que no crearon ustedes?",
+     "Sí. Mantenemos webs en WordPress, Shopify, Next.js y a medida, las haya creado quien las haya creado. Empezamos revisando el sitio para saber exactamente qué vamos a cuidar."
+    ],
+    [
+     "¿Qué incluye el mantenimiento web?",
+     "Actualizaciones, copias de seguridad, monitorización de seguridad, optimización de velocidad, monitorización de disponibilidad, corrección de errores y cambios de contenido. Adaptamos cada plan a lo que necesita tu web."
+    ],
+    [
+     "¿Cuánto cuesta el mantenimiento web?",
+     "Nuestros planes son asequibles y se adaptan al tamaño y las necesidades de tu web. Envíanos tu web y te recomendaremos el plan adecuado."
+    ]
+   ]
+  },
+  "crm-solutions": {
+   "name": "Soluciones CRM",
+   "h1": "Soluciones CRM y automatización de ventas",
+   "metaTitle": "Desarrollo, implantación y automatización de CRM",
+   "metaDescription": "WEFIK implanta, desarrolla e integra CRM con automatización de ventas y marketing para que tu equipo gestione clientes y cierre ventas más rápido.",
+   "summary": "CRM a medida y automatización de ventas y marketing para que tu equipo cierre más ventas.",
+   "intro": [
+    "WEFIK desarrolla e implanta sistemas CRM que se adaptan a tu forma de vender. Desde CRM a medida hasta la configuración y ampliación de plataformas existentes, damos a tu equipo un único lugar claro para gestionar clientes potenciales, clientes y oportunidades.",
+    "Automatizamos el trabajo repetitivo (seguimientos, recordatorios, asignación de leads y campañas) y conectamos tu CRM con tu web, tus formularios y tus herramientas, para que nada se quede por el camino."
+   ],
+   "includes": [
+    [
+     "Implantación y desarrollo de CRM a medida",
+     "Un CRM creado o configurado en torno a tu proceso de ventas."
+    ],
+    [
+     "Automatización de flujos y ventas",
+     "Seguimientos, recordatorios, asignación de leads y actualizaciones del pipeline automáticos."
+    ],
+    [
+     "Automatización de marketing",
+     "Flujos de email y campañas que se activan según lo que hacen tus clientes."
+    ],
+    [
+     "Sistemas de gestión de clientes",
+     "Fichas, historial y comunicación con cada cliente en un solo lugar."
+    ],
+    [
+     "Integración y personalización de CRM",
+     "Conecta tu CRM con tu web, tus formularios, tus pagos y tus herramientas."
+    ],
+    [
+     "Optimización de ventas y conversión",
+     "Informes y mejoras de proceso que te ayudan a cerrar más ventas."
+    ]
+   ],
+   "audience": [
+    "Empresas que gestionan sus clientes potenciales en hojas de cálculo o en el correo",
+    "Equipos comerciales que quieren menos papeleo y más ventas",
+    "Empresas cuyo CRM no encaja con su forma real de trabajar"
+   ],
+   "faqs": [
+    [
+     "¿Desarrollan CRM a medida o configuran los que ya existen?",
+     "Ambas cosas. Podemos crear un CRM a medida o configurar, personalizar y ampliar una plataforma existente, según lo que mejor le convenga a tu negocio."
+    ],
+    [
+     "¿Pueden conectar nuestro CRM con nuestra web?",
+     "Sí. Conectamos formularios de contacto, webs y otras herramientas para que los leads lleguen a tu CRM automáticamente."
+    ],
+    [
+     "¿Qué se puede automatizar?",
+     "Seguimientos, recordatorios, asignación de leads, actualizaciones del pipeline, campañas de email e informes son ejemplos habituales. Analizamos tu proceso y automatizamos lo que más tiempo te ahorra."
+    ]
+   ]
+  },
+  "custom-software": {
+   "name": "Software y soluciones a medida",
+   "h1": "Desarrollo de software a medida y soluciones para empresas",
+   "metaTitle": "Desarrollo de software a medida, APIs y dashboards",
+   "metaDescription": "WEFIK desarrolla software a medida: integraciones API, dashboards, automatización, herramientas internas y SaaS white-label. Software a medida en Calcuta.",
+   "summary": "APIs, dashboards, herramientas internas y automatización de procesos creados en torno a tu negocio.",
+   "intro": [
+    "Cuando las herramientas estándar no encajan, WEFIK crea el software que sí lo hace. Diseñamos y desarrollamos herramientas internas, dashboards, integraciones y automatizaciones en torno a la forma real en que trabaja tu empresa.",
+    "Conectamos los sistemas que ya usas, mantenemos tus datos sincronizados y convertimos los procesos manuales en flujos automáticos y fiables. Además, podemos crear software white-label y productos SaaS listos para llevar tu propia marca."
+   ],
+   "includes": [
+    [
+     "APIs a medida e integraciones con terceros",
+     "Conecta tus apps, pasarelas de pago, CRM y servicios."
+    ],
+    [
+     "Dashboards y analítica",
+     "Paneles a medida que muestran las cifras que te importan."
+    ],
+    [
+     "Automatización de procesos de negocio",
+     "Sustituye las tareas manuales repetitivas por automatizaciones fiables."
+    ],
+    [
+     "Herramientas internas y sistemas de gestión",
+     "Paneles de administración, inventario, reservas y herramientas de operaciones."
+    ],
+    [
+     "Sincronización de datos entre plataformas",
+     "Datos coherentes en todas tus apps y plataformas."
+    ],
+    [
+     "Software y SaaS white-label",
+     "Productos de software creados para llevar tu marca."
+    ]
+   ],
+   "audience": [
+    "Empresas frenadas por procesos manuales y hojas de cálculo",
+    "Equipos que hacen malabares con herramientas que no se comunican entre sí",
+    "Fundadores que lanzan un SaaS o un producto white-label"
+   ],
+   "faqs": [
+    [
+     "¿Qué tipo de software desarrollan?",
+     "Herramientas internas, dashboards, integraciones, automatización de procesos, sistemas de gestión y productos SaaS, según tus necesidades."
+    ],
+    [
+     "¿Pueden integrarse con las herramientas que ya usamos?",
+     "Sí. Desarrollamos integraciones API con servicios de terceros y mantenemos los datos sincronizados entre tus plataformas."
+    ],
+    [
+     "¿Ofrecen soluciones white-label?",
+     "Sí. Creamos software y productos SaaS white-label que puedes ofrecer con tu propia marca."
+    ]
+   ]
+  },
+  "webmcp-development": {
+   "name": "Desarrollo WebMCP",
+   "h1": "Desarrollo WebMCP: webs preparadas para agentes de IA",
+   "metaTitle": "Agencia de desarrollo WebMCP en la India | Webs listas para agentes de IA",
+   "metaDescription": "WEFIK prepara webs en Shopify, WordPress, Laravel y Next.js para WebMCP, para que los agentes de IA del navegador usen tu web con seguridad. Calcuta.",
+   "summary": "Webs listas para WebMCP: deja que los agentes de IA de Chrome y Edge busquen, reserven y compren en tu web, con seguridad.",
+   "intro": [
+    "WebMCP es un nuevo estándar web, desarrollado en el W3C Web Machine Learning Community Group y en fase de prueba en Chrome y Edge, que permite a una web decirles a los agentes de IA del navegador exactamente qué puede hacer: buscar productos, consultar disponibilidad, reservar una llamada o hacer un pedido.",
+    "WEFIK incorpora WebMCP a webs nuevas y existentes. Decidimos qué acciones debe ofrecer tu sitio, las convertimos en herramientas claras y con control de permisos, y las probamos con agentes de navegador reales, para que tu negocio esté preparado ahora que los asistentes de IA empiezan a hacer tareas por los clientes."
+   ],
+   "includes": [
+    [
+     "Auditoría de preparación para WebMCP",
+     "Revisamos cómo pueden usar tu web hoy los agentes de IA y qué conviene exponer primero."
+    ],
+    [
+     "WebMCP para Shopify",
+     "Acciones de búsqueda de productos, carrito y estado del pedido para tu tienda Shopify."
+    ],
+    [
+     "WebMCP para WordPress",
+     "Acciones de reserva, consulta y contenido para webs en WordPress y WooCommerce."
+    ],
+    [
+     "WebMCP para Laravel",
+     "Herramientas para agentes sobre las rutas y permisos que ya tiene tu app en Laravel."
+    ],
+    [
+     "WebMCP para webs a medida y Next.js",
+     "Herramientas hechas a mano con descripciones y esquemas de entrada claros."
+    ],
+    [
+     "Preparada para Chrome y Edge",
+     "Creada según el borrador actual, probada en los navegadores que lo están ensayando y actualizada a medida que evoluciona el estándar."
+    ]
+   ],
+   "audience": [
+    "Tiendas online que quieren que los asistentes de compra con IA encuentren y vendan sus productos",
+    "Negocios de servicios que reciben reservas o consultas online",
+    "Equipos de producto que preparan su web app para los agentes de IA"
+   ],
+   "faqs": [
+    [
+     "¿Qué es WebMCP?",
+     "Una propuesta de estándar para navegadores que permite a una página web describir sus acciones como herramientas que los agentes de IA pueden usar, en lugar de que el agente tenga que adivinar haciendo clic por la página. Toma ideas del Model Context Protocol (MCP), pero funciona dentro del navegador."
+    ],
+    [
+     "¿Funciona ya en todos los navegadores?",
+     "Todavía no. WebMCP es un estándar emergente que hoy está en prueba en Chrome y Edge. Lo implementamos según el borrador actual, para que tu web siga funcionando con normalidad para todo el mundo y las herramientas para agentes se activen en los navegadores que lo admitan."
+    ],
+    [
+     "¿Es seguro dejar que los agentes de IA usen mi web?",
+     "Tú eliges qué acciones exponer. Cada herramienta funciona con la propia sesión del visitante y con tus controles de permisos actuales, y cualquier acción delicada, como un pago, sigue pidiendo confirmación a la persona."
+    ],
+    [
+     "¿Qué plataformas admiten?",
+     "Shopify, WordPress y WooCommerce, Laravel y webs a medida creadas con Next.js o React."
+    ],
+    [
+     "¿Cómo empiezo?",
+     "Agenda una llamada de 30 minutos o envíanos tu web a través del formulario de contacto. Empezamos con una auditoría de preparación y una lista corta de las acciones que vale la pena exponer primero."
+    ]
+   ]
+  },
+  "cloud-server-solutions": {
+   "name": "Soluciones cloud y servidores",
+   "h1": "Hosting en la nube, configuración de servidores y migración",
+   "metaTitle": "Hosting cloud, configuración de servidores y migración a la nube",
+   "metaDescription": "WEFIK configura, migra y gestiona hosting cloud y servidores en AWS, Google Cloud y Azure: VPS, copias de seguridad, refuerzo de seguridad y monitorización.",
+   "summary": "Hosting en la nube, configuración de servidores, migración, seguridad y monitorización en AWS, Google Cloud y Azure.",
+   "intro": [
+    "WEFIK configura, migra y gestiona los servidores y la infraestructura cloud en los que funcionan tus webs y apps. Trabajamos con AWS, Google Cloud, Azure, VPS y servidores dedicados, y elegimos la configuración que te da el equilibrio justo entre velocidad, fiabilidad y coste.",
+    "Desde el primer despliegue hasta la gestión diaria, nos ocupamos de la configuración, la migración, las copias de seguridad, la seguridad y la monitorización, para que tus sistemas sigan rápidos, seguros y en línea."
+   ],
+   "includes": [
+    [
+     "Hosting en la nube",
+     "Hosting en AWS, Google Cloud y Azure, configurado para rendir y ahorrar."
+    ],
+    [
+     "VPS y servidores dedicados",
+     "Configuración, puesta a punto y despliegue de servidores bien hechos."
+    ],
+    [
+     "Gestión y optimización de servidores",
+     "Mantenimiento, actualizaciones y ajuste de rendimiento continuos."
+    ],
+    [
+     "Migración a la nube y copias automáticas",
+     "Pásate a la nube con seguridad, con copias de seguridad automáticas."
+    ],
+    [
+     "Arquitectura serverless",
+     "Configuraciones serverless escalables en las que solo pagas por lo que usas."
+    ],
+    [
+     "Correo corporativo y colaboración",
+     "Correo corporativo, almacenamiento de archivos y herramientas de colaboración listos para tu equipo."
+    ],
+    [
+     "Seguridad, refuerzo y cumplimiento",
+     "Firewalls, control de accesos y refuerzo para servidores más seguros."
+    ],
+    [
+     "Gestión de infraestructura cloud",
+     "Tu infraestructura configurada, documentada y bien cuidada."
+    ],
+    [
+     "Monitorización de disponibilidad y rendimiento",
+     "Vigilancia y alertas las 24 horas para detectar los problemas a tiempo."
+    ]
+   ],
+   "audience": [
+    "Empresas que pasan del hosting compartido a la nube",
+    "Equipos que necesitan servidores configurados y gestionados sin contratar DevOps",
+    "Empresas que migran webs, apps o correo a un nuevo proveedor"
+   ],
+   "faqs": [
+    [
+     "¿Con qué plataformas cloud trabajan?",
+     "AWS, Google Cloud y Azure, además de VPS y servidores dedicados de otros proveedores."
+    ],
+    [
+     "¿Pueden migrar nuestra web o servidor sin tiempo de inactividad?",
+     "Planificamos cada migración con cuidado, con copias de seguridad y pruebas, para que las interrupciones sean mínimas."
+    ],
+    [
+     "¿Gestionan los servidores después de configurarlos?",
+     "Sí. Ofrecemos gestión continua de servidores, mantenimiento, actualizaciones de seguridad, copias de seguridad y monitorización de disponibilidad."
+    ],
+    [
+     "¿Pueden configurar el correo corporativo?",
+     "Sí. Configuramos correo corporativo, almacenamiento de archivos y herramientas de colaboración para tu equipo."
+    ]
+   ]
+  },
+  "digital-transformation": {
+   "name": "Transformación digital",
+   "h1": "Consultoría de transformación digital",
+   "metaTitle": "Consultoría de transformación digital y automatización de procesos",
+   "metaDescription": "WEFIK moderniza empresas: hojas de ruta de transformación digital, renovación de sistemas, automatización, asesoría tecnológica, formación y KPI.",
+   "summary": "Hojas de ruta, renovación de sistemas, automatización de procesos y formación para modernizar tu forma de trabajar.",
+   "intro": [
+    "WEFIK ayuda a las empresas a pasar de formas de trabajar manuales y anticuadas a sistemas digitales modernos. Analizamos cómo funciona hoy tu negocio y creamos una hoja de ruta práctica: qué cambiar y en qué orden.",
+    "Auditamos y renovamos sistemas heredados, recomendamos la tecnología adecuada, automatizamos procesos y formamos a tu equipo, y después medimos los resultados para que veas la diferencia."
+   ],
+   "includes": [
+    [
+     "Estrategia y hojas de ruta",
+     "Un plan claro, paso a paso, para modernizar tu negocio."
+    ],
+    [
+     "Auditoría y renovación de sistemas heredados",
+     "Revisamos los sistemas antiguos y los actualizamos o sustituimos con seguridad."
+    ],
+    [
+     "Consultoría de automatización de procesos",
+     "Detecta y automatiza los procesos que frenan a tu equipo."
+    ],
+    [
+     "Asesoría sobre tecnología",
+     "Recomendaciones sobre las herramientas y plataformas que mejor te encajan."
+    ],
+    [
+     "Formación y gestión del cambio",
+     "Ayudamos a tu equipo a adoptar los nuevos sistemas con confianza."
+    ],
+    [
+     "Seguimiento de KPI y optimización",
+     "Mide lo que importa y sigue mejorándolo."
+    ]
+   ],
+   "audience": [
+    "Empresas que funcionan con sistemas anticuados o en papel",
+    "Directivos que planean el paso a herramientas modernas",
+    "Equipos que necesitan ayuda para elegir y adoptar tecnología"
+   ],
+   "faqs": [
+    [
+     "¿Por dónde empezamos la transformación digital?",
+     "Empezamos con una auditoría de tus sistemas y procesos actuales, y después acordamos una hoja de ruta con prioridades claras."
+    ],
+    [
+     "¿Ayudan a nuestro equipo a adoptar los nuevos sistemas?",
+     "Sí. La formación y la gestión del cambio forman parte del servicio, para que tu equipo se sienta cómodo con la nueva forma de trabajar."
+    ],
+    [
+     "¿Pueden trabajar con nuestros sistemas actuales?",
+     "Sí. Actualizamos, integramos o sustituimos los sistemas heredados según lo que tenga más sentido."
+    ]
+   ]
+  }
+ },
+ "products": {
+  "kuracode": {
+   "category": "Herramientas de productividad",
+   "platforms": [
+    "Extensiones de navegador",
+    "Web apps"
+   ],
+   "tagline": "Extensiones y web apps de productividad para el trabajo diario.",
+   "headline": "Pequeñas herramientas que te ahorran tiempo cada día",
+   "metaTitle": "Kuracode — Extensiones de navegador y web apps de productividad",
+   "metaDescription": "Kuracode, de WEFIK, es una colección de extensiones de navegador y aplicaciones web de productividad que simplifican tu trabajo digital diario.",
+   "story": [
+    "Kuracode nació de una observación sencilla: la mayor parte del tiempo que perdemos en internet se va en tareas pequeñas y repetitivas. Copiar, dar formato, cambiar de pestaña y buscar la herramienta adecuada suman horas cada semana.",
+    "Por eso creamos una colección creciente de extensiones de navegador y web apps enfocadas, cada una diseñada para hacer una sola tarea rápido y sin estorbar."
+   ],
+   "purpose": "Dar a las personas herramientas sencillas y fiables que eliminan fricciones del trabajo digital diario, dentro del navegador que ya usan.",
+   "features": [
+    [
+     "Extensiones de navegador",
+     "Extensiones ligeras que añaden atajos útiles a las páginas en las que trabajas."
+    ],
+    [
+     "Aplicaciones web",
+     "Herramientas web enfocadas que se abren al instante, sin instalar nada."
+    ],
+    [
+     "Una tarea, bien hecha",
+     "Cada herramienta gira en torno a una sola tarea, para que siga siendo fácil de usar."
+    ],
+    [
+     "Rápidas y ligeras",
+     "Diseñadas para cargar rápido y mantener tu navegador ágil."
+    ],
+    [
+     "Respetuosas con tu privacidad",
+     "Las herramientas hacen su trabajo sin recopilar más de lo necesario."
+    ],
+    [
+     "Una colección en crecimiento",
+     "Sumamos nuevas herramientas a medida que encontramos más tareas cotidianas que vale la pena simplificar."
+    ]
+   ],
+   "capabilities": [
+    "Simplifica tareas repetitivas del navegador",
+    "Utilidades a un solo clic",
+    "Funciona en las webs que usas a diario",
+    "Herramientas web sin instalación",
+    "Interfaces limpias y sin distracciones"
+   ],
+   "useCases": [
+    [
+     "Profesionales",
+     "Reduce los pasos repetitivos de tu trabajo diario en el navegador."
+    ],
+    [
+     "Estudiantes",
+     "Agiliza la investigación, los apuntes y las tareas online."
+    ],
+    [
+     "Creadores y profesionales del marketing",
+     "Resuelve más rápido las tareas rutinarias de contenido y web."
+    ]
+   ],
+   "faqs": [
+    [
+     "¿Qué es Kuracode?",
+     "Kuracode es una colección de extensiones de navegador y aplicaciones web de productividad creada por WEFIK para simplificar el trabajo digital diario."
+    ],
+    [
+     "¿Tengo que instalar algo?",
+     "Las web apps funcionan en tu navegador sin instalar nada. Las extensiones se añaden a tu navegador con un clic."
+    ],
+    [
+     "¿Quién desarrolla Kuracode?",
+     "Kuracode lo diseña, desarrolla y mantiene WEFIK, agencia digital y empresa de producto en Calcuta, India."
+    ]
+   ],
+   "ctaLabel": "Descubre Kuracode"
+  },
+  "weclip": {
+   "category": "Edición de video con IA",
+   "platforms": [
+    "Web app"
+   ],
+   "tagline": "Edición y recorte automático de video con IA.",
+   "headline": "Convierte videos largos en clips que enganchan, de forma automática",
+   "metaTitle": "WeClip — Clips de video con IA y edición automática",
+   "metaDescription": "WeClip, de WEFIK, es una plataforma de edición de video con IA que ayuda a los creadores a convertir videos largos en clips cortos que enganchan, más rápido.",
+   "story": [
+    "Los creadores pasan horas revisando grabaciones largas para encontrar los momentos que vale la pena compartir. Creamos WeClip para quitarles ese trabajo de encima.",
+    "Con IA, WeClip encuentra las partes más atractivas de un video y las convierte en clips listos para compartir, para que los creadores dediquen su tiempo a crear, no a editar."
+   ],
+   "purpose": "Hacer que el video corto con acabado profesional sea rápido y accesible para cualquier creador, marca o empresa.",
+   "features": [
+    [
+     "Detección de clips con IA",
+     "Encuentra automáticamente los momentos más atractivos de tus videos largos."
+    ],
+    [
+     "Edición automática",
+     "Convierte el material en bruto en clips limpios y listos para publicar."
+    ],
+    [
+     "Listo para formato corto",
+     "Clips adaptados a reels, shorts y feeds sociales."
+    ],
+    [
+     "Resultados rápidos",
+     "De la subida a clips listos para compartir en mucho menos tiempo."
+    ],
+    [
+     "Flujo sencillo",
+     "Sube, revisa y exporta sin una curva de aprendizaje empinada."
+    ],
+    [
+     "Pensado para creadores",
+     "Diseñado según la forma real de trabajar de creadores y equipos de redes."
+    ]
+   ],
+   "capabilities": [
+    "De video largo a video corto",
+    "Selección de momentos destacados con IA",
+    "Formatos de clip listos para redes",
+    "Revisión y exportación ágiles",
+    "En el navegador, sin software pesado"
+   ],
+   "useCases": [
+    [
+     "Creadores de contenido",
+     "Convierte directos, pódcasts y vlogs en clips diarios."
+    ],
+    [
+     "Marcas y agencias",
+     "Produce más video para redes sin ampliar el equipo de edición."
+    ],
+    [
+     "Docentes y coaches",
+     "Convierte sesiones largas en lecciones breves."
+    ]
+   ],
+   "faqs": [
+    [
+     "¿Qué hace WeClip?",
+     "WeClip usa IA para encontrar los momentos más atractivos de tus videos largos y convertirlos automáticamente en clips cortos listos para compartir."
+    ],
+    [
+     "¿Necesito experiencia en edición de video?",
+     "No. WeClip está diseñado para ser sencillo: sube tu video, revisa los clips sugeridos y exporta."
+    ],
+    [
+     "¿Dónde puedo usar WeClip?",
+     "WeClip funciona en tu navegador en weclip.wefik.in."
+    ]
+   ],
+   "ctaLabel": "Abrir WeClip"
+  },
+  "tillivo": {
+   "category": "Inventario y facturación",
+   "platforms": [
+    "Web app"
+   ],
+   "tagline": "Software de inventario y facturación sencillo para comercios.",
+   "headline": "Facturación e inventario, por fin sencillos",
+   "metaTitle": "Tillivo — Software de inventario y facturación para tiendas",
+   "metaDescription": "Tillivo, de WEFIK, es un software de inventario y facturación fácil de usar que simplifica la gestión de tu comercio, tus ventas y tu stock.",
+   "story": [
+    "Muchos comercios siguen haciendo malabares con facturas en papel, hojas de cálculo y suposiciones sobre lo que queda en stock. Tillivo lo reúne todo en un sistema sencillo.",
+    "Diseñamos Tillivo para que cualquiera en el mostrador pueda emitir una factura en segundos, mientras los dueños tienen una visión clara de las ventas y el stock."
+   ],
+   "purpose": "Dar a los comercios un software de facturación e inventario fácil de aprender, rápido en el mostrador y claro con las cifras que importan.",
+   "features": [
+    [
+     "Facturación rápida",
+     "Emite facturas limpias y precisas en unos pocos toques."
+    ],
+    [
+     "Gestión de inventario",
+     "Controla el stock y sabe qué reponer."
+    ],
+    [
+     "Seguimiento de ventas",
+     "Mira qué se vende y cómo va el negocio."
+    ],
+    [
+     "Catálogo de productos",
+     "Mantén productos, precios y detalles bien organizados."
+    ],
+    [
+     "Fácil de aprender",
+     "Una interfaz limpia que tu equipo domina enseguida."
+    ],
+    [
+     "En la web",
+     "Funciona en el navegador, sin instalaciones complicadas."
+    ]
+   ],
+   "capabilities": [
+    "Facturación en mostrador y facturas",
+    "Control de entradas y salidas de stock",
+    "Resúmenes e informes de ventas",
+    "Gestión de productos y precios",
+    "Flujos pensados para el comercio"
+   ],
+   "useCases": [
+    [
+     "Tiendas",
+     "Cobra rápido a tus clientes y mantén el stock al día."
+    ],
+    [
+     "Pequeñas empresas",
+     "Sustituye las facturas en papel y las hojas de cálculo por una sola herramienta."
+    ],
+    [
+     "Tiendas en crecimiento",
+     "Obtén una visión clara de ventas e inventario a medida que creces."
+    ]
+   ],
+   "faqs": [
+    [
+     "¿Qué es Tillivo?",
+     "Tillivo es un software de inventario y facturación de WEFIK que simplifica la gestión del comercio, las ventas y el stock."
+    ],
+    [
+     "¿Es difícil aprender a usar Tillivo?",
+     "No. Tillivo está diseñado para ser fácil de usar, así que tu equipo puede empezar a facturar enseguida."
+    ],
+    [
+     "¿Cómo empiezo a usar Tillivo?",
+     "Visita tillivo.pages.dev para empezar."
+    ]
+   ],
+   "ctaLabel": "Empieza con Tillivo"
+  },
+  "wefik-hrms": {
+   "category": "Gestión de RR. HH.",
+   "platforms": [
+    "Web app",
+    "Portal del empleado"
+   ],
+   "tagline": "Gestión integral de RR. HH. y portal del empleado.",
+   "headline": "Toda la gestión de RR. HH., en un solo sistema conectado",
+   "metaTitle": "WEFIK HRMS — Software de RR. HH. y portal del empleado",
+   "metaDescription": "WEFIK HRMS es un sistema integral de gestión de recursos humanos con portal del empleado para gestionar todas las operaciones de RR. HH. de tu organización.",
+   "story": [
+    "Los equipos de RR. HH. suelen gestionar a las personas entre hojas de cálculo, correos y formularios dispersos. WEFIK HRMS reúne la información de los empleados y las operaciones de RR. HH. en un solo lugar.",
+    "Con un portal del empleado propio, la plantilla resuelve sus gestiones por sí misma, y RR. HH. dedica menos tiempo al papeleo y más a las personas."
+   ],
+   "purpose": "Dar a las organizaciones un sistema completo para sus operaciones de RR. HH., y a cada empleado un portal sencillo propio.",
+   "features": [
+    [
+     "Fichas de empleados",
+     "Perfiles y documentos de la plantilla organizados en un solo lugar."
+    ],
+    [
+     "Portal del empleado",
+     "Un portal de autoservicio donde cada persona accede a su propia información."
+    ],
+    [
+     "Asistencia y ausencias",
+     "Gestiona la asistencia y las solicitudes de ausencia en un mismo flujo."
+    ],
+    [
+     "Operaciones de RR. HH.",
+     "Gestiona los procesos diarios de RR. HH. desde un único panel."
+    ],
+    [
+     "Acceso por roles",
+     "La información adecuada para RR. HH., mandos y empleados."
+    ],
+    [
+     "En la web",
+     "Accede desde cualquier lugar, sin instalar nada."
+    ]
+   ],
+   "capabilities": [
+    "Base de datos de empleados centralizada",
+    "Portal de autoservicio para empleados",
+    "Flujos de ausencias y asistencia",
+    "Paneles de RR. HH.",
+    "Control de acceso por roles"
+   ],
+   "useCases": [
+    [
+     "Empresas en crecimiento",
+     "Saca la gestión de RR. HH. de las hojas de cálculo a medida que crece el equipo."
+    ],
+    [
+     "Equipos de RR. HH.",
+     "Reduce el papeleo con un sistema conectado."
+    ],
+    [
+     "Empleados",
+     "Encuentran lo que necesitan sin tener que escribir a RR. HH."
+    ]
+   ],
+   "faqs": [
+    [
+     "¿Qué es WEFIK HRMS?",
+     "WEFIK HRMS es un sistema integral de gestión de recursos humanos con portal del empleado para gestionar las operaciones de RR. HH. de una organización."
+    ],
+    [
+     "¿Incluye un portal del empleado?",
+     "Sí. Cada empleado tiene su propio portal para acceder a su información y a los servicios de RR. HH."
+    ],
+    [
+     "¿Dónde puedo acceder?",
+     "WEFIK HRMS está disponible en hr.wefik.in."
+    ]
+   ],
+   "ctaLabel": "Abrir WEFIK HRMS"
+  },
+  "site-checkup": {
+   "category": "Plugin de seguridad para WordPress",
+   "platforms": [
+    "Plugin de WordPress"
+   ],
+   "tagline": "Un plugin de seguridad para WordPress que protege tu web.",
+   "headline": "Más seguridad para cada web en WordPress",
+   "metaTitle": "Site Checkup — Plugin de seguridad para WordPress",
+   "metaDescription": "Site Checkup es un plugin de seguridad para WordPress de WEFIK que ayuda a reforzar, proteger y mejorar la seguridad de las webs en WordPress.",
+   "story": [
+    "WordPress mueve una gran parte de la web, y eso también lo convierte en un objetivo frecuente. Muchos propietarios no saben dónde están sus puntos débiles hasta que algo sale mal.",
+    "Creamos Site Checkup a partir de nuestra experiencia manteniendo webs en WordPress: un plugin que te ayuda a detectar los puntos débiles y reforzar la protección de tu web."
+   ],
+   "purpose": "Poner una seguridad sólida en WordPress al alcance de cualquier propietario de una web, no solo de quienes tienen un equipo de seguridad.",
+   "features": [
+    [
+     "Revisiones de seguridad",
+     "Revisa tu web en busca de vulnerabilidades habituales."
+    ],
+    [
+     "Refuerzo",
+     "Aplica ajustes que fortalecen tu instalación de WordPress."
+    ],
+    [
+     "Protección",
+     "Ayuda a defender tu web frente a las amenazas más comunes."
+    ],
+    [
+     "Indicaciones claras",
+     "Entiende qué necesita atención y por qué."
+    ],
+    [
+     "Ligero",
+     "Protege tu web sin ralentizarla."
+    ],
+    [
+     "Hecho para WordPress",
+     "Se instala y funciona como cualquier plugin de WordPress."
+    ]
+   ],
+   "capabilities": [
+    "Revisión de seguridad del sitio",
+    "Opciones de refuerzo de WordPress",
+    "Protección frente a ataques comunes",
+    "Panel sencillo dentro de WordPress",
+    "Instalación y configuración fáciles"
+   ],
+   "useCases": [
+    [
+     "Propietarios de webs",
+     "Revisa y refuerza la seguridad de tu web sin contratar a un experto."
+    ],
+    [
+     "Agencias",
+     "Añade una capa de seguridad a cada web de cliente que gestionas."
+    ],
+    [
+     "Desarrolladores",
+     "Refuerza los nuevos proyectos en WordPress antes del lanzamiento."
+    ]
+   ],
+   "faqs": [
+    [
+     "¿Qué es Site Checkup?",
+     "Site Checkup es un plugin de seguridad para WordPress de WEFIK que ayuda a reforzar, proteger y mejorar la seguridad de las webs en WordPress."
+    ],
+    [
+     "¿Cómo lo instalo?",
+     "Descarga el plugin desde su página oficial y luego súbelo y actívalo desde tu panel de WordPress, en Plugins."
+    ],
+    [
+     "¿Ralentizará mi web?",
+     "Site Checkup está diseñado para ser ligero, así que protege tu web sin hacerla más pesada."
+    ]
+   ],
+   "ctaLabel": "Descargar plugin"
+  },
+  "mimic-manager": {
+   "category": "Plugin de WordPress con IA",
+   "platforms": [
+    "Plugin de WordPress"
+   ],
+   "tagline": "Gestión de archivos con IA para WordPress.",
+   "headline": "Una gestión de archivos más inteligente dentro de WordPress",
+   "metaTitle": "Mimic Manager — Plugin gestor de archivos con IA para WordPress",
+   "metaDescription": "Mimic Manager, de WEFIK, es un plugin de gestión de archivos con IA para WordPress que hace más inteligente y eficiente la gestión de los archivos de tu web.",
+   "story": [
+    "Gestionar archivos en una web en WordPress suele implicar clientes FTP, bibliotecas de medios desordenadas y mucha intuición. Mimic Manager lleva una gestión de archivos inteligente directamente al panel de WordPress.",
+    "Con la ayuda de la IA, encontrar, organizar y gestionar los archivos de tu web se vuelve más rápido y mucho menos tedioso."
+   ],
+   "purpose": "Hacer que la gestión de archivos en WordPress sea inteligente, ordenada y eficiente, sin salir del panel.",
+   "features": [
+    [
+     "Asistencia con IA",
+     "Usa la IA para encontrar y organizar archivos más rápido."
+    ],
+    [
+     "Gestión de archivos",
+     "Explora y gestiona los archivos de tu web desde el panel."
+    ],
+    [
+     "Organización",
+     "Mantén archivos y medios ordenados y fáciles de encontrar."
+    ],
+    [
+     "Flujos eficientes",
+     "Menos pasos para las tareas de archivos de cada día."
+    ],
+    [
+     "Dentro de WordPress",
+     "Sin herramienta FTP aparte para las tareas habituales."
+    ],
+    [
+     "Configuración sencilla",
+     "Se instala y activa como cualquier plugin de WordPress."
+    ]
+   ],
+   "capabilities": [
+    "Organización de archivos asistida por IA",
+    "Exploración de archivos desde el panel",
+    "Búsqueda de archivos más rápida",
+    "Biblioteca de medios más ordenada",
+    "Instalación sencilla del plugin"
+   ],
+   "useCases": [
+    [
+     "Propietarios de webs",
+     "Gestiona archivos sin aprender FTP."
+    ],
+    [
+     "Equipos de contenido",
+     "Mantén la biblioteca de medios ordenada a medida que crece."
+    ],
+    [
+     "Desarrolladores y agencias",
+     "Agiliza el trabajo rutinario con archivos en las webs de tus clientes."
+    ]
+   ],
+   "faqs": [
+    [
+     "¿Qué es Mimic Manager?",
+     "Mimic Manager es un plugin de gestión de archivos con IA para WordPress, creado por WEFIK para que gestionar los archivos de tu web sea más inteligente y eficiente."
+    ],
+    [
+     "¿Cómo lo consigo?",
+     "Descarga Mimic Manager desde su página oficial y luego súbelo y actívalo en tu panel de WordPress."
+    ],
+    [
+     "¿Necesito FTP?",
+     "Para las tareas de archivos del día a día, no. Mimic Manager te permite gestionar archivos desde dentro de WordPress."
+    ]
+   ],
+   "ctaLabel": "Descargar plugin"
+  },
+  "zueat": {
+   "category": "Gestión de restaurantes",
+   "platforms": [
+    "Web app"
+   ],
+   "tagline": "Facturación, reservas y pedidos de comida para oficinas en tu restaurante.",
+   "headline": "Gestiona tu restaurante desde un sistema sencillo",
+   "metaTitle": "ZuEat — Gestión de restaurantes, facturación y reservas de mesa",
+   "metaDescription": "ZuEat, de WEFIK, es una solución de gestión y facturación para restaurantes que reúne facturación, reservas de mesa y pedidos para oficinas en un solo sistema.",
+   "story": [
+    "Los restaurantes viven de la rapidez: facturación ágil, reservas sin fricciones y pedidos que no se pierden. ZuEat reúne todo eso en un sistema fácil de usar.",
+    "Más allá del comedor, ZuEat también gestiona pedidos de comida para oficinas, para que los restaurantes atiendan a empresas con menos idas y venidas."
+   ],
+   "purpose": "Ayudar a los restaurantes a facturar más rápido, gestionar mejor sus mesas y llegar a nuevos clientes con los pedidos para oficinas.",
+   "features": [
+    [
+     "Facturación para restaurantes",
+     "Facturación rápida y precisa para consumo en local y para llevar."
+    ],
+    [
+     "Reservas de mesa",
+     "Gestiona las reservas y la disponibilidad de mesas."
+    ],
+    [
+     "Pedidos para oficinas",
+     "Recibe y gestiona pedidos de comida de empresas."
+    ],
+    [
+     "Gestión de pedidos",
+     "Cada pedido bajo control, de la cocina al mostrador."
+    ],
+    [
+     "Fácil de usar",
+     "Una interfaz limpia que tu equipo aprende rápido."
+    ],
+    [
+     "En la web",
+     "Funciona en el navegador, en los dispositivos que ya tienes."
+    ]
+   ],
+   "capabilities": [
+    "Facturación y facturas",
+    "Gestión de reservas",
+    "Pedidos corporativos y para oficinas",
+    "Seguimiento de pedidos",
+    "Flujos pensados para restaurantes"
+   ],
+   "useCases": [
+    [
+     "Restaurantes y cafeterías",
+     "Agiliza la facturación y gestiona las mesas sin complicaciones."
+    ],
+    [
+     "Cocinas fantasma",
+     "Gestiona pedidos de oficinas y pedidos grandes en un solo lugar."
+    ],
+    [
+     "Oficinas",
+     "Pide comida para tu equipo sin complicaciones."
+    ]
+   ],
+   "faqs": [
+    [
+     "¿Qué es ZuEat?",
+     "ZuEat es una solución de gestión y facturación para restaurantes de WEFIK, con facturación, reservas de mesa y pedidos de comida para oficinas."
+    ],
+    [
+     "¿ZuEat permite reservar mesa?",
+     "Sí. ZuEat incluye la gestión de reservas de mesa."
+    ],
+    [
+     "¿Dónde puedo saber más?",
+     "Escríbenos y te enseñamos ZuEat."
+    ]
+   ],
+   "ctaLabel": "Pregunta por ZuEat"
+  },
+  "wefu": {
+   "category": "Chatbot con IA y atención al cliente",
+   "platforms": [
+    "Widget web",
+    "API e integraciones"
+   ],
+   "tagline": "Chatbot con IA y sistema completo de atención al cliente.",
+   "headline": "Atención al cliente con IA que encaja con cualquier tecnología",
+   "metaTitle": "WeFu — Chatbot con IA y sistema de atención al cliente",
+   "metaDescription": "WeFu, de WEFIK, es un chatbot con IA y un sistema completo de atención al cliente que se integra con prácticamente cualquier web o tecnología.",
+   "story": [
+    "Los clientes esperan respuestas al instante, a cualquier hora. La mayoría de las empresas no pueden tener soporte las 24 horas, y los chatbots genéricos a menudo frustran más de lo que ayudan.",
+    "WeFu combina un chatbot con IA y un sistema de soporte completo, y está pensado para conectarse con prácticamente cualquier tecnología, para que las empresas respondan a sus clientes al instante, estén donde estén."
+   ],
+   "purpose": "Dar a cada empresa una atención al cliente rápida, útil y siempre disponible, que funcione con las herramientas que ya usa.",
+   "features": [
+    [
+     "Chatbot con IA",
+     "Responde al instante a las preguntas de tus clientes, a cualquier hora."
+    ],
+    [
+     "Sistema de soporte completo",
+     "Gestiona conversaciones y soporte en un solo lugar."
+    ],
+    [
+     "Se integra en cualquier sitio",
+     "Conéctalo con prácticamente cualquier web o tecnología."
+    ],
+    [
+     "Paso a una persona",
+     "Haz que tu equipo intervenga cuando una conversación lo necesite."
+    ],
+    [
+     "Entrenado con tu contenido",
+     "Respuestas basadas en la información de tu negocio."
+    ],
+    [
+     "Integración sencilla",
+     "Añade WeFu a tu web con una integración simple."
+    ]
+   ],
+   "capabilities": [
+    "Respuestas automáticas 24/7",
+    "Gestión de conversaciones de soporte",
+    "Integración con webs y apps",
+    "Paso de la conversación al equipo",
+    "Funciona con cualquier tecnología"
+   ],
+   "useCases": [
+    [
+     "E-commerce",
+     "Responde al instante dudas sobre pedidos y productos."
+    ],
+    [
+     "Empresas de servicios",
+     "Capta y cualifica consultas a cualquier hora."
+    ],
+    [
+     "SaaS y apps",
+     "Reduce los tickets de soporte con ayuda instantánea dentro de la app."
+    ]
+   ],
+   "faqs": [
+    [
+     "¿Qué es WeFu?",
+     "WeFu es un chatbot con IA y un sistema completo de atención al cliente de WEFIK que se puede integrar con prácticamente cualquier tecnología."
+    ],
+    [
+     "¿WeFu funciona con mi web?",
+     "Sí. WeFu está diseñado para integrarse con prácticamente cualquier web o tecnología."
+    ],
+    [
+     "¿Mi equipo puede tomar el control de las conversaciones?",
+     "Sí. WeFu permite pasar las conversaciones a tu equipo cuando hace falta una persona."
+    ]
+   ],
+   "ctaLabel": "Empieza con WeFu"
+  }
+ }
+}

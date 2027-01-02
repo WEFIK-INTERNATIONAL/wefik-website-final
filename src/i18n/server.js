@@ -23,7 +23,7 @@ export const getLang = () => store().lang;
 
 export const getDict = (lang = getLang()) => DICTS[lang] ?? null;
 
-/** Server components: const t = getT(); t("home.hero.title", "English"). */
+/** Server components: const t = getT(); t(key, "English text"). */
 export function getT(lang = getLang()) {
   return makeT(getDict(lang));
 }

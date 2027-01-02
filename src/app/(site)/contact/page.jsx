@@ -97,7 +97,7 @@ export default function ContactPage() {
             <h3>{t("contact.cards.call.title", "Call us")}</h3>
             <p>{t("contact.cards.call.text", "Mon – Fri, 10am – 7pm IST")}</p>
             <a className="ct-btn" href={`tel:${SEO.contact.phone}`}>
-              {SEO.contact.phoneDisplay}
+              <bdi dir="ltr">{SEO.contact.phoneDisplay}</bdi>
               <i aria-hidden="true">
                 <ArrowRight size={16} />
               </i>

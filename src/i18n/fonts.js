@@ -50,7 +50,12 @@ const SCRIPT = {
 export function fontVars(lang) {
   const script = SCRIPT[lang];
   if (!script) return {};
-  const add = (f) => `${f.style.fontFamily}, ${script}, sans-serif`;
+  // Script font straight after the brand font, before its generic
+  // fallbacks (a monospace fallback would render the script unjoined).
+  const add = (f) => {
+    const [brand, ...rest] = f.style.fontFamily.split(",");
+    return [brand, script, ...rest].map((x) => x.trim()).join(", ");
+  };
   return {
     "--font-neue": add(ppNeueMontreal),
     "--font-pangram": add(pangramSans),

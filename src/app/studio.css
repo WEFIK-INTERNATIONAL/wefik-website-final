@@ -6164,3 +6164,26 @@
 .lsg button:hover {
   border-color: rgb(249 249 249 / 0.45);
 }
+
+/* Right-to-left pages: arrows point the way the reader reads. */
+[dir="rtl"] .lucide-arrow-right,
+[dir="rtl"] .lucide-arrow-left,
+[dir="rtl"] .lucide-arrow-up-right,
+[dir="rtl"] .lucide-chevron-right,
+[dir="rtl"] .lucide-chevron-left,
+[dir="rtl"] .lucide-move-right {
+  transform: scaleX(-1);
+}
+
+/* Joined and combining scripts: letter-spacing breaks Arabic joins and
+   Bengali/Devanagari conjuncts, so these pages never space letters. */
+[lang="ar"] *,
+[lang="bn"] *,
+[lang="hi"] * {
+  letter-spacing: normal !important;
+}
+/* Chinese headings break at punctuation, not inside a word. */
+[lang="zh"] :is(h1, h2, h3) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

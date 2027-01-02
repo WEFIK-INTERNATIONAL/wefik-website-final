@@ -228,7 +228,7 @@ export default async function ProductsPage() {
             >
               WEFIK World
             </a>
-            .
+            {t("products.catalog.end", ".")}
           </p>
           <div className="mt-12">
             <Group

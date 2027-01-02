@@ -19,7 +19,6 @@ const ParticleSimulation = dynamic(
 
 const ART = "/originkit/hero-38/tree.webp";
 const ART_SMALL = "/originkit/hero-38/tree-m.webp";
-const WORDS = "reality.|launch.|growth.";
 const STATS = [
   {
     value: "50+",
@@ -43,7 +42,7 @@ const STATS = [
 
 export function SectionHero() {
   const { t } = useT();
-  const words = t("client.home.hero.words", WORDS).split("|");
+  const words = t("client.home.hero.words", "reality.|launch.|growth.").split("|");
   // The particle field needs a large canvas and a mouse, and never stops moving:
   // small or touch screens and reduced motion get the still image instead.
   const [live, setLive] = useState(false);
