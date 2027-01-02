@@ -99,7 +99,37 @@ const P_FIELDS = [
 ];
 const take = (o, fields) =>
   Object.fromEntries(fields.filter((k) => o[k] != null).map((k) => [k, o[k]]));
+const { INDUSTRIES } = await import(
+  path.join(SRC, "lib", "landing", "industries.js")
+);
+const { SOLUTIONS } = await import(
+  path.join(SRC, "lib", "landing", "solutions.js")
+);
+const { LOCATIONS } = await import(
+  path.join(SRC, "lib", "landing", "locations.js")
+);
+const L_FIELDS = [
+  "name",
+  "metaTitle",
+  "metaDescription",
+  "h1",
+  "intro",
+  "challenges",
+  "builds",
+  "audience",
+  "faqs",
+  "ownTool",
+];
 const content = {
+  industries: Object.fromEntries(
+    INDUSTRIES.map((x) => [x.slug, take(x, L_FIELDS)])
+  ),
+  solutions: Object.fromEntries(
+    SOLUTIONS.map((x) => [x.slug, take(x, L_FIELDS)])
+  ),
+  locations: Object.fromEntries(
+    LOCATIONS.map((x) => [x.slug, take(x, L_FIELDS)])
+  ),
   services: Object.fromEntries(
     SERVICES.map((s) => [s.slug, take(s, S_FIELDS)])
   ),

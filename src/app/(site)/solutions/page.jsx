@@ -1,5 +1,7 @@
 import LandingHub from "@/components/landing/LandingHub";
-import { SOLUTIONS } from "@/lib/landing/solutions";
+import { getT } from "@/i18n/server";
+import { localizedLanding } from "@/i18n/content";
+import { alternatesFor } from "@/i18n/metadata";
 import { SEO, canonical } from "@/lib/seo";
 
 const TEXT =
@@ -10,7 +12,7 @@ export const metadata = {
     absolute: `Business Software Solutions: Ordering, Billing, HR & More | ${SEO.siteName}`,
   },
   description: TEXT,
-  alternates: { canonical: canonical("/solutions") },
+  alternates: alternatesFor("/solutions"),
   openGraph: {
     type: "website",
     url: canonical("/solutions"),
@@ -28,12 +30,20 @@ export const metadata = {
 };
 
 export default function SolutionsPage() {
+  const t = getT();
+  const SOLUTIONS = localizedLanding("solutions");
   return (
     <LandingHub
       section="solutions"
-      eyebrow="Solutions"
-      title="Software for the problem in front of you."
-      text={TEXT}
+      eyebrow={t("solutions.hub.eyebrow", "Solutions")}
+      title={t(
+        "solutions.hub.title",
+        "Software for the problem in front of you."
+      )}
+      text={t(
+        "solutions.hub.text",
+        "Software for the problems businesses actually have: ordering, stock and billing, quotations, HR, bookings and customer support. Each one is something WEFIK has built."
+      )}
       groups={[
         {
           title: "",

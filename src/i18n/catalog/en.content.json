@@ -1,4 +1,1446 @@
 {
+ "industries": {
+  "restaurants-and-food": {
+   "name": "Restaurants & Food",
+   "metaTitle": "Restaurant Website & Ordering System Development",
+   "metaDescription": "Restaurant websites, menus, reservations, catering and food-truck pages, plus billing and ordering software. WEFIK builds for restaurants, cafés and cloud kitchens.",
+   "h1": "Websites and ordering systems for restaurants and food businesses",
+   "intro": [
+    "A restaurant's website has one job: turn a hungry visitor into a booked table or an order. WEFIK designs restaurant sites that put the menu, the booking button and the phone number one tap away, and builds the software behind the counter.",
+    "Most restaurants are several businesses under one name: a dining room, takeaway, catering, events and sometimes food trucks. Each one is searched for separately, so each deserves its own page instead of a single PDF menu nobody can find on Google."
+   ],
+   "challenges": [
+    [
+     "Menus nobody can find",
+     "A PDF or photo menu can't be read by search engines and is painful on a phone."
+    ],
+    [
+     "Bookings by phone only",
+     "Calls get missed at the busiest hour, and every missed call is an empty table."
+    ],
+    [
+     "Catering and events hidden away",
+     "High-value catering and party enquiries get buried under the dining menu."
+    ],
+    [
+     "Commission-heavy apps",
+     "Delivery apps own the customer and take a large cut of every order."
+    ]
+   ],
+   "builds": [
+    [
+     "Menu pages that rank",
+     "Real HTML menus, one page per menu: lunch, dinner, buffet, drinks, catering and events."
+    ],
+    [
+     "Reservations",
+     "A booking page or integration so guests can reserve without calling."
+    ],
+    [
+     "Catering & event enquiries",
+     "Dedicated pages and forms for catering, weddings and private events."
+    ],
+    [
+     "Direct online ordering",
+     "Order-online flows that keep the customer relationship with you."
+    ],
+    [
+     "Billing & table management",
+     "ZuEat, WEFIK's restaurant system, for billing, reservations and office food ordering."
+    ],
+    [
+     "Local SEO",
+     "Restaurant details marked up for Google, plus a Business Profile that matches the site."
+    ]
+   ],
+   "audience": [
+    "Restaurants and cafés",
+    "Cloud kitchens",
+    "Caterers and event kitchens",
+    "Food trucks",
+    "Bakeries and sweet shops"
+   ],
+   "faqs": [
+    [
+     "Can you redesign our existing restaurant website?",
+     "Yes. For Bollywood Bites in Los Angeles we rebuilt the whole site: separate menu pages, catering, food trucks, reservations and a press section, in Next.js with smooth animation."
+    ],
+    [
+     "Can customers order directly from our website?",
+     "Yes. We can add direct ordering so you are not dependent on delivery apps for every order, or link to the platforms you already use."
+    ],
+    [
+     "Do you have software for billing and reservations?",
+     "WEFIK's own product ZuEat covers restaurant billing, table reservations and office food ordering. Contact us for a demo."
+    ],
+    [
+     "Will our menu show up on Google?",
+     "Menus built as real web pages, with the restaurant's details marked up, can be read and indexed by search engines, unlike PDFs or photos."
+    ]
+   ]
+  },
+  "fashion-and-clothing": {
+   "name": "Fashion & Clothing",
+   "metaTitle": "Website Development for Clothing Brands & Wholesalers",
+   "metaDescription": "Online stores for clothing brands and B2B websites for garment wholesalers: catalogues with sizes and colours, bulk ordering, retailer enquiries and stock. Built by WEFIK.",
+   "h1": "Online stores and B2B websites for clothing brands and wholesalers",
+   "intro": [
+    "Clothing is sold two ways, and they need different websites. A fashion brand needs a store that makes people want the product. A garment wholesaler needs a catalogue retailers can browse, enquire from and order in bulk. WEFIK builds both.",
+    "We have built WooCommerce fashion stores for brands in India and the UK. For wholesalers we add what retail stores don't have: retailer accounts, wholesale prices, minimum order quantities and quotation requests."
+   ],
+   "challenges": [
+    [
+     "Sizes and colours multiply products",
+     "One design in six sizes and five colours is thirty variants to keep in stock and on the site."
+    ],
+    [
+     "Retailers want wholesale, not retail",
+     "Trade buyers need their own prices, pack sizes and a way to order in bulk."
+    ],
+    [
+     "Orders arrive on WhatsApp",
+     "Enquiries scattered across chats and calls are hard to track and easy to lose."
+    ],
+    [
+     "Stock on the site goes out of date",
+     "Selling something you no longer have costs a customer."
+    ]
+   ],
+   "builds": [
+    [
+     "Fashion e-commerce stores",
+     "WooCommerce or Shopify stores with filtering by category, size and colour, built mobile-first."
+    ],
+    [
+     "Wholesale catalogues",
+     "A B2B catalogue retailers can browse with images, fabric, sizes and pack quantities."
+    ],
+    [
+     "Retailer accounts & trade pricing",
+     "Logins that show wholesale prices and minimum order quantities to approved buyers."
+    ],
+    [
+     "Bulk orders & quotations",
+     "Order forms for mixed sizes and colours, or a request-a-quote flow for large orders."
+    ],
+    [
+     "Stock and billing",
+     "Inventory and billing with Tillivo, or a connection to the system you already use."
+    ],
+    [
+     "SEO for collections",
+     "Collection pages and product data that search engines and shoppers can understand."
+    ]
+   ],
+   "audience": [
+    "Fashion and apparel brands",
+    "Clothing and garment wholesalers",
+    "Saree and ethnic-wear sellers",
+    "Boutiques moving online",
+    "Garment manufacturers selling to retailers"
+   ],
+   "faqs": [
+    [
+     "Have you built clothing stores before?",
+     "Yes: Loop Stock Wear, an Indian apparel brand, and TrentFash, a UK Afrocentric clothing brand, both on WooCommerce. Both case studies are on our works page."
+    ],
+    [
+     "Can wholesale buyers see different prices from retail customers?",
+     "Yes. Approved retailer accounts can see trade prices, pack sizes and minimum quantities, while the public sees retail prices or none at all."
+    ],
+    [
+     "Shopify or WooCommerce for a clothing business?",
+     "Shopify is quicker to run with less upkeep; WooCommerce gives more control and no platform fee per sale. We recommend one after seeing your catalogue size and how you sell."
+    ],
+    [
+     "Can orders still come through WhatsApp?",
+     "Yes. We can add WhatsApp enquiry buttons on products, while orders and quotations are recorded in one place so none get lost."
+    ]
+   ]
+  },
+  "wholesale-and-distribution": {
+   "name": "Wholesale & Distribution",
+   "metaTitle": "B2B Website & Software for Wholesalers and Distributors",
+   "metaDescription": "B2B websites, online product catalogues, quotation systems and inventory software for wholesalers, distributors and traders in India. Designed and built by WEFIK.",
+   "h1": "B2B websites and software for wholesalers and distributors",
+   "intro": [
+    "Wholesalers and distributors rarely need a shop window. They need a catalogue buyers can trust, a fast way to answer price requests, and stock figures they can rely on. That is the website and software WEFIK builds for trading businesses.",
+    "We run our own quotation and invoicing system and build Tillivo, our inventory and billing software, so we know these workflows from the inside: price lists that change, GST on every line, and quotations that need to become invoices without retyping."
+   ],
+   "challenges": [
+    [
+     "Price lists in spreadsheets",
+     "Prices change often, and the PDF sent last month is already wrong."
+    ],
+    [
+     "Quotations take hours",
+     "Every enquiry means building a quote by hand, so slow replies lose orders."
+    ],
+    [
+     "Buyers can't see the range",
+     "Without an online catalogue, buyers only know what the sales rep remembers to mention."
+    ],
+    [
+     "Stock lives in one person's head",
+     "Without a system, nobody knows what is available until someone checks the godown."
+    ]
+   ],
+   "builds": [
+    [
+     "Online product catalogues",
+     "Searchable catalogues with categories, specifications, brands and downloadable data sheets."
+    ],
+    [
+     "Request-a-quote",
+     "Buyers add products to a quote list and send one request instead of a dozen calls."
+    ],
+    [
+     "Quotation & invoicing",
+     "Quotations with GST that turn into invoices in one step, built on the workflow we use ourselves."
+    ],
+    [
+     "Dealer & distributor logins",
+     "Private pages with trade prices, order history and reorder for approved buyers."
+    ],
+    [
+     "Inventory & billing",
+     "Tillivo for stock and billing, or integration with your accounting software."
+    ],
+    [
+     "B2B SEO",
+     "Category and product pages that rank for what trade buyers search."
+    ]
+   ],
+   "audience": [
+    "Wholesalers and traders",
+    "Distributors and stockists",
+    "FMCG and food distributors",
+    "Electrical and hardware suppliers",
+    "Packaging and paper suppliers"
+   ],
+   "faqs": [
+    [
+     "Do we need e-commerce with online payment?",
+     "Often not. Many B2B sellers do better with a catalogue and request-a-quote, because prices depend on quantity and customer. We add online payment only where it fits."
+    ],
+    [
+     "Can quotations include GST?",
+     "Yes. Quotations and invoices can include GST per line, HSN codes and your terms, and a quotation can become an invoice without retyping."
+    ],
+    [
+     "Can it connect to Tally or our accounting software?",
+     "Usually yes, through exports or an integration, depending on the software and version. We check this at the start of the project."
+    ],
+    [
+     "Have you worked with B2B companies?",
+     "Yes, including the corporate website for Market Dojo, a UK procurement software company, and our own billing and quotation tools."
+    ]
+   ]
+  },
+  "industrial-and-safety-equipment": {
+   "name": "Industrial & Safety Equipment",
+   "metaTitle": "Website Development for Fire Safety & Industrial Suppliers",
+   "metaDescription": "Product catalogues with specifications, data sheets, quotation requests and service booking for fire safety, electrical and industrial equipment suppliers. By WEFIK.",
+   "h1": "Websites for fire safety, electrical and industrial equipment suppliers",
+   "intro": [
+    "Equipment buyers judge a supplier by how clearly it shows specifications, certifications and availability. A fire extinguisher seller, a fire alarm installer and a machinery manufacturer each need a different site, but all of them need buyers to find the right product and ask for a price quickly.",
+    "WEFIK builds catalogue-led websites for equipment businesses: structured specifications, data-sheet downloads, quotation requests for bulk and project orders, and booking for servicing and annual maintenance contracts."
+   ],
+   "challenges": [
+    [
+     "Specifications are hard to present",
+     "Capacities, ratings, standards and models don't fit a normal shop layout."
+    ],
+    [
+     "Every order is a quotation",
+     "Project and bulk buyers need prices for quantities, not a cart."
+    ],
+    [
+     "Service work is booked by phone",
+     "Refilling, inspection and AMC visits are tracked in notebooks and missed."
+    ],
+    [
+     "Several kinds of buyer",
+     "Facility managers, contractors and dealers all want different things from the same site."
+    ]
+   ],
+   "builds": [
+    [
+     "Specification catalogues",
+     "Products with comparable specs, standards, certifications and downloadable data sheets."
+    ],
+    [
+     "Quotation requests",
+     "Multi-product quote requests with quantities and site details, sent straight to your sales team."
+    ],
+    [
+     "Service & AMC booking",
+     "Booking and reminders for refilling, inspection and maintenance visits."
+    ],
+    [
+     "Dealer enquiries",
+     "A separate route for dealers and distributors who want to stock your products."
+    ],
+    [
+     "Lead tracking",
+     "Enquiries collected in a CRM so every quote is followed up."
+    ],
+    [
+     "Industrial SEO",
+     "Product and category pages that answer what buyers actually search for."
+    ]
+   ],
+   "audience": [
+    "Fire extinguisher and fire safety equipment suppliers",
+    "Fire alarm and protection installers",
+    "Electrical equipment suppliers",
+    "Industrial machinery and pump dealers",
+    "CCTV and security equipment distributors"
+   ],
+   "faqs": [
+    [
+     "Can each product show its technical specifications?",
+     "Yes. Specifications are stored as structured fields, so products can be filtered and compared, and data sheets can be attached as downloads."
+    ],
+    [
+     "Can customers book servicing and refilling online?",
+     "Yes. We can add booking for servicing, inspection and AMC visits, with reminders before the next one is due."
+    ],
+    [
+     "Have you built for this kind of business?",
+     "We built the website for Retrosan, a Vienna water, fire and mould damage restoration company, and for Nelson Park, a UK industrial estate. For equipment suppliers we would start from your catalogue and sales process."
+    ],
+    [
+     "Do we need online payments?",
+     "Usually not for project and bulk sales: a quotation flow suits them better. Small consumables can have a cart if you want one."
+    ]
+   ]
+  },
+  "retail-shops": {
+   "name": "Retail Shops",
+   "metaTitle": "Billing Software & Online Stores for Retail Shops",
+   "metaDescription": "Billing and inventory software, online stores and local SEO for retail shops and small stores in India. Tillivo, WEFIK's retail billing software, plus custom builds.",
+   "h1": "Billing software and online stores for retail shops",
+   "intro": [
+    "A retail shop needs two things from technology: a counter that bills in seconds, and a way for nearby customers to find it online. WEFIK builds both, starting with Tillivo, our own inventory and billing software for retail.",
+    "Shops that want to sell online get a store connected to the same products and stock, so the website never sells what the shelf doesn't have."
+   ],
+   "challenges": [
+    [
+     "Slow billing at the counter",
+     "Handwritten bills and calculators create queues at the busiest times."
+    ],
+    [
+     "Stock guesswork",
+     "Without records, reordering happens too late or too early."
+    ],
+    [
+     "No view of what sells",
+     "Owners can't see which products and days make the money."
+    ],
+    [
+     "Invisible to nearby buyers",
+     "Customers searching nearby find the competitor with a website and a Maps listing."
+    ]
+   ],
+   "builds": [
+    [
+     "Billing & inventory",
+     "Tillivo: bills in seconds, stock that updates itself, and sales you can see."
+    ],
+    [
+     "Product catalogue",
+     "One product list shared by the counter and the website."
+    ],
+    [
+     "Online store",
+     "A Shopify or WooCommerce store for delivery or pickup orders."
+    ],
+    [
+     "Local SEO",
+     "A Google Business Profile and site details that match, so nearby searches find you."
+    ],
+    [
+     "WhatsApp ordering",
+     "Enquire-on-WhatsApp buttons for shops that sell through chat."
+    ],
+    [
+     "Reports",
+     "Daily and monthly sales reports owners can read on a phone."
+    ]
+   ],
+   "audience": [
+    "Clothing and footwear shops",
+    "Grocery and general stores",
+    "Electronics and mobile shops",
+    "Gift and home décor stores",
+    "Pharmacies and cosmetics stores"
+   ],
+   "faqs": [
+    [
+     "What is Tillivo?",
+     "Tillivo is WEFIK's own web-based billing and inventory software for retail: fast billing, stock, sales tracking and a product catalogue."
+    ],
+    [
+     "Do I need a website if I already use billing software?",
+     "If customers search for shops like yours nearby, yes: at least a clear site and a Google Business Profile. An online store is optional."
+    ],
+    [
+     "Can the online store use the same stock?",
+     "Yes. The aim is one product list and one stock figure for the counter and the website."
+    ],
+    [
+     "Is it hard for staff to learn?",
+     "Tillivo was designed so anyone at the counter can make a bill in seconds. We also show your team how to use it."
+    ]
+   ]
+  },
+  "healthcare-and-wellness": {
+   "name": "Healthcare & Wellness",
+   "metaTitle": "Healthcare & Clinic Website Development",
+   "metaDescription": "Websites for clinics, wellness brands and healthcare events: appointment requests, doctor and service pages, online stores and patient-friendly design. Built by WEFIK.",
+   "h1": "Websites for clinics, wellness brands and healthcare organisations",
+   "intro": [
+    "Patients judge a clinic online before they ever call. They want to know who the doctors are, what is treated, where you are and how to book. WEFIK builds healthcare websites that answer those questions calmly and clearly.",
+    "Our healthcare work includes the Niva Homoeo natural-healing brand and ADSOC, the international conference platform for AI-driven smart healthcare. Health information must be accurate, so we write with your clinicians, not instead of them."
+   ],
+   "challenges": [
+    [
+     "Patients can't find the basics",
+     "Timings, location and the booking number are buried or out of date."
+    ],
+    [
+     "Booking only by phone",
+     "Reception lines are busy, and patients give up."
+    ],
+    [
+     "Trust is everything",
+     "A dated site makes a good clinic look careless."
+    ],
+    [
+     "Health content must be right",
+     "Wrong or vague medical claims hurt patients and the clinic's reputation."
+    ]
+   ],
+   "builds": [
+    [
+     "Clinic websites",
+     "Doctor profiles, services, timings and location, built for phones first."
+    ],
+    [
+     "Appointment requests",
+     "Online appointment requests or integration with your booking system."
+    ],
+    [
+     "Wellness e-commerce",
+     "Stores for wellness and homeopathy products where selling online is allowed."
+    ],
+    [
+     "Conference & event platforms",
+     "Programmes, speakers, registration and submissions for medical events."
+    ],
+    [
+     "Privacy-minded forms",
+     "Forms that collect only what is needed and say how it is used."
+    ],
+    [
+     "Healthcare SEO",
+     "Pages for each treatment and location, written with your clinicians."
+    ]
+   ],
+   "audience": [
+    "Clinics and hospitals",
+    "Dental and eye clinics",
+    "Physiotherapy and wellness centres",
+    "Homeopathy and natural-health brands",
+    "Medical conferences and associations"
+   ],
+   "faqs": [
+    [
+     "Do you write the medical content?",
+     "We structure and edit it, but medical facts come from your clinicians and are checked by them before publishing."
+    ],
+    [
+     "Can patients book appointments online?",
+     "Yes, as an appointment request form or through an integration with the booking system you already use."
+    ],
+    [
+     "Have you built healthcare websites?",
+     "Yes: Niva Homoeo, a homeopathy and natural healing brand, and ADSOC 6.0, an international conference on AI-driven smart healthcare."
+    ],
+    [
+     "Is patient data safe on the website?",
+     "We keep forms minimal, use HTTPS, restrict who can see submissions, and avoid collecting medical details on public forms unless your process needs it."
+    ]
+   ]
+  },
+  "education": {
+   "name": "Education",
+   "metaTitle": "School, College & EdTech Website Development",
+   "metaDescription": "Websites for colleges, schools, coaching institutes and conferences, plus EdTech platforms with dashboards and progress tracking. WEFIK has built for education in India.",
+   "h1": "Websites and platforms for colleges, schools and EdTech",
+   "intro": [
+    "Education websites serve many audiences at once: students choosing a course, parents checking facts, faculty, and admissions teams who need enquiries. WEFIK builds sites that keep each of them on the right path.",
+    "Our education work ranges from BrainDx, an AI-driven learning platform that tracks student progress, to ADSOC, an international academic conference platform."
+   ],
+   "challenges": [
+    [
+     "Too much information, badly organised",
+     "Courses, notices, admissions and departments compete for the home page."
+    ],
+    [
+     "Admissions enquiries get lost",
+     "Forms that email one inbox mean slow replies during admission season."
+    ],
+    [
+     "Notices go stale",
+     "Out-of-date notices and dates hurt credibility."
+    ],
+    [
+     "Learning tools are scattered",
+     "Students juggle several apps for material, tests and progress."
+    ]
+   ],
+   "builds": [
+    [
+     "Institution websites",
+     "Course, department, admission and notice pages that staff can update themselves."
+    ],
+    [
+     "Admissions enquiries",
+     "Enquiry forms routed to the right team, with tracking."
+    ],
+    [
+     "Learning platforms",
+     "Web apps for learning, tests and progress tracking, like BrainDx."
+    ],
+    [
+     "Conference websites",
+     "Programmes, speakers, paper submission and registration."
+    ],
+    [
+     "Content management",
+     "A CMS so notices and events can be posted without a developer."
+    ],
+    [
+     "Education SEO",
+     "Course pages that rank for what students and parents search."
+    ]
+   ],
+   "audience": [
+    "Colleges and universities",
+    "Schools",
+    "Coaching and training institutes",
+    "EdTech startups",
+    "Academic conferences"
+   ],
+   "faqs": [
+    [
+     "Can our staff update notices themselves?",
+     "Yes. We set up a content management system so notices, events and results can be posted without a developer."
+    ],
+    [
+     "Can you build a learning platform, not just a website?",
+     "Yes. BrainDx, an AI-driven education platform with progress tracking, is one of our case studies."
+    ],
+    [
+     "Do you build conference websites?",
+     "Yes, for example ADSOC 6.0, an international conference platform with programme and registration."
+    ],
+    [
+     "Can admission enquiries go to different departments?",
+     "Yes. Forms can route by course or department and keep a record so nothing is missed."
+    ]
+   ]
+  },
+  "legal-and-professional-services": {
+   "name": "Legal & Professional Services",
+   "metaTitle": "Website Development for Law Firms, CAs & Consultants",
+   "metaDescription": "Professional websites for law firms, chartered accountants and consultants: practice areas, team profiles, enquiry forms and client trust. Built by WEFIK.",
+   "h1": "Websites for law firms, accountants and consultants",
+   "intro": [
+    "People hire a lawyer, accountant or consultant they trust, and the website is often where that trust starts or stops. WEFIK builds calm, credible sites that explain practice areas clearly and make it easy to get in touch.",
+    "We built the website for R. Jayabalan, a legal firm in Johor Bahru, Malaysia, presenting its practice areas and making enquiries simple."
+   ],
+   "challenges": [
+    [
+     "Expertise is hard to show",
+     "Practice areas listed in one line don't tell clients you handle their problem."
+    ],
+    [
+     "Enquiries need care",
+     "Prospective clients want discretion and a clear next step."
+    ],
+    [
+     "Credibility signals are missing",
+     "No team profiles, credentials or published thinking."
+    ],
+    [
+     "Local competition",
+     "Clients search for help near them, and the firms with clear sites win."
+    ]
+   ],
+   "builds": [
+    [
+     "Practice-area pages",
+     "One page per area of work, written in plain language for clients."
+    ],
+    [
+     "Team profiles",
+     "Partners and staff with qualifications and areas of focus."
+    ],
+    [
+     "Confidential enquiries",
+     "Simple, secure enquiry forms with clear expectations on replies."
+    ],
+    [
+     "Insights & articles",
+     "A publishing section for updates and guides that build authority."
+    ],
+    [
+     "Client CRM",
+     "Enquiries recorded and followed up in a CRM."
+    ],
+    [
+     "Local SEO",
+     "Practice and location pages that match how clients search."
+    ]
+   ],
+   "audience": [
+    "Law firms and advocates",
+    "Chartered accountants and tax consultants",
+    "Business and management consultants",
+    "Recruitment and HR consultancies",
+    "Financial advisers"
+   ],
+   "faqs": [
+    [
+     "Have you built a law firm website?",
+     "Yes: R. Jayabalan, a legal firm in Johor Bahru, Malaysia. The case study is on our works page."
+    ],
+    [
+     "Are there rules about how lawyers can advertise?",
+     "In many places, including India, there are. We design information-led sites and you confirm the wording suits your professional body's rules."
+    ],
+    [
+     "Can clients book a consultation online?",
+     "Yes, through a consultation request form or a calendar booking integration."
+    ],
+    [
+     "Can we publish articles ourselves?",
+     "Yes. We set up a simple publishing section you can update without a developer."
+    ]
+   ]
+  },
+  "property-and-construction": {
+   "name": "Property & Construction",
+   "metaTitle": "Website Development for Construction & Property Companies",
+   "metaDescription": "Websites for construction companies, developers, industrial estates and contractors: projects, availability, enquiries and quote requests. Built by WEFIK.",
+   "h1": "Websites for construction, property and contracting companies",
+   "intro": [
+    "In construction and property, the website does the first site visit. Buyers and clients want to see finished work, check what is available and ask for a quote. WEFIK builds sites that show projects well and turn interest into enquiries.",
+    "We built the website for Nelson Park, an industrial estate in Cramlington, UK, with unit availability, and for Retrosan, a Vienna restoration contractor handling water, fire and mould damage."
+   ],
+   "challenges": [
+    [
+     "Projects don't look their best",
+     "Great work shown in a few small photos undersells it."
+    ],
+    [
+     "Availability goes out of date",
+     "Units or plots shown as free when they are not waste everyone's time."
+    ],
+    [
+     "Quote requests lack details",
+     "Vague enquiries mean calls back and forth before a quote."
+    ],
+    [
+     "Local competition",
+     "Clients search for contractors nearby and call the first credible result."
+    ]
+   ],
+   "builds": [
+    [
+     "Project portfolios",
+     "Project pages with photos, scope and location."
+    ],
+    [
+     "Availability listings",
+     "Units, plots or properties with status you can update yourself."
+    ],
+    [
+     "Structured quote requests",
+     "Forms that collect the details you need to quote first time."
+    ],
+    [
+     "Service pages",
+     "One page per service, such as renovation, waterproofing or restoration."
+    ],
+    [
+     "Lead tracking",
+     "Enquiries in one place, with follow-up."
+    ],
+    [
+     "Local SEO",
+     "Service and area pages for the places you work."
+    ]
+   ],
+   "audience": [
+    "Construction companies and contractors",
+    "Real estate developers",
+    "Industrial estates and property managers",
+    "Interior designers and architects",
+    "Restoration and waterproofing companies"
+   ],
+   "faqs": [
+    [
+     "Can we update property availability ourselves?",
+     "Yes. Listings and their status are managed in a CMS, as we did for Nelson Park's unit availability."
+    ],
+    [
+     "Can the site collect project details for a quote?",
+     "Yes. Quote forms can ask for project type, size, location and photos so you can quote faster."
+    ],
+    [
+     "Have you built for this industry?",
+     "Yes: Nelson Park industrial estate in the UK and Retrosan, a restoration contractor in Vienna."
+    ],
+    [
+     "Do you also do SEO for contractors?",
+     "Yes. See our construction company and real estate SEO services."
+    ]
+   ]
+  },
+  "home-and-local-services": {
+   "name": "Home & Local Services",
+   "metaTitle": "Website Development for Repair & Home Service Businesses",
+   "metaDescription": "Websites for repair, cleaning, plumbing, HVAC and other local service businesses: service pages, booking requests, quick-call buttons and local SEO. Built by WEFIK.",
+   "h1": "Websites for repair and home service businesses",
+   "intro": [
+    "When something breaks, people search, compare two or three sites and call. A home-service website has to load fast on a phone, show what you fix and where, and make the call or booking effortless. That is what WEFIK builds.",
+    "We built a WordPress website for a home appliance repair business with service pages, a quick-service request form and partner sign-up, and the Retrosan site for a damage restoration company."
+   ],
+   "challenges": [
+    [
+     "Searchers decide in seconds",
+     "A slow or confusing site on a phone loses the job to the next result."
+    ],
+    [
+     "Requests miss details",
+     "Without the appliance, problem and address, every job starts with a call back."
+    ],
+    [
+     "Service areas are unclear",
+     "Customers don't know if you cover their area."
+    ],
+    [
+     "Reviews aren't visible",
+     "Good work goes unseen without reviews on Google and the site."
+    ]
+   ],
+   "builds": [
+    [
+     "Fast mobile sites",
+     "Pages that load quickly with call and WhatsApp buttons always in reach."
+    ],
+    [
+     "Service request forms",
+     "Forms for the item, problem, address and preferred time."
+    ],
+    [
+     "Service and area pages",
+     "A page for each service and the areas you cover."
+    ],
+    [
+     "Partner and technician sign-up",
+     "Forms to recruit technicians or partners."
+    ],
+    [
+     "Booking management",
+     "Requests collected and tracked so none are missed."
+    ],
+    [
+     "Local SEO",
+     "Business Profile, reviews and local pages that match."
+    ]
+   ],
+   "audience": [
+    "Appliance and electronics repair",
+    "Plumbers and electricians",
+    "AC and HVAC services",
+    "Cleaning and pest control",
+    "Restoration and waterproofing"
+   ],
+   "faqs": [
+    [
+     "Can customers request a service online?",
+     "Yes. A request form collects the item, the problem, the address and a preferred time, and sends it to you instantly."
+    ],
+    [
+     "Have you built a repair business website?",
+     "Yes, a WordPress site for a home appliance repair business with service, request and partner forms."
+    ],
+    [
+     "Will it work well on phones?",
+     "Phones come first: most service searches happen on a phone, often in a hurry."
+    ],
+    [
+     "Can you help us get reviews?",
+     "We set up your Google Business Profile and a simple way to ask happy customers for reviews. We never write or buy reviews."
+    ]
+   ]
+  },
+  "saas-and-technology": {
+   "name": "SaaS & Technology",
+   "metaTitle": "Website & Web App Development for SaaS and Tech Companies",
+   "metaDescription": "Marketing websites, product sites and web apps for SaaS and technology companies, from a company that builds its own SaaS products. WEFIK, Kolkata.",
+   "h1": "Websites and web apps for SaaS and technology companies",
+   "intro": [
+    "Software companies need a website that explains a complex product simply and turns visitors into trials and demos. WEFIK builds those sites, and because we build our own SaaS products, we also build the apps behind them.",
+    "Our technology clients include Market Dojo, a UK eSourcing and procurement software company, and FrontRunner Professional, a funeral-home technology company. Our own products include WeClip, Tillivo, WEFIK HRMS and WeFu."
+   ],
+   "challenges": [
+    [
+     "Complex products, unclear pages",
+     "Feature lists don't tell buyers what problem the product solves."
+    ],
+    [
+     "Few demos from lots of traffic",
+     "Visitors leave without a clear next step."
+    ],
+    [
+     "Marketing can't update the site",
+     "Every change waits for a developer."
+    ],
+    [
+     "The app and the site drift apart",
+     "Product screenshots and claims go out of date."
+    ]
+   ],
+   "builds": [
+    [
+     "SaaS marketing websites",
+     "Product, pricing, use-case and comparison pages built to convert."
+    ],
+    [
+     "Demo and trial flows",
+     "Clear calls to action, booking for demos and trial sign-up."
+    ],
+    [
+     "Web apps and dashboards",
+     "Next.js and React apps, admin panels and customer portals."
+    ],
+    [
+     "CMS for marketing",
+     "A CMS so your team can publish pages and posts themselves."
+    ],
+    [
+     "Integrations",
+     "CRM, analytics and product integrations wired up properly."
+    ],
+    [
+     "Technical SEO",
+     "Fast, crawlable sites, including JavaScript-heavy ones."
+    ]
+   ],
+   "audience": [
+    "SaaS startups",
+    "Software and IT companies",
+    "Agencies and marketing firms",
+    "Product teams needing a marketing site",
+    "Founders building a first product"
+   ],
+   "faqs": [
+    [
+     "Can you build our product, not just the website?",
+     "Yes. We design and build web apps and SaaS platforms; our own products, such as WeClip and WEFIK HRMS, are built the same way."
+    ],
+    [
+     "Which technology do you use?",
+     "Mostly Next.js and React for sites and apps, and WordPress where a client's team prefers it. We choose per project."
+    ],
+    [
+     "Have you worked with international tech companies?",
+     "Yes, including Market Dojo in the UK and Funnel Pixels in Canada."
+    ],
+    [
+     "Can our marketing team edit the site?",
+     "Yes. We set up a CMS so they can publish without a developer."
+    ]
+   ]
+  }
+ },
+ "solutions": {
+  "b2b-ordering-and-catalogues": {
+   "name": "B2B Ordering & Product Catalogues",
+   "metaTitle": "B2B Ordering Portal & Online Product Catalogue Development",
+   "metaDescription": "Online product catalogues, dealer logins with trade prices, bulk ordering and request-a-quote for wholesalers, distributors and manufacturers. Built by WEFIK.",
+   "h1": "B2B ordering portals and online product catalogues",
+   "intro": [
+    "Trade buyers don't shop like consumers. They know what they want, they buy in quantity, and the price depends on who they are. A B2B portal gives them a catalogue they can trust, their own prices and a fast way to order or ask for a quote.",
+    "WEFIK builds B2B catalogues and ordering on WooCommerce, Shopify or a custom Next.js app, depending on your catalogue size, pricing rules and the systems it must connect to."
+   ],
+   "challenges": [
+    [
+     "Customer-specific prices",
+     "Different buyers get different prices, discounts and credit terms."
+    ],
+    [
+     "Large, technical catalogues",
+     "Thousands of products with variants and specifications."
+    ],
+    [
+     "Orders by phone and chat",
+     "Orders arrive everywhere and are retyped into the system."
+    ],
+    [
+     "Reorders are slow",
+     "Regular buyers order the same things again and again by hand."
+    ]
+   ],
+   "builds": [
+    [
+     "Searchable catalogue",
+     "Categories, filters, specifications and downloadable data sheets."
+    ],
+    [
+     "Buyer accounts",
+     "Approved buyers see trade prices, minimum quantities and order history."
+    ],
+    [
+     "Bulk & quick ordering",
+     "Order by SKU, mixed variants in one grid, and one-click reorder."
+    ],
+    [
+     "Request-a-quote",
+     "A quote list for large or custom orders instead of a cart."
+    ],
+    [
+     "Approvals",
+     "New buyers are approved before they see prices."
+    ],
+    [
+     "Integrations",
+     "Stock and orders synced with inventory, billing or ERP software."
+    ]
+   ],
+   "audience": [
+    "Wholesalers and distributors",
+    "Manufacturers selling to dealers",
+    "Brands with retail partners",
+    "Suppliers with large catalogues"
+   ],
+   "faqs": [
+    [
+     "Is B2B different from a normal online store?",
+     "Yes: buyer-specific prices, minimum quantities, bulk ordering and quotations, and usually approval before anyone sees prices."
+    ],
+    [
+     "Can it work without online payment?",
+     "Yes. Many B2B portals take orders or quote requests and invoice later on agreed credit terms."
+    ],
+    [
+     "Which platform do you use?",
+     "WooCommerce or Shopify for many catalogues, and a custom Next.js app when pricing rules or integrations are complex."
+    ]
+   ]
+  },
+  "inventory-and-billing": {
+   "name": "Inventory & Billing Software",
+   "metaTitle": "Inventory & Billing Software for Shops and Small Businesses",
+   "metaDescription": "Fast billing, stock management and sales tracking with Tillivo, WEFIK's own inventory and billing software, or a custom system built for your business.",
+   "h1": "Inventory and billing software that anyone at the counter can use",
+   "intro": [
+    "Billing and stock are the heartbeat of a shop or trading business. When they live on paper and in spreadsheets, owners lose track of what sells and what is running out. WEFIK builds Tillivo, our own web-based billing and inventory software, for exactly this.",
+    "Where a business needs more than Tillivo offers, we build a custom system around its products, branches and accounting."
+   ],
+   "challenges": [
+    [
+     "Slow billing",
+     "Queues at the counter and mistakes on handwritten bills."
+    ],
+    [
+     "Unknown stock",
+     "Nobody is sure what is in stock until someone checks."
+    ],
+    [
+     "No sales picture",
+     "Owners can't see which products and days earn the most."
+    ],
+    [
+     "Several places to update",
+     "The counter, the website and the books all hold different numbers."
+    ]
+   ],
+   "builds": [
+    [
+     "Fast billing",
+     "Bills in seconds, with quick product search."
+    ],
+    [
+     "Stock management",
+     "Stock that updates with every sale and purchase."
+    ],
+    [
+     "Sales tracking",
+     "Reports by product, day and period that owners can read on a phone."
+    ],
+    [
+     "Product catalogue",
+     "One product list for the counter and the website."
+    ],
+    [
+     "Web-based",
+     "Works in a browser, so there is nothing to install."
+    ],
+    [
+     "Custom versions",
+     "Branches, warehouses or special workflows when you need them."
+    ]
+   ],
+   "audience": [
+    "Retail shops",
+    "Small businesses",
+    "Growing stores",
+    "Traders and wholesalers"
+   ],
+   "faqs": [
+    [
+     "What is Tillivo?",
+     "Tillivo is WEFIK's inventory and billing software for retail: fast billing, inventory, sales tracking and a product catalogue, in a web app."
+    ],
+    [
+     "Do I need to install anything?",
+     "No. Tillivo is web-based and runs in a browser."
+    ],
+    [
+     "Can you build a custom version?",
+     "Yes, when you need branches, warehouses or workflows Tillivo doesn't cover."
+    ]
+   ]
+  },
+  "quotation-and-invoicing": {
+   "name": "Quotation & Invoicing Systems",
+   "metaTitle": "Quotation & Invoice Management Software Development",
+   "metaDescription": "Quotation systems with GST, product price lists, PDF quotes and one-step conversion to invoices. WEFIK builds and runs its own quotation system and builds yours.",
+   "h1": "Quotation and invoicing systems that turn quotes into orders faster",
+   "intro": [
+    "In B2B, whoever sends a clear quotation first often wins the order. Yet many businesses still build quotes by copying an old one in a spreadsheet. WEFIK builds quotation systems that produce correct, branded quotations in minutes.",
+    "We built and use our own quotation and invoicing system at WEFIK every day, so we design these tools from real use: price lists, taxes, terms, versions and the step from quote to invoice."
+   ],
+   "challenges": [
+    [
+     "Quotes copied from old quotes",
+     "Wrong prices and old terms slip through."
+    ],
+    [
+     "Slow replies lose orders",
+     "Building a quote by hand takes hours."
+    ],
+    [
+     "Versions get confused",
+     "Nobody is sure which revision the customer accepted."
+    ],
+    [
+     "Retyping into invoices",
+     "Accepted quotes are typed again as invoices."
+    ]
+   ],
+   "builds": [
+    [
+     "Price lists",
+     "Products and services with current prices in one place."
+    ],
+    [
+     "Branded PDF quotations",
+     "Your logo, terms and bank details on every quote."
+    ],
+    [
+     "Taxes and discounts",
+     "GST per line, HSN codes and discounts calculated for you."
+    ],
+    [
+     "Versions and status",
+     "Draft, sent, revised, accepted and lost, with history."
+    ],
+    [
+     "Quote to invoice",
+     "Accepted quotes become invoices in one step."
+    ],
+    [
+     "Team access",
+     "Roles for sales, accounts and management."
+    ]
+   ],
+   "audience": [
+    "Suppliers and distributors",
+    "Agencies and service firms",
+    "Manufacturers and contractors",
+    "Any team sending many quotes"
+   ],
+   "faqs": [
+    [
+     "Do you use this kind of system yourselves?",
+     "Yes. WEFIK built and runs its own quotation and invoicing system for its client work."
+    ],
+    [
+     "Can it handle GST?",
+     "Yes: GST per line, HSN or SAC codes, and the totals your accountant expects."
+    ],
+    [
+     "Can it connect to our CRM or accounting?",
+     "Usually, through an integration or exports. We confirm what is possible at the start."
+    ]
+   ],
+   "ownTool": "WEFIK's own quotation and invoicing system"
+  },
+  "hr-and-employee-portals": {
+   "name": "HR & Employee Portals",
+   "metaTitle": "HRMS & Employee Portal Software for Growing Companies",
+   "metaDescription": "Employee records, attendance, leave and a self-service employee portal with WEFIK HRMS, WEFIK's own HR management software, or a custom HR system.",
+   "h1": "HR software and employee portals for growing companies",
+   "intro": [
+    "As a company grows, HR moves from a spreadsheet to a full-time headache: records, attendance, leave and endless requests. WEFIK HRMS, our own HR management software, brings them into one system with a portal where employees help themselves.",
+    "For companies with their own rules and approval chains, we build custom HR tools around them."
+   ],
+   "challenges": [
+    [
+     "Records everywhere",
+     "Employee details spread across files, email and forms."
+    ],
+    [
+     "Leave by email",
+     "Requests and approvals get lost, and balances are guessed."
+    ],
+    [
+     "Attendance disputes",
+     "No single record that everyone trusts."
+    ],
+    [
+     "HR does admin, not people work",
+     "Routine requests take most of the day."
+    ]
+   ],
+   "builds": [
+    [
+     "Employee records",
+     "One place for every employee's details and documents."
+    ],
+    [
+     "Attendance & leave",
+     "Requests, approvals and balances, all recorded."
+    ],
+    [
+     "Employee portal",
+     "Self-service for staff to see and request what they need."
+    ],
+    [
+     "Role-based access",
+     "Employees, managers and HR each see the right things."
+    ],
+    [
+     "Web-based",
+     "Works in a browser on desktop and phone."
+    ],
+    [
+     "Custom rules",
+     "Approval chains and policies built for your company."
+    ]
+   ],
+   "audience": [
+    "Growing companies",
+    "HR teams",
+    "Multi-branch businesses",
+    "Startups formalising HR"
+   ],
+   "faqs": [
+    [
+     "What is WEFIK HRMS?",
+     "WEFIK's HR management software: employee records, attendance and leave, HR operations, and a self-service employee portal with role-based access."
+    ],
+    [
+     "Can employees use it on their phones?",
+     "Yes, it is web-based and works in a phone browser."
+    ],
+    [
+     "Can it follow our approval process?",
+     "We can configure or build approval chains that match your policies."
+    ]
+   ]
+  },
+  "restaurant-ordering-and-reservations": {
+   "name": "Restaurant Ordering & Reservations",
+   "metaTitle": "Restaurant Billing, Reservation & Online Ordering Software",
+   "metaDescription": "Restaurant billing, table reservations, online ordering and office food ordering with ZuEat, WEFIK's restaurant system, plus restaurant websites that bring bookings.",
+   "h1": "Restaurant billing, reservations and online ordering",
+   "intro": [
+    "Restaurants run on speed: fast bills, smooth reservations and orders that never get lost. ZuEat, WEFIK's restaurant management system, puts billing, reservations and office food ordering into one place.",
+    "Pair it with a restaurant website, like the one we built for Bollywood Bites in Los Angeles, and guests can find the menu, book a table and order directly."
+   ],
+   "challenges": [
+    [
+     "Missed reservations",
+     "Phone bookings get lost at the busiest hour."
+    ],
+    [
+     "Slow billing",
+     "Busy nights mean queues and mistakes at the counter."
+    ],
+    [
+     "App commissions",
+     "Delivery platforms take a large cut of every order."
+    ],
+    [
+     "Office orders by phone",
+     "Workplace lunch orders arrive in messy calls and messages."
+    ]
+   ],
+   "builds": [
+    [
+     "Restaurant billing",
+     "Fast, accurate bills during service."
+    ],
+    [
+     "Table reservations",
+     "Reservations recorded in one place."
+    ],
+    [
+     "Office food ordering",
+     "A simple way for offices to order meals."
+    ],
+    [
+     "Order management",
+     "Every order tracked from order to delivery."
+    ],
+    [
+     "Direct online ordering",
+     "Ordering from your own website."
+    ],
+    [
+     "Restaurant website",
+     "Menus, catering and booking pages that rank."
+    ]
+   ],
+   "audience": [
+    "Restaurants and cafés",
+    "Cloud kitchens",
+    "Caterers",
+    "Restaurants serving offices"
+   ],
+   "faqs": [
+    [
+     "What does ZuEat do?",
+     "ZuEat is WEFIK's restaurant management system for billing, table reservations, office food ordering and order management."
+    ],
+    [
+     "Is ZuEat available now?",
+     "Contact us for a demo and to talk about your restaurant's needs."
+    ],
+    [
+     "Can you also build our website?",
+     "Yes. See the Bollywood Bites case study for a full restaurant website we designed and built."
+    ]
+   ]
+  },
+  "ai-customer-support": {
+   "name": "AI Customer Support & Chatbots",
+   "metaTitle": "AI Chatbot & Customer Support System Development",
+   "metaDescription": "AI chatbots trained on your own content, with human handoff, that plug into any website or stack. WeFu, WEFIK's AI support system, answers customers around the clock.",
+   "h1": "AI chatbots and customer support that answer at any hour",
+   "intro": [
+    "Customers expect instant answers, and most businesses can't staff support around the clock. WeFu, WEFIK's AI customer support system, answers from your own content and hands over to a person when it should.",
+    "WeFu runs on wefik.in itself, so you can try it here: it answers questions about WEFIK's services and products, and passes leads to our team."
+   ],
+   "challenges": [
+    [
+     "The same questions all day",
+     "Staff answer prices, timings and policies again and again."
+    ],
+    [
+     "Nobody answers at night",
+     "Enquiries after hours wait until morning, or go elsewhere."
+    ],
+    [
+     "Generic bots frustrate",
+     "Bots that don't know your business annoy customers."
+    ],
+    [
+     "Leads slip away",
+     "Visitors leave without their details ever being taken."
+    ]
+   ],
+   "builds": [
+    [
+     "Trained on your content",
+     "Answers come from your website, documents and FAQs."
+    ],
+    [
+     "Human handoff",
+     "Conversations pass to a person when needed."
+    ],
+    [
+     "Lead capture",
+     "Interested visitors leave their details for your team."
+    ],
+    [
+     "Works with any stack",
+     "Embed on any website, or connect through the API."
+    ],
+    [
+     "Alerts",
+     "New leads and handoffs reach your team instantly."
+    ],
+    [
+     "Ongoing tuning",
+     "Answers improve from real conversations."
+    ]
+   ],
+   "audience": [
+    "E-commerce stores",
+    "Service businesses",
+    "SaaS and apps",
+    "Clinics and education"
+   ],
+   "faqs": [
+    [
+     "Can I try WeFu?",
+     "Yes: it is the assistant on wefik.in. Ask it about WEFIK's services."
+    ],
+    [
+     "Will it make things up?",
+     "WeFu answers from your own content and hands over to a person when it isn't sure, rather than guessing."
+    ],
+    [
+     "Does it work with our website platform?",
+     "WeFu is built to embed on virtually any website or connect through an API."
+    ]
+   ]
+  },
+  "online-booking-and-enquiries": {
+   "name": "Online Booking & Enquiry Systems",
+   "metaTitle": "Online Booking, Appointment & Enquiry Form Systems",
+   "metaDescription": "Service requests, appointment booking, quote forms and lead tracking for service businesses, clinics and contractors, so no enquiry is missed. Built by WEFIK.",
+   "h1": "Online booking and enquiry systems so no customer is missed",
+   "intro": [
+    "For a service business, every missed call is a missed job. An online booking or enquiry system captures the request with all the details, any time of day, and puts it in front of your team.",
+    "We have built service request and partner forms for a home appliance repair business, quote and contact flows for a restoration contractor in Vienna, and the lead system that runs WEFIK's own website."
+   ],
+   "challenges": [
+    [
+     "Enquiries missing details",
+     "Every job starts with a call back to ask the basics."
+    ],
+    [
+     "Requests in many inboxes",
+     "Email, WhatsApp and calls, with no single list."
+    ],
+    [
+     "Slow follow-up",
+     "The first business to reply usually wins the job."
+    ],
+    [
+     "No record of results",
+     "Nobody knows which enquiries became customers."
+    ]
+   ],
+   "builds": [
+    [
+     "Smart request forms",
+     "Ask for exactly what you need to quote or book."
+    ],
+    [
+     "Appointment booking",
+     "Slots, confirmations and reminders."
+    ],
+    [
+     "Instant alerts",
+     "New requests sent to your team by email or messaging apps."
+    ],
+    [
+     "Lead tracking",
+     "Every enquiry recorded with its status."
+    ],
+    [
+     "Spam protection",
+     "Forms that stop bots without annoying people."
+    ],
+    [
+     "Reporting",
+     "See which pages and channels bring enquiries."
+    ]
+   ],
+   "audience": [
+    "Repair and home services",
+    "Clinics",
+    "Contractors",
+    "Consultants and firms"
+   ],
+   "faqs": [
+    [
+     "Can enquiries reach us instantly?",
+     "Yes, by email and messaging apps, so the team can reply while the customer is still deciding."
+    ],
+    [
+     "Can customers pick an appointment time?",
+     "Yes, with booking slots, confirmations and reminders."
+    ],
+    [
+     "Can you connect it to our CRM?",
+     "Yes, or we can set up a simple CRM if you don't have one."
+    ]
+   ]
+  }
+ },
+ "locations": {
+  "united-kingdom": {
+   "name": "United Kingdom",
+   "metaTitle": "Web Design & Development for UK Businesses",
+   "metaDescription": "WEFIK has designed and built websites for UK businesses including Market Dojo, Nelson Park and TrentFash. Web design, development and WordPress for UK clients, from Kolkata.",
+   "h1": "Web design and development for UK businesses",
+   "intro": [
+    "WEFIK has built websites for UK companies in software, property and fashion: Market Dojo, an eSourcing and procurement software company; Nelson Park, an industrial estate in Cramlington managed by Northern Trust; and TrentFash, an Afrocentric clothing brand.",
+    "We work from Kolkata, India. India is four and a half to five and a half hours ahead of the UK, so your morning overlaps our afternoon: questions asked before lunch in London are often answered the same day, and work continues while you sleep."
+   ],
+   "faqs": [
+    [
+     "Do you have an office in the UK?",
+     "No. WEFIK's offices are in Kolkata, India. We work with UK clients remotely, by video call, email and shared project tools."
+    ],
+    [
+     "Which UK businesses have you worked with?",
+     "Market Dojo (procurement software), Nelson Park industrial estate in Cramlington, and TrentFash (fashion). Their case studies are on our works page."
+    ],
+    [
+     "When can we talk?",
+     "UK mornings and early afternoons overlap with our working day, which suits regular calls."
+    ]
+   ]
+  },
+  "united-states": {
+   "name": "United States",
+   "metaTitle": "Website Design & Development for US Businesses",
+   "metaDescription": "WEFIK has designed and built websites for US clients including Bollywood Bites in Los Angeles and Yard Runners. Web design and development for US businesses, from Kolkata.",
+   "h1": "Website design and development for US businesses",
+   "intro": [
+    "WEFIK's US work includes the full redesign of Bollywood Bites, an Indian restaurant in Westwood, Los Angeles, with its catering and food trucks, and Yard Runners, a campaign website celebrating the legacy of Historically Black Colleges and Universities.",
+    "We work from Kolkata, India, nine and a half to twelve and a half hours ahead of US time zones. US mornings overlap with our evening for calls, and much of the work happens overnight for you."
+   ],
+   "faqs": [
+    [
+     "Do you have an office in the US?",
+     "No. WEFIK is based in Kolkata, India, and works with US clients remotely."
+    ],
+    [
+     "Which US projects have you done?",
+     "Bollywood Bites, a Los Angeles restaurant, and Yard Runners, an HBCU culture platform. Both case studies are on our works page."
+    ],
+    [
+     "How do we schedule calls?",
+     "We plan calls for US mornings, which fall in our evening."
+    ]
+   ]
+  }
+ },
  "services": {
   "web-design": {
    "name": "Web Design",

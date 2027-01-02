@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import TransitionLink from "@/components/ui/TransitionLink";
 import { PageHero } from "@/components/studio/ui";
 import { SEO, canonical } from "@/lib/seo";
+import { getT } from "@/i18n/server";
 
 // Directory page for a section: hero, then grouped cards in the same style
 // as the SEO directory. groups: [{ title, items: [{ name, href, text }] }]
@@ -13,6 +14,7 @@ export default function LandingHub({
   groups,
   footer,
 }) {
+  const t = getT();
   const items = groups.flatMap((g) => g.items);
   const schema = {
     "@context": "https://schema.org",
@@ -65,7 +67,8 @@ export default function LandingHub({
                     <h2 className="text-xl">{it.name}</h2>
                     {it.text && <p>{it.text}</p>}
                     <span className="more mt-auto">
-                      Explore <ArrowRight size={14} aria-hidden="true" />
+                      {t("landing.explore", "Explore")}{" "}
+                      <ArrowRight size={14} aria-hidden="true" />
                     </span>
                   </TransitionLink>
                 </li>

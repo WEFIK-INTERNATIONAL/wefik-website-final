@@ -1,6 +1,10 @@
 import TransitionLink from "@/components/ui/TransitionLink";
 import LandingHub from "@/components/landing/LandingHub";
-import { INDUSTRIES, INDUSTRY_GROUPS } from "@/lib/landing/industries";
+import { INDUSTRY_GROUPS } from "@/lib/landing/industries";
+import { getT } from "@/i18n/server";
+import { m } from "@/i18n/t";
+import { localizedLanding } from "@/i18n/content";
+import { alternatesFor } from "@/i18n/metadata";
 import { SEO, canonical } from "@/lib/seo";
 
 const TEXT =
@@ -11,7 +15,7 @@ export const metadata = {
     absolute: `Industries We Build For: Websites & Software by Industry | ${SEO.siteName}`,
   },
   description: TEXT,
-  alternates: { canonical: canonical("/industries") },
+  alternates: alternatesFor("/industries"),
   openGraph: {
     type: "website",
     url: canonical("/industries"),
@@ -28,15 +32,28 @@ export const metadata = {
   },
 };
 
+// Group names in the page's language (the data keeps the English).
+const GROUP_NAMES = {
+  commerce: m("industries.group.commerce", "Retail, wholesale & trade"),
+  services: m("industries.group.services", "Services & professions"),
+  people: m("industries.group.people", "Health, education & hospitality"),
+  tech: m("industries.group.tech", "Technology & industry"),
+};
+
 export default function IndustriesPage() {
+  const t = getT();
+  const INDUSTRIES = localizedLanding("industries");
   return (
     <LandingHub
       section="industries"
-      eyebrow="Industries"
-      title="Built for how your industry works."
-      text={TEXT}
+      eyebrow={t("industries.hub.eyebrow", "Industries")}
+      title={t("industries.hub.title", "Built for how your industry works.")}
+      text={t(
+        "industries.hub.text",
+        "Websites and software built around how your industry works: from restaurants and clinics to wholesalers, equipment suppliers and SaaS companies."
+      )}
       groups={INDUSTRY_GROUPS.map(([id, title]) => ({
-        title,
+        title: GROUP_NAMES[id] ? t(GROUP_NAMES[id].key, title) : title,
         items: INDUSTRIES.filter((i) => i.group === id).map((i) => ({
           name: i.name,
           href: `/industries/${i.slug}`,
@@ -45,9 +62,9 @@ export default function IndustriesPage() {
       }))}
       footer={
         <p className="lead">
-          Looking for work in your country?{" "}
+          {t("industries.hub.footer", "Looking for work in your country?")}{" "}
           <TransitionLink href="/locations" className="more">
-            See our clients worldwide
+            {t("industries.hub.footerLink", "See our clients worldwide")}
           </TransitionLink>
         </p>
       }

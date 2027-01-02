@@ -46,8 +46,7 @@ export const langInfo = (code) =>
 // English page until a later wave translates it.
 const TRANSLATED = [
   /^\/$/,
-  /^\/expertise(\/[^/]+)?$/,
-  /^\/products(\/[^/]+)?$/,
+  /^\/(expertise|products|industries|solutions|locations)(\/[^/]+)?$/,
   /^\/(agency|contact|careers)$/,
 ];
 

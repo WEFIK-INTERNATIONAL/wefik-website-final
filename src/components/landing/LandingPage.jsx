@@ -3,19 +3,34 @@ import Mark from "@/components/studio/Mark";
 import TransitionLink from "@/components/ui/TransitionLink";
 import Faq from "@/components/studio/Faq";
 import { Cta } from "@/components/studio/ui";
-import { getService } from "@/lib/services";
 import { getSeoPage, seoPath } from "@/lib/seo-pages";
-import { getProduct } from "@/lib/products";
-import { getIndustry } from "@/lib/landing/industries";
-import { getSolution } from "@/lib/landing/solutions";
 import { SEO, canonical } from "@/lib/seo";
+import { getT } from "@/i18n/server";
+import { m } from "@/i18n/t";
+import {
+  getLocalizedService as getService,
+  getLocalizedProduct as getProduct,
+  getLocalizedLanding,
+} from "@/i18n/content";
+
+const getIndustry = (slug) => getLocalizedLanding("industries", slug);
+const getSolution = (slug) => getLocalizedLanding("solutions", slug);
 
 // One template for /industries, /solutions and /locations pages, built from
 // the same blocks and classes as the service pages so all of them match.
 export const SECTIONS = {
-  industries: { label: "Industries", back: "All industries" },
-  solutions: { label: "Solutions", back: "All solutions" },
-  locations: { label: "Clients worldwide", back: "All countries" },
+  industries: {
+    label: "Industries",
+    back: m("landing.industries.back", "All industries"),
+  },
+  solutions: {
+    label: "Solutions",
+    back: m("landing.solutions.back", "All solutions"),
+  },
+  locations: {
+    label: "Clients worldwide",
+    back: m("landing.locations.back", "All countries"),
+  },
 };
 
 const firstSentence = (t = "") =>
@@ -44,6 +59,7 @@ export function landingMetadata(section, page) {
 }
 
 export default function LandingPage({ section, page, works = [] }) {
+  const t = getT();
   const meta = SECTIONS[section];
   const url = canonical(`/${section}/${page.slug}`);
   const proof = page.works
@@ -130,7 +146,7 @@ export default function LandingPage({ section, page, works = [] }) {
         <div className="ex-copy">
           <nav aria-label="Breadcrumb" className="mb-4">
             <TransitionLink href={`/${section}`} className="more">
-              ← {meta.back}
+              ← {t(meta.back.key, meta.back.en)}
             </TransitionLink>
           </nav>
           <p className="eyebrow">{page.name}</p>
@@ -139,16 +155,23 @@ export default function LandingPage({ section, page, works = [] }) {
           <div className="cta-row">
             <Cta />
             <TransitionLink href="/contact" className="more">
-              Get a free consultation
+              {t("landing.consult", "Get a free consultation")}
             </TransitionLink>
           </div>
         </div>
 
-        <aside className="ex-card" aria-label={`${page.name} at a glance`}>
+        <aside
+          className="ex-card"
+          aria-label={t("landing.glance", "{name} at a glance", {
+            name: page.name,
+          })}
+        >
           <span className="ct-glow" aria-hidden="true" />
           <Mark size={44} className="ex-mark" />
           <p className="ex-kicker">
-            {section === "locations" ? "What we do" : "What we build"}
+            {section === "locations"
+              ? t("landing.whatWeDo", "What we do")
+              : t("landing.whatWeBuild", "What we build")}
           </p>
           <ul className="ex-list">
             {glance.slice(0, 5).map(([title], i) => (
@@ -160,19 +183,21 @@ export default function LandingPage({ section, page, works = [] }) {
           </ul>
           <p className="ex-foot">
             <span className="bc-dot" aria-hidden="true" />
-            We reply within 24 hours
+            {t("landing.reply", "We reply within 24 hours")}
           </p>
         </aside>
       </header>
 
       <section className="wrap sec !pb-12">
         <p className="eyebrow">
-          {page.challenges ? "The challenge" : "How we work"}
+          {page.challenges
+            ? t("landing.challenge.eyebrow", "The challenge")
+            : t("landing.howWeWork.eyebrow", "How we work")}
         </p>
         <h2 className="mt-4 mb-5">
           {page.challenges
-            ? "What gets in the way."
-            : "Working with WEFIK from afar."}
+            ? t("landing.challenge.title", "What gets in the way.")
+            : t("landing.howWeWork.title", "Working with WEFIK from afar.")}
         </h2>
         <p className="lead max-w-2xl">{page.intro[1]}</p>
         {page.challenges && (
@@ -190,8 +215,10 @@ export default function LandingPage({ section, page, works = [] }) {
       {page.builds && (
         <section className="panel on-dark">
           <div className="wrap">
-            <p className="eyebrow">What we build</p>
-            <h2>How WEFIK helps</h2>
+            <p className="eyebrow">
+              {t("landing.whatWeBuild", "What we build")}
+            </p>
+            <h2>{t("landing.helps.title", "How WEFIK helps")}</h2>
             <ul className="tiles">
               {page.builds.map(([title, text], i) => (
                 <li key={title} className="tile rv">
@@ -207,11 +234,11 @@ export default function LandingPage({ section, page, works = [] }) {
 
       {(proof.length > 0 || products.length > 0) && (
         <section className="wrap sec !pb-0">
-          <p className="eyebrow">Proof</p>
+          <p className="eyebrow">{t("landing.proof.eyebrow", "Proof")}</p>
           <h2 className="mt-4 mb-8">
             {proof.length
-              ? "Work we have delivered."
-              : "Built and run by WEFIK."}
+              ? t("landing.proof.works", "Work we have delivered.")
+              : t("landing.proof.products", "Built and run by WEFIK.")}
           </h2>
           <ul className="grid gap-3 md:grid-cols-3">
             {proof.map((w) => (
@@ -221,7 +248,8 @@ export default function LandingPage({ section, page, works = [] }) {
                   className="tile flex h-full flex-col gap-2"
                 >
                   <span className="eyebrow">
-                    {w.category?.title ?? "Case study"}
+                    {w.category?.title ??
+                      t("landing.proof.caseStudy", "Case study")}
                   </span>
                   <h3>{w.title}</h3>
                   <p>
@@ -230,7 +258,7 @@ export default function LandingPage({ section, page, works = [] }) {
                     )}
                   </p>
                   <span className="more mt-auto">
-                    Read the case study{" "}
+                    {t("landing.proof.read", "Read the case study")}{" "}
                     <ArrowRight size={14} aria-hidden="true" />
                   </span>
                 </TransitionLink>
@@ -242,11 +270,14 @@ export default function LandingPage({ section, page, works = [] }) {
                   href={`/products/${p.slug}`}
                   className="tile flex h-full flex-col gap-2"
                 >
-                  <span className="eyebrow">WEFIK product</span>
+                  <span className="eyebrow">
+                    {t("landing.proof.product", "WEFIK product")}
+                  </span>
                   <h3>{p.name}</h3>
                   <p>{p.tagline}</p>
                   <span className="more mt-auto">
-                    See {p.name} <ArrowRight size={14} aria-hidden="true" />
+                    {t("landing.proof.see", "See {name}", { name: p.name })}{" "}
+                    <ArrowRight size={14} aria-hidden="true" />
                   </span>
                 </TransitionLink>
               </li>
@@ -257,8 +288,12 @@ export default function LandingPage({ section, page, works = [] }) {
 
       {page.audience && (
         <section className="wrap sec !pt-16 !pb-0">
-          <p className="eyebrow">Who it&apos;s for</p>
-          <h2 className="mt-4 mb-8">Is this you?</h2>
+          <p className="eyebrow">
+            {t("landing.audience.eyebrow", "Who it's for")}
+          </p>
+          <h2 className="mt-4 mb-8">
+            {t("landing.audience.title", "Is this you?")}
+          </h2>
           <ul className="grid gap-3 md:grid-cols-3">
             {page.audience.map((a) => (
               <li key={a} className="tile flex gap-3">
@@ -270,13 +305,16 @@ export default function LandingPage({ section, page, works = [] }) {
         </section>
       )}
 
-      <Faq items={page.faqs} title="Common questions." />
+      <Faq
+        items={page.faqs}
+        title={t("landing.faq.title", "Common questions.")}
+      />
 
       {related.length > 0 && (
         <section className="panel on-dark">
           <div className="wrap">
-            <p className="eyebrow">Related</p>
-            <h2>Explore more.</h2>
+            <p className="eyebrow">{t("landing.related.eyebrow", "Related")}</p>
+            <h2>{t("landing.related.title", "Explore more.")}</h2>
             <div className="chips">
               {related.map(([name, href]) => (
                 <TransitionLink key={href} href={href}>

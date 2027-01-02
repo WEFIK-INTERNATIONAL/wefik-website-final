@@ -37,7 +37,7 @@ describe.each(["bn", "zh", "hi", "ar", "es"])("%s copy", (lang) => {
   it.runIf(Object.keys(content.services || {}).length > 0)(
     "mirrors service and product shapes",
     () => {
-      for (const kind of ["services", "products"]) {
+      for (const kind of Object.keys(content)) {
         for (const [slug, fields] of Object.entries(content[kind] || {})) {
           expect(enContent[kind][slug], `${kind}/${slug}`).toBeDefined();
           for (const [f, v] of Object.entries(fields)) {
